@@ -801,7 +801,8 @@
         "docs/evidence/sp05-mixed-result.json",
         "docs/evidence/sp05-preservation.json",
         "docs/evidence/sp05-concurrency.json",
-        "docs/evidence/sp05-ui.json"
+        "docs/evidence/sp05-ui.json",
+        "docs/evidence/sp05-ci-result.json"
       ]
     },
     {
@@ -838,7 +839,8 @@
         "docs/evidence/sp05-mixed-result.json",
         "docs/evidence/sp05-preservation.json",
         "docs/evidence/sp05-concurrency.json",
-        "docs/evidence/sp05-ui.json"
+        "docs/evidence/sp05-ui.json",
+        "docs/evidence/sp05-ci-result.json"
       ]
     },
     {
@@ -899,7 +901,8 @@
         "docs/evidence/sp05-mixed-result.json",
         "docs/evidence/sp05-preservation.json",
         "docs/evidence/sp05-concurrency.json",
-        "docs/evidence/sp05-ui.json"
+        "docs/evidence/sp05-ui.json",
+        "docs/evidence/sp05-ci-result.json"
       ]
     },
     {
@@ -936,7 +939,8 @@
         "TestVoyageControlSecurity.test_existing_operation_loses_access_when_parent_scope_is_revoked",
         "TestVoyageControlHTTP.test_json2_cannot_forge_voyage_execution_or_readiness_evidence",
         "TestVoyageControlHTTP.test_json2_and_native_download_reject_hidden_linked_voyage",
-        "TestVoyageControlHTTP.test_native_import_cannot_manufacture_executed_voyage"
+        "TestVoyageControlHTTP.test_native_import_cannot_manufacture_executed_voyage",
+        "TestLogisticsAccounting.test_sp05_voyage_close_requires_posted_gl_and_preserves_review_history"
       ],
       "evidence": [
         "docs/sp05_design.md",
@@ -946,7 +950,9 @@
         "docs/evidence/sp05-mixed-result.json",
         "docs/evidence/sp05-preservation.json",
         "docs/evidence/sp05-concurrency.json",
-        "docs/evidence/sp05-ui.json"
+        "docs/evidence/sp05-ui.json",
+        "docs/evidence/sp05-ci-result.json",
+        "docs/sp05_pr6_resolution.md"
       ]
     },
     {
@@ -1024,7 +1030,8 @@
         "docs/evidence/sp05-mixed-result.json",
         "docs/evidence/sp05-preservation.json",
         "docs/evidence/sp05-concurrency.json",
-        "docs/evidence/sp05-ui.json"
+        "docs/evidence/sp05-ui.json",
+        "docs/evidence/sp05-ci-result.json"
       ]
     },
     {

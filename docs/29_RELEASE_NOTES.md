@@ -144,3 +144,5 @@ Final common-code verification:225 local clean/225 upgrade and255 mixed methods;
 This note describes source changes. Executed outcomes, source/artifact hashes and review links belong to document26. No Enterprise/Odoo.sh, owner UAT, full financial close, bunker/PMS consequences or offline client acceptance is inferred.
 
 SP05 local verification:281 clean/281 upgrade/311 mixed methods,0/0; actual preservation/concurrency and36 bilingual responsive native forms passed. Remote CI and final review evidence: document26.
+
+SP05 final CI: five workflows passed on35f2b23188355747dbb73a0d744f43df86b1f06b; SP02–SP05 each311/311, foundation62/62,0/0, source hashes and physical races matched local evidence.

@@ -7,7 +7,7 @@ specification dated 2026-12-02. MG-SP00 (assessment) and MG-SP01
 (maritime foundation) and MG-SP02 governance form the retained baseline. The delivered
 slice is MG-SP05 (voyage control and versioned daily reports), locally verified
 on Community19 with281 clean /281 upgrade /311 mixed methods and native UI.
-Remote CI is tracked in document26. The mg_voyage_control bridge extends existing voyage identities;
+All five remote CI workflows passed; exact hashes and run URLs are in document26. The mg_voyage_control bridge extends existing voyage identities;
 preserve all SP00–SP04 models, workflows, approvals and operational identities. Later phases remain
 tracked requirements, not installed placeholder addons. Existing logistics and
 land addons are preserved for data compatibility but are outside the new suite.
@@ -86,3 +86,7 @@ land addons are preserved for data compatibility but are outside the new suite.
 - Child planned terms remain in approval snapshots; typed execution facts use a separate shared parent revision. Never trust public context flags.
 - Filed daily reports and stored evidence bytes are immutable; corrections append new revisions. UUID retries authorize their source before returning existing IDs.
 - Readiness evidence records configured administrative checks; planning snapshots do not reserve money, and administrative close is not full financial closing.
+
+## SP05 branch reconciliation
+
+The user requested repairing PR6 against19.0 before continuing SP06. The target already contains the canonical mg_voyage_control bridge. Do not reactivate the old parallel foundational sp05.py/port_call.py/operations.py schema; retain the target's planned/actual hooks and forward-port useful tests to the bridge. See docs/sp05_pr6_resolution.md. No production merge or deployment is implied.

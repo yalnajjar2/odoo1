@@ -28,3 +28,7 @@ Build `scripts/sp05_package.py --evidence` only after all required local reports
 ## Acceptance limits
 
 The checks cover the stated operational slice and common-code compatibility. They do not certify Enterprise/Odoo.sh, owner UAT, all browsers/accessibility, maritime technical/legal decisions, financial budget availability/closing, bunker valuation or a complete offline client. Broader requirements12-003/13-001 remain In Progress and ship-to-shore13-002 remains Not Implemented. The released model remains mg.voyage.cargo for allocations; no shadow alias/table was added.
+
+## Remote CI
+
+All five workflows passed on35f2b23188355747dbb73a0d744f43df86b1f06b. SP02–SP05 each executed311 install/311 upgrade methods with0 failures/0 errors on the actual20-addon/18-test-module closure. Foundation executed62/62 and preserved existing values. SP05 physical races passed against the same15-addon source hash. Actual run/job URLs and summaries: [CI evidence](evidence/sp05-ci-result.json). The validation-count correction changed tooling only, with no addon-source changes.
