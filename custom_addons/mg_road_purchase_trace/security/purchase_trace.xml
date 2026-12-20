@@ -1,0 +1,7 @@
+<odoo>
+  <record id="purchase_trace_allowed_company" model="ir.rule">
+    <field name="name">عزل مراجع مشتريات النقل حسب الشركة</field>
+    <field name="model_id" ref="model_mg_road_purchase_trace"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>

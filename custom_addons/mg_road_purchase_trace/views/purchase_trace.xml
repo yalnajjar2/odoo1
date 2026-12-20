@@ -1,0 +1,45 @@
+<odoo>
+  <record id="road_trip_authorization_purchase_trace" model="ir.ui.view">
+    <field name="name">mg.road.trip.authorization.form.purchase.trace</field>
+    <field name="model">mg.road.trip.authorization</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.road_trip_authorization_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet/group" position="after">
+        <button name="action_open_purchase_trace" type="object" string="مشتريات الناقل" groups="purchase.group_purchase_manager"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="road_purchase_trace_list" model="ir.ui.view">
+    <field name="name">mg.road.purchase.trace.list</field>
+    <field name="model">mg.road.purchase.trace</field>
+    <field name="arch" type="xml">
+      <list string="مشتريات الناقل المرتبطة" edit="false" delete="false">
+        <field name="purchase_order_id"/>
+        <field name="purchase_line_id"/>
+        <field name="carrier_id"/>
+        <field name="purchase_state" widget="badge"/>
+        <field name="authorization_state" widget="badge"/>
+        <field name="company_id" groups="base.group_multi_company"/>
+      </list>
+    </field>
+  </record>
+  <record id="road_purchase_trace_form" model="ir.ui.view">
+    <field name="name">mg.road.purchase.trace.form</field>
+    <field name="model">mg.road.purchase.trace</field>
+    <field name="arch" type="xml">
+      <form string="توثيق بند شراء خدمة النقل" edit="false" delete="false">
+        <sheet>
+          <group>
+            <field name="authorization_id" readonly="1" force_save="1"/>
+            <field name="company_id" invisible="1"/>
+            <field name="purchase_line_id" domain="[('company_id','=',company_id),('state','=','purchase'),('product_id.type','=','service'),('display_type','=',False),('is_downpayment','=',False)]" options="{'no_create':True}"/>
+            <field name="purchase_order_id" invisible="not purchase_line_id"/>
+            <field name="carrier_id" invisible="not purchase_line_id"/>
+            <field name="purchase_state" invisible="not purchase_line_id"/>
+          </group>
+          <p class="text-muted">هذا مرجع لبند شراء قائم؛ لا ينشئ فاتورة أو حركة مخزنية، ولا يغيّر أجرة العميل.</p>
+        </sheet>
+      </form>
+    </field>
+  </record>
+</odoo>
