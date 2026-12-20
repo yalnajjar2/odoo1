@@ -1,7 +1,7 @@
 import os
 
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 
 from .maps import RoutingError, route_by_addresses
 
@@ -64,7 +64,17 @@ class TransportOrder(models.Model):
         if any(_MAP_FIELDS & vals.keys() for vals in vals_list):
             raise AccessError(_('بيانات مسافة الخرائط تُسجل من نتيجة المزود فقط.'))
         safe_context = {k: v for k, v in self.env.context.items() if k not in {'default_' + f for f in _MAP_FIELDS}}
-        return super(TransportOrder, self.with_context(safe_context)).create(vals_list)
+        safe_self = self.with_context(safe_context)
+        default_company = safe_self.default_get(['company_id']).get('company_id') or self.env.company.id
+        for vals in vals_list:
+            company_id = vals.get('company_id') or default_company
+            company = self.env.companies.filtered(lambda c: c.id == company_id)
+            if not company:
+                raise AccessError(_('شركة أمر النقل غير متاحة للمستخدم.'))
+            config = company.sudo()
+            if config.mg_address_transport_enabled and config.mg_road_map_enabled:
+                raise UserError(_('أنشئ أمر النقل الجديد من إذن تجهيز مكتمل. لا تُستخدم المسارات المعرّفة مسبقًا.'))
+        return super(TransportOrder, safe_self).create(vals_list)
 
     def write(self, vals):
         if _MAP_FIELDS & vals.keys():

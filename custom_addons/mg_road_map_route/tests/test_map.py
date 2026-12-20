@@ -1,7 +1,7 @@
 import os
 from unittest.mock import patch
 
-from odoo.exceptions import AccessError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import TransactionCase, tagged
 
 from odoo.addons.mg_sale_address_transport.tests import test_predeparture_native
@@ -20,6 +20,10 @@ class TestRoadMapNative(test_predeparture_native.TestNativeLoadBeforeDelivery):
         records = quote.order_ids.sorted('id')
         self.assertEqual(len(records), 2)
         self.assertFalse(records.route_id)
+        with self.assertRaisesRegex(UserError, 'لا تُستخدم المسارات المعرّفة مسبقًا'), self.cr.savepoint():
+            self.env['mg.transport.order'].with_user(manager).create({
+                'company_id': records.company_id.id, 'partner_id': ship_to.id,
+            })
         self.assertTrue(all(records.mapped('mg_map_queue_eligible')))
         with self.assertRaises(AccessError), self.cr.savepoint():
             records.write({'mg_map_distance_km': 12})
