@@ -1,0 +1,35 @@
+<odoo>
+    <record id="view_pms_reading_list" model="ir.ui.view">
+        <field name="name">pms.reading.list</field>
+        <field name="model">mg.pms.meter.reading</field>
+        <field name="arch" type="xml">
+            <list edit="0" delete="0"><field name="measured_at"/><field name="equipment_id"/>
+                <field name="meter_minutes"/><field name="hours_display"/><field name="source_reference"/></list>
+        </field>
+    </record>
+    <record id="view_pms_reading_form" model="ir.ui.view">
+        <field name="name">pms.reading.form</field><field name="model">mg.pms.meter.reading</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0"><sheet><group><field name="equipment_id"/>
+                <field name="measured_at"/><field name="meter_minutes"/>
+                <field name="source_reference"/><field name="hours_display" readonly="1"/>
+            </group></sheet></form>
+        </field>
+    </record>
+    <record id="view_equipment_running_hours" model="ir.ui.view">
+        <field name="name">maintenance.equipment.mg.running.hours</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="mg_marine_pms.equipment_pms_hierarchy"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='mg_pms_child_ids']" position="after">
+                <field name="mg_pms_baseline_id" invisible="not mg_vessel_id"
+                       domain="[('equipment_id', '=', id)]" options="{'no_create': True}"/>
+                <field name="mg_pms_interval_minutes" invisible="not mg_vessel_id"/>
+                <field name="mg_pms_latest_hours" invisible="not mg_vessel_id"/>
+                <field name="mg_pms_due_at_hours" invisible="not mg_vessel_id"/>
+                <field name="mg_pms_due_state" string="الاستحقاق حسب عداد التشغيل" invisible="not mg_vessel_id"/>
+                <button type="object" name="action_mg_pms_readings" string="قراءات التشغيل" invisible="not mg_vessel_id or not id"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
