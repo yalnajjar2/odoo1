@@ -1,0 +1,38 @@
+<odoo>
+  <record id="mg_map_transport_order_form" model="ir.ui.view">
+    <field name="name">mg.transport.order.form.map.distance</field>
+    <field name="model">mg.transport.order</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.address_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='mg_ship_to_address']" position="after">
+        <field name="mg_map_queue_eligible" invisible="1"/>
+        <field name="mg_map_state" invisible="not mg_predeparture_source" widget="badge"/>
+        <field name="mg_map_distance_km" invisible="mg_map_state != 'ready'"/>
+        <field name="mg_map_duration_minutes" invisible="mg_map_state != 'ready'"/>
+        <field name="mg_map_provider" invisible="mg_map_state != 'ready'"/>
+        <field name="mg_map_calculated_at" invisible="mg_map_state != 'ready'"/>
+        <button name="action_retry_map_estimate" type="object" string="إعادة طلب قياس المسافة" groups="mg_land_transport.group_transport_manager" invisible="not mg_map_queue_eligible or state != 'draft' or mg_map_state not in ('provider', 'ambiguous', 'no_road', 'restricted')"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_map_company_form" model="ir.ui.view">
+    <field name="name">res.company.form.map.distance</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.address_branch_company"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='mg_predeparture_loading']" position="after">
+        <field name="mg_road_map_enabled" invisible="not mg_predeparture_loading"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_map_commercial_address_form" model="ir.ui.view">
+    <field name="name">res.partner.form.approved.map.address</field>
+    <field name="model">res.partner</field>
+    <field name="inherit_id" ref="base.view_partner_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//sheet//div[hasclass('o_address_format')]" position="after">
+        <field name="mg_road_map_export_ok" groups="base.group_system"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
