@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_lane_read,maritime lane read,model_mg_maritime_lane,mg_logistics_core.group_logistics_user,1,0,0,0
+access_lane_manage,maritime lane manage,model_mg_maritime_lane,mg_logistics_core.group_logistics_manager,1,1,1,0
+access_yemen_setup,yemen route setup,model_mg_yemen_route_setup,mg_logistics_core.group_logistics_manager,1,1,1,0

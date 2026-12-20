@@ -1,0 +1,42 @@
+<odoo>
+    <record id="lane_list" model="ir.ui.view">
+        <field name="name">mg.maritime.lane.list</field><field name="model">mg.maritime.lane</field>
+        <field name="arch" type="xml">
+            <list string="المسارات البحرية المرجعية">
+                <field name="name"/><field name="origin_country_id"/><field name="destination_id"/><field name="specialized_terminal"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="lane_form" model="ir.ui.view">
+        <field name="name">mg.maritime.lane.form</field><field name="model">mg.maritime.lane</field>
+        <field name="arch" type="xml">
+            <form string="مسار بحري مرجعي">
+                <sheet><div class="alert alert-info" role="status">المسار مرجع للتخطيط، وليس تأكيدًا لتشغيل الميناء أو ملاءمته للشحنة. يُحدد ميناء التحميل الفعلي مع الرحلة.</div>
+                    <group><field name="name"/><field name="origin_country_id"/><field name="destination_id"/>
+                        <field name="specialized_terminal"/><field name="active"/><field name="company_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="setup_form" model="ir.ui.view">
+        <field name="name">mg.yemen.route.setup.form</field><field name="model">mg.yemen.route.setup</field>
+        <field name="arch" type="xml">
+            <form string="تهيئة دليل المسارات اليمنية">
+                <div class="alert alert-info" role="status">ينشئ السجلات الناقصة في الشركة النشطة فقط. لا يعدّل المسارات الموجودة ولا يضع أسعارًا أو مسافات تقديرية.</div>
+                <group><field name="result" nolabel="1" invisible="not result"/></group>
+                <footer><button name="action_apply" string="تهيئة المسارات" type="object" class="btn-primary"/><button string="إغلاق" special="cancel"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_lane" model="ir.actions.act_window">
+        <field name="name">مسارات النقل البحري</field><field name="res_model">mg.maritime.lane</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_setup" model="ir.actions.act_window">
+        <field name="name">تهيئة مسارات اليمن</field><field name="res_model">mg.yemen.route.setup</field><field name="view_mode">form</field>
+        <field name="view_id" ref="setup_form"/><field name="target">new</field>
+    </record>
+    <menuitem id="menu_lane" name="مسارات النقل البحري" parent="mg_maritime_core.menu_maritime_root" action="action_lane" sequence="40"/>
+    <menuitem id="menu_setup" name="تهيئة مسارات اليمن" parent="mg_land_transport.menu_land" action="action_setup" sequence="85" groups="mg_logistics_core.group_logistics_manager"/>
+</odoo>

@@ -1,0 +1,7 @@
+<odoo>
+    <record id="maritime_lane_company_rule" model="ir.rule">
+        <field name="name">مسارات الشحن حسب الشركة</field>
+        <field name="model_id" ref="model_mg_maritime_lane"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
