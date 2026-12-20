@@ -1,0 +1,27 @@
+<odoo>
+    <record id="tank_history_form" model="ir.ui.view">
+        <field name="name">mg.bunker.tank.form.inventory.history</field>
+        <field name="model">mg.bunker.tank</field>
+        <field name="inherit_id" ref="mg_bunker_stock.tank_form_inventory"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='book_balance']" position="after">
+                <field name="book_history_from" groups="stock.group_stock_manager"/>
+                <field name="book_history_from" groups="!stock.group_stock_manager" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="reading_stock_comparison_form" model="ir.ui.view">
+        <field name="name">mg.bunker.reading.form.inventory.comparison</field>
+        <field name="model">mg.bunker.reading</field>
+        <field name="inherit_id" ref="mg_bunker.reading_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="المقارنة عند وقت القياس (دون تسوية محاسبية)" groups="stock.group_stock_user" invisible="not id">
+                    <field name="stock_comparison_state"/>
+                    <field name="book_quantity_at_observation" invisible="stock_comparison_state != 'available'"/>
+                    <field name="observation_variance" invisible="stock_comparison_state != 'available'"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
