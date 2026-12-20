@@ -66,15 +66,20 @@ class TestBunkerHistoricalComparison(TransactionCase):
         self._actual(self.loc_a, self.shore, 3, after)
         self.assertEqual(self.a.book_balance, 24)
         count = self.env['stock.move'].search_count([])
-        ledgers = self.env['account.move'].search_count([])
+        # Accounting is optional for this addon; the combined test profile installs it.
+        journal = self.env['account.move'] if 'account.move' in self.env else None
+        ledgers = journal.search_count([]) if journal is not None else None
         a, b = self._reading(self.a, quantity=19), self._reading(self.b, quantity=10)
         self.assertEqual(a.stock_comparison_state, 'available')
         self.assertEqual(a.book_quantity_at_observation, 20)
         self.assertEqual(a.observation_variance, -1)
+        self.assertEqual(a.stock_review_indicator, "short")
         self.assertEqual(b.book_quantity_at_observation, 10)
         self.assertEqual(b.observation_variance, 0)
+        self.assertEqual(b.stock_review_indicator, "matched")
         self.assertEqual(self.env['stock.move'].search_count([]), count)
-        self.assertEqual(self.env['account.move'].search_count([]), ledgers)
+        if journal is not None:
+            self.assertEqual(journal.search_count([]), ledgers)
 
     def test_correction_supersedes_prior_comparison(self):
         original = self._reading(self.a, quantity=0)
@@ -82,6 +87,19 @@ class TestBunkerHistoricalComparison(TransactionCase):
         self.assertEqual(original.stock_comparison_state, 'obsolete')
         self.assertEqual(fixed.stock_comparison_state, 'available')
         self.assertEqual(fixed.observation_variance, 2)
+        self.assertFalse(original.stock_review_indicator)
+        self.assertEqual(fixed.stock_review_indicator, 'over')
+
+    def test_sub_rounding_variance_is_not_an_operational_exception(self):
+        sub_rounding = self.kg.rounding / 4
+        reading = self._reading(self.a, quantity=sub_rounding)
+        self.assertEqual(reading.stock_comparison_state, 'available')
+        self.assertAlmostEqual(reading.observation_variance, sub_rounding)
+        self.assertEqual(reading.stock_review_indicator, 'matched')
+        unavailable = self._reading(self.a, observed_at=self.start - timedelta(hours=1))
+        self.assertFalse(unavailable.stock_review_indicator)
+        with self.assertRaises(AccessError):
+            reading.with_user(self.reader).read(['stock_review_indicator'])
 
     def test_unverified_history_and_unauthorized_user(self):
         self.assertEqual(self._reading(self.a, observed_at=self.start - timedelta(hours=1)).stock_comparison_state, 'pending')

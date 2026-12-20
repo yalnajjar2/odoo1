@@ -55,8 +55,15 @@ class BunkerReadingComparison(models.Model):
         groups='stock.group_stock_user', compute_sudo=False,
     )
 
+    stock_review_indicator = fields.Selection([
+        ('matched', 'مطابق ضمن دقة الوحدة'),
+        ('short', 'نقص يحتاج مراجعة تشغيلية'),
+        ('over', 'زيادة تحتاج مراجعة تشغيلية'),
+    ], compute='_compute_stock_comparison', string='مؤشر المراجعة التشغيلية',
+       groups='stock.group_stock_user', compute_sudo=False)
+
     @api.depends('tank_id', 'tank_id.book_history_from', 'tank_id.inventory_location_id',
-                 'observed_at', 'quantity', 'uom_id', 'corrected_by_stock_ids')
+                 'observed_at', 'quantity', 'uom_id.rounding', 'corrected_by_stock_ids')
     @api.depends_context('uid', 'company')
     def _compute_stock_comparison(self):
         now = fields.Datetime.now()
@@ -64,6 +71,7 @@ class BunkerReadingComparison(models.Model):
             reading.book_quantity_at_observation = 0.0
             reading.observation_variance = 0.0
             reading.stock_comparison_state = 'pending'
+            reading.stock_review_indicator = False
             if not reading.observed_at:
                 continue
             if reading.observed_at > now:
@@ -90,3 +98,9 @@ class BunkerReadingComparison(models.Model):
             reading.book_quantity_at_observation = book
             reading.observation_variance = reading.quantity - book
             reading.stock_comparison_state = 'available'
+            # Display triage, not a stock adjustment threshold or an approval.
+            variance = reading.observation_variance
+            if fields.Float.is_zero(variance, precision_rounding=reading.uom_id.rounding):
+                reading.stock_review_indicator = 'matched'
+            else:
+                reading.stock_review_indicator = 'short' if variance < 0 else 'over'

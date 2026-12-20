@@ -60,14 +60,17 @@ class TestBunkerStockMovement(TransactionCase):
         moves = [self._move(self.shore, self.first, 25), self._move(self.first, self.second, 15),
                  self._move(self.second, self.shore, 5)]
         stock_before = self.env['stock.move'].search_count([])
-        account_before = self.env['account.move'].search_count([])
+        # Accounting is optional for this addon; the combined test profile installs it.
+        journal = self.env['account.move'] if 'account.move' in self.env else None
+        account_before = journal.search_count([]) if journal is not None else None
         recs = self._registry().create([{'move_id': m.id, 'voyage_id': self.voyage.id} for m in moves])
         self.assertEqual(recs.mapped('kind'), ['inbound', 'transfer', 'outbound'])
         self.assertEqual(recs.mapped('quantity_kg'), [25.0, 15.0, 5.0])
         self.assertEqual(recs[1].source_tank_id, self.tank1)
         self.assertEqual(recs[1].destination_tank_id, self.tank2)
         self.assertEqual(self.env['stock.move'].search_count([]), stock_before)
-        self.assertEqual(self.env['account.move'].search_count([]), account_before)
+        if journal is not None:
+            self.assertEqual(journal.search_count([]), account_before)
         with self.assertRaises(UniqueViolation):
             self._registry().create({'move_id': moves[1].id, 'voyage_id': self.voyage.id})
         with self.assertRaises(UserError):

@@ -20,6 +20,7 @@
                     <field name="stock_comparison_state"/>
                     <field name="book_quantity_at_observation" invisible="stock_comparison_state != 'available'"/>
                     <field name="observation_variance" invisible="stock_comparison_state != 'available'"/>
+                    <field name="stock_review_indicator" invisible="stock_comparison_state != 'available'"/>
                 </group>
             </xpath>
         </field>

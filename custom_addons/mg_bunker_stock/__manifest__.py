@@ -1,6 +1,6 @@
 {
     'name': 'MG-MMS ربط خزانات الوقود بالمخزون',
-    'version': '19.0.9.3.0',
+    'version': '19.0.9.3.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_bunker', 'stock'],
