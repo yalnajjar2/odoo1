@@ -1,0 +1,36 @@
+<odoo>
+    <record id="road_fare_authorization_button" model="ir.ui.view">
+        <field name="name">mg.road.trip.fare.form.authorization</field>
+        <field name="model">mg.road.trip.fare</field><field name="inherit_id" ref="road_trip_fare_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_trip_authorization" type="object" string="إنشاء / فتح طلب اعتماد"
+                        invisible="state != 'quoted'" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="road_trip_authorization_form" model="ir.ui.view">
+        <field name="name">mg.road.trip.authorization.form</field>
+        <field name="model">mg.road.trip.authorization</field>
+        <field name="arch" type="xml"><form string="اعتماد تقدير الرحلة" create="false" delete="false" edit="false">
+            <header>
+                <button name="action_submit" type="object" string="إرسال لموافقة مستقلة" class="btn-primary" invisible="state not in ('draft','rejected')"/>
+                <button name="action_approve" type="object" string="موافقة" invisible="state != 'pending'"/>
+                <button name="action_reject" type="object" string="رفض" invisible="state != 'pending'"/>
+                <button name="action_cancel" type="object" string="إلغاء" invisible="state == 'cancelled'"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet><group>
+                <field name="name"/><field name="company_id"/><field name="partner_id"/>
+                <field name="fare_id"/><field name="amount"/><field name="currency_id"/>
+                <field name="source_order_ids" widget="many2many_tags"/><field name="approval_request_id"/>
+            </group><div class="text-muted">اعتماد الأجرة والأذون لا ينشئ رحلة تشغيلية أو يسمح بالإسناد.</div></sheet>
+            <chatter/>
+        </form></field>
+    </record>
+    <record id="road_authorization_company_rule" model="ir.rule">
+        <field name="name">عزل موافقات أجرة الرحلة حسب الشركة</field>
+        <field name="model_id" ref="model_mg_road_trip_authorization"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

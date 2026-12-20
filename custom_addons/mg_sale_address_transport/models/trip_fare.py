@@ -1,7 +1,7 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, UserError, ValidationError
 
-_PROTECTED = {'state', 'amount', 'currency_id', 'tariff_id', 'origin_id', 'destination_id'}
+_PROTECTED = {'state', 'amount', 'currency_id', 'tariff_id', 'origin_id', 'destination_id', 'authorization_revision'}
 
 
 class RoadTripFare(models.Model):
@@ -39,6 +39,13 @@ class RoadTripFare(models.Model):
         if any(r.state != 'draft' for r in self):
             raise UserError(_('تظل بيانات التقدير الموثق محفوظة بعد الاحتساب.'))
         return super().write(vals)
+
+    def _mg_touch_authorization_revision(self):
+        self.ensure_one()
+        self.check_access('write')
+        self.lock_for_update()
+        self.invalidate_recordset(['authorization_revision'])
+        return super(RoadTripFare, self).write({'authorization_revision': self.authorization_revision + 1})
 
     def _check_manager(self):
         self.ensure_one()

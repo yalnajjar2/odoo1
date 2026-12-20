@@ -134,6 +134,7 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
         self.assertEqual(e['stock.move'].search_count([]), movements)
         self.assertEqual(e['account.move'].search_count([]), accounting)
         self._assert_readiness_without_reservation(quote, manager, ship_to, country)
+        self._assert_independent_approval(quote, manager, one, two)
         self.assertTrue(quote.action_cancel())
         self.assertFalse((one | two).mg_trip_fare_id)
         self.assertEqual(quote.order_ids, one | two)
@@ -207,6 +208,51 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
                              ('product_id', '=', cargo.id), ('location_id', '=', wh.wh_output_stock_loc_id)
                          ]).mapped('reserved_quantity')), 7)
         self.assertFalse(sale.invoice_ids)
+
+    def _assert_independent_approval(self, quote, manager, one, two):
+        e = self.env
+        M = e['mg.road.trip.authorization'].with_user(manager)
+        act = quote.action_open_trip_authorization()
+        authorization = M.browse(act['res_id'])
+        self.assertEqual(quote.action_open_trip_authorization()['res_id'], authorization.id)
+        self.assertEqual(authorization.amount, 125)
+        self.assertEqual([r['lines'][0]['quantity'] for r in authorization.source_manifest['documents']], [2, 3])
+        with self.assertRaises(AccessError):
+            M.create({'fare_id': quote.id})
+        with self.assertRaises(AccessError):
+            authorization.write({'amount': 250})
+        with self.assertRaises(UserError):
+            authorization.action_submit()
+        releaser = new_test_user(e, login='independent_trip_fare_approver',
+             groups='mg_land_transport.group_transport_manager,stock.group_stock_user,account.group_account_readonly,sales_team.group_sale_salesman_all_leads')
+        e['mg.approval.policy'].create({
+            'name': 'Test independent grouped fare approval', 'company_id': e.company.id,
+            'model_id': e['ir.model']._get_id('mg.road.trip.authorization'),
+            'minimum_amount': 0, 'quorum': 1, 'approver_ids': [Command.set(releaser.ids)],
+        })
+        signed = authorization.with_user(releaser)
+        authorization.action_submit()
+        self.assertEqual(authorization.state, 'pending')
+        self.assertEqual(authorization.approval_snapshot['road_fare_manifest'], authorization.source_manifest)
+        with self.assertRaises(AccessError):
+            authorization.action_approve()
+        with self.assertRaises(UserError):
+            quote.action_cancel()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            one.action_cancel()
+            signed.action_approve()
+        signed.action_approve()
+        self.assertEqual(authorization.state, 'approved')
+        self.assertTrue(authorization._approval_is_valid())
+        self.assertEqual((one | two).mapped('amount'), [0, 0])
+        with self.assertRaises(UserError):
+            one._require_approved()
+        with self.assertRaises(UserError), self.cr.savepoint():
+            one.action_cancel()
+            authorization._require_approved()
+        authorization.action_cancel()
+        self.assertEqual(authorization.state, 'cancelled')
+        self.assertFalse(authorization._approval_is_valid())
 
     def _assert_readiness_without_reservation(self, quote, manager, ship_to, country):
         e = self.env
