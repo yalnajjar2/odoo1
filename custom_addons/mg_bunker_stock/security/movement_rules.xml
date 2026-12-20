@@ -1,0 +1,12 @@
+<odoo>
+    <record id="movement_company_rule" model="ir.rule">
+        <field name="name">حركات الوقود حسب الشركة والدور</field>
+        <field name="model_id" ref="model_mg_bunker_stock_movement"/>
+        <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id','=',False)]</field>
+    </record>
+    <record id="movement_vessel_rule" model="ir.rule">
+        <field name="name">حركات الوقود حسب السفن المخصصة</field>
+        <field name="model_id" ref="model_mg_bunker_stock_movement"/>
+        <field name="domain_force">[('vessel_id','in',user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+</odoo>
