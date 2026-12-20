@@ -1,3 +1,5 @@
+from datetime import timedelta
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, new_test_user, tagged
@@ -131,6 +133,7 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
             estimate(one).action_quote()
         self.assertEqual(e['stock.move'].search_count([]), movements)
         self.assertEqual(e['account.move'].search_count([]), accounting)
+        self._assert_readiness_without_reservation(quote, manager, ship_to, country)
         self.assertTrue(quote.action_cancel())
         self.assertFalse((one | two).mg_trip_fare_id)
         self.assertEqual(quote.order_ids, one | two)
@@ -204,6 +207,92 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
                              ('product_id', '=', cargo.id), ('location_id', '=', wh.wh_output_stock_loc_id)
                          ]).mapped('reserved_quantity')), 7)
         self.assertFalse(sale.invoice_ids)
+
+    def _assert_readiness_without_reservation(self, quote, manager, ship_to, country):
+        e = self.env
+        title = quote.action_open_readiness_check()
+        self.assertEqual(title['res_model'], 'mg.road.readiness.wizard')
+        start = fields.Datetime.now() + timedelta(days=1)
+        categories = e['mg.driver.license.category'].create([
+            {'name': 'Fixture Heavy', 'code': 'READY-H'},
+            {'name': 'Fixture Other', 'code': 'READY-O'},
+        ])
+        driver = e['mg.transport.driver'].create({
+            'partner_id': e['res.partner'].create({'name': 'Fixture qualified driver'}).id,
+            'license_number': 'READY-FIXTURE', 'available': True,
+            'license_expiry': fields.Date.today() + timedelta(days=10),
+            'license_category_ids': [Command.set(categories[:1].ids)],
+        })
+        brand = e['fleet.vehicle.model.brand'].create({'name': 'Readiness fixture brand'})
+        model = e['fleet.vehicle.model'].create({'name': 'Readiness fixture truck', 'brand_id': brand.id})
+        vehicle = e['fleet.vehicle'].create({
+            'model_id': model.id, 'company_id': e.company.id, 'mg_readiness': 'ready',
+            'mg_max_weight_kg': 1000, 'mg_max_volume_m3': 10,
+            'mg_permit_expiry': fields.Date.today() + timedelta(days=10),
+        })
+        wizard = e['mg.road.readiness.wizard'].with_user(manager).create({
+            'fare_id': quote.id, 'vehicle_id': vehicle.id, 'driver_id': driver.id,
+            'category_id': categories[0].id, 'planned_start': start, 'planned_end': start + timedelta(hours=4),
+            'payload_kg': 750, 'volume_m3': 3,
+        })
+        trips = e['mg.transport.trip'].search_count([])
+        revisions = (vehicle.mg_dispatch_revision, driver.dispatch_revision)
+        self.assertEqual(wizard.action_check()['params']['type'], 'success')
+        self.assertEqual(e['mg.transport.trip'].search_count([]), trips)
+        self.assertEqual((vehicle.mg_dispatch_revision, driver.dispatch_revision), revisions)
+        self.assertEqual(quote.state, 'quoted')
+        for field, value in (('payload_kg', 1100), ('volume_m3', 11), ('category_id', categories[1].id)):
+            original = wizard[field]
+            wizard.write({field: value})
+            with self.assertRaises(UserError):
+                wizard.action_check()
+            wizard.write({field: original.id if field == 'category_id' else original})
+        vehicle.mg_permit_expiry = fields.Date.today()
+        with self.assertRaises(UserError):
+            wizard.action_check()
+        vehicle.mg_permit_expiry = fields.Date.today() + timedelta(days=10)
+        driver.available = False
+        with self.assertRaises(UserError):
+            wizard.action_check()
+        driver.available = True
+        with self.assertRaises(UserError):
+            quote.order_ids[0]._require_approved()
+
+        # The existing route-based workflow remains the authoritative reservation mechanism.
+        approver = new_test_user(e, login='readiness_fixture_approver',
+            groups='mg_land_transport.group_transport_manager,account.group_account_readonly')
+        e['mg.approval.policy'].create({
+            'name': 'Readiness fixture independent approval', 'company_id': e.company.id,
+            'model_id': e['ir.model']._get_id('mg.transport.order'),
+            'minimum_amount': 0, 'approver_ids': [Command.set(approver.ids)], 'quorum': 1,
+        })
+        origin, destination = e['mg.location'].create([
+            {'name': code, 'code': code, 'country_id': country.id} for code in ('READY-A', 'READY-B')
+        ])
+        route = e['mg.transport.route'].create({
+            'name': 'Existing fixture route', 'origin_id': origin.id, 'destination_id': destination.id,
+            'required_license_category_id': categories[0].id,
+        })
+        conventional = e['mg.transport.order'].with_user(manager).create({
+            'partner_id': ship_to.id, 'route_id': route.id, 'amount': 100,
+            'line_ids': [Command.create({'name': 'Fixture cargo', 'quantity': 1,
+                         'uom_id': e.ref('uom.product_uom_unit').id, 'unit_weight_kg': 10, 'unit_volume_m3': 1})],
+        })
+        conventional.action_submit()
+        conventional.with_user(approver).action_approve()
+        active = e['mg.transport.trip'].with_user(manager).create({
+            'route_id': route.id, 'vehicle_id': vehicle.id, 'driver_id': driver.id,
+            'planned_start': start, 'planned_end': start + timedelta(hours=4),
+            'load_ids': [Command.create({'order_line_id': conventional.line_ids.id, 'quantity': 1})],
+            'stop_ids': [Command.create({'kind': 'load', 'location_id': origin.id}),
+                         Command.create({'kind': 'unload', 'location_id': destination.id})],
+        })
+        active.action_assign()
+        with self.assertRaisesRegex(UserError, 'متداخلة'):
+            wizard.action_check()
+        wizard.write({'planned_start': start + timedelta(hours=4), 'planned_end': start + timedelta(hours=8)})
+        self.assertEqual(wizard.action_check()['params']['type'], 'success')
+        self.assertEqual(e['mg.transport.trip'].search_count([]), trips + 1)
 
     def test_single_step_warehouse_has_no_pack_to_output_evidence(self):
         e = self.env

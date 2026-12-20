@@ -1,0 +1,32 @@
+<odoo>
+    <record id="road_fare_readiness_button" model="ir.ui.view">
+        <field name="name">mg.road.trip.fare.form.readiness</field>
+        <field name="model">mg.road.trip.fare</field>
+        <field name="inherit_id" ref="road_trip_fare_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_readiness_check" type="object" string="فحص الجاهزية المبدئي"
+                        invisible="state != 'quoted'" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="road_readiness_wizard_form" model="ir.ui.view">
+        <field name="name">mg.road.readiness.wizard.form</field>
+        <field name="model">mg.road.readiness.wizard</field>
+        <field name="arch" type="xml"><form string="فحص الجاهزية المبدئي">
+            <div class="text-muted">هذا الفحص لا ينشئ رحلة أو حجزًا ولا يجيز الانطلاق.</div>
+            <group>
+                <field name="fare_id"/><field name="company_id" invisible="1"/>
+                <field name="vehicle_id" domain="[('company_id','=',company_id),('mg_is_trailer','=',False)]"/>
+                <field name="trailer_id" domain="[('company_id','=',company_id),('mg_is_trailer','=',True)]"/>
+                <field name="driver_id" domain="[('company_id','=',company_id)]"/>
+                <field name="category_id" domain="[('company_id','=',company_id)]"/>
+                <field name="planned_start"/><field name="planned_end"/>
+                <field name="payload_kg"/><field name="volume_m3"/>
+            </group>
+            <footer><button name="action_check" type="object" class="btn-primary" string="تحقق دون حجز"/>
+                <button special="cancel" string="إغلاق"/>
+            </footer>
+        </form></field>
+    </record>
+</odoo>
