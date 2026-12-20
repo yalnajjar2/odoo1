@@ -73,5 +73,7 @@ class TestMarineRunningMeter(TransactionCase):
         visible = self.meter.with_user(viewer).search([('id', 'in', (one | two).ids)])
         self.assertEqual(visible.ids, one.ids)
         with self.assertRaises(AccessError):
+            two.with_user(viewer).read(['meter_minutes'])
+        with self.assertRaises(AccessError):
             self.meter.with_user(viewer).create({'equipment_id': self.machine.id,
                                                  'meter_minutes': 5, 'measured_at': self.start})

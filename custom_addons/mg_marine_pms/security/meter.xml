@@ -1,7 +1,7 @@
 <odoo>
     <record id="rule_running_reading_scope" model="ir.rule">
-        <field name="name">Company and native equipment scope for marine readings</field>
+        <field name="name">Company scope for marine readings</field>
         <field name="model_id" ref="model_mg_pms_meter_reading"/>
-        <field name="domain_force">[('company_id', 'in', company_ids), ('equipment_id', 'any', [('id', '!=', False)])]</field>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
     </record>
 </odoo>

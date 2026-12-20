@@ -1,4 +1,5 @@
 from odoo import _, api, fields, models
+from odoo.fields import Domain
 from odoo.exceptions import AccessError, ValidationError
 
 
@@ -22,6 +23,26 @@ class EquipmentRunningReading(models.Model):
     _meter_nonnegative = models.Constraint('CHECK(meter_minutes >= 0)', 'Counter minutes cannot be negative.')
     _date_unique = models.Constraint('UNIQUE(equipment_id, measured_at)', 'A reading already exists at this time.')
     _source_unique = models.Constraint('UNIQUE(equipment_id, reference_key)', 'This reference has already been used.')
+
+    @api.model
+    def _search(self, domain, *args, **kwargs):
+        if not self.env.su:
+            visible = self.env['maintenance.equipment'].with_context(active_test=False)._search([])
+            domain = Domain(domain) & Domain('equipment_id', 'in', visible)
+        return super()._search(domain, *args, **kwargs)
+
+    def _check_access(self, operation):
+        denied = super()._check_access(operation)
+        if denied:
+            return denied
+        if self and operation in ('read', 'create'):
+            # Read relationship IDs only to apply the native equipment access check.
+            related = self.sudo().equipment_id.with_env(self.env)
+            visible = related._filtered_access('read')
+            hidden = self.sudo().filtered(lambda reading: reading.equipment_id.id not in visible.ids)
+            if hidden:
+                return hidden.with_env(self.env), lambda: AccessError(_('هذه القراءات خارج صلاحيات قراءة المعدات.'))
+        return None
 
     @api.depends('meter_minutes')
     def _compute_hours_display(self):
@@ -74,6 +95,7 @@ class EquipmentRunningReading(models.Model):
                     'measured_at': measured, 'meter_minutes': minutes,
                     'source_reference': reference, 'reference_key': ref_key,
                 })
+        all_assets.invalidate_recordset(['mg_pms_due_state', 'mg_pms_due_at_hours', 'mg_pms_latest_hours'])
         return readings
 
     def write(self, vals):
@@ -103,7 +125,7 @@ class EquipmentRunningPlan(models.Model):
     @api.depends_context('uid', 'company')
     def _mg_compute_running_due(self):
         for asset in self:
-            latest = asset.mg_pms_reading_ids[:1]
+            latest = self.env['mg.pms.meter.reading'].search([('equipment_id', '=', asset.id)], limit=1) if asset.id else self.env['mg.pms.meter.reading']
             baseline = asset.mg_pms_baseline_id
             target = (baseline.meter_minutes + asset.mg_pms_interval_minutes
                       if baseline and asset.mg_pms_interval_minutes > 0 else None)
