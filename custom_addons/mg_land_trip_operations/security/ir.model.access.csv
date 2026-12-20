@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+checkpoint_user,checkpoint user,model_mg_trip_checkpoint,mg_land_transport.group_transport_user,1,0,1,0
+fuel_user,fuel user,model_mg_trip_fuel_log,mg_land_transport.group_transport_user,1,0,1,0
+expense_manager,expense manager,model_mg_trip_expense_evidence,mg_land_transport.group_transport_manager,1,0,1,0

@@ -1,0 +1,108 @@
+<odoo>
+    <record id="checkpoint_list" model="ir.ui.view">
+        <field name="name">mg.trip.checkpoint.list</field><field name="model">mg.trip.checkpoint</field>
+        <field name="arch" type="xml"><list string="التتبع اليدوي" edit="0" delete="0">
+            <field name="observed_at"/><field name="trip_id"/><field name="vehicle_id"/><field name="event_type"/>
+            <field name="location_id"/><field name="location_label"/><field name="reference"/>
+        </list></field>
+    </record>
+    <record id="checkpoint_search" model="ir.ui.view">
+        <field name="name">mg.trip.checkpoint.search</field><field name="model">mg.trip.checkpoint</field>
+        <field name="arch" type="xml"><search>
+            <field name="reference"/><field name="trip_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="location_id"/><field name="location_label"/><field name="event_type"/>
+            <filter name="event_date" date="observed_at" string="التاريخ"/>
+            <group><filter name="by_vehicle" string="القاطرة" context="{'group_by': 'vehicle_id'}"/>
+             <filter name="by_trip" string="الرحلة" context="{'group_by': 'trip_id'}"/>
+             <filter name="by_driver" string="السائق" context="{'group_by': 'driver_id'}"/></group>
+        </search></field>
+    </record>
+    <record id="checkpoint_form" model="ir.ui.view">
+        <field name="name">mg.trip.checkpoint.form</field><field name="model">mg.trip.checkpoint</field>
+        <field name="arch" type="xml"><form string="تسجيل نقطة تتبع" edit="0" delete="0"><sheet>
+            <div class="alert alert-info" role="status">الموقع مُبلّغ عنه يدويًا، وليس بثًا مباشرًا من جهاز تتبع.</div>
+            <group><field name="trip_id"/><field name="company_id" invisible="1"/><field name="vehicle_id"/><field name="driver_id"/>
+              <field name="observed_at"/><field name="event_type"/><field name="reference"/>
+              <field name="location_id" domain="[('company_id', '=', company_id)]" options="{'no_create': True}"/><field name="location_label"/><field name="notes"/>
+            </group></sheet></form></field>
+    </record>
+    <record id="fuel_list" model="ir.ui.view">
+        <field name="name">mg.trip.fuel.log.list</field><field name="model">mg.trip.fuel.log</field>
+        <field name="arch" type="xml"><list string="تعبئات الوقود" edit="0" delete="0"><field name="observed_at"/>
+            <field name="trip_id"/><field name="vehicle_id"/><field name="station_name"/><field name="volume_liters"/><field name="odometer_km"/><field name="reference"/>
+        </list></field>
+    </record>
+    <record id="fuel_search" model="ir.ui.view">
+        <field name="name">mg.trip.fuel.log.search</field><field name="model">mg.trip.fuel.log</field>
+        <field name="arch" type="xml"><search>
+            <field name="reference"/><field name="trip_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="station_name"/>
+            <filter name="event_date" date="observed_at" string="التاريخ"/>
+            <group><filter name="by_vehicle" string="القاطرة" context="{'group_by': 'vehicle_id'}"/>
+             <filter name="by_trip" string="الرحلة" context="{'group_by': 'trip_id'}"/>
+             <filter name="by_driver" string="السائق" context="{'group_by': 'driver_id'}"/></group>
+        </search></field>
+    </record>
+    <record id="fuel_form" model="ir.ui.view">
+        <field name="name">mg.trip.fuel.log.form</field><field name="model">mg.trip.fuel.log</field>
+        <field name="arch" type="xml"><form string="تسجيل تعبئة الوقود" edit="0" delete="0"><sheet>
+            <div class="alert alert-info" role="status">هذا سجل تعبئة تشغيلي؛ لا يغيّر عداد المركبة القياسي أو ينشئ حركة مخزون.</div>
+            <group><field name="trip_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="observed_at"/>
+              <field name="station_name"/><field name="volume_liters"/><field name="odometer_km"/><field name="reference"/><field name="notes"/>
+            </group></sheet></form></field>
+    </record>
+    <record id="expense_list" model="ir.ui.view">
+        <field name="name">mg.trip.expense.evidence.list</field><field name="model">mg.trip.expense.evidence</field>
+        <field name="arch" type="xml"><list string="مصاريف وسلف الرحلات" edit="0" delete="0">
+            <field name="observed_at"/><field name="trip_id"/><field name="driver_id"/><field name="expense_type"/>
+            <field name="amount"/><field name="currency_id"/><field name="reference"/>
+        </list></field>
+    </record>
+    <record id="expense_search" model="ir.ui.view">
+        <field name="name">mg.trip.expense.evidence.search</field><field name="model">mg.trip.expense.evidence</field>
+        <field name="arch" type="xml"><search>
+            <field name="reference"/><field name="trip_id"/><field name="vehicle_id"/><field name="driver_id"/><field name="expense_type"/><field name="currency_id"/>
+            <filter name="event_date" date="observed_at" string="التاريخ"/>
+            <group><filter name="by_vehicle" string="القاطرة" context="{'group_by': 'vehicle_id'}"/>
+             <filter name="by_trip" string="الرحلة" context="{'group_by': 'trip_id'}"/>
+             <filter name="by_driver" string="السائق" context="{'group_by': 'driver_id'}"/></group>
+        </search></field>
+    </record>
+    <record id="expense_form" model="ir.ui.view">
+        <field name="name">mg.trip.expense.evidence.form</field><field name="model">mg.trip.expense.evidence</field>
+        <field name="arch" type="xml"><form string="تسجيل مصروف أو سلفة" edit="0" delete="0"><sheet>
+            <div class="alert alert-info" role="status">مرجع تشغيلي فقط؛ لا يعتمد الدفع أو ينشئ قيدًا. السلفة منفصلة عن المصروف.</div>
+            <group><field name="trip_id"/><field name="driver_id"/><field name="observed_at"/><field name="expense_type"/>
+               <field name="amount"/><field name="currency_id"/><field name="reference"/><field name="evidence_note"/><field name="notes"/>
+            </group></sheet></form></field>
+    </record>
+    <record id="trip_with_operations" model="ir.ui.view">
+        <field name="name">mg.transport.trip.form.operations</field><field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_land_transport.transport_trip_form"/>
+        <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+            <page string="تتبع القاطرة" groups="mg_land_transport.group_transport_user">
+                <group><field name="last_checkpoint_location"/><field name="last_checkpoint_at"/></group>
+                <field name="checkpoint_ids" context="{'default_trip_id': id}" readonly="state not in ('assigned', 'in_progress')"/>
+            </page>
+            <page string="الوقود والعداد" groups="mg_land_transport.group_transport_user">
+                <field name="fuel_log_ids" context="{'default_trip_id': id}" readonly="state not in ('assigned', 'in_progress')"/>
+            </page>
+            <page string="مصاريف الرحلة والسائق" groups="mg_land_transport.group_transport_manager">
+                <field name="expense_evidence_ids" context="{'default_trip_id': id}" readonly="state not in ('assigned', 'in_progress', 'delivered')"/>
+            </page>
+        </xpath></field>
+    </record>
+    <record id="action_checkpoints" model="ir.actions.act_window">
+        <field name="name">تتبع القاطرات (يدوي)</field><field name="res_model">mg.trip.checkpoint</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_fuel_logs" model="ir.actions.act_window">
+        <field name="name">تعبئات الوقود والعداد</field><field name="res_model">mg.trip.fuel.log</field><field name="view_mode">list,form</field>
+    </record>
+    <record id="action_expense_records" model="ir.actions.act_window">
+        <field name="name">مصاريف وسلف الرحلات</field><field name="res_model">mg.trip.expense.evidence</field><field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_checkpoints" name="تتبع القاطرات (يدوي)" parent="mg_land_transport.menu_land"
+              action="action_checkpoints" groups="mg_land_transport.group_transport_user" sequence="44"/>
+    <menuitem id="menu_fuel_logs" name="تعبئات الوقود والعداد" parent="mg_land_transport.menu_land"
+              action="action_fuel_logs" groups="mg_land_transport.group_transport_user" sequence="45"/>
+    <menuitem id="menu_expense_records" name="مصاريف وسلف الرحلات" parent="mg_land_transport.menu_land"
+              action="action_expense_records" groups="mg_land_transport.group_transport_manager" sequence="46"/>
+</odoo>

@@ -1,0 +1,14 @@
+<odoo>
+    <record id="checkpoint_company_rule" model="ir.rule">
+        <field name="name">عزل نقاط التتبع حسب الشركة</field><field name="model_id" ref="model_mg_trip_checkpoint"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="fuel_company_rule" model="ir.rule">
+        <field name="name">عزل سجلات الوقود حسب الشركة</field><field name="model_id" ref="model_mg_trip_fuel_log"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="expense_company_rule" model="ir.rule">
+        <field name="name">عزل مستندات المصروفات حسب الشركة</field><field name="model_id" ref="model_mg_trip_expense_evidence"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>
