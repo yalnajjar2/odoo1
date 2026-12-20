@@ -1,0 +1,18 @@
+<odoo>
+    <record id="equipment_pms_hierarchy" model="ir.ui.view">
+        <field name="name">maintenance.equipment.mg.pms.hierarchy</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="mg_vessel_id" readonly="1" options="{'no_create': True}"/>
+                <field name="mg_pms_parent_id" invisible="not mg_vessel_id"
+                       domain="[('mg_vessel_id', '=', mg_vessel_id), ('company_id', '=', company_id)]"
+                       options="{'no_create': True}"/>
+                <field name="mg_pms_child_ids" readonly="1" invisible="not mg_vessel_id">
+                    <list create="0" edit="0" delete="0"><field name="name"/><field name="mg_critical"/></list>
+                </field>
+            </xpath>
+        </field>
+    </record>
+</odoo>
