@@ -244,6 +244,25 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
         signed.action_approve()
         self.assertEqual(authorization.state, 'approved')
         self.assertTrue(authorization._approval_is_valid())
+        measurement_api = e['mg.road.trip.measurement'].with_user(manager)
+        measurement = {'authorization_id': authorization.id, 'source_kind': 'warehouse',
+                       'source_reference': '  synthetic cargo evidence  ', 'measured_at': fields.Datetime.now(),
+                       'weight_kg': 120, 'volume_m3': 2}
+        with self.assertRaises(AccessError):
+            measurement_api.create(measurement)
+        group = e.ref('mg_sale_address_transport.group_road_measurement_recorder')
+        manager.write({'group_ids': [Command.link(group.id)]})
+        action = authorization.action_open_measurements()
+        self.assertEqual(action['res_model'], measurement_api._name)
+        rec = measurement_api.with_context(default_company_id=False).create(measurement)
+        self.assertEqual(rec.manifest, authorization.source_manifest)
+        self.assertEqual(rec.approval_request_id, authorization.approval_request_id)
+        self.assertEqual(rec.source_reference, 'synthetic cargo evidence')
+        self.assertEqual(rec.create_uid, manager)
+        with self.assertRaises(AccessError):
+            measurement_api.create(dict(measurement, manifest={}))
+        with self.assertRaises(AccessError):
+            rec.write({'weight_kg': 200})
         self.assertEqual((one | two).mapped('amount'), [0, 0])
         with self.assertRaises(UserError):
             one._require_approved()
@@ -253,6 +272,9 @@ class TestNativeLoadBeforeDelivery(TransactionCase):
         authorization.action_cancel()
         self.assertEqual(authorization.state, 'cancelled')
         self.assertFalse(authorization._approval_is_valid())
+        self.assertTrue(rec.exists())
+        with self.assertRaises(UserError):
+            measurement_api.create(dict(measurement, source_reference='after cancellation'))
 
     def _assert_readiness_without_reservation(self, quote, manager, ship_to, country):
         e = self.env
