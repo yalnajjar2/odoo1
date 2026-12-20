@@ -1,0 +1,19 @@
+<odoo>
+    <record id="tank_form_inventory" model="ir.ui.view">
+        <field name="name">mg.bunker.tank.form.inventory</field>
+        <field name="model">mg.bunker.tank</field>
+        <field name="inherit_id" ref="mg_bunker.tank_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group" position="after">
+                <group string="المخزون القياسي" groups="stock.group_stock_user">
+                    <field name="company_id" invisible="1"/>
+                    <field name="inventory_location_id" options="{'no_create': True}" groups="stock.group_stock_manager" readonly="inventory_location_id"/>
+                    <field name="inventory_location_id" groups="!stock.group_stock_manager" readonly="1"/>
+                    <field name="book_balance_available" invisible="1"/>
+                    <field name="book_balance" invisible="not book_balance_available"/>
+                    <div colspan="2" class="text-muted">الرصيد من كميات المخزون الفعلية، وليس من قراءات الوقود الميدانية.</div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>
