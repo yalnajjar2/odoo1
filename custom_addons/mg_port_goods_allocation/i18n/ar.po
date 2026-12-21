@@ -1,0 +1,114 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_port_goods_allocation
+#: model:ir.actions.act_window,name:mg_port_goods_allocation.action_port_goods_allocation
+#: model:ir.ui.menu,name:mg_port_goods_allocation.menu_port_goods_allocation
+msgid "Port Goods Allocations"
+msgstr "تخصيص مشتريات الميناء"
+
+#. module: mg_port_goods_allocation
+#: model:ir.model.fields,field_description:mg_port_goods_allocation.field_mg_port_goods_allocation__shipment_line_id
+msgid "Shipment cargo line"
+msgstr "سطر بضاعة الشحنة"
+
+#. module: mg_port_goods_allocation
+#: model:ir.model.fields,field_description:mg_port_goods_allocation.field_mg_port_goods_allocation__purchase_line_id
+msgid "Purchase goods line"
+msgstr "سطر شراء البضاعة"
+
+#. module: mg_port_goods_allocation
+#: model:ir.model.fields,field_description:mg_port_goods_allocation.field_mg_port_goods_allocation__purchase_uom_id
+msgid "Purchase unit"
+msgstr "وحدة الشراء"
+
+#. module: mg_port_goods_allocation
+#: model:ir.model.fields,field_description:mg_port_goods_allocation.field_mg_port_goods_allocation__quantity
+msgid "Quantity in purchase unit"
+msgstr "الكمية بوحدة الشراء"
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Allocation revision is system-controlled."
+msgstr "يتحكم النظام برقم مراجعة التخصيص."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "A purchase line with allocations cannot change goods, quantity or unit."
+msgstr "لا يمكن تعديل الصنف أو الكمية أو الوحدة بعد التخصيص."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "An allocated shipment line cannot change goods, quantity or unit."
+msgstr "لا يمكن تغيير صنف سطر الشحنة أو كميته أو وحدته بعد التخصيص."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Allocations require Logistics, Inventory and Purchase management access."
+msgstr "يلزم توفر صلاحيات إدارة اللوجستيات والمخزون والمشتريات."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Only the purchase line, shipment line and quantity may be supplied."
+msgstr "حدد سطر الشراء وسطر الشحنة والكمية فقط."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Select valid purchase and shipment lines."
+msgstr "اختر سطرَي شراء وشحنة صالحَين."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Use confirmed goods from the same company, product and compatible unit on an open sea shipment."
+msgstr "اختر بضاعة مؤكدة من الشركة نفسها وبالصنف نفسه ووحدة متوافقة لشحنة بحرية مفتوحة."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Allocation quantity must be positive."
+msgstr "يجب أن تكون كمية التخصيص موجبة."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "This purchase line is already allocated to this cargo line."
+msgstr "سبق تخصيص سطر الشراء لسطر البضاعة هذا."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Legacy receipt evidence cannot be retroactively allocated."
+msgstr "لا يمكن تخصيص إثبات استلام سابق بأثر رجعي."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Allocation exceeds the native purchase or shipment cargo quantity."
+msgstr "تجاوز التخصيص كمية الشراء الأصلية أو كمية سطر الشحنة."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "Purchase allocation evidence is immutable."
+msgstr "لا يمكن تعديل سجل تخصيص الشراء أو حذفه."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "The purchase source is not allocated to this shipment line."
+msgstr "مصدر الشراء غير مخصص لسطر الشحنة هذا."
+
+#. module: mg_port_goods_allocation
+#. odoo-python
+#: code:addons/mg_port_goods_allocation/models/allocation.py:0
+msgid "The native receipts exceed this purchase allocation."
+msgstr "يتجاوز مجموع الاستلامات كمية تخصيص الشراء."

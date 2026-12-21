@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_port_goods_allocation,Port goods allocation,model_mg_port_goods_allocation,mg_logistics_core.group_logistics_manager,1,0,1,0
