@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_packing_reviewer" model="res.groups">
+        <field name="name">Independent packing evidence reviewer</field>
+    </record>
+    <record id="packing_evidence_company_rule" model="ir.rule">
+        <field name="name">Packing evidence: company, Logistics, Inventory and Purchase</field>
+        <field name="model_id" ref="model_mg_direct_package_evidence"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('purchase.group_purchase_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

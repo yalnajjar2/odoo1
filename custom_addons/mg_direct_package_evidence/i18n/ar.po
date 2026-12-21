@@ -1,0 +1,226 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_direct_package_evidence
+#: model_terms:ir.ui.view,arch_db:mg_direct_package_evidence.direct_packing_button
+msgid "Packing list evidence"
+msgstr "أدلة قائمة التعبئة"
+
+#. module: mg_direct_package_evidence
+#: model_terms:ir.ui.view,arch_db:mg_direct_package_evidence.package_evidence_form
+msgid "Review packing evidence"
+msgstr "مراجعة دليل التعبئة"
+
+#. module: mg_direct_package_evidence
+#: model_terms:ir.ui.view,arch_db:mg_direct_package_evidence.package_evidence_form
+msgid "Supersede observation"
+msgstr "حفظ المعاينة في السجل التاريخي"
+
+#. module: mg_direct_package_evidence
+#: model_terms:ir.ui.view,arch_db:mg_direct_package_evidence.package_evidence_form
+msgid "Packing evidence only. This does not create a stock package, reserve inventory or allow gate exit."
+msgstr "هذا دليل تعبئة فقط. لا ينشئ عبوة مخزنية ولا يحجز مخزونًا ولا يأذن بالخروج."
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__request_id
+msgid "Request"
+msgstr "طلب الاستثناء"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__packing_id
+msgid "Packing"
+msgstr "قائمة التعبئة الأصلية"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__cargo_id
+msgid "Cargo"
+msgstr "سطر البضاعة المفروغة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__unit_id
+msgid "Unit"
+msgstr "وحدة البضاعة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__package_ref
+msgid "Original package identifier"
+msgstr "معرّف العبوة الأصلي"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__packing_row_ref
+msgid "Packing list row reference"
+msgstr "مرجع سطر قائمة التعبئة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__lot_ref
+msgid "Documented lot or batch"
+msgstr "الدفعة الموثقة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__handling_ref
+msgid "Quay observation reference"
+msgstr "مرجع معاينة الرصيف"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__observed_at
+msgid "Observed At"
+msgstr "وقت المعاينة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__quantity
+msgid "Measured cargo quantity"
+msgstr "كمية البضاعة المقاسة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__net_kg
+msgid "Measured net weight (kg)"
+msgstr "الوزن الصافي المقاس (كغ)"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__gross_kg
+msgid "Measured gross weight (kg)"
+msgstr "الوزن الإجمالي المقاس (كغ)"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__verified_by
+msgid "Verified By"
+msgstr "المراجع المستقل"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__verified_at
+msgid "Verified At"
+msgstr "وقت المراجعة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__superseded_by
+msgid "Superseded By"
+msgstr "مسؤول الإحالة للسجل التاريخي"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields,field_description:mg_direct_package_evidence.field_mg_direct_package_evidence__superseded_at
+msgid "Superseded At"
+msgstr "وقت الإحالة للسجل التاريخي"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields.selection,name:mg_direct_package_evidence.selection__mg_direct_package_evidence__state__recorded
+msgid "Recorded"
+msgstr "مسجل"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields.selection,name:mg_direct_package_evidence.selection__mg_direct_package_evidence__state__verified
+msgid "Packing evidence reviewed"
+msgstr "تمت مراجعة دليل التعبئة"
+
+#. module: mg_direct_package_evidence
+#: model:ir.model.fields.selection,name:mg_direct_package_evidence.selection__mg_direct_package_evidence__state__superseded
+msgid "Superseded"
+msgstr "محفوظ تاريخيًا"
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Use a recorded packaged-cargo proposal only."
+msgstr "استخدم طلبًا مسجلًا لبضاعة معبأة فقط."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Document review for this company and port is disabled."
+msgstr "مراجعة المستندات معطّلة لهذه الشركة وهذا الميناء."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Enter one original package identifier, without spaces or a list of identifiers."
+msgstr "أدخل معرّف عبوة أصليًا واحدًا دون مسافات أو قائمة معرّفات."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Enter positive measured quantity, net weight and gross weight at least equal to net."
+msgstr "أدخل كمية موجبة مقاسة ووزنًا صافيًا وإجماليًا لا يقل عن الصافي."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Net weight must agree with the measured cargo quantity in the original mass unit."
+msgstr "يجب أن يطابق الوزن الصافي كمية البضاعة المقاسة بوحدة الوزن الأصلية."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Record the source packing row, actual quay observation and required lot or batch."
+msgstr "سجّل سطر التعبئة المصدر ومعاينة الرصيف الفعلية والدفعة المطلوبة."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Native warehouse receipts lack unambiguous original package identities."
+msgstr "تفتقر حركة الاستلام الأصلية إلى معرّفات عبوات واضحة."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "This package is already identified in an original warehouse receipt."
+msgstr "هذه العبوة مسجلة بالفعل في استلام مخزني أصلي."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Record one package observation; review fields are protected."
+msgstr "سجّل معاينة عبوة واحدة؛ حقول المراجعة محمية."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Select the packaged-cargo proposal."
+msgstr "اختر طلب البضاعة المعبأة."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "This package already has active evidence on the shipment."
+msgstr "لهذه العبوة دليل جارٍ على الشحنة نفسها."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "The package quantities exceed the request or the uncommitted discharge balance."
+msgstr "تتجاوز كميات العبوات الطلب أو رصيد التفريغ غير المخصص."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Recorded packing evidence is read-only."
+msgstr "أدلة التعبئة المسجلة للقراءة فقط."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Keep the original packing evidence."
+msgstr "يجب الاحتفاظ بدليل التعبئة الأصلي."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "An independent packing evidence reviewer is required."
+msgstr "يلزم مراجع مستقل لدليل التعبئة."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Superseded packing evidence cannot be verified."
+msgstr "لا يمكن مراجعة دليل تعبئة محفوظ تاريخيًا."
+
+#. module: mg_direct_package_evidence
+#. odoo-python
+#: code:addons/mg_direct_package_evidence/models/package.py:0
+msgid "Warehouse or packing source changed; record a new observation."
+msgstr "تغيّر مصدر المخزون أو التعبئة؛ سجّل معاينة جديدة."

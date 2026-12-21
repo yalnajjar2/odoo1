@@ -1,0 +1,52 @@
+<odoo>
+    <record id="direct_packing_button" model="ir.ui.view">
+        <field name="name">mg.direct.port.review.packing.button</field>
+        <field name="model">mg.direct.port.review</field>
+        <field name="inherit_id" ref="mg_direct_port_preflight.direct_review_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_package_evidence" type="object" string="Packing list evidence"
+                        invisible="not id or cargo_kind != 'packaged'" groups="mg_logistics_core.group_logistics_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="package_evidence_list" model="ir.ui.view">
+        <field name="name">mg.direct.package.evidence.list</field>
+        <field name="model">mg.direct.package.evidence</field>
+        <field name="arch" type="xml">
+            <list edit="0" delete="0">
+                <field name="package_ref"/><field name="packing_row_ref"/><field name="quantity"/>
+                <field name="unit_id"/><field name="net_kg"/><field name="gross_kg"/><field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="package_evidence_form" model="ir.ui.view">
+        <field name="name">mg.direct.package.evidence.form</field>
+        <field name="model">mg.direct.package.evidence</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0">
+                <header>
+                    <button name="action_verify" type="object" string="Review packing evidence"
+                            class="btn-primary" invisible="state != 'recorded'"
+                            groups="mg_direct_package_evidence.group_packing_reviewer"/>
+                    <button name="action_supersede" type="object" string="Supersede observation"
+                            invisible="not id or state == 'superseded'"
+                            groups="mg_direct_package_evidence.group_packing_reviewer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Packing evidence only. This does not create a stock package, reserve inventory or allow gate exit.</p>
+                    <group>
+                        <field name="request_id"/><field name="packing_id"/><field name="cargo_id"/>
+                        <field name="package_ref" readonly="id"/><field name="packing_row_ref" readonly="id"/>
+                        <field name="handling_ref" readonly="id"/><field name="lot_ref" readonly="id"/>
+                        <field name="observed_at" readonly="id"/><field name="quantity" readonly="id"/><field name="unit_id"/>
+                        <field name="net_kg" readonly="id"/><field name="gross_kg" readonly="id"/>
+                        <field name="verified_by" invisible="not verified_by"/><field name="verified_at" invisible="not verified_at"/>
+                        <field name="superseded_by" invisible="not superseded_by"/><field name="superseded_at" invisible="not superseded_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

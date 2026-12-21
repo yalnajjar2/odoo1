@@ -289,6 +289,17 @@
       "limits": "Community synthetic desk review only, not a reservation, packed allocations, gate clearance, custody, valuation, ERP finance or Enterprise. Direct execution remains blocked."
     },
     {
+      "id": "MG-PORT-04B",
+      "module": "mg_direct_package_evidence",
+      "model": "mg.direct.package.evidence",
+      "test_ids": [
+        "TestDirectPackageEvidence.test_packing_evidence_no_overlap_dual_review_and_no_operational_release",
+        "TestDirectPackageEvidence.test_unidentified_warehouse_receipt_fails_package_comparison"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Community document-only package reconciliation; no package creation, stock reservation, direct transfer execution, gate, valuation or Enterprise."
+    },
+    {
       "id": "MG-PORT-04",
       "module": "not assigned",
       "model": "not assigned",

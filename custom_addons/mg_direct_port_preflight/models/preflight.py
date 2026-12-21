@@ -205,6 +205,10 @@ class DirectReview(models.Model):
     def _mg_keep_history(self):
         raise AccessError(_('Keep the original direct transfer proposal.'))
 
+    @api.private
+    def _mg_review_other_evidence_quantity(self):
+        return 0.0
+
     def _mg_preflight_reviews(self, group):
         self.ensure_one()
         self.check_access('write')
@@ -225,7 +229,7 @@ class DirectReview(models.Model):
         snap = self._mg_warehouse_basis()
         others = self.search([('cargo_id', '=', self.cargo_id.id), ('id', '!=', self.id),
                               ('state', 'in', ['stock_reviewed', 'reviewed'])])
-        proposed = self.quantity + sum(others.mapped('quantity'))
+        proposed = self.quantity + sum(others.mapped('quantity')) + self._mg_review_other_evidence_quantity()
         if proposed > snap['unplanned_quantity'] + 1e-9:
             raise ValidationError(_('The proposal exceeds discharged goods not already committed to the warehouse or another document review.'))
         snap['policy'] = [policy.id, policy.reference]

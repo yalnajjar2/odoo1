@@ -9,7 +9,7 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 @tagged('post_install', '-at_install')
 class TestDirectPortPreflight(TransactionCase):
 
-    def _fixture(self):
+    def _fixture(self, warehouse_package_ref=None):
         e = self.env
         add = 'mg_logistics_core.group_logistics_manager,stock.group_stock_user,purchase.group_purchase_user'
         author = new_test_user(e, login='synthetic_direct_author', groups=add + ',purchase.group_purchase_manager')
@@ -62,6 +62,9 @@ class TestDirectPortPreflight(TransactionCase):
         incoming = purchase.picking_ids
         incoming.action_assign()
         incoming.move_ids.quantity = 60
+        if warehouse_package_ref:
+            package = e['stock.package'].create({'name': warehouse_package_ref})
+            incoming.move_line_ids.result_package_id = package
         incoming.move_ids.picked = True
         incoming.with_context(skip_backorder=True).button_validate()
         self.assertEqual(incoming.state, 'done')
