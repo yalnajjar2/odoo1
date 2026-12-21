@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acl_receipt_exception_create,receipt.exception.create,model_mg_internal_receipt_exception,mg_land_transport.group_transport_manager,1,0,1,0
+acl_receipt_exception_review,receipt.exception.review,model_mg_internal_receipt_exception,group_receipt_exception_reviewer,1,1,0,0

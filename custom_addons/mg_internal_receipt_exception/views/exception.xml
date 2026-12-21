@@ -1,0 +1,54 @@
+<odoo>
+    <record id="receipt_match_exception_button" model="ir.ui.view">
+        <field name="name">mg.internal.receipt.match.exception.button</field>
+        <field name="model">mg.internal.receipt.match</field>
+        <field name="inherit_id" ref="mg_internal_receipt_match.internal_match_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_receipt_exceptions" type="object" string="Internal receipt exceptions"
+                        invisible="not confirmed_by" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="receipt_exception_list" model="ir.ui.view">
+        <field name="name">mg.internal.receipt.exception.list</field>
+        <field name="model">mg.internal.receipt.exception</field>
+        <field name="arch" type="xml">
+            <list edit="0" delete="0">
+                <field name="reference"/><field name="kind"/><field name="product_id"/><field name="quantity"/>
+                <field name="uom_id"/><field name="state"/><field name="reviewed_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="receipt_exception_form" model="ir.ui.view">
+        <field name="name">mg.internal.receipt.exception.form</field>
+        <field name="model">mg.internal.receipt.exception</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0">
+                <header>
+                    <button name="action_review" type="object" string="Review exception evidence"
+                            class="btn-primary" invisible="state != 'recorded'"
+                            groups="mg_internal_receipt_exception.group_receipt_exception_reviewer"/>
+                    <button name="action_supersede" type="object" string="Supersede exception"
+                            invisible="not id or state == 'superseded'"
+                            groups="mg_internal_receipt_exception.group_receipt_exception_reviewer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Observed evidence only. This does not establish loss or create a stock or financial settlement.</p>
+                    <group>
+                        <field name="match_id"/><field name="order_id"/><field name="kind" readonly="id"/>
+                        <field name="eligible_line_ids" invisible="1"/>
+                        <field name="native_line_id" readonly="id" domain="[('id', 'in', eligible_line_ids)]"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="product_id" invisible="not id"/><field name="quantity" readonly="id"/>
+                        <field name="uom_id" invisible="not id"/><field name="reference" readonly="id"/>
+                        <field name="observed_at" readonly="id"/><field name="reason" readonly="id"/>
+                        <field name="reviewed_by" invisible="not reviewed_by"/><field name="reviewed_at" invisible="not reviewed_at"/>
+                        <field name="superseded_by" invisible="not superseded_by"/><field name="superseded_at" invisible="not superseded_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

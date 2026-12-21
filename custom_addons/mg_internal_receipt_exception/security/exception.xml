@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_receipt_exception_reviewer" model="res.groups">
+        <field name="name">Independent receipt exception reviewer</field>
+    </record>
+    <record id="internal_receipt_exception_rule" model="ir.rule">
+        <field name="name">Receipt exceptions: company, inventory and transport</field>
+        <field name="model_id" ref="model_mg_internal_receipt_exception"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('mg_land_transport.group_transport_manager') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

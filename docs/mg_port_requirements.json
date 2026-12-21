@@ -261,6 +261,16 @@
       "limits": "Community same-company native destination receipt and backorders only. No departure, POD, finance, direct transfer, stock changes or Enterprise."
     },
     {
+      "id": "MG-PORT-03Q",
+      "module": "mg_internal_receipt_exception",
+      "model": "mg.internal.receipt.exception",
+      "test_ids": [
+        "TestInternalReceiptException.test_native_exception_limit_dual_review_and_damage_not_counted_twice"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Community only; unmatched balance and damage evidence; no determination of loss, corrective stock movement, claim posting or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

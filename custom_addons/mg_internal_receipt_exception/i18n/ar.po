@@ -1,0 +1,202 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_receipt_exception
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_exception.receipt_match_exception_button
+msgid "Internal receipt exceptions"
+msgstr "فروقات استلام التحويل الداخلي"
+
+#. module: mg_internal_receipt_exception
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_exception.receipt_exception_form
+msgid "Review exception evidence"
+msgstr "مراجعة دليل الفرق"
+
+#. module: mg_internal_receipt_exception
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_exception.receipt_exception_form
+msgid "Supersede exception"
+msgstr "حفظ الفرق في السجل التاريخي"
+
+#. module: mg_internal_receipt_exception
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_exception.receipt_exception_form
+msgid "Observed evidence only. This does not establish loss or create a stock or financial settlement."
+msgstr "هذا توثيق للمعاينة فقط، لا يثبت خسارة ولا ينشئ تسوية مخزنية أو مالية."
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__match_id
+msgid "Match"
+msgstr "مطابقة الاستلام الأصلية"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__order_id
+msgid "Order"
+msgstr "طلب التحويل"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__kind
+msgid "Kind"
+msgstr "تصنيف الفرق"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__native_line_id
+msgid "Original stock line"
+msgstr "سطر المخزون الأصلي"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__quantity
+msgid "Quantity"
+msgstr "الكمية المتأثرة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__product_id
+msgid "Product"
+msgstr "الصنف"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__uom_id
+msgid "Stock unit"
+msgstr "وحدة المخزون"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__reference
+msgid "Observation or incident reference"
+msgstr "مرجع المعاينة أو الواقعة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__reason
+msgid "Observation and reason"
+msgstr "المعاينة والسبب"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__observed_at
+msgid "Observed At"
+msgstr "وقت المعاينة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__state
+msgid "State"
+msgstr "حالة المراجعة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__reviewed_by
+msgid "Reviewed By"
+msgstr "المراجع المستقل"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__reviewed_at
+msgid "Reviewed At"
+msgstr "وقت المراجعة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__superseded_by
+msgid "Superseded By"
+msgstr "مسؤول الإحالة للسجل التاريخي"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields,field_description:mg_internal_receipt_exception.field_mg_internal_receipt_exception__superseded_at
+msgid "Superseded At"
+msgstr "وقت الإحالة للسجل التاريخي"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields.selection,name:mg_internal_receipt_exception.selection__mg_internal_receipt_exception__kind__unmatched
+msgid "Unmatched balance, loss not established"
+msgstr "رصيد غير مطابق، دون إثبات فقد"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields.selection,name:mg_internal_receipt_exception.selection__mg_internal_receipt_exception__kind__damage
+msgid "Observed damage on received goods"
+msgstr "تلف معاين في البضاعة المستلمة"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields.selection,name:mg_internal_receipt_exception.selection__mg_internal_receipt_exception__state__recorded
+msgid "Recorded"
+msgstr "مسجل"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields.selection,name:mg_internal_receipt_exception.selection__mg_internal_receipt_exception__state__reviewed
+msgid "Reviewed evidence"
+msgstr "تمت مراجعة الدليل"
+
+#. module: mg_internal_receipt_exception
+#: model:ir.model.fields.selection,name:mg_internal_receipt_exception.selection__mg_internal_receipt_exception__state__superseded
+msgid "Superseded"
+msgstr "محفوظ تاريخيًا"
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Use the latest independently confirmed receipt match."
+msgstr "استخدم أحدث مطابقة استلام معتمدة من مراجع مستقل."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Record an unmatched exception only after the native receipt chain closes with a cancelled backorder."
+msgstr "سجّل الرصيد غير المطابق فقط بعد انتهاء سلسلة الاستلام الأصلية وإلغاء مستند متبقٍ."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Select an original stock line that matches this type of exception."
+msgstr "اختر سطر مخزون أصليًا يتوافق مع تصنيف الفرق."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "The reported quantity must be positive and cannot exceed the affected original quantity."
+msgstr "يجب أن تكون الكمية المبلغ عنها موجبة وألا تتجاوز الكمية الأصلية المتأثرة."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Record the actual observation time, reference and reason."
+msgstr "سجّل وقت المعاينة الفعلي ومرجعها وسببها."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Record one exception without supplying review or settlement fields."
+msgstr "سجّل فرقًا واحدًا دون إدخال حقول المراجعة أو التسوية."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Select the receipt match and an original stock line."
+msgstr "اختر مطابقة الاستلام وسطر مخزون أصليًا."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "A current exception already covers this stock group or receipt line."
+msgstr "يوجد فرق جارٍ لهذه المجموعة المخزنية أو لهذا السطر."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Recorded receipt exceptions are read-only."
+msgstr "فروقات الاستلام المسجلة للقراءة فقط."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "Keep the original exception evidence."
+msgstr "يجب الاحتفاظ بدليل الفرق الأصلي."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "A different authorized exception reviewer is required."
+msgstr "يلزم مراجع فروقات آخر ومخوّل."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "A superseded exception cannot be reviewed."
+msgstr "لا يمكن مراجعة فرق محفوظ في السجل التاريخي."
+
+#. module: mg_internal_receipt_exception
+#. odoo-python
+#: code:addons/mg_internal_receipt_exception/models/exception.py:0
+msgid "The source stock evidence changed."
+msgstr "تغيّر الدليل المخزني الأصلي."
