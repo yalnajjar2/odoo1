@@ -70,3 +70,15 @@ msgstr "ربط الأدلة مقصور على المخولين بصلاحيات 
 #: code:addons/mg_port_stock_gate/models/gate.py:0
 msgid "A completed port evidence binding cannot be edited."
 msgstr "لا يمكن تعديل ربط أدلة الميناء لحركة مكتملة."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Completed port movements require a documented correction, not an edit."
+msgstr "تتطلب حركات الميناء المكتملة تصحيحًا موثقًا؛ لا يجوز تعديلها مباشرة."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Inventory adjustments are disabled in controlled port Input."
+msgstr "تعديلات الجرد غير مسموحة في منطقة استلام الميناء الخاضعة للرقابة."

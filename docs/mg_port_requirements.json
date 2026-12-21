@@ -106,6 +106,17 @@
       "limits": "Community two-step full allocation pilot only; not activated. No partial/diversion, completed move edits, inventory adjustments or physical concurrency acceptance."
     },
     {
+      "id": "MG-PORT-03B",
+      "module": "mg_port_stock_gate",
+      "model": "stock.move / stock.move.line / stock.quant",
+      "test_ids": [
+        "TestPortStockGate.test_native_input_to_stock_gate",
+        "scripts/test_mg_port_gate_concurrency.py"
+      ],
+      "status": "Verified",
+      "limits": "Scoped Community protection only. Manual inventory adjustments blocked in controlled Input, completed moves protected, and bound release withdrawn before put-away denied. No corrections, returns, Enterprise or direct transfer activation."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

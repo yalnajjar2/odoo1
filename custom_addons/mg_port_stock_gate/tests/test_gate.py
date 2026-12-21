@@ -21,6 +21,7 @@ class TestPortStockGate(TransactionCase):
         actor = new_test_user(env, login="port_probe_manager", groups="mg_logistics_core.group_logistics_manager,stock.group_stock_manager,purchase.group_purchase_manager")
         ship = env['mg.shipment'].with_user(actor).create({'partner_id': vendor.id, 'origin_id': origin.id, 'destination_id': dest.id, 'mg_port_warehouse_id': w.id, 'leg_ids': [Command.create({'name': 'Sea', 'mode': 'sea', 'origin_id': origin.id, 'destination_id': dest.id})], 'line_ids': [Command.create({'name': 'Steel', 'product_id': p.id, 'uom_id': ton.id, 'quantity': 100})]})
         po = env['purchase.order'].create({'partner_id': vendor.id, 'picking_type_id': w.in_type_id.id, 'order_line': [Command.create({'product_id': p.id, 'product_qty': 98, 'product_uom_id': ton.id, 'price_unit': 500})]})
+        before_trips = env['mg.transport.trip'].search_count([])
         po.button_confirm()
         allocation = env['mg.port.goods.allocation'].with_user(actor).create({
             'shipment_line_id': ship.line_ids.id, 'purchase_line_id': po.order_line.id, 'quantity': 98,
@@ -79,11 +80,32 @@ class TestPortStockGate(TransactionCase):
             finish(putaway, 98)
         release.with_user(actor).action_verify()
         assert available(w.lot_stock_id) == 0
+        clerk = new_test_user(env, login='synthetic_inventory_clerk', groups='stock.group_stock_user')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            putaway.move_ids.with_user(clerk).write({'mg_port_release_id': False})
+        quant = env['stock.quant'].search([('product_id', '=', p.id), ('location_id', '=', w.wh_input_stock_loc_id.id)])
+        with self.assertRaisesRegex(ValidationError, 'adjustments are disabled'), self.cr.savepoint():
+            quant.with_user(actor).with_context(inventory_mode=True).write({'inventory_quantity_auto_apply': 99})
+        release.with_user(actor)._withdraw('Synthetic authority corrected the documents')
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            finish(putaway, 98)
+        self.assertEqual(available(w.lot_stock_id), 0)
+        replacement = env['mg.port.documentary.release'].with_user(writer).create({
+            'leg_id': ship.leg_ids.id, 'authority': 'Test Issuer', 'external_reference': 'PROBE-REPLACEMENT',
+            'issued_at': now - timedelta(hours=1), 'valid_until': now + timedelta(hours=1),
+            'customs_id': docs['customs'].id, 'delivery_id': docs['delivery'].id, 'transport_id': docs['bl'].id,
+        })
+        replacement.with_user(actor).action_verify()
+        putaway.move_ids.with_user(actor).write({'mg_port_release_id': replacement.id})
         with self.assertRaises(ValidationError), self.cr.savepoint():
             finish(putaway, 97)
         finish(putaway, 98)
         with self.assertRaises(AccessError):
             putaway.move_ids.with_user(actor).write({'mg_port_release_id': False})
+        for line in (incoming.move_ids.move_line_ids, putaway.move_ids.move_line_ids):
+            with self.assertRaisesRegex(ValidationError, 'documented correction'), self.cr.savepoint():
+                line.with_user(actor).write({'quantity': 1})
+        self.assertEqual(env['mg.transport.trip'].search_count([]), before_trips)
         sale.action_cancel()
         assert available(w.lot_stock_id) >= 63
         tr.action_assign()
