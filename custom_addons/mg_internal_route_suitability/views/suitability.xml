@@ -1,0 +1,55 @@
+<odoo>
+    <record id="custody_route_suitability_form" model="ir.ui.view">
+        <field name="name">mg.internal.loading.custody.route.suitability</field>
+        <field name="model">mg.internal.loading.custody</field>
+        <field name="inherit_id" ref="mg_internal_custody.custody_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_route_suitability" type="object" string="Local truck route assessment"
+                        invisible="state != 'verified'" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="suitability_list" model="ir.ui.view">
+        <field name="name">mg.internal.route.suitability.list</field>
+        <field name="model">mg.internal.route.suitability</field>
+        <field name="arch" type="xml">
+            <list delete="0" edit="0">
+                <field name="reference"/><field name="trip_id"/><field name="evidence_class"/>
+                <field name="valid_until"/><field name="state"/><field name="checked_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="suitability_form" model="ir.ui.view">
+        <field name="name">mg.internal.route.suitability.form</field>
+        <field name="model">mg.internal.route.suitability</field>
+        <field name="arch" type="xml">
+            <form delete="0" edit="0">
+                <header>
+                    <button name="action_verify" type="object" string="Review local evidence"
+                            invisible="state != 'recorded'" class="btn-primary" groups="mg_internal_route_suitability.group_local_route_reviewer"/>
+                    <button name="action_retire" type="object" string="Supersede assessment"
+                            invisible="not id or state == 'retired'" groups="mg_internal_route_suitability.group_local_route_reviewer"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Planning distance does not prove truck suitability. This assessment does not start the trip.</p>
+                    <group>
+                        <field name="custody_id"/><field name="trip_id"/><field name="review_id"/>
+                        <field name="distance_km" invisible="not id"/>
+                        <field name="reference" readonly="id"/><field name="authority" readonly="id"/>
+                        <field name="assessed_at" readonly="id"/><field name="valid_until" readonly="id"/>
+                        <field name="evidence_class" readonly="id"/>
+                        <field name="gross_kg" readonly="id"/><field name="weighing_reference" readonly="id"/>
+                        <field name="height_m" readonly="id"/><field name="width_m" readonly="id"/><field name="length_m" readonly="id"/>
+                        <field name="axle_count" readonly="id"/><field name="axle_reference" readonly="id"/>
+                        <field name="assessor_notes" readonly="id"/><field name="warnings" readonly="id"/>
+                        <field name="resolution" readonly="id" invisible="warnings != 'resolved'"/>
+                        <field name="checked_by" invisible="not checked_by"/><field name="checked_at" invisible="not checked_at"/>
+                        <field name="retired_by" invisible="not retired_by"/><field name="retired_at" invisible="not retired_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

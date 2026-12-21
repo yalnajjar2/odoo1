@@ -1,0 +1,268 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_route_suitability
+#: model_terms:ir.ui.view,arch_db:mg_internal_route_suitability.custody_route_suitability_form
+msgid "Local truck route assessment"
+msgstr "تقييم صلاحية الطريق للشاحنة"
+
+#. module: mg_internal_route_suitability
+#: model_terms:ir.ui.view,arch_db:mg_internal_route_suitability.suitability_form
+msgid "Review local evidence"
+msgstr "مراجعة الدليل المحلي"
+
+#. module: mg_internal_route_suitability
+#: model_terms:ir.ui.view,arch_db:mg_internal_route_suitability.suitability_form
+msgid "Supersede assessment"
+msgstr "إحالة التقييم إلى السجل التاريخي"
+
+#. module: mg_internal_route_suitability
+#: model_terms:ir.ui.view,arch_db:mg_internal_route_suitability.suitability_form
+msgid "Planning distance does not prove truck suitability. This assessment does not start the trip."
+msgstr "مسافة التخطيط لا تثبت صلاحية الطريق للشاحنة. هذا التقييم لا يبدأ الرحلة."
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__custody_id
+msgid "Custody"
+msgstr "عهدة التحميل"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__trip_id
+msgid "Trip"
+msgstr "الرحلة"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__review_id
+msgid "Review"
+msgstr "مراجعة الجاهزية"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__distance_km
+msgid "Distance Km"
+msgstr "مسافة التخطيط (كم)"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__reference
+msgid "Local assessment reference"
+msgstr "مرجع التقييم المحلي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__authority
+msgid "Local evidence issuer"
+msgstr "الجهة المصدرة للدليل المحلي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__assessor_notes
+msgid "Checked route restrictions and sources"
+msgstr "قيود الطريق التي جرى فحصها ومصادرها"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__evidence_class
+msgid "Evidence Class"
+msgstr "نوع الدليل"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__warnings
+msgid "Warnings"
+msgstr "تحذيرات الطريق"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__resolution
+msgid "Resolution"
+msgstr "إجراء معالجة التحذيرات"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__gross_kg
+msgid "Measured gross combination weight (kg)"
+msgstr "الوزن الإجمالي المقاس للمركبة والحمولة (كغ)"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__height_m
+msgid "Overall height (m)"
+msgstr "الارتفاع الإجمالي (م)"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__width_m
+msgid "Overall width (m)"
+msgstr "العرض الإجمالي (م)"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__length_m
+msgid "Overall length (m)"
+msgstr "الطول الإجمالي (م)"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__axle_count
+msgid "Measured combination axles"
+msgstr "إجمالي عدد المحاور المقاس"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__axle_reference
+msgid "Axle weight evidence reference"
+msgstr "مرجع إثبات أوزان المحاور"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__weighing_reference
+msgid "Gross weight evidence reference"
+msgstr "مرجع إثبات الوزن الإجمالي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__assessed_at
+msgid "Assessed At"
+msgstr "وقت إجراء التقييم"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__valid_until
+msgid "Valid Until"
+msgstr "ساري حتى"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__checked_by
+msgid "Checked By"
+msgstr "المراجع المستقل"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__checked_at
+msgid "Checked At"
+msgstr "وقت المراجعة"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__retired_by
+msgid "Retired By"
+msgstr "مسؤول الإحالة للسجل التاريخي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__retired_at
+msgid "Retired At"
+msgstr "وقت الإحالة للسجل التاريخي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields,field_description:mg_internal_route_suitability.field_mg_internal_route_suitability__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__evidence_class__field
+msgid "Operational field evidence"
+msgstr "دليل ميداني تشغيلي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__evidence_class__synthetic
+msgid "Synthetic test evidence"
+msgstr "دليل محاكاة اختباري"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__warnings__none
+msgid "No unresolved warnings"
+msgstr "لا توجد تحذيرات مفتوحة"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__warnings__resolved
+msgid "Warnings resolved"
+msgstr "تمت معالجة التحذيرات"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__warnings__unresolved
+msgid "Unresolved warnings"
+msgstr "تحذيرات لم تُعالج"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__state__recorded
+msgid "Recorded"
+msgstr "مسجل"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__state__verified
+msgid "Reviewed local evidence"
+msgstr "تمت مراجعة الدليل المحلي"
+
+#. module: mg_internal_route_suitability
+#: model:ir.model.fields.selection,name:mg_internal_route_suitability.selection__mg_internal_route_suitability__state__retired
+msgid "Superseded"
+msgstr "مستبدل"
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Complete independent custody verification first."
+msgstr "أكمل التحقق المستقل من عهدة التحميل أولًا."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Record one route assessment; decision fields are protected."
+msgstr "سجّل تقييمًا واحدًا. حقول القرار محمية."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Select a verified custody record."
+msgstr "اختر إثبات عهدة تم التحقق منه."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Supersede the previous route assessment before recording a replacement."
+msgstr "أحل التقييم السابق إلى السجل التاريخي قبل تسجيل تقييم بديل."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Recorded route evidence is immutable."
+msgstr "دليل الطريق المسجل غير قابل للتعديل."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Keep the original route assessment."
+msgstr "يجب الاحتفاظ بتقييم الطريق الأصلي."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Record matching axles, measured dimensions and gross weight including the vehicle."
+msgstr "سجّل عدد المحاور المطابق والأبعاد المقاسة والوزن الإجمالي شاملًا المركبة."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Record the local assessment, weighbridge and axle evidence references."
+msgstr "سجّل مراجع التقييم المحلي وإثبات الوزن وأوزان المحاور."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "The assessment must be current and cover the entire planned trip window."
+msgstr "يجب أن يكون التقييم ساريًا ويغطي كامل الفترة المخططة للرحلة."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "This route assessment no longer applies to the current assignment."
+msgstr "تقييم الطريق لم يعد ينطبق على الإسناد الحالي."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Resolve and document route warnings before verification."
+msgstr "عالج تحذيرات الطريق ووثّق معالجتها قبل التحقق."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "A verified operational field assessment is required."
+msgstr "يلزم تقييم ميداني تشغيلي خضع للتحقق."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "Live road measurement provenance is not yet verified."
+msgstr "لم يُتحقق بعد من مصدر قياس الطريق الفعلي."
+
+#. module: mg_internal_route_suitability
+#. odoo-python
+#: code:addons/mg_internal_route_suitability/models/suitability.py:0
+msgid "A different authorized local route reviewer is required."
+msgstr "يلزم مراجع محلي مختلف ومخوّل."

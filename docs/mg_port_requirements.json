@@ -229,6 +229,16 @@
       "limits": "Community only; synthetic intact package, custody verification only, not departure, live truck route suitability, valuation or Enterprise."
     },
     {
+      "id": "MG-PORT-03N",
+      "module": "mg_internal_route_suitability",
+      "model": "mg.internal.route.suitability",
+      "test_ids": [
+        "TestInternalRouteSuitability.test_route_suitability_requires_custody_and_never_accepts_mock_for_operations"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Community local assessment only, no live maps provenance, operational departure, inventory changes or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",
