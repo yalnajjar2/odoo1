@@ -177,6 +177,16 @@
       "limits": "Community only; same-company stock-to-transit draft from the original completed loading and its pending destination receipt. No dispatch, stock reservation, billing or Enterprise."
     },
     {
+      "id": "MG-PORT-03I",
+      "module": "mg_internal_dispatch_review",
+      "model": "mg.internal.dispatch.review",
+      "test_ids": [
+        "TestIndependentInternalDispatchReview.test_review_validity_and_separation_without_assignment"
+      ],
+      "status": "Verified",
+      "limits": "Narrow Community acceptance. Independent internal-only readiness review with snapshot revalidation; no authority to assign or depart, no reservations, no live routing, no Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

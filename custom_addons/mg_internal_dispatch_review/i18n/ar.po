@@ -1,0 +1,199 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.review_trip_button
+msgid "Request or open readiness review"
+msgstr "طلب أو فتح مراجعة الجاهزية"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.review_trip_button
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Readiness review history"
+msgstr "سجل مراجعات الجاهزية"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.internal_review_form
+msgid "Record independent review"
+msgstr "إثبات المراجعة المستقلة"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.internal_review_form
+msgid "Retire review"
+msgstr "إيقاف العمل بالمراجعة"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.internal_review_form
+msgid "Check review validity"
+msgstr "تحقق من سريان المراجعة"
+
+#. module: mg_internal_dispatch_review
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_review.internal_review_form
+msgid "This review does not reserve a resource or authorize assignment or departure."
+msgstr "هذه المراجعة لا تحجز الموارد ولا تجيز الإسناد أو المغادرة."
+
+#. module: mg_internal_dispatch_review
+#: model:res.groups,name:mg_internal_dispatch_review.group_dispatch_reviewer
+msgid "Independent internal dispatch reviewer"
+msgstr "المراجع المستقل لجاهزية النقل الداخلي"
+
+#. module: mg_internal_dispatch_review
+#: model:ir.model.fields,field_description:mg_internal_dispatch_review.field_mg_internal_dispatch_review__evidence_summary
+msgid "Captured readiness evidence"
+msgstr "أدلة الجاهزية المحفوظة"
+
+#. module: mg_internal_dispatch_review
+#: model:ir.model.fields.selection,name:mg_internal_dispatch_review.selection__mg_internal_dispatch_review__state__pending
+msgid "Pending review"
+msgstr "بانتظار المراجعة"
+
+#. module: mg_internal_dispatch_review
+#: model:ir.model.fields.selection,name:mg_internal_dispatch_review.selection__mg_internal_dispatch_review__state__reviewed
+msgid "Reviewed, not assigned"
+msgstr "تمت المراجعة دون إسناد"
+
+#. module: mg_internal_dispatch_review
+#: model:ir.model.fields.selection,name:mg_internal_dispatch_review.selection__mg_internal_dispatch_review__state__retired
+msgid "Retired"
+msgstr "أُوقف العمل بها"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "A different authorized reviewer is required."
+msgstr "يلزم مراجع مخول غير مقدم الطلب."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Complete independent verification of the full cargo volume before review."
+msgstr "أكمل التحقق المستقل من حجم الحمولة كاملًا قبل المراجعة."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Readiness evidence changed; retire this review and request a new one."
+msgstr "تغيّرت أدلة الجاهزية. أوقف العمل بهذه المراجعة وقدّم طلبًا جديدًا."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "The review matches the current evidence. Assignment is not authorized."
+msgstr "المراجعة تطابق الأدلة الحالية. لا يُعد ذلك إذنًا بالإسناد."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Asset no. %(asset)s: capacity %(weight)s kg / %(volume)s m³; permit until %(date)s"
+msgstr "المركبة رقم %(asset)s: السعة %(weight)s كغ / %(volume)s م³؛ التصريح حتى %(date)s"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Cargo: %(weight)s kg / %(volume)s m³ across %(lines)s loading lines"
+msgstr "الحمولة: %(weight)s كغ / %(volume)s م³ في %(lines)s من سطور التحميل"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Measured route: %(distance)s km; measured at %(at)s UTC"
+msgstr "المسار المقاس: %(distance)s كم؛ وقت القياس %(at)s بالتوقيت العالمي"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Trip window: %(start)s to %(end)s UTC"
+msgstr "نافذة الرحلة: من %(start)s إلى %(end)s بالتوقيت العالمي"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Driver no. %(driver)s: license valid until %(expiry)s (required category no. %(category)s)"
+msgstr "السائق رقم %(driver)s: الرخصة صالحة حتى %(expiry)s (الفئة المطلوبة رقم %(category)s)"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Reviewed measurements: %s"
+msgstr "القياسات المراجعة: %s"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Independent readiness review"
+msgstr "مراجعة الجاهزية المستقلة"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Review only a same-company internal transport draft."
+msgstr "تُراجع فقط مسودة تحويل داخلي تابعة للشركة نفسها."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Resolve readiness issues before review: %s"
+msgstr "عالج ملاحظات الجاهزية قبل المراجعة: %s"
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Import every original loading line before review."
+msgstr "استورد جميع سطور التحميل الأصلية قبل المراجعة."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Verified cargo volume exceeds a recorded capacity."
+msgstr "الحجم المتحقق منه يتجاوز السعة المسجلة."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Record finite positive truck and trailer payload limits."
+msgstr "سجّل حدود حمولة موجبة وصحيحة للشاحنة والمقطورة."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Start a readiness review from the internal trip."
+msgstr "ابدأ مراجعة الجاهزية من الرحلة الداخلية."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Readiness review evidence is read-only."
+msgstr "أدلة مراجعة الجاهزية للقراءة فقط."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Keep readiness review history."
+msgstr "يجب الاحتفاظ بسجل مراجعة الجاهزية."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Transport management access is required."
+msgstr "تتطلب العملية صلاحيات إدارة النقل."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "An active completed independent review is required."
+msgstr "يلزم وجود مراجعة مستقلة مكتملة وسارية."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "Only pending requests can be reviewed."
+msgstr "تُراجع الطلبات المعلّقة فقط."
+
+#. module: mg_internal_dispatch_review
+#. odoo-python
+#: code:addons/mg_internal_dispatch_review/models/review.py:0
+msgid "This review was already retired."
+msgstr "أُوقف العمل بهذه المراجعة سابقًا."

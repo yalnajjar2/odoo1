@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_internal_dispatch_review_request,internal.dispatch.review.request,model_mg_internal_dispatch_review,mg_land_transport.group_transport_manager,1,0,1,0
+access_internal_dispatch_review_decision,internal.dispatch.review.decision,model_mg_internal_dispatch_review,group_dispatch_reviewer,1,1,0,0

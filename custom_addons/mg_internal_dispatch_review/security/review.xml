@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_dispatch_reviewer" model="res.groups">
+        <field name="name">Independent internal dispatch reviewer</field>
+    </record>
+    <record id="review_company_inventory_fleet_rule" model="ir.rule">
+        <field name="name">Dispatch review: company, Inventory and Fleet</field>
+        <field name="model_id" ref="model_mg_internal_dispatch_review"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('fleet.fleet_group_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

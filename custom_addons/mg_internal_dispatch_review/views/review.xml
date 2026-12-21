@@ -1,0 +1,55 @@
+<odoo>
+    <record id="review_trip_button" model="ir.ui.view">
+        <field name="name">mg.transport.trip.internal.review.button</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_internal_trip_load.internal_trip_cargo_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_open_internal_review" type="object" string="Request or open readiness review"
+                        groups="mg_land_transport.group_transport_manager"
+                        invisible="not mg_internal_trip_order_id or state != 'draft'"/>
+                <button name="action_mg_internal_review_history" type="object" string="Readiness review history"
+                        groups="mg_land_transport.group_transport_manager"
+                        invisible="not mg_internal_trip_order_id or state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="internal_review_list" model="ir.ui.view">
+        <field name="name">mg.internal.dispatch.review.list</field>
+        <field name="model">mg.internal.dispatch.review</field>
+        <field name="arch" type="xml">
+            <list create="false" edit="false" delete="false" duplicate="false">
+                <field name="trip_id"/><field name="state"/><field name="create_uid" string="Requested by"/>
+                <field name="create_date" string="Requested at"/><field name="reviewed_by"/><field name="reviewed_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="internal_review_form" model="ir.ui.view">
+        <field name="name">mg.internal.dispatch.review.form</field>
+        <field name="model">mg.internal.dispatch.review</field>
+        <field name="arch" type="xml">
+            <form create="false" edit="false" delete="false" duplicate="false">
+                <header>
+                    <button name="action_review" type="object" string="Record independent review"
+                            groups="mg_internal_dispatch_review.group_dispatch_reviewer" invisible="state != 'pending'"/>
+                    <button name="action_retire" type="object" string="Retire review"
+                            groups="mg_internal_dispatch_review.group_dispatch_reviewer" invisible="state == 'retired'"/>
+                    <button name="action_check_current" type="object" string="Check review validity"
+                            invisible="state != 'reviewed'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>This review does not reserve a resource or authorize assignment or departure.</p>
+                    <group>
+                        <field name="trip_id"/><field name="create_uid" string="Requested by"/>
+                        <field name="evidence_summary"/>
+                        <field name="create_date" string="Requested at"/>
+                        <field name="reviewed_by"/><field name="reviewed_at"/>
+                        <field name="retired_by" invisible="state != 'retired'"/>
+                        <field name="retired_at" invisible="state != 'retired'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
