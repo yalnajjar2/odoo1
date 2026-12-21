@@ -1,0 +1,122 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_road_trip_draft
+#: model:ir.model.fields,field_description:mg_road_trip_draft.field_mg_transport_trip__mg_dispatch_plan_id
+msgid "Source address plan"
+msgstr "خطة العناوين المصدر"
+
+#. module: mg_road_trip_draft
+#: model:ir.model.fields,field_description:mg_road_trip_draft.field_mg_transport_trip__mg_plan_picking_ids
+msgid "Source loading transfers"
+msgstr "أذون التحميل المخزنية"
+
+#. module: mg_road_trip_draft
+#: model:ir.model.fields,field_description:mg_road_trip_draft.field_mg_transport_trip__mg_plan_payload_kg
+msgid "Verified source weight (kg)"
+msgstr "الوزن المخزني المتحقق (كغ)"
+
+#. module: mg_road_trip_draft
+#: model:ir.model.fields,field_description:mg_road_trip_draft.field_mg_transport_trip__mg_plan_distance_km
+msgid "Measured road distance (km)"
+msgstr "مسافة الطريق المقاسة (كم)"
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.plan_native_trip_button
+msgid "Create / Open Native Trip Draft"
+msgstr "إنشاء أو فتح مسودة رحلة"
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.native_address_trip_wizard_form
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Create native trip draft"
+msgstr "إنشاء مسودة رحلة"
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.native_address_trip_wizard_form
+msgid "Create Draft"
+msgstr "إنشاء المسودة"
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.native_address_trip_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.native_address_trip_wizard_form
+msgid "Draft only; this does not assign a vehicle or authorize departure."
+msgstr "مسودة فقط؛ لا تُسند مركبة ولا تسمح بالمغادرة."
+
+#. module: mg_road_trip_draft
+#: model_terms:ir.ui.view,arch_db:mg_road_trip_draft.native_address_trip_form
+msgid "Address itinerary and loading sources"
+msgstr "محطات العناوين ومصادر التحميل"
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Create an address trip from its source plan."
+msgstr "أنشئ رحلة العناوين من خطتها الأصلية."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Legacy trips require a predefined route."
+msgstr "تتطلب الرحلات التقليدية مسارًا معرفًا."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "The address trip draft is read-only."
+msgstr "مسودة رحلة العناوين للقراءة فقط."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Keep the address trip draft with its source plan."
+msgstr "احتفظ بمسودة الرحلة مرتبطة بخطتها الأصلية."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "The address trip draft cannot yet be assigned or dispatched."
+msgstr "لا يمكن إسناد أو إطلاق مسودة رحلة العناوين في هذه المرحلة."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Only transport managers can create an address trip draft."
+msgstr "إنشاء مسودة رحلة العناوين مقصور على مديري النقل."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Native trip draft"
+msgstr "مسودة رحلة في أودو"
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Use a current measured address plan with verified native loading weight."
+msgstr "استخدم خطة عناوين سارية ومسارًا مقاسًا ووزنًا متحققًا من إذن التحميل."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "The planned resources must belong to the plan company."
+msgstr "يجب أن تتبع الموارد المخططة الشركة صاحبة الخطة."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Address draft stops come from the linked plan."
+msgstr "تأتي محطات المسودة من الخطة المرتبطة."
+
+#. module: mg_road_trip_draft
+#. odoo-python
+#: code:addons/mg_road_trip_draft/models/trip.py:0
+msgid "Address draft cargo comes from the linked loading transfers."
+msgstr "تأتي حمولة المسودة من أذون التحميل المرتبطة."

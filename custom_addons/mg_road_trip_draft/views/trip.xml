@@ -1,0 +1,112 @@
+<odoo>
+    <record id="plan_native_trip_button" model="ir.ui.view">
+        <field name="name">mg.road.dispatch.plan.native.trip.button</field>
+        <field name="model">mg.road.dispatch.plan</field>
+        <field name="inherit_id" ref="mg_road_dispatch_plan.road_dispatch_plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_native_draft" type="object" string="Create / Open Native Trip Draft"
+                        groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="native_address_trip_wizard_form" model="ir.ui.view">
+        <field name="name">mg.address.trip.draft.wizard.form</field>
+        <field name="model">mg.address.trip.draft.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create native trip draft">
+                <group>
+                    <field name="plan_id" readonly="1"/>
+                    <field name="company_id" readonly="1"/>
+                    <field name="vehicle_id" domain="[('company_id','=',company_id),('mg_is_trailer','=',False)]" options="{'no_create': True}"/>
+                    <field name="trailer_id" domain="[('company_id','=',company_id),('mg_is_trailer','=',True)]" options="{'no_create': True}"/>
+                    <field name="driver_id" domain="[('company_id','=',company_id)]" options="{'no_create': True}"/>
+                    <field name="planned_start"/>
+                    <field name="planned_end"/>
+                </group>
+                <p>Draft only; this does not assign a vehicle or authorize departure.</p>
+                <footer>
+                    <button name="action_create_draft" type="object" string="Create Draft" class="btn-primary"/>
+                    <button special="cancel" string="Cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="native_address_trip_form" model="ir.ui.view">
+        <field name="name">mg.transport.trip.address.draft.form</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_land_transport.transport_trip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='route_id']" position="after">
+                <field name="mg_dispatch_plan_id" invisible="not mg_dispatch_plan_id"/>
+            </xpath>
+            <xpath expr="//field[@name='route_id']" position="attributes">
+                <attribute name="required">not mg_dispatch_plan_id</attribute>
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_assign']" position="attributes">
+                <attribute name="invisible" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='action_cancel']" position="attributes">
+                <attribute name="invisible" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='payload_kg']" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='volume_m3']" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//field[@name='distance_km']" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//page[field[@name='stop_ids']]" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//page[field[@name='load_ids']]" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//page[field[@name='pod_ids']]" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//page[group/field[@name='settlement_move_id']]" position="attributes">
+                <attribute name="invisible">mg_dispatch_plan_id</attribute>
+            </xpath>
+            <xpath expr="//sheet//field[@name='name']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='vehicle_id']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='trailer_id']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='driver_id']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='planned_start']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='planned_end']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//sheet//field[@name='analytic_account_id']" position="attributes">
+                <attribute name="readonly" add="mg_dispatch_plan_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Address itinerary and loading sources" invisible="not mg_dispatch_plan_id">
+                    <group>
+                        <field name="mg_plan_payload_kg"/>
+                        <field name="mg_plan_distance_km"/>
+                        <field name="mg_plan_order_ids" widget="many2many_tags" readonly="1"/>
+                        <field name="mg_plan_picking_ids" widget="many2many_tags" readonly="1"/>
+                    </group>
+                    <field name="mg_plan_stop_ids" readonly="1">
+                        <list create="false" edit="false" delete="false">
+                            <field name="sequence"/><field name="kind"/><field name="partner_id"/><field name="address"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

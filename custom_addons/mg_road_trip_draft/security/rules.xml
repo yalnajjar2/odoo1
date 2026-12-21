@@ -1,0 +1,7 @@
+<odoo>
+    <record id="trip_address_draft_scope" model="ir.rule">
+        <field name="name">Address drafts require the transport manager role</field>
+        <field name="model_id" ref="mg_land_transport.model_mg_transport_trip"/>
+        <field name="domain_force">[] if user.has_group('mg_land_transport.group_transport_manager') else [('mg_dispatch_plan_id', '=', False)]</field>
+    </record>
+</odoo>

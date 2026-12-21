@@ -117,6 +117,16 @@
       "limits": "Scoped Community protection only. Manual inventory adjustments blocked in controlled Input, completed moves protected, and bound release withdrawn before put-away denied. No corrections, returns, Enterprise or direct transfer activation."
     },
     {
+      "id": "MG-PORT-03C",
+      "module": "mg_road_trip_draft",
+      "model": "mg.transport.trip / mg.road.dispatch.plan",
+      "test_ids": [
+        "TestAddressTripDraft.test_two_loading_sources_create_one_native_draft_without_route"
+      ],
+      "status": "Verified",
+      "limits": "Community only: existing sales loading sources, mock measured itinerary and read-only trip draft. No actual assignment/departure, stock transfer initiation, alternate carrier, posted document or actual route provider."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",
