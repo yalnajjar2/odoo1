@@ -1,0 +1,12 @@
+<odoo>
+    <record id="internal_order_source_scope" model="ir.rule">
+        <field name="name">Internal transport requires Transport management and Inventory</field>
+        <field name="model_id" ref="mg_land_transport.model_mg_transport_order"/>
+        <field name="domain_force">[] if user.has_group('mg_land_transport.group_transport_manager') and user.has_group('stock.group_stock_user') else [('mg_internal_loading_id', '=', False)]</field>
+    </record>
+    <record id="internal_cargo_source_scope" model="ir.rule">
+        <field name="name">Internal cargo inherits the source access boundary</field>
+        <field name="model_id" ref="mg_land_transport.model_mg_transport_order_line"/>
+        <field name="domain_force">[] if user.has_group('mg_land_transport.group_transport_manager') and user.has_group('stock.group_stock_user') else [('order_id.mg_internal_loading_id', '=', False)]</field>
+    </record>
+</odoo>

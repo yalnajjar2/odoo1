@@ -1,0 +1,157 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_loading_id
+msgid "Internal loading transfer"
+msgstr "إذن التحميل للتحويل الداخلي"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_receiving_id
+msgid "Destination warehouse receipt"
+msgstr "إذن الاستلام في مخزن الوجهة"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_origin_id
+msgid "Loading warehouse"
+msgstr "مخزن التحميل"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_destination_id
+msgid "Destination warehouse"
+msgstr "مخزن الوجهة"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_origin_address
+msgid "Loading warehouse address"
+msgstr "عنوان مخزن التحميل"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order__mg_internal_destination_address
+msgid "Destination warehouse address"
+msgstr "عنوان مخزن الوجهة"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order_line__mg_internal_move_line_id
+msgid "Actual stock loading line"
+msgstr "سطر التحميل المخزني الفعلي"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order_line__mg_internal_lot_id
+msgid "Stock lot"
+msgstr "الدفعة المخزنية"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order_line__mg_internal_package_id
+msgid "Loaded package"
+msgstr "العبوة المحمّلة"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields,field_description:mg_internal_stock_transport.field_mg_transport_order_line__mg_internal_mass_state
+msgid "Internal weight basis"
+msgstr "أساس الوزن للتحويل الداخلي"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields.selection,name:mg_internal_stock_transport.selection__mg_transport_order_line__mg_internal_mass_state__verified
+msgid "Executed weight unit"
+msgstr "كمية منفذة بوحدة وزن"
+
+#. module: mg_internal_stock_transport
+#: model:ir.model.fields.selection,name:mg_internal_stock_transport.selection__mg_transport_order_line__mg_internal_mass_state__unknown
+msgid "No measured weight"
+msgstr "لا يوجد وزن متحقق"
+
+#. module: mg_internal_stock_transport
+#: model_terms:ir.ui.view,arch_db:mg_internal_stock_transport.picking_internal_transport_form
+msgid "Internal Transport Draft"
+msgstr "مسودة نقل داخلي"
+
+#. module: mg_internal_stock_transport
+#: model_terms:ir.ui.view,arch_db:mg_internal_stock_transport.internal_transport_source_form
+msgid "Company warehouse transfer"
+msgstr "تحويل بين مستودعات الشركة"
+
+#. module: mg_internal_stock_transport
+#: model_terms:ir.ui.view,arch_db:mg_internal_stock_transport.internal_transport_source_form
+msgid "This is a draft from internal stock; it is not a customer charge or authority to depart."
+msgstr "هذه مسودة من تحويل داخلي، ولا تُحمّل العميل أجرة ولا تسمح بالمغادرة."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "An internal transfer cannot use a sales document, invoice or predefined route."
+msgstr "لا يستخدم التحويل الداخلي أمر بيع أو فاتورة أو مسارًا معرفًا مسبقًا."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Create the internal transport draft from its native loading transfer."
+msgstr "أنشئ مسودة النقل من إذن التحميل الداخلي الأصلي."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "The internal transport draft retains its original source and is read-only."
+msgstr "تحتفظ مسودة النقل الداخلي بمصدرها الأصلي، وهي للقراءة فقط."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Keep the transport draft with the native internal transfer."
+msgstr "احتفظ بمسودة النقل مرتبطة بالتحويل المخزني الأصلي."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "The pilot internal transport draft cannot enter a commercial approval."
+msgstr "لا تدخل مسودة النقل الداخلي الاختبارية في مسار اعتماد تجاري."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "The pilot internal transport draft cannot be dispatched."
+msgstr "لا يمكن إطلاق مسودة النقل الداخلي الاختبارية."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Internal cargo lines come from the original transfer."
+msgstr "تأتي أصناف النقل الداخلي من التحويل الأصلي فقط."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Internal transport drafts require Transport management and Inventory access."
+msgstr "يتطلب إنشاء المسودة صلاحية إدارة النقل والمخزون معًا."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Select a completed company transfer from warehouse stock to its own transit location."
+msgstr "اختر تحويلًا مكتملًا من مخزون الشركة المتاح إلى موقع عبور تابع لها."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "The native transfer must lead to one open receiving transfer of the same company."
+msgstr "يجب أن يرتبط التحويل بإذن استلام مفتوح واحد تابع للشركة نفسها."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Identify two distinct company warehouses using their real stock locations."
+msgstr "حدد مستودعين مختلفين للشركة من مواقعهما التخزينية الفعلية."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Complete the physical street and country of both company warehouses."
+msgstr "أكمل الشارع والبلد الفعليين لكلا المستودعين."
+
+#. module: mg_internal_stock_transport
+#. odoo-python
+#: code:addons/mg_internal_stock_transport/models/internal.py:0
+msgid "Internal transport draft"
+msgstr "مسودة نقل داخلي"

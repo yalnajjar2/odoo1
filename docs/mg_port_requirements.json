@@ -127,6 +127,16 @@
       "limits": "Community only: existing sales loading sources, mock measured itinerary and read-only trip draft. No actual assignment/departure, stock transfer initiation, alternate carrier, posted document or actual route provider."
     },
     {
+      "id": "MG-PORT-03D",
+      "module": "mg_internal_stock_transport",
+      "model": "stock.picking / mg.transport.order / mg.transport.order.line",
+      "test_ids": [
+        "TestInternalTransportDraft.test_two_native_transfers_one_draft_without_sale_or_duplicate_stock"
+      ],
+      "status": "Verified",
+      "limits": "Community only: completed same-company stock-to-transit and single linked destination receipt; one read-only draft from the loading transfer. No sale, commercial approval, dispatch, invoice, split or intercompany transfers."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

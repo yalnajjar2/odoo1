@@ -1,0 +1,55 @@
+<odoo>
+    <record id="picking_internal_transport_form" model="ir.ui.view">
+        <field name="name">stock.picking.mg.internal.transport.form</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_open_internal_transport" type="object" string="Internal Transport Draft"
+                        groups="mg_land_transport.group_transport_manager"
+                        invisible="state != 'done' or picking_type_code != 'internal'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="internal_transport_source_form" model="ir.ui.view">
+        <field name="name">mg.transport.order.internal.stock.source.form</field>
+        <field name="model">mg.transport.order</field>
+        <field name="inherit_id" ref="mg_land_transport.transport_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='route_id']" position="attributes">
+                <attribute name="invisible" add="mg_internal_loading_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//button[@name='action_submit']" position="attributes">
+                <attribute name="invisible" add="mg_internal_loading_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']" position="attributes">
+                <attribute name="readonly" add="mg_internal_loading_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='amount']" position="attributes">
+                <attribute name="invisible" add="mg_internal_loading_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='invoice_id']" position="attributes">
+                <attribute name="invisible" add="mg_internal_loading_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='line_ids']/list/field[@name='quantity']" position="after">
+                <field name="mg_internal_move_line_id" column_invisible="not parent.mg_internal_loading_id"/>
+                <field name="mg_internal_lot_id" column_invisible="not parent.mg_internal_loading_id" optional="hide"/>
+                <field name="mg_internal_package_id" column_invisible="not parent.mg_internal_loading_id" optional="hide"/>
+                <field name="mg_internal_mass_state" column_invisible="not parent.mg_internal_loading_id"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Company warehouse transfer" invisible="not mg_internal_loading_id">
+                    <group>
+                        <field name="mg_internal_loading_id"/>
+                        <field name="mg_internal_receiving_id"/>
+                        <field name="mg_internal_origin_id"/>
+                        <field name="mg_internal_destination_id"/>
+                        <field name="mg_internal_origin_address"/>
+                        <field name="mg_internal_destination_address"/>
+                    </group>
+                    <p>This is a draft from internal stock; it is not a customer charge or authority to depart.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
