@@ -167,6 +167,16 @@
       "limits": "Community only; synthetic native transfer of one intact package. Independent review and withdrawal; no loose/repacked/nested cargo, dispatch, gate or live integration."
     },
     {
+      "id": "MG-PORT-03H",
+      "module": "mg_internal_trip_load",
+      "model": "mg.transport.load / mg.transport.trip",
+      "test_ids": [
+        "TestInternalTripLoad.test_import_uses_native_lines_once_keeps_trip_and_inventory_unchanged"
+      ],
+      "status": "Verified",
+      "limits": "Community only; same-company stock-to-transit draft from the original completed loading and its pending destination receipt. No dispatch, stock reservation, billing or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

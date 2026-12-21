@@ -1,0 +1,38 @@
+<odoo>
+    <record id="internal_trip_load_guard" model="ir.rule">
+        <field name="name">Internal cargo allocation requires Inventory</field>
+        <field name="model_id" ref="mg_land_transport.model_mg_transport_load"/>
+        <field name="domain_force">[] if user.has_group('stock.group_stock_user') else [('mg_loading_move_line_id', '=', False)]</field>
+    </record>
+    <record id="internal_trip_cargo_form" model="ir.ui.view">
+        <field name="name">mg.transport.trip.internal.cargo.form</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_road_trip_draft.native_address_trip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_import_internal_loads" type="object" string="Import original loading lines"
+                        invisible="not mg_internal_trip_order_id or state != 'draft' or load_ids"
+                        groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+            <xpath expr="//field[@name='mg_dispatch_plan_id']" position="after">
+                <field name="mg_internal_trip_order_id" invisible="1"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Internal trip cargo" invisible="not mg_internal_trip_order_id"
+                      groups="stock.group_stock_user">
+                    <p>These quantities describe the original loading evidence only. They do not reserve stock or authorize dispatch.</p>
+                    <field name="load_ids" readonly="1">
+                        <list create="false" edit="false" delete="false" open_form_view="false">
+                            <field name="mg_loading_move_line_id"/>
+                            <field name="mg_loading_product_id"/>
+                            <field name="quantity"/>
+                            <field name="mg_loading_uom_id"/>
+                            <field name="mg_loading_plan_stop_id"/>
+                            <field name="mg_receiving_plan_stop_id"/>
+                        </list>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

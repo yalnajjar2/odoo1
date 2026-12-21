@@ -1,0 +1,104 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_trip_load
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_load.internal_trip_cargo_form
+msgid "Import original loading lines"
+msgstr "استيراد سطور إذن التحميل"
+
+#. module: mg_internal_trip_load
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_load.internal_trip_cargo_form
+msgid "Internal trip cargo"
+msgstr "حمولة الرحلة الداخلية"
+
+#. module: mg_internal_trip_load
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_load.internal_trip_cargo_form
+msgid "These quantities describe the original loading evidence only. They do not reserve stock or authorize dispatch."
+msgstr "هذه الكميات من إذن التحميل الأصلي فقط؛ لا تحجز المخزون ولا تسمح بالإسناد أو المغادرة."
+
+#. module: mg_internal_trip_load
+#: model:ir.model.fields,field_description:mg_internal_trip_load.field_mg_transport_load__mg_loading_move_line_id
+msgid "Original loading line"
+msgstr "سطر إذن التحميل الأصلي"
+
+#. module: mg_internal_trip_load
+#: model:ir.model.fields,field_description:mg_internal_trip_load.field_mg_transport_load__mg_loading_plan_stop_id
+msgid "Loading stop"
+msgstr "محطة التحميل"
+
+#. module: mg_internal_trip_load
+#: model:ir.model.fields,field_description:mg_internal_trip_load.field_mg_transport_load__mg_receiving_plan_stop_id
+msgid "Receiving stop"
+msgstr "محطة الاستلام"
+
+#. module: mg_internal_trip_load
+#: model:ir.model.fields,field_description:mg_internal_trip_load.field_mg_transport_load__mg_loading_uom_id
+msgid "Loading unit"
+msgstr "وحدة التحميل"
+
+#. module: mg_internal_trip_load
+#: model:ir.model.fields,field_description:mg_internal_trip_load.field_mg_transport_load__mg_loading_product_id
+msgid "Loaded product"
+msgstr "الصنف المحمّل"
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Import cargo only on a draft from an internal warehouse transfer."
+msgstr "استورد الحمولة فقط إلى مسودة مرتبطة بتحويل داخلي بين المستودعات."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Every internal cargo line must map to a distinct loading line."
+msgstr "يجب أن يرتبط كل سطر حمولة داخلية بسطر تحميل أصلي مختلف."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "The itinerary must contain the original loading and receiving stops."
+msgstr "يجب أن تتضمن الخطة محطتي التحميل والاستلام الأصليتين."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "The loading lines already have inconsistent or other-trip allocations."
+msgstr "سطور التحميل مرتبطة بتخصيصات غير متطابقة أو برحلة أخرى."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "The existing cargo allocation does not cover the loading source."
+msgstr "التخصيص الحالي لا يغطي سطور إذن التحميل الأصلي."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Internal cargo can only be allocated from its native trip draft."
+msgstr "تخصّص الحمولة الداخلية فقط من مسودة رحلتها الأصلية."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "The cargo allocation must match the native loading line and its two stops."
+msgstr "يجب أن يطابق التخصيص سطر التحميل الأصلي ومحطتيه."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Use the internal trip action to import cargo from stock."
+msgstr "استخدم إجراء الرحلة الداخلية لاستيراد الحمولة من المخزون."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Imported loading allocations are read-only."
+msgstr "تخصيصات الحمولة المستوردة للقراءة فقط."
+
+#. module: mg_internal_trip_load
+#. odoo-python
+#: code:addons/mg_internal_trip_load/models/load.py:0
+msgid "Keep the imported allocations with their source trip."
+msgstr "يجب الاحتفاظ بتخصيصات الحمولة المستوردة مع رحلتها الأصلية."
