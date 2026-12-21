@@ -95,8 +95,7 @@ class RoadDispatchPlan(models.Model):
         status = ('unknown' if not states or any(
             state not in ('recorded', 'reference') for state in states
         ) else 'reference' if 'reference' in states else 'stock_mass')
-        env_context = {k: v for k, v in self.env.context.items() if not k.startswith('default_')}
-        plan = super(RoadDispatchPlan, self.with_context(env_context)).create({
+        plan = self._mg_create_plan_record({
             'authorization_id': authorization.id, 'order_ids': [Command.set(orders.ids)],
             'weight_state': status, 'payload_kg': (sum(orders.mapped('mg_loading_net_weight_kg'))
                                                   if status != 'unknown' else 0),
@@ -109,6 +108,11 @@ class RoadDispatchPlan(models.Model):
             stops.append(values)
         self.env['mg.road.dispatch.stop']._mg_create_stops(stops)
         return plan
+
+    @api.model
+    def _mg_create_plan_record(self, values):
+        env_context = {k: v for k, v in self.env.context.items() if not k.startswith('default_')}
+        return super(RoadDispatchPlan, self.with_context(env_context)).create(values)
 
     def _mg_open_sources(self, field_name, title):
         self.ensure_one()
@@ -145,10 +149,12 @@ class RoadDispatchPlan(models.Model):
         key = os.environ.get('MG_ORS_API_KEY')
         if not key:
             return
-        for plan in self.sudo().search([
-                ('routing_state', '=', 'pending'), ('company_id.mg_road_map_enabled', '=', True),
-        ], order='id', limit=1):
+        for plan in self.sudo().search(self._mg_cron_measurement_domain(), order='id', limit=1):
             plan.with_company(plan.company_id)._mg_measure_route(key)
+
+    @api.model
+    def _mg_cron_measurement_domain(self):
+        return [('routing_state', '=', 'pending'), ('company_id.mg_road_map_enabled', '=', True)]
 
     def _mg_measure_route(self, key):
         self.ensure_one()
@@ -157,11 +163,10 @@ class RoadDispatchPlan(models.Model):
         self.invalidate_recordset(['routing_state'])
         if self.routing_state != 'pending':
             return
-        if not self.authorization_id.try_lock_for_update(allow_referencing=True):
+        if not self._mg_lock_measurement_source():
             return
-        self.authorization_id.invalidate_recordset()
         try:
-            if not self.authorization_id._approval_is_valid():
+            if not self._mg_measurement_source_valid():
                 raise RoutingError('stale')
             stops = self.stop_ids.sorted('sequence')
             sites = []
@@ -182,6 +187,16 @@ class RoadDispatchPlan(models.Model):
                 'routing_state': 'ready', 'distance_km': total / 1000, 'duration_minutes': duration / 60,
                 'route_geometry': shape, 'routed_at': fields.Datetime.now(),
             })
+
+
+    def _mg_lock_measurement_source(self):
+        if not self.authorization_id.try_lock_for_update(allow_referencing=True):
+            return False
+        self.authorization_id.invalidate_recordset()
+        return True
+
+    def _mg_measurement_source_valid(self):
+        return self.authorization_id._approval_is_valid()
 
 
 class RoadDispatchStop(models.Model):

@@ -1,0 +1,66 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_dispatch_plan
+#: model:ir.model.fields,field_description:mg_internal_dispatch_plan.field_mg_road_dispatch_plan__mg_internal_order_id
+msgid "Internal transfer request"
+msgstr "طلب النقل للتحويل الداخلي"
+
+#. module: mg_internal_dispatch_plan
+#: model:ir.model.fields,field_description:mg_internal_dispatch_plan.field_res_company__mg_internal_map_enabled
+msgid "Allow internal transfer routing"
+msgstr "السماح بقياس طريق التحويل الداخلي"
+
+#. module: mg_internal_dispatch_plan
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_plan.internal_source_open_plan
+msgid "Open Internal Address Plan"
+msgstr "فتح خطة العناوين للتحويل الداخلي"
+
+#. module: mg_internal_dispatch_plan
+#: model_terms:ir.ui.view,arch_db:mg_internal_dispatch_plan.internal_plan_form
+msgid "Internal plan: no commercial fare or authority to depart."
+msgstr "خطة داخلية لا تتضمن أجرة تجارية ولا تسمح بالمغادرة."
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "Internal address plan"
+msgstr "خطة العناوين للتحويل الداخلي"
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "An internal trip draft requires verified loading, open receipt and a current measured itinerary."
+msgstr "تتطلب مسودة الرحلة تحميلًا مثبتًا وإذن استلام مفتوحًا وقياسًا ساريًا للطريق."
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "Native internal stock transfers"
+msgstr "أذون التحويل المخزني الأصلية"
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "Internal plan is not a departure authorization."
+msgstr "خطة التحويل الداخلي لا تُعد تصريحًا بالمغادرة."
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "Select a request from an internal stock transfer."
+msgstr "اختر طلب نقل من تحويل مخزني داخلي."
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "The internal source has changed; review the original warehouse transfers."
+msgstr "تغيّر المصدر الداخلي؛ راجع أذون التحويل المخزنية الأصلية."
+
+#. module: mg_internal_dispatch_plan
+#. odoo-python
+#: code:addons/mg_internal_dispatch_plan/models/plan.py:0
+msgid "The internal trip source is derived from the plan."
+msgstr "يُستمد مصدر الرحلة الداخلية من الخطة."

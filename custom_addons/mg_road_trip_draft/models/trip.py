@@ -27,7 +27,7 @@ class Trip(models.Model):
     @api.depends('mg_dispatch_plan_id.order_ids.mg_loading_picking_id')
     def _compute_mg_plan_pickings(self):
         for trip in self:
-            trip.mg_plan_picking_ids = trip.mg_dispatch_plan_id.order_ids.mg_loading_picking_id
+            trip.mg_plan_picking_ids = trip.mg_dispatch_plan_id._mg_draft_source_pickings()
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -101,6 +101,23 @@ class Plan(models.Model):
         draft = Trip.search([('mg_dispatch_plan_id', '=', self.id)], limit=1)
         if draft:
             return self._mg_open_trip_draft(draft)
+        self._mg_validate_for_native_draft()
+        assets = wizard.vehicle_id | wizard.trailer_id
+        assets.check_access('read')
+        wizard.driver_id.check_access('read')
+        if (wizard.company_id != self.company_id or not all(asset.company_id == self.company_id for asset in assets)
+                or wizard.driver_id.company_id != self.company_id):
+            raise ValidationError(_('The planned resources must belong to the plan company.'))
+        draft = Trip._mg_create_plan_draft(self, {
+            'vehicle_id': wizard.vehicle_id.id, 'trailer_id': wizard.trailer_id.id,
+            'driver_id': wizard.driver_id.id, 'planned_start': wizard.planned_start, 'planned_end': wizard.planned_end,
+        })
+        return self._mg_open_trip_draft(draft)
+
+    def _mg_draft_source_pickings(self):
+        return self.order_ids.mg_loading_picking_id
+
+    def _mg_validate_for_native_draft(self):
         auth = self.authorization_id
         auth.lock_for_update(allow_referencing=True)
         auth.invalidate_recordset()
@@ -115,17 +132,6 @@ class Plan(models.Model):
                 or any(stop.partner_id.with_context(lang=stop.address_lang).contact_address != stop.address
                        for stop in self.stop_ids)):
             raise ValidationError(_('Use a current measured address plan with verified native loading weight.'))
-        assets = wizard.vehicle_id | wizard.trailer_id
-        assets.check_access('read')
-        wizard.driver_id.check_access('read')
-        if (wizard.company_id != self.company_id or not all(asset.company_id == self.company_id for asset in assets)
-                or wizard.driver_id.company_id != self.company_id):
-            raise ValidationError(_('The planned resources must belong to the plan company.'))
-        draft = Trip._mg_create_plan_draft(self, {
-            'vehicle_id': wizard.vehicle_id.id, 'trailer_id': wizard.trailer_id.id,
-            'driver_id': wizard.driver_id.id, 'planned_start': wizard.planned_start, 'planned_end': wizard.planned_end,
-        })
-        return self._mg_open_trip_draft(draft)
 
 
 class DraftWizard(models.TransientModel):

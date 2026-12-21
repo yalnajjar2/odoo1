@@ -1,0 +1,59 @@
+<odoo>
+    <record id="internal_plan_form" model="ir.ui.view">
+        <field name="name">mg.road.dispatch.plan.mode.internal.form</field>
+        <field name="model">mg.road.dispatch.plan</field>
+        <field name="inherit_id" ref="mg_road_dispatch_plan.road_dispatch_plan_form"/>
+        <field name="arch" type="xml">
+            <field name="authorization_id" position="after">
+                <field name="mg_internal_order_id" invisible="not mg_internal_order_id"/>
+            </field>
+            <field name="authorization_id" position="attributes">
+                <attribute name="invisible">mg_internal_order_id</attribute>
+            </field>
+            <field name="approval_state" position="attributes">
+                <attribute name="invisible">mg_internal_order_id</attribute>
+            </field>
+            <field name="freight_amount" position="attributes">
+                <attribute name="invisible">mg_internal_order_id</attribute>
+            </field>
+            <xpath expr="//button[@name='action_open_sales']" position="attributes">
+                <attribute name="invisible">mg_internal_order_id</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_carrier_purchase']" position="attributes">
+                <attribute name="invisible">mg_internal_order_id</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_readiness']" position="attributes">
+                <attribute name="invisible" add="mg_internal_order_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//notebook" position="before">
+                <p invisible="not mg_internal_order_id">Internal plan: no commercial fare or authority to depart.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="internal_source_open_plan" model="ir.ui.view">
+        <field name="name">mg.transport.order.open.internal.plan</field>
+        <field name="model">mg.transport.order</field>
+        <field name="inherit_id" ref="mg_internal_stock_transport.internal_transport_source_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_open_internal_plan" type="object" string="Open Internal Address Plan"
+                        groups="mg_land_transport.group_transport_manager" invisible="not mg_internal_loading_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="internal_plan_scope" model="ir.rule">
+        <field name="name">Internal plan requires the inventory role</field>
+        <field name="model_id" ref="mg_road_dispatch_plan.model_mg_road_dispatch_plan"/>
+        <field name="domain_force">[] if user.has_group('stock.group_stock_user') else [('mg_internal_order_id', '=', False)]</field>
+    </record>
+    <record id="internal_stop_scope" model="ir.rule">
+        <field name="name">Internal itinerary inherits inventory access</field>
+        <field name="model_id" ref="mg_road_dispatch_plan.model_mg_road_dispatch_stop"/>
+        <field name="domain_force">[] if user.has_group('stock.group_stock_user') else [('plan_id.mg_internal_order_id', '=', False)]</field>
+    </record>
+    <record id="internal_trip_scope" model="ir.rule">
+        <field name="name">Internal drafted trip inherits inventory access</field>
+        <field name="model_id" ref="mg_land_transport.model_mg_transport_trip"/>
+        <field name="domain_force">[] if user.has_group('stock.group_stock_user') else [('mg_internal_trip_order_id', '=', False)]</field>
+    </record>
+</odoo>

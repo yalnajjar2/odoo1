@@ -137,6 +137,16 @@
       "limits": "Community only: completed same-company stock-to-transit and single linked destination receipt; one read-only draft from the loading transfer. No sale, commercial approval, dispatch, invoice, split or intercompany transfers."
     },
     {
+      "id": "MG-PORT-03E",
+      "module": "mg_internal_dispatch_plan",
+      "model": "mg.road.dispatch.plan / mg.transport.trip",
+      "test_ids": [
+        "TestInternalDispatchPlan.test_internal_plan_and_draft_without_fare_or_financial_side_effects"
+      ],
+      "status": "Verified",
+      "limits": "Mock measured internal plan and native draft in Community. No commercial approval, assignment, billing, gate, or live route provider."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",
