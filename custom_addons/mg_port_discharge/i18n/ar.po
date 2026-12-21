@@ -1,0 +1,219 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_port_discharge
+#: model:ir.actions.act_window,name:mg_port_discharge.action_port_arrival
+#: model:ir.ui.menu,name:mg_port_discharge.menu_port_arrival
+#: model_terms:ir.ui.view,arch_db:mg_port_discharge.view_shipment_port_arrivals
+msgid "Actual sea arrivals"
+msgstr "الوصول البحري الفعلي"
+
+#. module: mg_port_discharge
+#: model:ir.actions.act_window,name:mg_port_discharge.action_port_tally
+#: model:ir.ui.menu,name:mg_port_discharge.menu_port_tally
+msgid "Discharge and bill differences"
+msgstr "التفريغ وفروق البوليصة"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_arrival__leg_id
+msgid "Leg"
+msgstr "المرحلة البحرية"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_arrival__port_id
+msgid "Port"
+msgstr "ميناء الوصول"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_arrival__arrived_at
+msgid "Actual arrival"
+msgstr "وقت الوصول الفعلي"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_arrival__reference
+msgid "Arrival evidence reference"
+msgstr "مرجع إثبات الوصول"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__arrival_id
+msgid "Arrival"
+msgstr "سجل الوصول"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__cargo_id
+msgid "Cargo"
+msgstr "سطر البضاعة"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__bill_id
+msgid "Bill of lading version"
+msgstr "إصدار بوليصة الشحن"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__unit_id
+msgid "Cargo base unit"
+msgstr "وحدة البضاعة الأساسية"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__declared_qty
+msgid "Declared on bill"
+msgstr "كمية البوليصة"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__discharged_qty
+msgid "Cumulative discharged"
+msgstr "المفرغ تراكميًا"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__shortage
+msgid "Final shortage"
+msgstr "العجز النهائي"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__excess
+msgid "Final excess"
+msgstr "الزيادة النهائية"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__stage
+msgid "Stage"
+msgstr "مرحلة العد"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__observed_at
+msgid "Observed At"
+msgstr "وقت العد"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__evidence_ref
+msgid "Tally evidence reference"
+msgstr "مرجع إثبات العد"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__reason
+msgid "Correction reason"
+msgstr "سبب المراجعة"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__revision
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields,field_description:mg_port_discharge.field_mg_port_discharge_tally__previous_id
+msgid "Previous"
+msgstr "الإصدار السابق"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields.selection,name:mg_port_discharge.selection__mg_port_discharge_tally__stage__partial
+msgid "Partial tally"
+msgstr "عد جزئي"
+
+#. module: mg_port_discharge
+#: model:ir.model.fields.selection,name:mg_port_discharge.selection__mg_port_discharge_tally__stage__final
+msgid "Final tally"
+msgstr "عد نهائي"
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Recording port observations requires a logistics manager."
+msgstr "توثيق أحداث الميناء من صلاحية مدير اللوجستيات."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Port observation evidence is system-controlled."
+msgstr "أدلة الميناء محمية من الإدخال المباشر."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "A cancelled or archived shipment cannot receive port observations."
+msgstr "لا يمكن توثيق أحداث جديدة لشحنة ملغاة أو مؤرشفة."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Port observations cannot be edited."
+msgstr "لا يمكن تعديل محاضر الميناء."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Port observations cannot be deleted."
+msgstr "لا يمكن حذف محاضر الميناء."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Select the sea leg."
+msgstr "اختر المرحلة البحرية."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Select a sea leg with destination port, actual arrival time and evidence reference."
+msgstr "اختر مرحلة بحرية بميناء وصول ووقت وصول فعلي ومرجع إثبات."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "This sea leg already has an arrival record."
+msgstr "سبق تسجيل الوصول لهذه المرحلة البحرية."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Select the arrival, cargo line and bill of lading."
+msgstr "اختر سجل الوصول وسطر البضاعة وبوليصة الشحن."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "The cargo line and eligible transport document must belong to the arrival shipment."
+msgstr "يجب أن ينتمي سطر البضاعة ومستند النقل إلى الشحنة المسجلة في الوصول."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Enter a tally reference and a time between arrival and now."
+msgstr "أدخل مرجع العد ووقتًا بين الوصول والوقت الحالي."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Use finite quantities: bill greater than zero and discharge zero or greater."
+msgstr "أدخل كميات صالحة: كمية البوليصة موجبة والمفرغ صفر أو أكثر."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Record one revision per cargo and arrival at a time."
+msgstr "سجّل إصدارًا واحدًا في كل مرة للبضاعة والوصول."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "A later tally revision requires an explanation."
+msgstr "وضح سبب تسجيل إصدار عد لاحق."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "A revision cannot precede the previous tally or reopen a final tally."
+msgstr "لا يمكن أن يسبق الإصدار العد السابق أو يعيد فتح العد النهائي."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Sea destination, mode and departure are locked after arrival is recorded."
+msgstr "لا يمكن تغيير وضع المرحلة أو وجهتها أو مغادرتها بعد تسجيل الوصول."
+
+#. module: mg_port_discharge
+#. odoo-python
+#: code:addons/mg_port_discharge/models/discharge.py:0
+msgid "Cargo identity and unit are locked after discharge tally."
+msgstr "لا يمكن تغيير الصنف أو الوحدة بعد توثيق التفريغ."

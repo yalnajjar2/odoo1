@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_port_arrival_user,Port arrival read,model_mg_port_arrival,mg_logistics_core.group_logistics_user,1,0,0,0
+access_port_arrival_manager,Port arrival file,model_mg_port_arrival,mg_logistics_core.group_logistics_manager,1,0,1,0
+access_port_tally_user,Port tally read,model_mg_port_discharge_tally,mg_logistics_core.group_logistics_user,1,0,0,0
+access_port_tally_manager,Port tally file,model_mg_port_discharge_tally,mg_logistics_core.group_logistics_manager,1,0,1,0

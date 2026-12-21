@@ -1,0 +1,59 @@
+<odoo>
+  <record id="view_port_arrival_list" model="ir.ui.view">
+    <field name="name">mg.port.arrival.list</field><field name="model">mg.port.arrival</field>
+    <field name="arch" type="xml"><list edit="0" delete="0">
+      <field name="shipment_id"/><field name="leg_id"/><field name="port_id"/><field name="arrived_at"/><field name="reference"/>
+    </list></field>
+  </record>
+  <record id="view_port_arrival_form" model="ir.ui.view">
+    <field name="name">mg.port.arrival.form</field><field name="model">mg.port.arrival</field>
+    <field name="arch" type="xml"><form edit="0" delete="0"><sheet><group>
+      <field name="leg_id" readonly="id" domain="[('mode','=','sea')]" options="{'no_create': True}"/>
+      <field name="port_id"/><field name="arrived_at" readonly="id"/><field name="reference" readonly="id"/>
+    </group><field name="tally_ids" readonly="1"><list>
+      <field name="cargo_id"/><field name="stage"/><field name="discharged_qty"/><field name="revision"/>
+    </list></field></sheet></form></field>
+  </record>
+  <record id="view_port_tally_list" model="ir.ui.view">
+    <field name="name">mg.port.discharge.tally.list</field><field name="model">mg.port.discharge.tally</field>
+    <field name="arch" type="xml"><list edit="0" delete="0">
+      <field name="shipment_id"/><field name="cargo_id"/><field name="revision"/><field name="stage"/>
+      <field name="declared_qty"/><field name="discharged_qty"/><field name="shortage"/><field name="excess"/>
+    </list></field>
+  </record>
+  <record id="view_port_tally_form" model="ir.ui.view">
+    <field name="name">mg.port.discharge.tally.form</field><field name="model">mg.port.discharge.tally</field>
+    <field name="arch" type="xml"><form edit="0" delete="0"><sheet><group>
+      <field name="arrival_id" readonly="id" options="{'no_create': True}"/>
+      <field name="shipment_id" invisible="1"/>
+      <field name="cargo_id" readonly="id" domain="[('shipment_id','=',shipment_id)]" options="{'no_create': True}"/>
+      <field name="bill_id" readonly="id" domain="[('shipment_id','=',shipment_id)]" options="{'no_create': True}"/>
+      <field name="unit_id"/><field name="stage" readonly="id"/><field name="observed_at" readonly="id"/>
+      <field name="declared_qty" readonly="id"/><field name="discharged_qty" readonly="id"/>
+      <field name="shortage" invisible="stage != 'final'"/><field name="excess" invisible="stage != 'final'"/>
+      <field name="evidence_ref" readonly="id"/><field name="reason" readonly="id"/>
+      <field name="revision" invisible="not id"/><field name="previous_id" invisible="not previous_id"/>
+    </group></sheet></form></field>
+  </record>
+  <record id="view_shipment_port_arrivals" model="ir.ui.view">
+    <field name="name">mg.shipment.form.port.arrivals</field><field name="model">mg.shipment</field>
+    <field name="inherit_id" ref="mg_shipment.view_shipment_form"/>
+    <field name="arch" type="xml"><xpath expr="//notebook" position="inside">
+      <page name="mg_port_arrival" string="Actual sea arrivals">
+        <field name="mg_port_arrival_ids" readonly="1"><list><field name="leg_id"/><field name="port_id"/>
+          <field name="arrived_at"/><field name="reference"/>
+        </list></field>
+      </page>
+    </xpath></field>
+  </record>
+  <record id="action_port_arrival" model="ir.actions.act_window">
+    <field name="name">Actual sea arrivals</field><field name="res_model">mg.port.arrival</field><field name="view_mode">list,form</field>
+  </record>
+  <record id="action_port_tally" model="ir.actions.act_window">
+    <field name="name">Discharge and bill differences</field><field name="res_model">mg.port.discharge.tally</field><field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="menu_port_arrival" name="Actual sea arrivals" action="action_port_arrival"
+    parent="mg_logistics_core.menu_mg_root" sequence="37" groups="mg_logistics_core.group_logistics_user"/>
+  <menuitem id="menu_port_tally" name="Discharge and bill differences" action="action_port_tally"
+    parent="mg_logistics_core.menu_mg_root" sequence="38" groups="mg_logistics_core.group_logistics_user"/>
+</odoo>

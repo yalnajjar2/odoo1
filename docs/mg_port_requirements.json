@@ -20,7 +20,7 @@
       "model": "mg.shipment.leg",
       "test_ids": [],
       "status": "In Progress",
-      "limits": "MG-PORT-02A–D cover external sea booking, qualification, native service RFQ, and goods allocation. Remaining: quote scoring and re-award, shipment milestones/documents, customs, reconciliation and full sea workflow."
+      "limits": "MG-PORT-02A–E cover sea booking, qualification, RFQ, cargo allocation, and arrival/discharge tally. Remaining: quote scoring and re-award, shipment documents, customs, reconciliation and full sea workflow."
     },
     {
       "id": "MG-PORT-02A",
@@ -72,6 +72,17 @@
       ],
       "status": "Verified",
       "limits": "Native planned quantities, compatible UOM and original receipt checks. No split of completed moves, no release/reallocation, no proven physical race or Enterprise."
+    },
+    {
+      "id": "MG-PORT-02E",
+      "module": "mg_port_discharge",
+      "model": "mg.port.discharge.tally",
+      "test_ids": [
+        "TestPortDischarge.test_actual_arrival_and_final_shortage_do_not_change_inventory",
+        "TestPortDischarge.test_new_evidence_respects_scope_time_and_history"
+      ],
+      "status": "Verified",
+      "limits": "Separate actual sea arrival and cumulative tally revisions, original unit and bill reference. No customs release, claims or automatic receipts."
     },
     {
       "id": "MG-PORT-03",
