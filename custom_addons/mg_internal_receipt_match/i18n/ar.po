@@ -1,0 +1,180 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_receipt_match
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_match.internal_order_match_buttons
+msgid "Match destination receipt"
+msgstr "مطابقة استلام الوجهة"
+
+#. module: mg_internal_receipt_match
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_match.internal_order_match_buttons
+msgid "Destination receipt history"
+msgstr "سجل مطابقة استلام الوجهة"
+
+#. module: mg_internal_receipt_match
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_match.internal_match_form
+msgid "Confirm receipt matching"
+msgstr "اعتماد مطابقة الاستلام"
+
+#. module: mg_internal_receipt_match
+#: model_terms:ir.ui.view,arch_db:mg_internal_receipt_match.internal_match_form
+msgid "Historical stock evidence only. Not proof of delivery or authorization to move inventory."
+msgstr "دليل استلام مخزني تاريخي فقط. لا يمثل إثبات تسليم أو إذنًا بحركة مخزون."
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__order_id
+msgid "Order"
+msgstr "طلب التحويل"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__version
+msgid "Version"
+msgstr "نسخة المطابقة"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__loading_id
+msgid "Internal loading transfer"
+msgstr "إذن التحميل الداخلي"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__receiving_id
+msgid "Destination warehouse receipt"
+msgstr "استلام مخزن الوجهة"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__receipt_chain_ids
+msgid "Original receipt and backorders"
+msgstr "الاستلام الأصلي والمستندات المؤجلة"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__receipt_state
+msgid "Receipt State"
+msgstr "حالة الكمية المطابقة"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__confirmed_by
+msgid "Confirmed By"
+msgstr "المراجع المستقل"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__confirmed_at
+msgid "Confirmed At"
+msgstr "وقت الاعتماد"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields,field_description:mg_internal_receipt_match.field_mg_internal_receipt_match__summary
+msgid "Summary"
+msgstr "الكميات حسب الصنف ووحدة المخزون"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields.selection,name:mg_internal_receipt_match.selection__mg_internal_receipt_match__receipt_state__pending
+msgid "No matched receipt"
+msgstr "لا توجد كمية مستلمة مطابقة"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields.selection,name:mg_internal_receipt_match.selection__mg_internal_receipt_match__receipt_state__partial
+msgid "Partially matched"
+msgstr "مطابق جزئيًا"
+
+#. module: mg_internal_receipt_match
+#: model:ir.model.fields.selection,name:mg_internal_receipt_match.selection__mg_internal_receipt_match__receipt_state__matched
+msgid "Fully matched quantities"
+msgstr "الكميات مطابقة بالكامل"
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Destination matching is restricted to original internal transfers."
+msgstr "مطابقة الاستلام متاحة للتحويلات الداخلية الأصلية فقط."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Loading and receipt must use the original company transit and warehouse locations."
+msgstr "يجب أن يستخدم التحميل والاستلام مواقع العبور والمخازن الأصلية للشركة."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "The destination backorder chain needs separate review."
+msgstr "سلسلة مستندات الاستلام المؤجل تحتاج مراجعة مستقلة."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "The destination chain contains an unrelated transfer."
+msgstr "سلسلة استلام الوجهة تضم تحويلًا غير مطابق."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "The original loading lines no longer match the order."
+msgstr "سطور التحميل الأصلية لم تعد تطابق الطلب."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "A receipt line has no matching original loading, package or location."
+msgstr "سطـر استلام بلا إذن تحميل أو عبوة أو موقع مطابق."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "A receipt line has no matching original loading, lot, package or owner."
+msgstr "سطر استلام لا يطابق التحميل أو الدفعة أو العبوة أو المالك."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "The destination quantity exceeds the linked original loading."
+msgstr "تتجاوز كمية الوجهة كمية التحميل الأصلية المرتبطة."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "A stock line has an incompatible unit or quantity."
+msgstr "سطر مخزون بوحدة أو كمية غير متوافقة."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Capture receipt evidence from its original transfer."
+msgstr "التقط دليل الاستلام من تحويله الأصلي."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Receipt evidence history is read-only."
+msgstr "سجل أدلة الاستلام للقراءة فقط."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Keep the original receipt match evidence."
+msgstr "يجب الاحتفاظ بدليل مطابقة الاستلام الأصلي."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "A different authorized receipt reviewer is required."
+msgstr "يلزم مراجع استلام مختلف ومخول."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Capture current, completed receipt lines before confirming a match."
+msgstr "التقط السطور المكتملة الحالية قبل اعتماد المطابقة."
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "Destination receipt match"
+msgstr "مطابقة استلام الوجهة"
+
+#. module: mg_internal_receipt_match
+#. odoo-python
+#: code:addons/mg_internal_receipt_match/models/receipt.py:0
+msgid "%(product)s [%(unit)s] loaded %(loaded)s; matched %(received)s; pending %(pending)s"
+msgstr "%(product)s [%(unit)s] محمّل %(loaded)s، مطابق %(received)s، معلّق %(pending)s"

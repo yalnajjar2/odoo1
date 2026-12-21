@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acl_destination_match_record,destination.match.record,model_mg_internal_receipt_match,mg_land_transport.group_transport_manager,1,0,1,0
+acl_destination_match_review,destination.match.review,model_mg_internal_receipt_match,group_destination_match_reviewer,1,1,0,0

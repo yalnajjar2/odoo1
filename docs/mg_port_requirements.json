@@ -250,6 +250,17 @@
       "limits": "Community with simulated responses only. No network verification, local suitability approval, enterprise, departure or financial changes."
     },
     {
+      "id": "MG-PORT-03P",
+      "module": "mg_internal_receipt_match",
+      "model": "mg.internal.receipt.match",
+      "test_ids": [
+        "TestInternalReceiptMatch.test_partial_backorder_and_full_match_do_not_move_stock_or_record_pod",
+        "TestInternalReceiptMatch.test_intact_package_preserved_and_outside_company_denied"
+      ],
+      "status": "Verified",
+      "limits": "Community same-company native destination receipt and backorders only. No departure, POD, finance, direct transfer, stock changes or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

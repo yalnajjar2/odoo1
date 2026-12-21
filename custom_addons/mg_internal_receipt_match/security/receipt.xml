@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_destination_match_reviewer" model="res.groups">
+        <field name="name">Independent destination receipt reviewer</field>
+    </record>
+    <record id="destination_match_company_rule" model="ir.rule">
+        <field name="name">Internal destination match: company and source access</field>
+        <field name="model_id" ref="model_mg_internal_receipt_match"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('mg_land_transport.group_transport_manager') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

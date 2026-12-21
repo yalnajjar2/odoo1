@@ -1,0 +1,47 @@
+<odoo>
+    <record id="internal_order_match_buttons" model="ir.ui.view">
+        <field name="name">mg.internal.order.match.buttons</field>
+        <field name="model">mg.transport.order</field>
+        <field name="inherit_id" ref="mg_internal_stock_transport.internal_transport_source_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_capture_internal_receipt" type="object" string="Match destination receipt"
+                        invisible="not mg_internal_loading_id" groups="mg_land_transport.group_transport_manager"/>
+                <button name="action_mg_internal_receipt_history" type="object" string="Destination receipt history"
+                        invisible="not mg_internal_loading_id" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="internal_match_list" model="ir.ui.view">
+        <field name="name">mg.internal.receipt.match.list</field>
+        <field name="model">mg.internal.receipt.match</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="order_id"/><field name="version"/><field name="receiving_id"/>
+                <field name="receipt_state"/><field name="confirmed_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="internal_match_form" model="ir.ui.view">
+        <field name="name">mg.internal.receipt.match.form</field>
+        <field name="model">mg.internal.receipt.match</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <header>
+                    <button name="action_confirm_match" type="object" string="Confirm receipt matching"
+                        invisible="receipt_state == 'pending' or confirmed_by"
+                        groups="mg_internal_receipt_match.group_destination_match_reviewer"/>
+                    <field name="receipt_state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Historical stock evidence only. Not proof of delivery or authorization to move inventory.</p>
+                    <group>
+                        <field name="order_id"/><field name="version"/><field name="loading_id"/>
+                        <field name="receiving_id"/><field name="receipt_chain_ids" widget="many2many_tags"/>
+                        <field name="confirmed_by"/><field name="confirmed_at"/><field name="summary"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
