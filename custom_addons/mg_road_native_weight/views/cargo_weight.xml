@@ -1,0 +1,40 @@
+<odoo>
+  <record id="mg_road_native_weight_order" model="ir.ui.view">
+    <field name="name">mg.transport.order.form.native.cargo.weight</field>
+    <field name="model">mg.transport.order</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.address_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='mg_ship_to_address']" position="after">
+        <field name="mg_loading_mass_state" invisible="not mg_loading_picking_id" widget="badge"/>
+        <field name="mg_loading_net_weight_kg" invisible="mg_loading_mass_state in ('not_applicable','incomplete')"/>
+      </xpath>
+      <xpath expr="//field[@name='line_ids']/list/field[@name='unit_weight_kg']" position="after">
+        <field name="mg_stock_weight_basis" column_invisible="not parent.mg_loading_picking_id" optional="show"/>
+        <field name="mg_stock_weight_kg" column_invisible="not parent.mg_loading_picking_id" optional="show" invisible="mg_stock_weight_basis in (False,'unknown')"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_company_native_mass_policy" model="ir.ui.view">
+    <field name="name">res.company.form.native.road.mass</field>
+    <field name="model">res.company</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.address_branch_company"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='mg_predeparture_loading']" position="after">
+        <field name="mg_enforce_native_road_weight" invisible="not mg_predeparture_loading"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_readiness_native_mass" model="ir.ui.view">
+    <field name="name">mg.road.readiness.form.native.mass</field>
+    <field name="model">mg.road.readiness.wizard</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.road_readiness_wizard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='payload_kg']" position="before">
+        <field name="mg_weight_from_stock" invisible="1"/>
+      </xpath>
+      <xpath expr="//field[@name='payload_kg']" position="attributes">
+        <attribute name="readonly" add="mg_weight_from_stock" separator=" or "/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
