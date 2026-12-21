@@ -1,0 +1,250 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__shipment_id
+msgid "Shipment"
+msgstr "الشحنة"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__leg_id
+msgid "Leg"
+msgstr "مرحلة الشحن"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__revision
+msgid "Revision"
+msgstr "الإصدار"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__previous_id
+msgid "Previous"
+msgstr "الإصدار السابق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__status
+msgid "Status"
+msgstr "حالة التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__event_kind
+msgid "Event Kind"
+msgstr "نوع الحدث"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__booking_ref
+msgid "Booking Ref"
+msgstr "مرجع الحجز"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__booking_provider_id
+msgid "Booking provider"
+msgstr "جهة الحجز"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__shipping_line_id
+msgid "Operating shipping line"
+msgstr "الخط الملاحي المنفّذ"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__forwarding_agent_id
+msgid "Forwarding Agent"
+msgstr "وكيل الشحن"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__port_agent_id
+msgid "Port Agent"
+msgstr "وكيل الميناء"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__vessel_name
+msgid "External vessel name"
+msgstr "اسم السفينة الخارجية"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__voyage_ref
+msgid "External voyage reference"
+msgstr "مرجع الرحلة البحرية"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__imo_ref
+msgid "IMO reference (as supplied)"
+msgstr "رقم المنظمة البحرية الدولية (بحسب المستند)"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__waybill_id
+msgid "Transport document revision"
+msgstr "إصدار مستند النقل"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__departed_at
+msgid "Actual departure"
+msgstr "المغادرة الفعلية"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__reason
+msgid "Revision reason"
+msgstr "سبب تعديل الإصدار"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__filed_at
+msgid "Filed At"
+msgstr "وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__filed_by_id
+msgid "Filed By"
+msgstr "وثّقه"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__booking_provider_label
+msgid "Booking Provider Label"
+msgstr "اسم جهة الحجز وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__shipping_line_label
+msgid "Shipping Line Label"
+msgstr "اسم الخط الملاحي وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__forwarding_agent_label
+msgid "Forwarding Agent Label"
+msgstr "اسم وكيل الشحن وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_external_sea_revision__port_agent_label
+msgid "Port Agent Label"
+msgstr "اسم وكيل الميناء وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields,field_description:mg_external_sea.field_mg_shipment__mg_external_sea_ids
+#: model_terms:ir.ui.view,arch_db:mg_external_sea.view_shipment_external_sea
+msgid "External Sea Freight"
+msgstr "الشحن البحري الخارجي"
+
+#. module: mg_external_sea
+#: model_terms:ir.ui.view,arch_db:mg_external_sea.view_external_sea_form
+msgid "File Evidence"
+msgstr "توثيق السجل"
+
+#. module: mg_external_sea
+#: model_terms:ir.ui.view,arch_db:mg_external_sea.view_external_sea_form
+msgid "Names recorded at filing"
+msgstr "أسماء الجهات وقت التوثيق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields.selection,name:mg_external_sea.selection__mg_external_sea_revision__status__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mg_external_sea
+#: model:ir.model.fields.selection,name:mg_external_sea.selection__mg_external_sea_revision__status__filed
+msgid "Filed"
+msgstr "موثّق"
+
+#. module: mg_external_sea
+#: model:ir.model.fields.selection,name:mg_external_sea.selection__mg_external_sea_revision__event_kind__booking
+msgid "Booking confirmed"
+msgstr "تأكيد الحجز"
+
+#. module: mg_external_sea
+#: model:ir.model.fields.selection,name:mg_external_sea.selection__mg_external_sea_revision__event_kind__shipped
+msgid "Shipped"
+msgstr "تم الشحن"
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "A recorded sea leg cannot be rerouted; use a separate leg."
+msgstr "لا يمكن تغيير مسار مرحلة بحرية مسجلة. استخدم مرحلة منفصلة."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "A cancelled or archived shipment cannot receive new sea evidence."
+msgstr "لا تُقبل أدلة بحرية جديدة لشحنة ملغاة أو مؤرشفة."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Select a sea leg from this shipment."
+msgstr "اختر مرحلة بحرية تابعة لهذه الشحنة."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Select a bill of lading or sea waybill from this shipment."
+msgstr "اختر بوليصة شحن أو سند شحن بحري تابعًا لهذه الشحنة."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Sea evidence status and revision are system-controlled."
+msgstr "يحدد النظام حالة التوثيق ورقم الإصدار."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Sea evidence status and revision cannot be supplied through defaults."
+msgstr "لا يمكن تمرير حالة التوثيق أو رقم الإصدار عبر القيم الافتراضية."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Select an active shipment and one of its sea legs."
+msgstr "اختر شحنة نشطة وإحدى مراحلها البحرية."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "File the existing draft before creating the next sea revision."
+msgstr "وثّق المسودة الحالية قبل إنشاء الإصدار التالي."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Sea evidence scope and revision are system-controlled."
+msgstr "يحدد النظام نطاق السجل البحري ورقم الإصدار."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Filed evidence is immutable; record a new revision."
+msgstr "السجل الموثّق لا يقبل التعديل. سجّل إصدارًا جديدًا."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Filed evidence cannot be deleted."
+msgstr "لا يمكن حذف سجل موثّق."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "A logistics manager must file sea evidence."
+msgstr "يجب أن يتولى مدير لوجستي توثيق السجل البحري."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "An independent manager must file sea evidence."
+msgstr "يجب أن يتولى التوثيق مدير مستقل لم ينشئ السجل ولم يعدّله أخيرًا."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "A booking reference is required."
+msgstr "مرجع الحجز مطلوب."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Explain why the sea evidence was revised."
+msgstr "وضّح سبب تعديل السجل البحري."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Shipped evidence cannot return to booking."
+msgstr "لا يمكن العودة إلى الحجز بعد توثيق الشحن."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Shipped evidence requires a vessel, voyage, operating line and actual departure."
+msgstr "يتطلب إثبات الشحن اسم السفينة ومرجع الرحلة والخط الملاحي ووقت المغادرة الفعلي."
+
+#. module: mg_external_sea
+#: code:addons/mg_external_sea/models/external_sea.py:0
+msgid "Record actual departure on a shipped revision."
+msgstr "سجّل المغادرة الفعلية في إصدار إثبات الشحن."
+
+#. module: mg_external_sea
+#: model:ir.model,name:mg_external_sea.model_mg_external_sea_revision
+msgid "External Sea Freight Revision"
+msgstr "إصدار سجل الشحن البحري الخارجي"

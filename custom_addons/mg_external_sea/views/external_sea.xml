@@ -1,0 +1,63 @@
+<odoo>
+  <record id="view_external_sea_form" model="ir.ui.view">
+    <field name="name">mg.external.sea.revision.form</field>
+    <field name="model">mg.external.sea.revision</field>
+    <field name="arch" type="xml">
+      <form>
+        <header>
+          <button name="action_file" type="object" string="File Evidence" class="btn-primary"
+                  groups="mg_logistics_core.group_logistics_manager" invisible="status != 'draft'"/>
+          <field name="status" widget="statusbar"/>
+        </header>
+        <sheet>
+          <group>
+            <group>
+              <field name="shipment_id" readonly="id" options="{'no_create': True}"/>
+              <field name="leg_id" readonly="id" domain="[('shipment_id','=',shipment_id),('mode','=','sea')]"
+                     options="{'no_create': True}"/>
+              <field name="revision"/><field name="previous_id"/><field name="event_kind" readonly="status == 'filed'"/>
+              <field name="booking_ref" readonly="status == 'filed'"/>
+              <field name="booking_provider_id" readonly="status == 'filed'"/>
+              <field name="shipping_line_id" readonly="status == 'filed'"/>
+              <field name="forwarding_agent_id" readonly="status == 'filed'"/>
+              <field name="port_agent_id" readonly="status == 'filed'"/>
+            </group>
+            <group>
+              <field name="vessel_name" readonly="status == 'filed'"/>
+              <field name="voyage_ref" readonly="status == 'filed'"/>
+              <field name="imo_ref" readonly="status == 'filed'"/>
+              <field name="waybill_id" readonly="status == 'filed'" options="{'no_create': True}"
+                     domain="[('shipment_id','=',shipment_id),('document_type','in',['bl','hbl','mbl','waybill'])]"/>
+              <field name="departed_at" readonly="status == 'filed'"/>
+              <field name="reason" readonly="status == 'filed'"/>
+              <field name="filed_by_id" invisible="status != 'filed'"/><field name="filed_at" invisible="status != 'filed'"/>
+            </group>
+          </group>
+          <group string="Names recorded at filing" invisible="status != 'filed'">
+            <field name="booking_provider_label"/><field name="shipping_line_label"/>
+            <field name="forwarding_agent_label"/><field name="port_agent_label"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="view_shipment_external_sea" model="ir.ui.view">
+    <field name="name">mg.shipment.form.external.sea</field>
+    <field name="model">mg.shipment</field>
+    <field name="inherit_id" ref="mg_shipment.view_shipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page name="mg_external_sea" string="External Sea Freight">
+          <field name="mg_external_sea_ids" context="{'default_shipment_id': id}"
+                 readonly="state == 'cancelled' or not active">
+            <list delete="0">
+              <field name="leg_id"/><field name="revision"/><field name="event_kind"/><field name="booking_ref"/>
+              <field name="booking_provider_id"/><field name="shipping_line_id"/><field name="vessel_name"/>
+              <field name="voyage_ref"/><field name="status" widget="badge"/>
+            </list>
+          </field>
+        </page>
+      </xpath>
+    </field>
+  </record>
+</odoo>

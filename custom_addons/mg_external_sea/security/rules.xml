@@ -1,0 +1,7 @@
+<odoo>
+  <record id="rule_mg_external_sea_company" model="ir.rule">
+    <field name="name">External sea freight company isolation</field>
+    <field name="model_id" ref="model_mg_external_sea_revision"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>
