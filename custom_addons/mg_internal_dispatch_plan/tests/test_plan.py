@@ -12,7 +12,7 @@ class TestInternalDispatchPlan(TransactionCase):
     def test_internal_plan_and_draft_without_fare_or_financial_side_effects(self):
         self._make_internal_draft()
 
-    def _make_internal_draft(self):
+    def _make_internal_draft(self, packaged=False):
         e = self.env
         company = e.company
         groups = 'mg_land_transport.group_transport_manager,stock.group_stock_manager,fleet.fleet_group_user'
@@ -32,7 +32,12 @@ class TestInternalDispatchPlan(TransactionCase):
                                               'company_id': company.id})
         tonne = e.ref('uom.product_uom_ton')
         p = e['product.product'].create({'name': 'Synthetic steel', 'uom_id': tonne.id, 'is_storable': True})
-        e['stock.quant']._update_available_quantity(p, a.lot_stock_id, 98)
+        if packaged:
+            package = e['stock.package'].create({'name': 'SYNTH-INTACT-BOX'})
+            e['stock.quant']._update_available_quantity(p, a.lot_stock_id, 35, package_id=package)
+            e['stock.quant']._update_available_quantity(p, a.lot_stock_id, 63)
+        else:
+            e['stock.quant']._update_available_quantity(p, a.lot_stock_id, 98)
 
         def transfer(warehouse, src, dest, origin=False):
             values = {'product_id': p.id, 'product_uom': tonne.id, 'product_uom_qty': 35,
@@ -49,6 +54,10 @@ class TestInternalDispatchPlan(TransactionCase):
         def finish(picking):
             picking.action_assign()
             picking.move_ids.quantity = 35
+            if packaged:
+                line = picking.move_line_ids
+                line.ensure_one()
+                line.write({'package_id': package.id, 'result_package_id': package.id})
             picking.move_ids.picked = True
             picking.with_context(skip_backorder=True).button_validate()
             self.assertEqual(picking.state, 'done')

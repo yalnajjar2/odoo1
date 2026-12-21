@@ -2,6 +2,7 @@ from math import isfinite
 
 from odoo import _, api, fields, models
 from odoo.exceptions import AccessError, LockError, UserError, ValidationError
+from odoo.tools.float_utils import float_compare
 
 
 class Company(models.Model):
@@ -80,7 +81,7 @@ class Trip(models.Model):
             issues['weight_evidence'] = _('Verified loading weight is missing.')
         elif any(not asset.mg_max_weight_kg or weight > asset.mg_max_weight_kg for asset in assets):
             issues['payload'] = _('The load exceeds a recorded payload limit, or the limit is missing.')
-        if any(not asset.mg_max_volume_m3 or asset.mg_max_volume_m3 <= 0 for asset in assets):
+        if any(not isfinite(asset.mg_max_volume_m3) or asset.mg_max_volume_m3 <= 0 for asset in assets):
             issues['volume_limit'] = _('Record a positive cargo volume limit for the truck and trailer.')
 
         if start and end and start < end and self._mg_fleet_has_resource_conflict(assets, driver):
@@ -103,7 +104,13 @@ class Trip(models.Model):
     def action_mg_open_fleet_precheck(self):
         self.ensure_one()
         issues = self._mg_fleet_findings()
-        wizard = self.env['mg.address.fleet.precheck']._mg_create_report(self, issues)
+        volume = None if 'source' in issues else self._mg_volume_evidence()
+        if volume is not None:
+            assets = self.vehicle_id | self.trailer_id
+            if any(isfinite(asset.mg_max_volume_m3) and asset.mg_max_volume_m3 > 0
+                   and float_compare(volume, asset.mg_max_volume_m3, precision_digits=6) > 0 for asset in assets):
+                issues['volume_capacity'] = _('Verified cargo volume exceeds a recorded capacity.')
+        wizard = self.env['mg.address.fleet.precheck']._mg_create_report(self, issues, volume)
         return {'type': 'ir.actions.act_window', 'name': _('Address trip fleet precheck'),
                 'res_model': wizard._name, 'res_id': wizard.id, 'view_mode': 'form', 'target': 'new'}
 
@@ -115,8 +122,11 @@ class FleetPrecheck(models.TransientModel):
     trip_id = fields.Many2one('mg.transport.trip', string='Native trip draft', required=True,
                               readonly=True, ondelete='cascade')
     checked_at = fields.Datetime(string='Time checked', readonly=True)
-    result = fields.Selection([('blocked', 'Issues found'), ('partial', 'Checks passed; volume unverified')],
+    result = fields.Selection([('blocked', 'Issues found'), ('partial', 'Checks passed; volume unverified'),
+                               ('advisory', 'Checks passed; no dispatch authorization')],
                               readonly=True)
+    volume_verified = fields.Boolean(string='Cargo volume verified', readonly=True)
+    volume_m3 = fields.Float(string='Verified volume (m³)', digits=(16, 6), readonly=True)
     findings = fields.Text(string='Findings', readonly=True)
 
     @api.model_create_multi
@@ -127,11 +137,14 @@ class FleetPrecheck(models.TransientModel):
         raise AccessError(_('Rerun the precheck instead of editing its result.'))
 
     @api.model
-    def _mg_create_report(self, trip, issues):
+    def _mg_create_report(self, trip, issues, volume=None):
         clean = {k: v for k, v in self.env.context.items() if not k.startswith('default_')}
         messages = list(issues.values())
-        messages.append(_('Cargo volume is not yet verified. This precheck neither reserves resources nor permits departure.'))
+        if volume is None:
+            messages.append(_('Cargo volume is not yet verified.'))
+        messages.append(_('This precheck neither reserves resources nor permits departure.'))
         return super(FleetPrecheck, self.with_context(clean)).create({
-            'trip_id': trip.id, 'checked_at': fields.Datetime.now(), 'result': 'blocked' if issues else 'partial',
+            'trip_id': trip.id, 'checked_at': fields.Datetime.now(), 'result': 'blocked' if issues else ('partial' if volume is None else 'advisory'),
+            'volume_verified': volume is not None, 'volume_m3': volume or 0.0,
             'findings': '\n'.join(messages),
         })

@@ -1,9 +1,9 @@
 {
     'name': 'MG Address Trip Fleet Precheck',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'license': 'LGPL-3',
     'author': 'MG Logistics',
     'depends': ['mg_internal_dispatch_plan'],
-    'data': ['security/ir.model.access.csv', 'views/precheck.xml'],
+    'data': ['security/package_volume.xml', 'security/ir.model.access.csv', 'views/precheck.xml'],
     'installable': True,
 }

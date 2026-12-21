@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_package_volume" model="res.groups">
+        <field name="name">Address Trip Package Volume</field>
+    </record>
+    <record id="rule_package_volume_company" model="ir.rule">
+        <field name="name">Package volume: allowed companies</field>
+        <field name="model_id" ref="model_mg_address_package_volume"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

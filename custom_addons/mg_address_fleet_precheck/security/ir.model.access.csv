@@ -1,2 +1,4 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_address_fleet_precheck,address.fleet.precheck,model_mg_address_fleet_precheck,mg_land_transport.group_transport_manager,1,0,1,0
+access_package_volume,package.volume,model_mg_address_package_volume,group_package_volume,1,1,1,0
+access_package_volume_withdraw,package.volume.withdraw,model_mg_address_package_volume_withdraw,stock.group_stock_manager,1,1,1,0

@@ -64,3 +64,43 @@ class TestAddressFleetPrecheck(test_plan.TestInternalDispatchPlan):
         self.assertEqual(trip.state, 'draft')
         self.assertFalse(trip.actual_start)
         self.assertEqual((truck.mg_dispatch_revision, driver.dispatch_revision), revision)
+
+    def test_intact_package_independent_review_capacity_and_withdrawal(self):
+        trip, _destination = self._make_internal_draft(packaged=True)
+        e = self.env
+        from odoo.tests import new_test_user
+
+        group = e.ref('mg_address_fleet_precheck.group_package_volume')
+        trip.env.user.sudo().group_ids = [Command.link(group.id)]
+        reviewer = new_test_user(e, login='synthetic_package_review',
+                                 groups=group.get_external_id()[group.id] + ',stock.group_stock_manager,mg_land_transport.group_transport_manager,fleet.fleet_group_user')
+        picking = trip.mg_plan_picking_ids
+        package = picking.move_line_ids.package_id
+        self.assertTrue(package)
+        evidence = e['mg.address.package.volume'].with_user(trip.env.user)
+        vals = {'trip_id': trip.id, 'picking_id': picking.id, 'package_id': package.id,
+                'volume_m3': 20, 'measured_at': fields.Datetime.now(), 'reference': 'SYNTH-VOL-20'}
+        with self.assertRaises(ValidationError):
+            evidence.create(dict(vals, state='verified'))
+        rec = evidence.create(vals)
+        self.assertIsNone(trip._mg_volume_evidence())
+        with self.assertRaises(AccessError):
+            rec.action_verify()
+        with self.assertRaises(AccessError):
+            rec.write({'volume_m3': 1})
+        rec.with_user(reviewer).action_verify()
+        self.assertEqual(trip._mg_volume_evidence(), 20)
+        trip.vehicle_id.sudo().mg_max_volume_m3 = 19
+        action = trip.action_mg_open_fleet_precheck()
+        report = trip.env[action['res_model']].browse(action['res_id'])
+        self.assertTrue(report.volume_verified)
+        self.assertEqual(report.volume_m3, 20)
+        self.assertIn('volume exceeds', report.findings)
+        trip.vehicle_id.sudo().mg_max_volume_m3 = 20
+        self.assertNotIn('volume exceeds', report.browse(trip.action_mg_open_fleet_precheck()['res_id']).findings)
+        with self.assertRaises(ValidationError):
+            trip.action_assign()
+        rec.with_user(reviewer).action_withdraw('Synthetic measurement superseded')
+        self.assertIsNone(trip._mg_volume_evidence())
+        self.assertNotEqual(evidence.create(vals), rec)
+        self.assertEqual(trip.state, 'draft')

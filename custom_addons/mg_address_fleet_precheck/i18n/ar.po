@@ -162,3 +162,148 @@ msgstr "توجد موانع"
 #: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_fleet_precheck__result__partial
 msgid "Checks passed; volume unverified"
 msgstr "نجحت الفحوص المتاحة ولم يُتحقق من الحجم"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.trip_fleet_precheck_button
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/volume.py:0
+msgid "Package volume measurements"
+msgstr "قياسات حجم العبوات"
+
+#. module: mg_address_fleet_precheck
+#: model:res.groups,name:mg_address_fleet_precheck.group_package_volume
+msgid "Address Trip Package Volume"
+msgstr "قياس حجم عبوات الرحلة"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__volume_m3
+msgid "Measured external volume (m³)"
+msgstr "الحجم الخارجي المقاس (م³)"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__reference
+msgid "Measurement reference"
+msgstr "مرجع القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_fleet_precheck__volume_m3
+msgid "Verified volume (m³)"
+msgstr "الحجم المتحقق منه (م³)"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_fleet_precheck__volume_verified
+msgid "Cargo volume verified"
+msgstr "حجم الحمولة متحقق منه"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.package_volume_form
+msgid "Verify measurement"
+msgstr "مراجعة القياس واعتماده"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.package_volume_form
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.package_volume_withdraw_form
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/volume.py:0
+msgid "Withdraw measurement"
+msgstr "سحب اعتماد القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_fleet_precheck__result__advisory
+msgid "Checks passed; no dispatch authorization"
+msgstr "اجتاز الفحوص؛ لا إذن بالتشغيل"
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Verified cargo volume exceeds a recorded capacity."
+msgstr "الحجم المتحقق منه يتجاوز السعة المسجلة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Cargo volume is not yet verified."
+msgstr "لم يُتحقق بعد من حجم الحمولة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "This precheck neither reserves resources nor permits departure."
+msgstr "هذا الفحص لا يحجز الموارد ولا يمنح إذن المغادرة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/volume.py:0
+msgid "An independent Inventory manager must review this measurement."
+msgstr "يجب أن يراجع القياس مدير مخزون مستقل عن مقدّم الطلب."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/volume.py:0
+msgid "Record a positive, referenced measurement of an intact package after loading."
+msgstr "سجّل حجمًا موجبًا ومرجع قياس لعبوة بقيت سليمة بعد التحميل."
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__trip_id
+msgid "Trip"
+msgstr "مسودة الرحلة"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__picking_id
+msgid "Picking"
+msgstr "إذن التحميل"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__package_id
+msgid "Package"
+msgstr "العبوة الأصلية"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__measured_at
+msgid "Measured At"
+msgstr "وقت القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__reviewed_by
+msgid "Reviewed By"
+msgstr "راجع القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__reviewed_at
+msgid "Reviewed At"
+msgstr "وقت المراجعة"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__withdrawal_reason
+msgid "Withdrawal Reason"
+msgstr "سبب السحب"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__withdrawn_by
+msgid "Withdrawn By"
+msgstr "سحب القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__withdrawn_at
+msgid "Withdrawn At"
+msgstr "وقت السحب"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_package_volume__state
+msgid "State"
+msgstr "حالة القياس"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_package_volume__state__submitted
+msgid "Submitted"
+msgstr "مقدّم للمراجعة"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_package_volume__state__verified
+msgid "Verified"
+msgstr "متحقق منه"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_package_volume__state__withdrawn
+msgid "Withdrawn"
+msgstr "مسحوب"

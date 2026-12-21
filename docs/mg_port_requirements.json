@@ -157,6 +157,16 @@
       "limits": "Community only; advisory source, weight, schedule, license, readiness and conflict checks. No verified cargo volume, live assignment, resources reservation, gate exit or Enterprise."
     },
     {
+      "id": "MG-PORT-03G",
+      "module": "mg_address_fleet_precheck",
+      "model": "mg.address.package.volume / mg.address.fleet.precheck",
+      "test_ids": [
+        "TestAddressFleetPrecheck.test_intact_package_independent_review_capacity_and_withdrawal"
+      ],
+      "status": "Verified",
+      "limits": "Community only; synthetic native transfer of one intact package. Independent review and withdrawal; no loose/repacked/nested cargo, dispatch, gate or live integration."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

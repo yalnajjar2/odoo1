@@ -7,6 +7,9 @@
             <xpath expr="//header" position="inside">
                 <button name="action_mg_open_fleet_precheck" type="object" string="Check Fleet Readiness"
                         groups="mg_land_transport.group_transport_manager" invisible="not mg_dispatch_plan_id or state != 'draft'"/>
+                <button name="action_mg_open_package_volumes" type="object" string="Package volume measurements"
+                        groups="mg_address_fleet_precheck.group_package_volume"
+                        invisible="not mg_dispatch_plan_id or state != 'draft'"/>
             </xpath>
         </field>
     </record>
@@ -19,6 +22,8 @@
                     <field name="trip_id"/>
                     <field name="checked_at"/>
                     <field name="result"/>
+                    <field name="volume_verified"/>
+                    <field name="volume_m3" invisible="not volume_verified"/>
                     <field name="findings"/>
                 </group>
                 <footer><button special="cancel" string="Close"/></footer>
@@ -36,6 +41,58 @@
                            domain="[('company_id', '=', id)]"/>
                 </group>
             </xpath>
+        </field>
+    </record>
+    <record id="package_volume_list" model="ir.ui.view">
+        <field name="name">mg.address.package.volume.list</field>
+        <field name="model">mg.address.package.volume</field>
+        <field name="arch" type="xml">
+            <list delete="false" duplicate="false">
+                <field name="picking_id"/><field name="package_id"/>
+                <field name="volume_m3"/><field name="reference"/><field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="package_volume_form" model="ir.ui.view">
+        <field name="name">mg.address.package.volume.form</field>
+        <field name="model">mg.address.package.volume</field>
+        <field name="arch" type="xml">
+            <form delete="false" duplicate="false">
+                <header>
+                    <button name="action_verify" type="object" string="Verify measurement"
+                            groups="stock.group_stock_manager" invisible="not id or state != 'submitted'"/>
+                    <button name="action_open_withdrawal" type="object" string="Withdraw measurement"
+                            groups="stock.group_stock_manager" invisible="not id or state == 'withdrawn'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="trip_id" readonly="id" options="{'no_create': True}"/>
+                        <field name="picking_id" readonly="id" options="{'no_create': True}"/>
+                        <field name="package_id" readonly="id" options="{'no_create': True}"/>
+                        <field name="volume_m3" readonly="id"/>
+                        <field name="measured_at" readonly="id"/><field name="reference" readonly="id"/>
+                        <field name="reviewed_by" invisible="not reviewed_by"/>
+                        <field name="reviewed_at" invisible="not reviewed_at"/>
+                        <field name="withdrawal_reason" invisible="state != 'withdrawn'"/>
+                        <field name="withdrawn_by" invisible="state != 'withdrawn'"/>
+                        <field name="withdrawn_at" invisible="state != 'withdrawn'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="package_volume_withdraw_form" model="ir.ui.view">
+        <field name="name">mg.address.package.volume.withdraw.form</field>
+        <field name="model">mg.address.package.volume.withdraw</field>
+        <field name="arch" type="xml">
+            <form string="Withdraw measurement">
+                <group><field name="measurement_id" readonly="1" force_save="1"/><field name="reason"/></group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Withdraw measurement" class="btn-primary"/>
+                    <button special="cancel" string="Close"/>
+                </footer>
+            </form>
         </field>
     </record>
 </odoo>
