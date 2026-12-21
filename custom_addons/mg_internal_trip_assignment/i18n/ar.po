@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_trip_assignment
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_assignment.assignment_trip_form
+msgid "Assign reviewed internal trip"
+msgstr "إسناد الرحلة الداخلية المراجعة"
+
+#. module: mg_internal_trip_assignment
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_assignment.assignment_company_form
+msgid "Internal trip assignment"
+msgstr "إسناد الرحلات الداخلية"
+
+#. module: mg_internal_trip_assignment
+#: model:ir.model.fields,field_description:mg_internal_trip_assignment.field_res_company__mg_internal_assignment_enabled
+msgid "Enable reviewed internal assignment"
+msgstr "تفعيل إسناد الرحلات الداخلية بعد المراجعة"
+
+#. module: mg_internal_trip_assignment
+#: model:ir.model.fields,field_description:mg_internal_trip_assignment.field_mg_transport_trip__mg_internal_assignment_review_id
+msgid "Applied readiness review"
+msgstr "مراجعة الجاهزية التي استُند إليها"
+
+#. module: mg_internal_trip_assignment
+#: model:ir.model.fields,field_description:mg_internal_trip_assignment.field_mg_transport_trip__mg_internal_assigned_by
+msgid "Assigned by"
+msgstr "المسؤول عن الإسناد"
+
+#. module: mg_internal_trip_assignment
+#: model:ir.model.fields,field_description:mg_internal_trip_assignment.field_mg_transport_trip__mg_internal_assigned_at
+msgid "Assigned at"
+msgstr "وقت الإسناد"
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "Use the reviewed assignment action to record internal assignment."
+msgstr "استخدم إجراء الإسناد بعد المراجعة لإثبات الإسناد الداخلي."
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "This action is only for reviewed internal transfers."
+msgstr "هذا الإجراء مخصص للتحويلات الداخلية التي تمت مراجعتها."
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "Fleet access is required to assign an internal trip."
+msgstr "يتطلب إسناد الرحلة الداخلية صلاحية الوصول إلى الأسطول."
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "Only an internal trip draft can be assigned."
+msgstr "يمكن إسناد مسودة رحلة داخلية فقط."
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "Reviewed internal assignment is disabled for this company."
+msgstr "إسناد الرحلات الداخلية بعد المراجعة معطّل لهذه الشركة."
+
+#. module: mg_internal_trip_assignment
+#. odoo-python
+#: code:addons/mg_internal_trip_assignment/models/assignment.py:0
+msgid "An active completed independent review is required."
+msgstr "يلزم وجود مراجعة مستقلة مكتملة وسارية."

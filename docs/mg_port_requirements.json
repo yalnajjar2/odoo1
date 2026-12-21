@@ -187,6 +187,16 @@
       "limits": "Narrow Community acceptance. Independent internal-only readiness review with snapshot revalidation; no authority to assign or depart, no reservations, no live routing, no Enterprise."
     },
     {
+      "id": "MG-PORT-03J",
+      "module": "mg_internal_trip_assignment / mg_land_transport",
+      "model": "mg.transport.trip",
+      "test_ids": [
+        "TestReviewedInternalTripAssignment.test_internal_assignment_requires_opt_in_live_review_and_preserves_stock"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Community only. Company opt-in off by default; reviewed internal resource assignment serialized against legacy. No departure, cancellation, stock reservation, billing or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

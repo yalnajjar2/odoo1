@@ -325,6 +325,11 @@ class TransportTrip(models.Model):
         self._check_operator()
         if any(trip.state not in allowed for trip in self):
             raise UserError(_('This transition is not allowed from the current trip state.'))
+        return self._mg_apply_trip_transition(state, values)
+
+    @api.private
+    def _mg_apply_trip_transition(self, state, values):
+        """Persist a transition authorized by the calling private workflow."""
         result = super(TransportTrip, self).write(dict(values, state=state))
         self._log_event('trip_state', state)
         return result
@@ -352,22 +357,35 @@ class TransportTrip(models.Model):
         for order in self.load_ids.order_line_id.order_id:
             order._require_approved()
 
-    def _reserve_resources(self):
+    def _mg_lock_trip_resources(self):
         self.ensure_one()
         assets = self.vehicle_id | self.trailer_id
         assets.sorted('id').lock_for_update()
         self.driver_id.lock_for_update()
+        return assets
+
+    @api.private
+    def _mg_advance_trip_resource_revisions(self, assets):
+        self.ensure_one()
         # Updating resource revisions makes a stale PostgreSQL repeatable-read
         # transaction retry rather than accepting a dispatch from an old snapshot.
         for asset in assets:
             asset.write({'mg_dispatch_revision': asset.mg_dispatch_revision + 1})
         self.driver_id.write({'dispatch_revision': self.driver_id.dispatch_revision + 1})
+
+    def _reserve_resources(self):
+        self.ensure_one()
+        assets = self._mg_lock_trip_resources()
+        self._mg_advance_trip_resource_revisions(assets)
         domain = [
-            ('id', '!=', self.id), ('state', 'in', ['assigned', 'in_progress']),
+            ('company_id', '=', self.company_id.id), ('id', '!=', self.id),
+            ('state', 'in', ['assigned', 'in_progress']),
             ('planned_start', '<', self.planned_end), ('planned_end', '>', self.planned_start),
             '|', '|', ('vehicle_id', 'in', assets.ids), ('trailer_id', 'in', assets.ids), ('driver_id', '=', self.driver_id.id),
         ]
-        if self.search_count(domain):
+        # Test only the already-selected company/resources. A hidden trip still
+        # occupies them; do not disclose the trip or the identity of its operator.
+        if self.sudo().search_count(domain, limit=1):
             raise UserError(_('Vehicle, trailer or driver is already assigned during this period.'))
         orders = self.load_ids.order_line_id.order_id.sorted('id')
         orders.lock_for_update()
