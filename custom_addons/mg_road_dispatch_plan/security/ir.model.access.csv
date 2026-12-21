@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+mg_access_road_dispatch_plan,mg.road.dispatch.plan,model_mg_road_dispatch_plan,mg_land_transport.group_transport_manager,1,0,1,0
+mg_access_road_dispatch_stop,mg.road.dispatch.stop,model_mg_road_dispatch_stop,mg_land_transport.group_transport_manager,1,0,1,0

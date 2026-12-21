@@ -1,0 +1,9 @@
+<odoo noupdate="1">
+  <record id="mg_cron_group_road_map" model="ir.cron">
+    <field name="name">MG: قياس المسار المجمّع لمحطات الرحلة</field>
+    <field name="model_id" ref="model_mg_road_dispatch_plan"/>
+    <field name="state">code</field><field name="code">model._cron_mg_measure_dispatch_plans()</field>
+    <field name="interval_number">5</field><field name="interval_type">minutes</field>
+    <field name="active" eval="False"/>
+  </record>
+</odoo>

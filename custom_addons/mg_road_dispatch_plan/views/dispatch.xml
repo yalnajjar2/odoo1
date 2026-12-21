@@ -1,0 +1,72 @@
+<odoo>
+  <record id="road_authorization_dispatch_plan" model="ir.ui.view">
+    <field name="name">mg.road.trip.authorization.form.dispatch.plan</field>
+    <field name="model">mg.road.trip.authorization</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.road_trip_authorization_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_open_dispatch_plan" type="object" string="إنشاء / فتح خطة الرحلة" invisible="state != 'approved'"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="road_dispatch_plan_form" model="ir.ui.view">
+    <field name="name">mg.road.dispatch.plan.form</field>
+    <field name="model">mg.road.dispatch.plan</field>
+    <field name="arch" type="xml">
+      <form string="خطة الرحلة البرية المجمعة" create="false" edit="false" delete="false">
+        <header>
+          <button name="action_open_readiness" type="object" string="فحص جاهزية الرحلة"
+                  invisible="routing_state != 'ready' or approval_state != 'approved' or weight_state != 'stock_mass'"/>
+          <field name="routing_state" widget="badge"/>
+        </header>
+        <sheet>
+          <div class="oe_button_box" name="button_box">
+            <button name="action_open_sales" type="object" class="oe_stat_button" icon="fa-file-text-o" string="المبيعات" groups="sales_team.group_sale_salesman"/>
+            <button name="action_open_pickings" type="object" class="oe_stat_button" icon="fa-cubes" string="المخزون" groups="stock.group_stock_user"/>
+            <button name="action_open_carrier_purchase" type="object" class="oe_stat_button" icon="fa-truck" string="مشتريات الناقل" groups="purchase.group_purchase_manager"/>
+          </div>
+          <group><field name="authorization_id"/><field name="approval_state"/><field name="company_id"/>
+            <field name="currency_id" invisible="1"/><field name="freight_amount"/>
+            <field name="weight_state"/><field name="payload_kg" invisible="weight_state == 'unknown'"/>
+            <field name="distance_km" invisible="routing_state != 'ready'"/><field name="duration_minutes" invisible="routing_state != 'ready'"/>
+            <field name="routed_at" invisible="routing_state != 'ready'"/>
+          </group>
+          <notebook><page string="المحطات والمسار">
+          <field name="stop_ids" readonly="1">
+            <list create="false" edit="false" delete="false">
+              <field name="sequence"/><field name="kind"/><field name="partner_id"/><field name="address"/>
+              <field name="order_ids" widget="many2many_tags"/>
+            </list>
+          </field></page><page string="مصادر الحمولة">
+            <field name="order_ids" readonly="1">
+              <list create="false" edit="false" delete="false">
+                <field name="name"/><field name="mg_loading_warehouse_id"/><field name="mg_ship_to_id"/>
+                <field name="mg_loading_mass_state" widget="badge"/>
+                <field name="mg_loading_net_weight_kg" invisible="mg_loading_mass_state == 'incomplete'"/>
+              </list>
+            </field>
+          </page></notebook>
+          <p class="text-muted">هذه خطة غير مُسندة. لا تحجز مركبة أو سائقًا ولا تُنشئ فاتورة أو تسليمًا.</p>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="road_dispatch_plan_list" model="ir.ui.view">
+    <field name="name">mg.road.dispatch.plan.list</field>
+    <field name="model">mg.road.dispatch.plan</field>
+    <field name="arch" type="xml">
+      <list create="false" edit="false" delete="false">
+        <field name="authorization_id"/><field name="approval_state" widget="badge"/>
+        <field name="company_id" groups="base.group_multi_company"/><field name="routing_state" widget="badge"/>
+        <field name="distance_km" invisible="routing_state != 'ready'"/>
+      </list>
+    </field>
+  </record>
+  <record id="road_dispatch_plan_action" model="ir.actions.act_window">
+    <field name="name">خطط الرحلات المجمّعة</field>
+    <field name="res_model">mg.road.dispatch.plan</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <menuitem id="road_dispatch_plan_menu" name="خطط الرحلات المجمّعة" parent="mg_land_transport.menu_land"
+            action="road_dispatch_plan_action" groups="mg_land_transport.group_transport_manager" sequence="45"/>
+</odoo>

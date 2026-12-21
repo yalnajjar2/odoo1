@@ -1,0 +1,12 @@
+<odoo>
+  <record id="dispatch_plan_company" model="ir.rule">
+    <field name="name">عزل خطط النقل حسب الشركة</field>
+    <field name="model_id" ref="model_mg_road_dispatch_plan"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+  <record id="dispatch_stop_company" model="ir.rule">
+    <field name="name">عزل المحطات حسب الشركة</field>
+    <field name="model_id" ref="model_mg_road_dispatch_stop"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+</odoo>
