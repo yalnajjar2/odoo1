@@ -239,6 +239,17 @@
       "limits": "Synthetic Community local assessment only, no live maps provenance, operational departure, inventory changes or Enterprise."
     },
     {
+      "id": "MG-PORT-03O",
+      "module": "mg_internal_map_provenance / mg_road_dispatch_plan",
+      "model": "mg.internal.road.measurement",
+      "test_ids": [
+        "TestInternalMapProvenance.test_adapter_keeps_numeric_provenance_separate_from_live_authorization",
+        "TestInternalMapProvenance.test_legacy_tuple_is_unattributed_and_never_fabricates_provider"
+      ],
+      "status": "Verified",
+      "limits": "Community with simulated responses only. No network verification, local suitability approval, enterprise, departure or financial changes."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

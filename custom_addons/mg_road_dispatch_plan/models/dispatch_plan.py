@@ -179,7 +179,8 @@ class RoadDispatchPlan(models.Model):
                 if not partner.country_id.code:
                     raise RoutingError('ambiguous')
                 sites.append((partner._display_address(without_company=True).strip(), partner.country_id.code))
-            total, duration, shape = build_group_route(sites, key)
+            result = build_group_route(sites, key)
+            total, duration, shape = result
         except RoutingError as issue:
             super(RoadDispatchPlan, self).write({'routing_state': str(issue)})
         else:
@@ -187,6 +188,13 @@ class RoadDispatchPlan(models.Model):
                 'routing_state': 'ready', 'distance_km': total / 1000, 'duration_minutes': duration / 60,
                 'route_geometry': shape, 'routed_at': fields.Datetime.now(),
             })
+            self._mg_log_ordered_route_result(stops, result)
+
+    @api.private
+    def _mg_log_ordered_route_result(self, stops, result):
+        """Optional bridge after writing the successful planning measurement."""
+        return None
+
 
 
     def _mg_lock_measurement_source(self):

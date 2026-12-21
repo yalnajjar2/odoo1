@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acl_mg_internal_road_measure_read,road.measure.read,model_mg_internal_road_measurement,mg_land_transport.group_transport_manager,1,0,0,0

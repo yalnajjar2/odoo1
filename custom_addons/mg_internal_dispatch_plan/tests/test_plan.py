@@ -12,7 +12,7 @@ class TestInternalDispatchPlan(TransactionCase):
     def test_internal_plan_and_draft_without_fare_or_financial_side_effects(self):
         self._make_internal_draft()
 
-    def _make_internal_draft(self, packaged=False):
+    def _make_internal_draft(self, packaged=False, route_response=None):
         e = self.env
         company = e.company
         groups = 'mg_land_transport.group_transport_manager,stock.group_stock_manager,fleet.fleet_group_user'
@@ -117,7 +117,7 @@ class TestInternalDispatchPlan(TransactionCase):
         with self.assertRaises(ValidationError), self.cr.savepoint():
             wizard.action_create_draft()
         with patch('odoo.addons.mg_road_dispatch_plan.models.dispatch_plan.build_group_route',
-                   return_value=(160000, 10800, [[43,14],[44,15]])) as fake:
+                   return_value=route_response or (160000, 10800, [[43,14],[44,15]])) as fake:
             plan.sudo()._mg_measure_route('synthetic-test')
             self.assertEqual(fake.call_count, 0)
             company.mg_internal_map_enabled = True  # Test flag only; the network adapter remains mocked.

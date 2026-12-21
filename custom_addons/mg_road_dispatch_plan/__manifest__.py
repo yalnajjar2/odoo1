@@ -1,6 +1,6 @@
 {
     'name': 'MG خطة الرحلة البرية المجمّعة',
-    'version': '19.0.1.0.1',
+    'version': '19.0.1.0.2',
     'license': 'LGPL-3',
     'author': 'Majestic Global',
     'depends': ['mg_road_map_route', 'mg_road_native_weight', 'mg_road_purchase_trace'],

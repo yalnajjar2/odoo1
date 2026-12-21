@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_internal_map_auditor" model="res.groups">
+        <field name="name">Read sensitive internal route measurements</field>
+    </record>
+    <record id="map_measurement_company_rule" model="ir.rule">
+        <field name="name">Internal road measurement: company and Inventory</field>
+        <field name="model_id" ref="model_mg_internal_road_measurement"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

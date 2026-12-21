@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_map_provenance
+#: model_terms:ir.ui.view,arch_db:mg_internal_map_provenance.internal_plan_measurement_button
+msgid "Road measurement history"
+msgstr "سجل قياس الطريق"
+
+#. module: mg_internal_map_provenance
+#: model_terms:ir.ui.view,arch_db:mg_internal_map_provenance.measurement_form
+msgid "Planning evidence only. It does not certify a live measurement or permit departure."
+msgstr "الدليل للتخطيط فقط. لا يثبت قياسًا حيًا ولا يسمح بالمغادرة."
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__plan_id
+msgid "Plan"
+msgstr "خطة الطريق"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__measured_at
+msgid "Measured At"
+msgstr "وقت تسجيل القياس"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__origin
+msgid "Origin"
+msgstr "صفة المصدر"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__provider
+msgid "Provider"
+msgstr "مزود الخرائط"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__adapter_schema
+msgid "Adapter Schema"
+msgstr "إصدار صيغة الموصّل"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__vehicle_profile
+msgid "Vehicle Profile"
+msgstr "ملف التوجيه"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__distance_km
+msgid "Distance Km"
+msgstr "المسافة (كم)"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__duration_minutes
+msgid "Duration Minutes"
+msgstr "المدة (دقيقة)"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__has_warnings
+msgid "Has Warnings"
+msgstr "توجد تحذيرات"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields,field_description:mg_internal_map_provenance.field_mg_internal_road_measurement__source_data
+msgid "Source Data"
+msgstr "بيانات مصدر القياس"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields.selection,name:mg_internal_map_provenance.selection__mg_internal_road_measurement__origin__unattributed
+msgid "Planning result without detailed source"
+msgstr "نتيجة تخطيط بلا تفاصيل مصدر"
+
+#. module: mg_internal_map_provenance
+#: model:ir.model.fields.selection,name:mg_internal_map_provenance.selection__mg_internal_road_measurement__origin__adapter
+msgid "Parsed provider result, live validation pending"
+msgstr "نتيجة الموصّل، والتحقق الحي معلّق"
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "Internal transfers only."
+msgstr "هذا الإجراء للتحويلات الداخلية فقط."
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "Road measurement evidence is created only by the planning adapter."
+msgstr "دليل القياس يُنشئه موصّل التخطيط فقط."
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "Road measurement evidence is read-only."
+msgstr "دليل قياس الطريق للقراءة فقط."
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "Keep the original road measurement history."
+msgstr "يجب الاحتفاظ بسجل قياس الطريق الأصلي."
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "Only the scheduled adapter can record measurement evidence."
+msgstr "تسجيل دليل القياس من اختصاص الموصّل المجدول."
+
+#. module: mg_internal_map_provenance
+#. odoo-python
+#: code:addons/mg_internal_map_provenance/models/provenance.py:0
+msgid "No matching internal planning measurement."
+msgstr "لا يوجد قياس تخطيط داخلي مطابق."

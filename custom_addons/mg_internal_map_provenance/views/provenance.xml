@@ -1,0 +1,40 @@
+<odoo>
+    <record id="internal_plan_measurement_button" model="ir.ui.view">
+        <field name="name">mg.road.dispatch.plan.measurement.button</field>
+        <field name="model">mg.road.dispatch.plan</field>
+        <field name="inherit_id" ref="mg_internal_dispatch_plan.internal_plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before">
+                <button name="action_mg_measurement_history" type="object" string="Road measurement history"
+                        invisible="not mg_internal_order_id" groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="measurement_list" model="ir.ui.view">
+        <field name="name">mg.internal.road.measurement.list</field>
+        <field name="model">mg.internal.road.measurement</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" delete="0">
+                <field name="measured_at"/><field name="origin"/><field name="provider"/>
+                <field name="distance_km"/><field name="duration_minutes"/><field name="has_warnings"/>
+            </list>
+        </field>
+    </record>
+    <record id="measurement_form" model="ir.ui.view">
+        <field name="name">mg.internal.road.measurement.form</field>
+        <field name="model">mg.internal.road.measurement</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <p>Planning evidence only. It does not certify a live measurement or permit departure.</p>
+                    <group>
+                        <field name="plan_id"/><field name="measured_at"/><field name="origin"/>
+                        <field name="provider"/><field name="adapter_schema"/><field name="vehicle_profile"/>
+                        <field name="distance_km"/><field name="duration_minutes"/><field name="has_warnings"/>
+                        <field name="source_data" groups="mg_internal_map_provenance.group_internal_map_auditor"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
