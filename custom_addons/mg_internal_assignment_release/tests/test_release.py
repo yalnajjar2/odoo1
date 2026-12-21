@@ -78,3 +78,36 @@ class TestInternalAssignmentRelease(test_assignment.TestReviewedInternalTripAssi
         with self.assertRaisesRegex(ValidationError, 'unused internal assignment'), self.cr.savepoint():
             wizard.action_release()
         self.assertEqual(trip.mg_internal_assignment_review_id, review)
+
+    def test_resource_profile_safeguards_do_not_depend_on_trip_visibility(self):
+        trip, _review = self._make_reviewed_assignment()
+        legacy = self._make_legacy_resource_contender(trip)
+        editor = legacy.env.user
+        asset = trip.vehicle_id.with_user(editor)
+        driver = trip.driver_id.with_user(editor)
+        asset.check_access('write')
+        driver.check_access('write')
+        trip.company_id.sudo().mg_internal_assignment_enabled = True
+        trip.action_mg_assign_reviewed_internal()
+        self.assertFalse(legacy.search([('id', '=', trip.id)]))
+        from odoo.exceptions import UserError
+
+        with self.assertRaisesRegex(UserError, 'Release active dispatches'), self.cr.savepoint():
+            asset.write({'mg_max_volume_m3': 21})
+        with self.assertRaisesRegex(UserError, 'Release active dispatches'), self.cr.savepoint():
+            driver.write({'license_expiry': fields.Date.today()})
+        # A safety alert must still be recorded without editing certified specs.
+        asset.write({'mg_readiness': 'blocked'})
+        driver.write({'available': False})
+        self.assertEqual(asset.mg_readiness, 'blocked')
+        self.assertFalse(driver.available)
+        action = trip.action_mg_open_assignment_release()
+        wizard = trip.env[action['res_model']].browse(action['res_id'])
+        wizard.reason = 'Synthetic unsafe vehicle stood down'
+        wizard.action_release()
+        asset.write({'mg_max_volume_m3': 21})
+        driver.write({'license_expiry': fields.Date.today()})
+        self.assertEqual(asset.mg_max_volume_m3, 21)
+        self.assertEqual(driver.license_expiry, fields.Date.today())
+        self.assertEqual(trip.state, 'draft')
+        self.assertFalse(trip.actual_start)

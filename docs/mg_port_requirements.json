@@ -208,6 +208,16 @@
       "limits": "Synthetic Community only, same-company unused assignment; no stock reversal, launch, POD, finance or Enterprise."
     },
     {
+      "id": "MG-PORT-03L",
+      "module": "mg_land_transport / mg_internal_assignment_release",
+      "model": "fleet.vehicle / mg.transport.driver",
+      "test_ids": [
+        "TestInternalAssignmentRelease.test_resource_profile_safeguards_do_not_depend_on_trip_visibility"
+      ],
+      "status": "Verified",
+      "limits": "Community only; resource write controls and shared PostgreSQL locks. No changes to departure, inventory, finance, or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

@@ -4,6 +4,34 @@ from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tools.float_utils import float_compare
 
 
+def _lock_resource_profiles_for_write(resources, values, guarded):
+    resources.check_access('write')
+    for field in guarded.intersection(values):
+        resources._check_field_access(resources._fields[field], 'write')
+    # Use the same native row locks as assignment/release. A concurrent resource
+    # edit or an assignment revision makes the stale transaction retry.
+    for resource in resources.sorted('id'):
+        resource.lock_for_update()
+
+
+def _resource_has_trip(resources, resource_fields, active_only=False):
+    # The caller has already checked write access to these exact resources; only
+    # return existence, not visible or hidden trip records. The strict trip
+    # constraint requires a company-owned resource in the same company.
+    Trip = resources.env['mg.transport.trip'].sudo()
+    for company, group in resources.grouped('company_id').items():
+        if not company:
+            continue
+        domain = [('company_id', '=', company.id)]
+        if active_only:
+            domain.append(('state', 'in', ['assigned', 'in_progress']))
+        domain += ['|'] * (len(resource_fields) - 1)
+        domain += [(field, 'in', group.ids) for field in resource_fields]
+        if Trip.search_count(domain, limit=1):
+            return True
+    return False
+
+
 class FleetVehicle(models.Model):
     _inherit = 'fleet.vehicle'
 
@@ -31,17 +59,15 @@ class FleetVehicle(models.Model):
                 raise ValidationError(_('Vehicle capacities and axles cannot be negative.'))
 
     def write(self, vals):
-        transferred = self.filtered(lambda asset: 'company_id' in vals and asset.company_id.id != vals['company_id'])
-        if transferred and self.env['mg.transport.trip'].search_count([
-            '|', ('vehicle_id', 'in', transferred.ids), ('trailer_id', 'in', transferred.ids),
-        ]):
-            raise UserError(_('A vehicle with transport history cannot be transferred to another company. Archive it and create the successor asset.'))
-        guarded = {'company_id', 'mg_max_weight_kg', 'mg_max_volume_m3', 'mg_is_trailer'}
-        if guarded.intersection(vals) and self.env['mg.transport.trip'].search_count([
-            '|', ('vehicle_id', 'in', self.ids), ('trailer_id', 'in', self.ids),
-            ('state', 'in', ['assigned', 'in_progress']),
-        ]):
-            raise UserError(_('Release active dispatches before changing vehicle capacity or company.'))
+        guarded = {'company_id', 'mg_max_weight_kg', 'mg_max_volume_m3', 'mg_is_trailer', 'mg_axle_count'}
+        if guarded.intersection(vals):
+            _lock_resource_profiles_for_write(self, vals, guarded)
+            keys = ('vehicle_id', 'trailer_id')
+            transferred = self.filtered(lambda asset: 'company_id' in vals and asset.company_id.id != vals['company_id'])
+            if transferred and _resource_has_trip(transferred, keys):
+                raise UserError(_('A vehicle with transport history cannot be transferred to another company. Archive it and create the successor asset.'))
+            if _resource_has_trip(self, keys, active_only=True):
+                raise UserError(_('Release active dispatches before changing vehicle capacity or company.'))
         return super().write(vals)
 
 
@@ -74,13 +100,14 @@ class TransportDriver(models.Model):
     _driver_unique = models.Constraint('UNIQUE(company_id, partner_id)', 'A driver profile already exists for this company.')
 
     def write(self, vals):
-        transferred = self.filtered(lambda driver: 'company_id' in vals and driver.company_id.id != vals['company_id'])
-        if transferred and self.env['mg.transport.trip'].search_count([('driver_id', 'in', transferred.ids)]):
-            raise UserError(_('A driver profile with transport history must retain its company. Create a profile for the new company.'))
-        if {'company_id', 'partner_id', 'license_category_ids', 'license_expiry'}.intersection(vals):
-            if self.env['mg.transport.trip'].search_count([
-                ('driver_id', 'in', self.ids), ('state', 'in', ['assigned', 'in_progress']),
-            ]):
+        guarded = {'company_id', 'partner_id', 'employee_id', 'license_number', 'license_category_ids', 'license_expiry'}
+        if guarded.intersection(vals):
+            _lock_resource_profiles_for_write(self, vals, guarded)
+            keys = ('driver_id',)
+            transferred = self.filtered(lambda driver: 'company_id' in vals and driver.company_id.id != vals['company_id'])
+            if transferred and _resource_has_trip(transferred, keys):
+                raise UserError(_('A driver profile with transport history must retain its company. Create a profile for the new company.'))
+            if _resource_has_trip(self, keys, active_only=True):
                 raise UserError(_('Release active dispatches before changing driver qualifications.'))
         return super().write(vals)
 
