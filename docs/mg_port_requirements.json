@@ -38,6 +38,19 @@
       "limits": "External confirmed bookings and historical shipped revisions; original shipment and carrier retained. Preplanned transshipment only; no Enterprise acceptance."
     },
     {
+      "id": "MG-PORT-02B",
+      "module": "mg_carrier_qualification",
+      "model": "mg.sea.provider.qualification",
+      "test_ids": [
+        "TestSeaProviderQualification.test_multiple_roles_on_same_contact_without_backflow_or_expiry",
+        "TestSeaProviderQualification.test_separation_state_bypass_and_immutable_revocation",
+        "TestSeaProviderQualification.test_company_isolation_and_conflicting_certificates_fail_closed",
+        "TestSeaProviderQualification.test_no_expired_approval_or_nonport_scope"
+      ],
+      "status": "Verified",
+      "limits": "Native contact and scoped dated sea eligibility registry, Community only. Cannot select conflicting versions. Booking and purchasing enforcement, bidder comparison, capacity and external document verification remain outstanding."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

@@ -1,0 +1,237 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__partner_id
+msgid "Provider"
+msgstr "مقدم الخدمة"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__role
+msgid "Role"
+msgstr "الدور"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__origin_id
+msgid "Loading port"
+msgstr "ميناء الشحن"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__destination_id
+msgid "Discharge port"
+msgstr "ميناء التفريغ"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__valid_from
+msgid "Valid From"
+msgstr "ساري من"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__valid_until
+msgid "Valid Until"
+msgstr "ساري إلى"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__reference
+msgid "Qualification reference"
+msgstr "مرجع التأهيل"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__insurance_reference
+msgid "Insurance Reference"
+msgstr "مرجع التأمين"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__insurance_until
+msgid "Insurance Until"
+msgstr "انتهاء التأمين"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__operational_reference
+msgid "Applicable operating authorization"
+msgstr "مرجع ترخيص التشغيل المنطبق"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__approved_by_id
+msgid "Approved By"
+msgstr "اعتمده"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__approved_at
+msgid "Approved At"
+msgstr "وقت الاعتماد"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__revoked_by_id
+msgid "Revoked By"
+msgstr "ألغاه"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields,field_description:mg_carrier_qualification.field_mg_sea_provider_qualification__revoked_at
+msgid "Revoked At"
+msgstr "وقت الإلغاء"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__state__revoked
+msgid "Revoked"
+msgstr "ملغى"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__role__booking
+msgid "Booking provider"
+msgstr "جهة الحجز"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__role__ocean_line
+msgid "Operating shipping line"
+msgstr "الخط الملاحي المنفذ"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__role__forwarder
+msgid "Freight forwarder"
+msgstr "وكيل الشحن"
+
+#. module: mg_carrier_qualification
+#: model:ir.model.fields.selection,name:mg_carrier_qualification.selection__mg_sea_provider_qualification__role__port_agent
+msgid "Port agent"
+msgstr "وكيل الميناء"
+
+#. module: mg_carrier_qualification
+#: model:ir.actions.act_window,name:mg_carrier_qualification.action_sea_qualification
+#: model:ir.ui.menu,name:mg_carrier_qualification.menu_mg_sea_qualification
+msgid "Maritime provider qualification"
+msgstr "تأهيل مقدمي الشحن البحري"
+
+#. module: mg_carrier_qualification
+#: model_terms:ir.ui.view,arch_db:mg_carrier_qualification.view_sea_qualification_form
+msgid "Approve qualification"
+msgstr "اعتماد التأهيل"
+
+#. module: mg_carrier_qualification
+#: model_terms:ir.ui.view,arch_db:mg_carrier_qualification.view_sea_qualification_form
+msgid "Revoke qualification"
+msgstr "إلغاء التأهيل"
+
+#. module: mg_carrier_qualification
+#: model_terms:ir.ui.view,arch_db:mg_carrier_qualification.view_sea_qualification_form
+msgid "This removes the version from future eligibility checks."
+msgstr "يُستبعد هذا الإصدار من فحوص الأهلية اللاحقة."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Qualification endpoints must be ports."
+msgstr "يجب اختيار ميناء للشحن وميناء للتفريغ."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Loading and discharge ports must be different."
+msgstr "يجب أن يختلف ميناء الشحن عن ميناء التفريغ."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Enter the qualification, insurance and operating authorization references."
+msgstr "أدخل مراجع التأهيل والتأمين وترخيص التشغيل."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "The workflow controls qualification status and approval evidence."
+msgstr "مسار الاعتماد هو الذي يحدد حالة التأهيل وأدلة الاعتماد."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "The workflow controls qualification company, status and approval evidence."
+msgstr "مسار الاعتماد هو الذي يحدد الشركة والحالة وأدلة الاعتماد."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Create a new qualification instead of editing approved or revoked evidence."
+msgstr "أنشئ إصدار تأهيل جديدًا بدلًا من تعديل السجل المعتمد أو الملغى."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Qualifications with approval history cannot be deleted."
+msgstr "لا يمكن حذف تأهيل له سجل اعتماد."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "A logistics manager must perform this qualification action."
+msgstr "يجب أن ينفذ هذا الإجراء مدير لوجستي."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Only a draft qualification can be approved."
+msgstr "يمكن اعتماد مسودة التأهيل فقط."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Approval requires a manager independent of the creator and last editor."
+msgstr "يتطلب الاعتماد مديرًا غير منشئ التأهيل وغير آخر من عدّله."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "The provider and both ports must be active."
+msgstr "يجب أن تكون الجهة وميناءا الشحن والتفريغ نشطة."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "An expired qualification cannot be approved."
+msgstr "لا يمكن اعتماد تأهيل منتهي الصلاحية."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Only an approved qualification can be revoked."
+msgstr "يمكن إلغاء التأهيل المعتمد فقط."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Qualification must match the company and both ports."
+msgstr "يجب توافق التأهيل مع الشركة والميناءين."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "A service date is required to determine eligibility."
+msgstr "تاريخ الخدمة مطلوب للتحقق من الأهلية."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "No valid approved qualification matches this role, direction and date."
+msgstr "لا يوجد تأهيل معتمد وسارٍ يطابق الدور والاتجاه والتاريخ."
+
+#. module: mg_carrier_qualification
+#. odoo-python
+#: code:addons/mg_carrier_qualification/models/qualification.py:0
+msgid "Multiple approved qualifications match. Resolve their overlap before proceeding."
+msgstr "يوجد أكثر من تأهيل معتمد مطابق. عالج التداخل قبل المتابعة."

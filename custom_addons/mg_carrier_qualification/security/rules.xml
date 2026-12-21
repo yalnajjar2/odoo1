@@ -1,0 +1,7 @@
+<odoo>
+  <record id="rule_sea_provider_qualification_company" model="ir.rule">
+    <field name="name">Maritime provider qualification company isolation</field>
+    <field name="model_id" ref="model_mg_sea_provider_qualification"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+  </record>
+</odoo>
