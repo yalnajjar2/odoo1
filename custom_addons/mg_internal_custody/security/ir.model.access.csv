@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mg_custody_record,custody.record,model_mg_internal_loading_custody,mg_land_transport.group_transport_manager,1,0,1,0
+access_mg_custody_review,custody.review,model_mg_internal_loading_custody,group_custody_reviewer,1,1,0,0

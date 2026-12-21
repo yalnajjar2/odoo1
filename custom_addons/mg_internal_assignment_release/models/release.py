@@ -75,6 +75,7 @@ class Trip(models.Model):
         self._mg_apply_trip_transition('draft', {
             'mg_internal_assignment_review_id': False,
             'mg_internal_assigned_by': False, 'mg_internal_assigned_at': False,
+            'mg_internal_driver_verified_at': False,
         })
         return event
 

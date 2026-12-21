@@ -17,6 +17,7 @@ class Trip(models.Model):
     mg_internal_assigned_by = fields.Many2one('res.users', readonly=True, copy=False, ondelete='restrict',
                                             string='Assigned by')
     mg_internal_assigned_at = fields.Datetime(readonly=True, copy=False, string='Assigned at')
+    mg_internal_driver_verified_at = fields.Datetime(readonly=True, copy=False)
     mg_internal_assignment_allowed = fields.Boolean(compute='_compute_internal_assignment_allowed')
 
     @api.depends('mg_internal_trip_order_id', 'company_id.mg_internal_assignment_enabled')
@@ -30,7 +31,7 @@ class Trip(models.Model):
     @api.model
     def _mg_assignment_fields(self):
         return {'mg_internal_assignment_review_id', 'mg_internal_assigned_by',
-                'mg_internal_assigned_at', 'mg_internal_assignment_allowed'}
+                'mg_internal_assigned_at', 'mg_internal_driver_verified_at', 'mg_internal_assignment_allowed'}
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -87,8 +88,10 @@ class Trip(models.Model):
         review._mg_require_current_review()
         load_lines._touch_allocation()
         self._mg_advance_trip_resource_revisions(assets)
+        self.driver_id.flush_recordset(['write_date'])
         return self._mg_apply_trip_transition('assigned', {
             'mg_internal_assignment_review_id': review.id,
             'mg_internal_assigned_by': self.env.uid,
             'mg_internal_assigned_at': fields.Datetime.now(),
+            'mg_internal_driver_verified_at': self.driver_id.write_date,
         })

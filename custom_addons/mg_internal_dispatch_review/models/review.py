@@ -8,9 +8,9 @@ from odoo.tools.float_utils import float_compare
 class Trip(models.Model):
     _inherit = 'mg.transport.trip'
 
-    def _mg_independent_review_snapshot(self):
+    def _mg_independent_review_snapshot(self, *, assigned=False):
         self.ensure_one()
-        self._mg_precheck_scope()
+        self._mg_precheck_scope(assigned=assigned)
         plan = self.mg_dispatch_plan_id
         order = plan.mg_internal_order_id
         if not order:
@@ -18,7 +18,7 @@ class Trip(models.Model):
         plan.lock_for_update(allow_referencing=True)
         plan.invalidate_recordset()
         # The established precheck locks and revalidates the original loading transfer.
-        issues = self._mg_fleet_findings()
+        issues = self._mg_fleet_findings(assigned=assigned)
         if issues:
             raise ValidationError(_('Resolve readiness issues before review: %s') % '\n'.join(issues.values()))
         self.lock_for_update(allow_referencing=True)

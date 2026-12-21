@@ -218,6 +218,17 @@
       "limits": "Community only; resource write controls and shared PostgreSQL locks. No changes to departure, inventory, finance, or Enterprise."
     },
     {
+      "id": "MG-PORT-03M",
+      "module": "mg_internal_custody",
+      "model": "mg.internal.loading.custody",
+      "test_ids": [
+        "TestInternalCustody.test_observation_separation_safety_hold_and_release_replay",
+        "TestInternalCustody.test_native_destination_receipt_is_independent_and_invalidates_custody"
+      ],
+      "status": "Verified",
+      "limits": "Community only; synthetic intact package, custody verification only, not departure, live truck route suitability, valuation or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

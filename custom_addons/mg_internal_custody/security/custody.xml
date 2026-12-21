@@ -1,0 +1,10 @@
+<odoo>
+    <record id="group_custody_reviewer" model="res.groups">
+        <field name="name">Independent internal custody reviewer</field>
+    </record>
+    <record id="custody_company_rule" model="ir.rule">
+        <field name="name">Custody: company, Inventory and Fleet</field>
+        <field name="model_id" ref="model_mg_internal_loading_custody"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('fleet.fleet_group_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>

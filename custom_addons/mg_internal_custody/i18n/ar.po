@@ -1,0 +1,191 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_custody
+#: model_terms:ir.ui.view,arch_db:mg_internal_custody.custody_trip
+msgid "Internal loading custody"
+msgstr "عهدة التحميل الداخلي"
+
+#. module: mg_internal_custody
+#: model_terms:ir.ui.view,arch_db:mg_internal_custody.custody_form
+msgid "Verify custody"
+msgstr "التحقق من العهدة"
+
+#. module: mg_internal_custody
+#: model_terms:ir.ui.view,arch_db:mg_internal_custody.custody_form
+msgid "Custody verification does not authorize departure or confirm truck route suitability."
+msgstr "التحقق من العهدة لا يُجيز المغادرة ولا يثبت صلاحية الطريق للشاحنة."
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__trip_id
+msgid "Trip"
+msgstr "الرحلة"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__review_id
+msgid "Review"
+msgstr "مراجعة الجاهزية"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__loading_id
+msgid "Original loading"
+msgstr "إذن التحميل الأصلي"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__reference
+msgid "Reference"
+msgstr "مرجع محضر المعاينة"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__observed_at
+msgid "Observed At"
+msgstr "وقت المعاينة"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__observed_kg
+msgid "Observed Kg"
+msgstr "صافي وزن البضاعة المقاس (كغ)"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__observed_package_ids
+msgid "Observed loading packages"
+msgstr "العبوات المطابقة ميدانيًا"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__expected_kg
+msgid "Original net cargo weight (kg)"
+msgstr "صافي وزن البضاعة الأصلي (كغ)"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__checked_by
+msgid "Checked By"
+msgstr "المراجع المستقل"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__checked_at
+msgid "Checked At"
+msgstr "وقت التحقق"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields,field_description:mg_internal_custody.field_mg_internal_loading_custody__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields.selection,name:mg_internal_custody.selection__mg_internal_loading_custody__state__recorded
+msgid "Recorded"
+msgstr "مسجل"
+
+#. module: mg_internal_custody
+#: model:ir.model.fields.selection,name:mg_internal_custody.selection__mg_internal_loading_custody__state__verified
+msgid "Verified"
+msgstr "تم التحقق"
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Custody evidence is restricted to assigned internal transfers."
+msgstr "إثبات العهدة مخصص للتحويلات الداخلية المسندة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Only an unused internal assignment can be checked."
+msgstr "لا يمكن التحقق إلا من إسناد داخلي لم يبدأ تنفيذه."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Release and independently reassign this trip before checking custody."
+msgstr "حرّر الإسناد ثم أعد إسناد الرحلة بمراجعة مستقلة قبل التحقق من العهدة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "The assignment review or destination receipt is no longer open."
+msgstr "مراجعة الإسناد أو استلام الوجهة لم يعد متاحًا للتحقق."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Reviewed internal assignment is disabled for this company."
+msgstr "إسناد التحويلات الداخلية بعد المراجعة معطّل لهذه الشركة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Readiness evidence changed; custody cannot be confirmed."
+msgstr "تغيّرت أدلة الجاهزية، فلا يمكن اعتماد العهدة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Custody decision data cannot be supplied directly."
+msgstr "لا يمكن إدخال بيانات قرار العهدة مباشرة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Record custody for one trip at a time."
+msgstr "سجّل عهدة رحلة واحدة في كل مرة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Select an assigned internal trip."
+msgstr "اختر رحلة تحويل داخلي مسندة."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Loading custody evidence is read-only after recording."
+msgstr "إثبات عهدة التحميل للقراءة فقط بعد تسجيله."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Keep the original loading custody evidence."
+msgstr "يجب الاحتفاظ بإثبات عهدة التحميل الأصلي."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Record a real observation reference and its actual time."
+msgstr "سجل مرجع المعاينة الفعلية ووقتها."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Observe the cargo after the current assignment."
+msgstr "تجب معاينة البضاعة بعد الإسناد الحالي."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Observed packages must match the original loading exactly."
+msgstr "يجب أن تطابق العبوات المعاينة إذن التحميل الأصلي تمامًا."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Observed net cargo weight must match the original loading."
+msgstr "يجب أن يطابق صافي الوزن المقاس وزن التحميل الأصلي."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "Custody evidence belongs to a different or released assignment."
+msgstr "إثبات العهدة يخص إسنادًا مختلفًا أو إسنادًا سبق تحريره."
+
+#. module: mg_internal_custody
+#. odoo-python
+#: code:addons/mg_internal_custody/models/custody.py:0
+msgid "A different authorized custody reviewer is required."
+msgstr "يلزم مراجع عهدة مستقل ومخوّل."
+
+#. module: mg_internal_custody
+#: model:res.groups,name:mg_internal_custody.group_custody_reviewer
+msgid "Independent internal custody reviewer"
+msgstr "مراجع عهدة التحميل الداخلي المستقل"

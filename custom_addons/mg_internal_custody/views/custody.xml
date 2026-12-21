@@ -1,0 +1,56 @@
+<odoo>
+    <record id="custody_trip" model="ir.ui.view">
+        <field name="name">mg.transport.trip.custody</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_internal_assignment_release.release_trip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_custody_records" type="object" string="Internal loading custody"
+                        groups="mg_land_transport.group_transport_manager" invisible="not mg_internal_trip_order_id"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="custody_list" model="ir.ui.view">
+        <field name="name">mg.internal.loading.custody.list</field>
+        <field name="model">mg.internal.loading.custody</field>
+        <field name="arch" type="xml">
+            <list delete="0" edit="0">
+                <field name="reference"/>
+                <field name="loading_id"/>
+                <field name="observed_at"/>
+                <field name="state"/>
+                <field name="checked_by"/>
+            </list>
+        </field>
+    </record>
+    <record id="custody_form" model="ir.ui.view">
+        <field name="name">mg.internal.loading.custody.form</field>
+        <field name="model">mg.internal.loading.custody</field>
+        <field name="arch" type="xml">
+            <form delete="0" edit="0">
+                <header>
+                    <button name="action_verify" type="object" string="Verify custody"
+                            groups="mg_internal_custody.group_custody_reviewer"
+                            invisible="state != 'recorded'" class="btn-primary"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Custody verification does not authorize departure or confirm truck route suitability.</p>
+                    <group>
+                        <field name="trip_id"/>
+                        <field name="review_id" invisible="not review_id"/>
+                        <field name="loading_id" invisible="not loading_id"/>
+                        <field name="expected_kg" invisible="not loading_id"/>
+                        <field name="reference" readonly="id"/>
+                        <field name="observed_at" readonly="id"/>
+                        <field name="observed_kg" readonly="id"/>
+                        <field name="observed_package_ids" widget="many2many_tags" readonly="id"
+                               options="{'no_create': True, 'no_open': True}"/>
+                        <field name="checked_by" invisible="not checked_by"/>
+                        <field name="checked_at" invisible="not checked_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

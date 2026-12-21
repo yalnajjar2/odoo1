@@ -24,20 +24,21 @@ class Company(models.Model):
 class Trip(models.Model):
     _inherit = 'mg.transport.trip'
 
-    def _mg_precheck_scope(self):
+    def _mg_precheck_scope(self, *, assigned=False):
         self.ensure_one()
         self.check_access('read')
         if not all(self.env.user.has_group(g) for g in (
                 'mg_land_transport.group_transport_manager', 'stock.group_stock_user', 'fleet.fleet_group_user')):
             raise AccessError(_('The fleet precheck requires Transport management, Fleet and Inventory access.'))
-        if not self.mg_dispatch_plan_id or self.state != 'draft':
-            raise ValidationError(_('Run this precheck on an address-based trip draft.'))
+        if not self.mg_dispatch_plan_id or self.state != ('assigned' if assigned else 'draft'):
+            raise ValidationError(_('Run this precheck on an address-based trip draft.') if not assigned
+                                  else _('An assigned address trip is required.'))
         self.mg_dispatch_plan_id._mg_trip_draft_scope()
         (self.vehicle_id | self.trailer_id).check_access('read')
         self.driver_id.check_access('read')
 
-    def _mg_fleet_findings(self):
-        self._mg_precheck_scope()
+    def _mg_fleet_findings(self, *, assigned=False):
+        self._mg_precheck_scope(assigned=assigned)
         plan = self.mg_dispatch_plan_id
         assets = self.vehicle_id | self.trailer_id
         driver = self.driver_id
