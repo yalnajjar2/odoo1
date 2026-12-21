@@ -1,0 +1,61 @@
+<odoo>
+  <record id="mg_road_pricing_rule_review_form" model="ir.ui.view">
+    <field name="name">mg.road.pricing.rule.review.form</field><field name="model">mg.road.pricing.rule.review</field>
+    <field name="arch" type="xml"><form><sheet>
+      <div class="text-muted">قاعدة اختبار فقط. لا تُطبّق على المبيعات أو الأجرة المعتمدة.</div>
+      <group><field name="name"/><field name="company_id"/><field name="currency_id"/><field name="active"/>
+        <field name="origin_id"/><field name="destination_id"/><field name="customer_id"/><field name="valid_from"/><field name="valid_until"/>
+        <field name="method"/><field name="fixed_amount" invisible="method == 'cost_margin'"/><field name="km_rate" invisible="method != 'distance'"/>
+        <field name="target_margin_pct" invisible="method != 'cost_margin'"/><field name="floor_margin_pct"/><field name="min_amount"/>
+      </group>
+    </sheet></form></field>
+  </record>
+  <record id="mg_road_pricing_rule_review_list" model="ir.ui.view">
+    <field name="name">mg.road.pricing.rule.review.list</field><field name="model">mg.road.pricing.rule.review</field>
+    <field name="arch" type="xml"><list><field name="name"/><field name="company_id"/><field name="method"/>
+      <field name="origin_id"/><field name="destination_id"/><field name="customer_id"/><field name="valid_from"/><field name="valid_until"/>
+    </list></field>
+  </record>
+  <record id="mg_road_pricing_simulation_form" model="ir.ui.view">
+    <field name="name">mg.road.pricing.simulation.form</field><field name="model">mg.road.pricing.simulation</field>
+    <field name="arch" type="xml"><form>
+      <sheet>
+        <div class="text-muted">محاكاة مالية قبل الضريبة. لا تنشئ عرض بيع، ولا تعرفة نافذة، ولا فاتورة.</div>
+        <group><field name="company_id"/><field name="currency_id"/><field name="price_date"/>
+          <field name="customer_id"/><field name="origin_id"/><field name="destination_id"/><field name="road_km"/>
+          <field name="cost_known"/><field name="trip_cost" invisible="not cost_known"/><field name="other_service_amount"/>
+        </group>
+        <group invisible="result_state == 'uncomputed'">
+          <field name="result_rule_id"/><field name="result_base"/><field name="result_amount"/>
+          <field name="result_floor"/><field name="result_state" widget="badge"/>
+        </group>
+      </sheet>
+      <footer><button name="action_simulate" type="object" string="اختبار تسعير الرحلة" class="btn-primary"/>
+      <button string="إغلاق" special="cancel" class="btn-secondary"/></footer>
+    </form></field>
+  </record>
+  <record id="mg_road_pricing_lab_rule_action" model="ir.actions.act_window">
+    <field name="name">قواعد التسعير التجريبية</field><field name="res_model">mg.road.pricing.rule.review</field>
+    <field name="view_mode">list,form</field>
+  </record>
+  <record id="mg_road_pricing_lab_simulate_action" model="ir.actions.act_window">
+    <field name="name">محاكاة سياسة التسعير</field><field name="res_model">mg.road.pricing.simulation</field>
+    <field name="view_mode">form</field><field name="target">new</field>
+  </record>
+  <menuitem id="mg_road_pricing_lab" name="مختبر سياسة التسعير" parent="mg_land_transport.menu_land"
+            groups="mg_land_transport.group_transport_manager" sequence="49"/>
+  <menuitem id="mg_road_pricing_lab_rules" name="القواعد التجريبية" parent="mg_road_pricing_lab"
+            action="mg_road_pricing_lab_rule_action" sequence="10"/>
+  <menuitem id="mg_road_pricing_lab_simulation" name="محاكاة أجرة رحلة" parent="mg_road_pricing_lab"
+            action="mg_road_pricing_lab_simulate_action" sequence="20"/>
+  <record id="mg_road_fare_pricing_comparison" model="ir.ui.view">
+    <field name="name">mg.road.trip.fare.form.pricing.comparison</field>
+    <field name="model">mg.road.trip.fare</field>
+    <field name="inherit_id" ref="mg_sale_address_transport.road_trip_fare_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//header" position="inside">
+        <button name="action_open_pricing_review" type="object" string="مقارنة سياسة تسعير تجريبية" invisible="state == 'cancelled'"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

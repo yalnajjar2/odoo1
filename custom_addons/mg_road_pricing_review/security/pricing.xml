@@ -1,0 +1,12 @@
+<odoo>
+  <record id="mg_road_pricing_rules_by_company" model="ir.rule">
+    <field name="name">عزل قواعد محاكاة النقل</field>
+    <field name="model_id" ref="model_mg_road_pricing_rule_review"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+  <record id="mg_road_price_simulation_by_company" model="ir.rule">
+    <field name="name">عزل محاكاة أسعار النقل</field>
+    <field name="model_id" ref="model_mg_road_pricing_simulation"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>

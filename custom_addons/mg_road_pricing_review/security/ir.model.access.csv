@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+mg_road_price_review_rules,mg.road.pricing.rule.review,model_mg_road_pricing_rule_review,mg_land_transport.group_transport_manager,1,1,1,0
+mg_road_price_simulation_access,mg.road.pricing.simulation,model_mg_road_pricing_simulation,mg_land_transport.group_transport_manager,1,1,1,1
