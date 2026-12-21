@@ -1,0 +1,72 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_port_stock_gate
+#: model:ir.model.fields,field_description:mg_port_stock_gate.field_stock_warehouse__mg_port_control_input
+msgid "Control port input release"
+msgstr "ضبط إتاحة البضاعة من منطقة استلام الميناء"
+
+#. module: mg_port_stock_gate
+#: model:ir.model.fields,field_description:mg_port_stock_gate.field_stock_move__mg_port_allocation_id
+msgid "Port goods allocation"
+msgstr "تخصيص بضائع الميناء"
+
+#. module: mg_port_stock_gate
+#: model:ir.model.fields,field_description:mg_port_stock_gate.field_stock_move__mg_port_release_id
+msgid "Port documentary verification"
+msgstr "التحقق المستندي للإفراج بالميناء"
+
+#. module: mg_port_stock_gate
+#: model_terms:ir.ui.view,arch_db:mg_port_stock_gate.move_port_gate
+msgid "Port input verification"
+msgstr "التحقق من استلام الميناء"
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Controlled port Input requires separate internal locations and native two-step receipt."
+msgstr "تشترط رقابة استلام الميناء موقعين داخليين منفصلين واستلامًا أصليًا على مرحلتين."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Controlled port receipts must enter native Input."
+msgstr "يجب أن تدخل استلامات الميناء الخاضعة للرقابة إلى منطقة الاستلام الأصلية."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Port Input requires a linked native put-away move."
+msgstr "يشترط خروج البضاعة من منطقة الاستلام ربطها بحركة إدخال مخزنية أصلية."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Port Input requires one complete native receipt, matching cargo and effective documentary verification."
+msgstr "يشترط للإتاحة استلام أصلي مكتمل ومطابقة البضاعة وتحقق مستندي نافذ."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "The pilot requires the full allocation and identical lots, packages and ownership."
+msgstr "يشترط الاختبار كامل التخصيص ومطابقة الدفعات والعبوات والملكية."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Bind port evidence only after the native put-away move is created."
+msgstr "اربط أدلة الميناء بعد إنشاء حركة الإدخال المخزنية الأصلية."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "Only authorized Inventory, Purchase and Logistics management can bind port evidence."
+msgstr "ربط الأدلة مقصور على المخولين بصلاحيات المخزون والمشتريات وإدارة اللوجستيات."
+
+#. module: mg_port_stock_gate
+#. odoo-python
+#: code:addons/mg_port_stock_gate/models/gate.py:0
+msgid "A completed port evidence binding cannot be edited."
+msgstr "لا يمكن تعديل ربط أدلة الميناء لحركة مكتملة."

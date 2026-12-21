@@ -96,6 +96,16 @@
       "limits": "Local three-document checklist, independent verification, validity and withdrawal. Not legal release or stock gate. No direct transfer or partial release."
     },
     {
+      "id": "MG-PORT-03A",
+      "module": "mg_port_stock_gate",
+      "model": "stock.move / stock.move.line",
+      "test_ids": [
+        "TestPortStockGate.test_native_input_to_stock_gate"
+      ],
+      "status": "Verified",
+      "limits": "Community two-step full allocation pilot only; not activated. No partial/diversion, completed move edits, inventory adjustments or physical concurrency acceptance."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

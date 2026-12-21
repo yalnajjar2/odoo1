@@ -1,0 +1,36 @@
+<odoo>
+    <record id="warehouse_port_gate" model="ir.ui.view">
+        <field name="name">stock.warehouse.mg.port.gate</field>
+        <field name="model">stock.warehouse</field>
+        <field name="inherit_id" ref="stock.view_warehouse"/>
+        <field name="arch" type="xml">
+            <field name="reception_steps" position="after">
+                <field name="mg_port_control_input" groups="stock.group_stock_manager"/>
+            </field>
+        </field>
+    </record>
+    <record id="move_port_gate" model="ir.ui.view">
+        <field name="name">stock.move.mg.port.gate</field>
+        <field name="model">stock.move</field>
+        <field name="inherit_id" ref="stock.view_move_form"/>
+        <field name="arch" type="xml">
+            <sheet position="inside">
+                <group string="Port input verification" groups="mg_logistics_core.group_logistics_manager">
+                    <field name="mg_port_allocation_id" options="{'no_create': True}" readonly="state in ('done', 'cancel')"/>
+                    <field name="mg_port_release_id" options="{'no_create': True}" readonly="state in ('done', 'cancel')"/>
+                </group>
+            </sheet>
+        </field>
+    </record>
+    <record id="picking_port_gate" model="ir.ui.view">
+        <field name="name">stock.picking.mg.port.gate</field>
+        <field name="model">stock.picking</field>
+        <field name="inherit_id" ref="stock.view_picking_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='move_ids']/list/field[@name='product_uom_qty']" position="after">
+                <field name="mg_port_allocation_id" optional="hide" groups="mg_logistics_core.group_logistics_manager" options="{'no_create': True}" readonly="state in ('done', 'cancel')"/>
+                <field name="mg_port_release_id" optional="hide" groups="mg_logistics_core.group_logistics_manager" options="{'no_create': True}" readonly="state in ('done', 'cancel')"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
