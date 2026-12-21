@@ -1,0 +1,33 @@
+<odoo>
+  <record id="view_purchase_form_external_sea" model="ir.ui.view">
+    <field name="name">purchase.order.form.external.sea</field>
+    <field name="model">purchase.order</field>
+    <field name="inherit_id" ref="purchase.purchase_order_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//notebook" position="inside">
+        <page name="mg_sea_purchase" string="Maritime service RFQ" groups="mg_logistics_core.group_logistics_user">
+          <group>
+            <field name="mg_sea_leg_id" domain="[('mode','=','sea'),('company_id','=',company_id),('mg_sea_payer','=','company')]"
+                   options="{'no_create': True}" readonly="state != 'draft'"/>
+            <field name="mg_sea_provider_role" invisible="not mg_sea_leg_id" readonly="state != 'draft'"/>
+            <field name="mg_sea_service_date" invisible="not mg_sea_leg_id" readonly="state != 'draft'"/>
+            <field name="mg_sea_award_qualification_id" invisible="not mg_sea_award_qualification_id"/>
+          </group>
+        </page>
+      </xpath>
+    </field>
+  </record>
+  <record id="view_shipment_form_external_sea_responsibility" model="ir.ui.view">
+    <field name="name">mg.shipment.form.external.sea.responsibility</field>
+    <field name="model">mg.shipment</field>
+    <field name="inherit_id" ref="mg_shipment.view_shipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='leg_ids']/list/field[@name='carrier_id']" position="after">
+        <field name="mg_sea_payer" optional="hide" readonly="mode != 'sea'"
+               groups="mg_logistics_core.group_logistics_manager"/>
+        <field name="mg_sea_responsibility_ref" optional="hide" readonly="mode != 'sea'"
+               groups="mg_logistics_core.group_logistics_manager"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

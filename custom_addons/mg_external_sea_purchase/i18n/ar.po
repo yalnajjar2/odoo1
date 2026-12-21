@@ -1,0 +1,201 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_external_sea_purchase
+#: model_terms:ir.ui.view,arch_db:mg_external_sea_purchase.view_purchase_form_external_sea
+msgid "Maritime service RFQ"
+msgstr "طلب عرض لخدمة الشحن البحري"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_mg_shipment_leg__mg_sea_payer
+msgid "Sea freight payer"
+msgstr "الجهة المتحملة لأجرة الشحن"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_mg_shipment_leg__mg_sea_responsibility_ref
+msgid "Freight responsibility reference"
+msgstr "مرجع مسؤولية دفع الأجرة"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_purchase_order__mg_sea_leg_id
+msgid "External sea leg"
+msgstr "مرحلة الشحن البحري الخارجي"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_purchase_order__mg_sea_provider_role
+msgid "Sea provider role"
+msgstr "دور مقدم خدمة الشحن"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_purchase_order__mg_sea_service_date
+msgid "Sea service date"
+msgstr "تاريخ الخدمة البحرية"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields,field_description:mg_external_sea_purchase.field_purchase_order__mg_sea_award_qualification_id
+msgid "Award qualification"
+msgstr "التأهيل عند الترسية"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__mg_shipment_leg__mg_sea_payer__company
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__mg_shipment_leg__mg_sea_payer__supplier
+msgid "Goods supplier"
+msgstr "مورد البضاعة"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__mg_shipment_leg__mg_sea_payer__customer
+msgid "Customer"
+msgstr "العميل"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__purchase_order__mg_sea_provider_role__booking
+msgid "Booking provider"
+msgstr "جهة الحجز"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__purchase_order__mg_sea_provider_role__ocean_line
+msgid "Operating shipping line"
+msgstr "الخط الملاحي المنفذ"
+
+#. module: mg_external_sea_purchase
+#: model:ir.model.fields.selection,name:mg_external_sea_purchase.selection__purchase_order__mg_sea_provider_role__forwarder
+msgid "Freight forwarder"
+msgstr "وكيل الشحن"
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A logistics manager must set the sea freight payer."
+msgstr "ضبط الجهة المتحملة للأجرة من صلاحيات المدير اللوجستي."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Sea freight scope cannot change after an RFQ is linked."
+msgstr "لا يمكن تغيير نطاق الشحن البحري بعد ربط طلب العرض."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A sea leg requires both a payer and a freight responsibility reference."
+msgstr "يلزم تحديد الجهة المتحملة للأجرة ومرجع المسؤولية للمرحلة البحرية."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A maritime RFQ must contain services only, separately from goods."
+msgstr "يجب أن يقتصر الطلب البحري على الخدمات، دون أصناف البضاعة."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Logistics access is required for this maritime purchase."
+msgstr "يلزم الوصول اللوجستي لمعالجة طلب الشراء البحري."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A maritime RFQ requires an active, open shipment."
+msgstr "يتطلب الطلب البحري شحنة نشطة لم تُقفل."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Only a company-paid sea leg of the same company can have a maritime RFQ."
+msgstr "لا يُربط الطلب البحري إلا بمرحلة تتحمل أجرتها الشركة نفسها."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Enter the provider role and the service date."
+msgstr "أدخل دور مقدم الخدمة وتاريخ الخدمة."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Award evidence is system-controlled."
+msgstr "يحدد النظام أدلة الترسية."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Create maritime RFQs in draft with a sea leg."
+msgstr "أنشئ طلب العرض البحري كمسودة مرتبطة بمرحلة بحرية."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A linked maritime RFQ cannot change its scope, provider or currency."
+msgstr "لا يمكن تغيير نطاق أو مورد أو عملة طلب عرض بحري مرتبط."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Use the native confirmation or approval action."
+msgstr "استخدم إجراء تأكيد الشراء أو اعتماده في أودو."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "An awarded maritime purchase cannot be reset to draft."
+msgstr "لا يمكن إعادة أمر شراء بحري تمت ترسيته إلى مسودة."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Link maritime scope only once to a draft RFQ."
+msgstr "يمكن ربط النطاق البحري مرة واحدة بطلب عرض في حالة مسودة."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Cancel the linked RFQ to preserve its reference."
+msgstr "ألغِ الطلب المرتبط بدلًا من حذفه للاحتفاظ بمرجعه."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "This maritime RFQ is not ready for native purchase approval."
+msgstr "طلب العرض البحري غير جاهز للاعتماد عبر مسار الشراء."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "An independent purchase manager must award the maritime RFQ."
+msgstr "يجب أن يرسي العرضَ مديرُ مشتريات لم ينشئه."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "Awarded maritime service lines cannot be added or materially changed."
+msgstr "لا يمكن إضافة سطور الخدمة التي تمت ترسيتها أو تعديل بياناتها الجوهرية."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A maritime RFQ line cannot be moved to a different order."
+msgstr "لا يمكن نقل سطر طلب العرض البحري إلى أمر آخر."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "This provider already has an RFQ for this sea leg."
+msgstr "يوجد طلب عرض لهذا المزود على المرحلة البحرية نفسها."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "This sea leg already has an award."
+msgstr "سبقت ترسية هذه المرحلة البحرية."
+
+#. module: mg_external_sea_purchase
+#. odoo-python
+#: code:addons/mg_external_sea_purchase/models/purchase.py:0
+msgid "A maritime RFQ cannot be awarded or linked for a past service date."
+msgstr "لا يمكن ربط طلب عرض بحري أو ترسيته لتاريخ خدمة مضى."

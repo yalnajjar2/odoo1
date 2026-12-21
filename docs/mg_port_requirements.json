@@ -20,7 +20,7 @@
       "model": "mg.shipment.leg",
       "test_ids": [],
       "status": "In Progress",
-      "limits": "External sea booking/shipped evidence tracked by MG-PORT-02A; role qualification, RFQs/awards, customs, reconciliation and full sea workflow remain outstanding."
+      "limits": "MG-PORT-02A–C cover external sea booking, qualification and native service RFQ. Remaining: quote scoring and re-award, goods allocation, shipment milestones/documents, customs, reconciliation and full sea workflow."
     },
     {
       "id": "MG-PORT-02A",
@@ -49,6 +49,18 @@
       ],
       "status": "Verified",
       "limits": "Native contact and scoped dated sea eligibility registry, Community only. Cannot select conflicting versions. Booking and purchasing enforcement, bidder comparison, capacity and external document verification remain outstanding."
+    },
+    {
+      "id": "MG-PORT-02C",
+      "module": "mg_external_sea_purchase",
+      "model": "purchase.order",
+      "test_ids": [
+        "TestExternalSeaPurchase.test_native_rfq_and_single_award_without_stock_or_invoice",
+        "TestExternalSeaPurchase.test_no_mixed_goods_and_preserve_regular_purchase",
+        "TestExternalSeaPurchase.test_payer_independence_qualification_revocation_and_api_guards"
+      ],
+      "status": "Verified",
+      "limits": "Native manual service RFQ and award guard; qualification at link/award, company pays, one winner. Quote scoring, rerouting/reaward, receipt acceptance, landed cost, multi-currency and financial controls remain open."
     },
     {
       "id": "MG-PORT-03",
