@@ -1,0 +1,241 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_port_release
+#: model:ir.actions.act_window,name:mg_port_release.action_port_release
+#: model:ir.ui.menu,name:mg_port_release.menu_port_release
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_shipment_release
+msgid "Port documentary release"
+msgstr "توثيق الإفراج بالميناء"
+
+#. module: mg_port_release
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_port_release_form
+msgid "Verify documents"
+msgstr "تحقق من المستندات"
+
+#. module: mg_port_release
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_port_release_form
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_port_release_withdraw
+msgid "Withdraw verification"
+msgstr "سحب التحقق"
+
+#. module: mg_port_release
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_port_release_form
+msgid "Document checklist"
+msgstr "قائمة المستندات المطلوبة"
+
+#. module: mg_port_release
+#: model_terms:ir.ui.view,arch_db:mg_port_release.view_port_release_form
+msgid "This record does not authorize a stock movement or direct truck transfer."
+msgstr "لا يصرح هذا السجل بحركة مخزنية أو تحويل مباشر إلى الشاحنة."
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__leg_id
+msgid "Leg"
+msgstr "المرحلة البحرية"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__port_id
+msgid "Port"
+msgstr "الميناء"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__authority
+msgid "External issuing authority"
+msgstr "جهة الإصدار الخارجية"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__external_reference
+msgid "External release reference"
+msgstr "مرجع الإفراج الخارجي"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__issued_at
+msgid "Issued At"
+msgstr "وقت الإصدار"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__valid_until
+msgid "Valid Until"
+msgstr "ساري حتى"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__customs_id
+msgid "Release authorization document"
+msgstr "مستند تصريح الإفراج"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__delivery_id
+msgid "Delivery order version"
+msgstr "إصدار إذن التسليم"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__transport_id
+msgid "Bill of lading version"
+msgstr "إصدار بوليصة الشحن"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__effective
+msgid "Effective documentary verification"
+msgstr "تحقق مستندي سارٍ"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__review_at
+msgid "Review At"
+msgstr "وقت التحقق"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__review_by_id
+msgid "Review By"
+msgstr "تحقق بواسطة"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__withdrawn_at
+msgid "Withdrawn At"
+msgstr "وقت السحب"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__withdrawn_by_id
+msgid "Withdrawn By"
+msgstr "سحبه"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_documentary_release__withdrawal_reason
+msgid "Withdrawal Reason"
+msgstr "سبب السحب"
+
+#. module: mg_port_release
+#: model:ir.model.fields,field_description:mg_port_release.field_mg_port_release_withdraw__reason
+msgid "Reason"
+msgstr "السبب"
+
+#. module: mg_port_release
+#: model:ir.model.fields.selection,name:mg_port_release.selection__mg_port_documentary_release__state__draft
+msgid "Pending review"
+msgstr "بانتظار التحقق"
+
+#. module: mg_port_release
+#: model:ir.model.fields.selection,name:mg_port_release.selection__mg_port_documentary_release__state__verified
+msgid "Internally verified"
+msgstr "متحقق داخليًا"
+
+#. module: mg_port_release
+#: model:ir.model.fields.selection,name:mg_port_release.selection__mg_port_documentary_release__state__withdrawn
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Select a sea leg whose destination is the recorded port."
+msgstr "اختر مرحلة بحرية ينتهي مسارها في الميناء المسجل."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Complete all three shipment document checks before verification."
+msgstr "أكمل فحص المستندات الثلاثة قبل التحقق."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Each document must match the required type and this shipment."
+msgstr "يجب أن يتوافق كل مستند مع نوعه المطلوب والشحنة نفسها."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Verification evidence must be a nonempty private document."
+msgstr "يشترط مستند خاص وغير فارغ للتحقق."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Each required check must use a separate document file."
+msgstr "يلزم ملف مستقل لكل بند من بنود التحقق."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Documentary verification requires a logistics manager."
+msgstr "التحقق المستندي من اختصاص مدير اللوجستيات."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Documentary release status and audit fields are system-controlled."
+msgstr "يتحكم النظام في حالة الإفراج وبيانات التدقيق."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Select a sea leg."
+msgstr "اختر مرحلة بحرية."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Enter the external release reference."
+msgstr "أدخل مرجع الإفراج الخارجي."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Cancelled or archived shipments cannot receive release evidence."
+msgstr "لا يمكن إدخال إثبات الإفراج لشحنة ملغاة أو مؤرشفة."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Reviewed documentary evidence cannot be edited."
+msgstr "لا يمكن تعديل إثبات سبق التحقق منه."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Documentary release history cannot be deleted."
+msgstr "لا يمكن حذف سجل توثيق الإفراج."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Verify only pending evidence for an active shipment."
+msgstr "تحقق فقط من إثبات معلق لشحنة نشطة."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Verification requires an independent reviewer."
+msgstr "يتطلب التحقق مراجعًا مستقلًا."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Enter the issuing authority, reference and a currently valid period."
+msgstr "أدخل جهة الإصدار والمرجع وفترة صلاحية سارية الآن."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Withdraw the previous verification before recording a replacement."
+msgstr "اسحب التحقق السابق قبل تسجيل البديل."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Withdraw documentary verification"
+msgstr "سحب التحقق المستندي"
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "Withdrawal requires verified evidence and a reason."
+msgstr "يتطلب السحب إثباتًا متحققًا منه وسببًا."
+
+#. module: mg_port_release
+#. odoo-python
+#: code:addons/mg_port_release/models/release.py:0
+msgid "The sea leg destination and mode are locked after release review."
+msgstr "لا يمكن تغيير الميناء أو وسيلة المرحلة بعد مراجعة الإفراج."

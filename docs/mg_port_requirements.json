@@ -85,6 +85,17 @@
       "limits": "Separate actual sea arrival and cumulative tally revisions, original unit and bill reference. No customs release, claims or automatic receipts."
     },
     {
+      "id": "MG-PORT-02F",
+      "module": "mg_port_release",
+      "model": "mg.port.documentary.release",
+      "test_ids": [
+        "TestPortRelease.test_verified_withdrawn_and_no_inventory_side_effect",
+        "TestPortRelease.test_document_checks_independent_review_and_expiry"
+      ],
+      "status": "Verified",
+      "limits": "Local three-document checklist, independent verification, validity and withdrawal. Not legal release or stock gate. No direct transfer or partial release."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",
