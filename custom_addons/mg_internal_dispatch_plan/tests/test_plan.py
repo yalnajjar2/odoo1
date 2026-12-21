@@ -10,6 +10,9 @@ from odoo.tests import TransactionCase, new_test_user, tagged
 class TestInternalDispatchPlan(TransactionCase):
 
     def test_internal_plan_and_draft_without_fare_or_financial_side_effects(self):
+        self._make_internal_draft()
+
+    def _make_internal_draft(self):
         e = self.env
         company = e.company
         groups = 'mg_land_transport.group_transport_manager,stock.group_stock_manager,fleet.fleet_group_user'
@@ -128,3 +131,4 @@ class TestInternalDispatchPlan(TransactionCase):
             trip.action_assign()
         self.assertEqual({name: e[name].search_count([]) for name in records}, counts)
         self.assertEqual((on_hand(a.lot_stock_id), on_hand(transit), on_hand(b.lot_stock_id)), (63, 35, 0))
+        return trip, site_b

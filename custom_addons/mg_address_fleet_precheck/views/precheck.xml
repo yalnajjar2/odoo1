@@ -1,0 +1,41 @@
+<odoo>
+    <record id="trip_fleet_precheck_button" model="ir.ui.view">
+        <field name="name">mg.transport.trip.address.precheck.button</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_road_trip_draft.native_address_trip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_mg_open_fleet_precheck" type="object" string="Check Fleet Readiness"
+                        groups="mg_land_transport.group_transport_manager" invisible="not mg_dispatch_plan_id or state != 'draft'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="address_fleet_precheck_form" model="ir.ui.view">
+        <field name="name">mg.address.fleet.precheck.form</field>
+        <field name="model">mg.address.fleet.precheck</field>
+        <field name="arch" type="xml">
+            <form string="Address trip fleet precheck" create="false" edit="false" delete="false">
+                <group>
+                    <field name="trip_id"/>
+                    <field name="checked_at"/>
+                    <field name="result"/>
+                    <field name="findings"/>
+                </group>
+                <footer><button special="cancel" string="Close"/></footer>
+            </form>
+        </field>
+    </record>
+    <record id="company_address_license_setting" model="ir.ui.view">
+        <field name="name">res.company.address.trip.license</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Address trip fleet policy" groups="base.group_system">
+                    <field name="mg_address_license_category_id" options="{'no_create': True}"
+                           domain="[('company_id', '=', id)]"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

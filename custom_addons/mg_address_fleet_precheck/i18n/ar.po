@@ -1,0 +1,164 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Set an address trip license category belonging to this company."
+msgstr "اختر فئة رخصة للرحلات بالعناوين تابعة لهذه الشركة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "The fleet precheck requires Transport management, Fleet and Inventory access."
+msgstr "يتطلب الفحص صلاحيات إدارة النقل والأسطول والمخزون."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Run this precheck on an address-based trip draft."
+msgstr "شغّل الفحص من مسودة رحلة حسب العناوين."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "The route, loading evidence, destination receipt or approval is no longer current."
+msgstr "تغيّر المسار أو دليل التحميل أو إذن استلام الوجهة أو الاعتماد."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Set a valid window ending in the future."
+msgstr "حدد نافذة زمنية صالحة تنتهي في وقت لاحق."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Use a company truck, a separate company trailer if needed, and a company driver."
+msgstr "اختر شاحنة وسائقًا للشركة ومقطورة منفصلة تابعة لها عند الحاجة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "A truck or trailer is not marked ready."
+msgstr "الشاحنة أو المقطورة غير مسجلة كجاهزة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "A truck or trailer permit is missing or expires before the planned trip ends."
+msgstr "تصريح الشاحنة أو المقطورة غير مسجل أو ينتهي قبل نهاية الرحلة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "The driver is unavailable or the license expires before the planned trip ends."
+msgstr "السائق غير متاح أو تنتهي رخصته قبل نهاية الرحلة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Configure the company license category for address trips."
+msgstr "هيئ فئة الرخصة المعتمدة للشركة للرحلات حسب العناوين."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "The driver does not hold the configured license category."
+msgstr "السائق لا يحمل فئة الرخصة المطلوبة بحسب إعداد الشركة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Verified loading weight is missing."
+msgstr "وزن التحميل المتحقق غير متوفر."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "The load exceeds a recorded payload limit, or the limit is missing."
+msgstr "تتجاوز الحمولة الحد المسجل أو أن الحد غير مسجل."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Record a positive cargo volume limit for the truck and trailer."
+msgstr "سجّل سعة حجمية موجبة للشاحنة والمقطورة."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "At least one selected resource is assigned or operating on another trip."
+msgstr "أحد الموارد المختارة مسند إلى رحلة أخرى أو يعمل عليها."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.address_fleet_precheck_form
+msgid "Address trip fleet precheck"
+msgstr "فحص جاهزية الأسطول للرحلة"
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Open the precheck from its native trip draft."
+msgstr "افتح فحص الجاهزية من مسودة الرحلة الأصلية."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Rerun the precheck instead of editing its result."
+msgstr "أعد تشغيل الفحص بدلًا من تعديل نتيجته."
+
+#. module: mg_address_fleet_precheck
+#. odoo-python
+#: code:addons/mg_address_fleet_precheck/models/precheck.py:0
+msgid "Cargo volume is not yet verified. This precheck neither reserves resources nor permits departure."
+msgstr "لم يتحقق الفحص من حجم البضاعة. لا يحجز هذا الفحص الموارد ولا يسمح بالمغادرة."
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_res_company__mg_address_license_category_id
+msgid "Address trip license category"
+msgstr "فئة رخصة الرحلات حسب العناوين"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_fleet_precheck__trip_id
+msgid "Native trip draft"
+msgstr "مسودة الرحلة الأصلية"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_fleet_precheck__checked_at
+msgid "Time checked"
+msgstr "وقت الفحص"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields,field_description:mg_address_fleet_precheck.field_mg_address_fleet_precheck__findings
+msgid "Findings"
+msgstr "نتيجة الفحص"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.trip_fleet_precheck_button
+msgid "Check Fleet Readiness"
+msgstr "فحص جاهزية الأسطول"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.address_fleet_precheck_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: mg_address_fleet_precheck
+#: model_terms:ir.ui.view,arch_db:mg_address_fleet_precheck.company_address_license_setting
+msgid "Address trip fleet policy"
+msgstr "سياسة جاهزية الرحلات حسب العناوين"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_fleet_precheck__result__blocked
+msgid "Issues found"
+msgstr "توجد موانع"
+
+#. module: mg_address_fleet_precheck
+#: model:ir.model.fields.selection,name:mg_address_fleet_precheck.selection__mg_address_fleet_precheck__result__partial
+msgid "Checks passed; volume unverified"
+msgstr "نجحت الفحوص المتاحة ولم يُتحقق من الحجم"

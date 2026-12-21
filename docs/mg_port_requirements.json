@@ -147,6 +147,16 @@
       "limits": "Mock measured internal plan and native draft in Community. No commercial approval, assignment, billing, gate, or live route provider."
     },
     {
+      "id": "MG-PORT-03F",
+      "module": "mg_address_fleet_precheck",
+      "model": "mg.transport.trip / mg.address.fleet.precheck",
+      "test_ids": [
+        "TestAddressFleetPrecheck.test_internal_plan_and_draft_without_fare_or_financial_side_effects"
+      ],
+      "status": "Verified",
+      "limits": "Community only; advisory source, weight, schedule, license, readiness and conflict checks. No verified cargo volume, live assignment, resources reservation, gate exit or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",
