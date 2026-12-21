@@ -1,0 +1,7 @@
+<odoo>
+  <record id="port_receipt_company" model="ir.rule">
+    <field name="name">Port receipt evidence company isolation</field>
+    <field name="model_id" ref="model_mg_port_receipt_evidence"/>
+    <field name="domain_force">[('company_id','in',company_ids)]</field>
+  </record>
+</odoo>

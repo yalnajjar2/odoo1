@@ -1,0 +1,124 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#: model:ir.module.module,shortdesc:mg_port_native_receipt.module_mg_port_native_receipt
+msgid "MG Port Warehouse Receipt Evidence"
+msgstr "MG إثبات استلام مخزن الميناء"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__shipment_line_id
+msgid "Shipment cargo line"
+msgstr "سطر بضاعة الشحنة"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__move_id
+msgid "Completed native receipt move"
+msgstr "حركة الاستلام الأصلية المكتملة"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__picking_id
+msgid "Native receipt"
+msgstr "إذن الاستلام الأصلي"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__purchase_line_id
+msgid "Purchase goods line"
+msgstr "سطر شراء البضاعة"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__purchase_order_id
+msgid "Purchase order"
+msgstr "أمر الشراء"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__warehouse_id
+msgid "Port warehouse"
+msgstr "مخزن الميناء"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__receipt_quantity
+msgid "Quantity recorded at receipt"
+msgstr "الكمية المثبتة عند الاستلام"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__receipt_uom_id
+msgid "Shipment base unit"
+msgstr "وحدة قياس الشحنة"
+
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_shipment__mg_port_warehouse_id
+msgid "Company port warehouse"
+msgstr "مخزن الشركة في الميناء"
+
+#: model_terms:ir.ui.view,arch_db:mg_port_native_receipt.port_receipt_shipment_form
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_shipment__mg_port_receipt_ids
+msgid "Native port receipts"
+msgstr "استلامات الميناء الأصلية"
+
+#: model_terms:ir.ui.view,arch_db:mg_port_native_receipt.port_receipt_form
+msgid "This link records an existing receipt. It does not release cargo or create a road order."
+msgstr "يوثق الربط إذنًا قائمًا؛ لا يفرج عن البضاعة ولا ينشئ طلب نقل بري."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Port receipt evidence requires Logistics, Inventory and Purchase access."
+msgstr "توثيق استلام الميناء يتطلب صلاحيات اللوجستيات والمخزون والمشتريات."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Select a completed goods receipt from a confirmed purchase, not a return or transfer."
+msgstr "اختر استلام بضاعة مكتملًا من شراء مؤكد، لا حركة إرجاع أو تحويل."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "The move must physically enter the configured port stock location."
+msgstr "يجب أن تدخل البضاعة فعليًا إلى موقع مخزون الميناء المحدد."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Company, goods and unit must match the source receipt and shipment line."
+msgstr "يجب تطابق الشركة والصنف والوحدة بين الاستلام وسطر الشحنة."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "The native completed quantity must be positive."
+msgstr "يجب أن تكون الكمية المنفذة في الإذن الأصلي موجبة."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Receipt quantity is not representable in the shipment unit."
+msgstr "لا يمكن تمثيل كمية الاستلام بوحدة الشحنة."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Only the shipment line and the native receipt move may be provided."
+msgstr "يُقبل مرجع سطر الشحنة وحركة الاستلام الأصلية فقط."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "The shipment line and completed move are required."
+msgstr "سطر الشحنة والحركة المكتملة مطلوبان."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "This native receipt move is already linked."
+msgstr "حركة الاستلام الأصلية مرتبطة مسبقًا."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Linked receipt quantity exceeds the shipment cargo allocation."
+msgstr "الكمية المرتبطة تتجاوز المخصص لسطر الشحنة."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Native receipt evidence is immutable."
+msgstr "لا يمكن تغيير إثبات الاستلام الأصلي بعد ربطه."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Configuring a port warehouse requires Logistics management and Inventory access."
+msgstr "تحديد مخزن الميناء يتطلب صلاحية إدارة اللوجستيات وصلاحية المخزون."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "The port warehouse is locked after a native receipt is linked."
+msgstr "لا يمكن تغيير مخزن الميناء بعد ربط استلام أصلي."
+
+#. odoo-python
+#: code:addons/mg_port_native_receipt/models/port_receipt.py:0
+msgid "Cargo allocation is locked after native receipt evidence is linked."
+msgstr "لا يمكن تعديل تخصيص البضاعة بعد ربط إثبات استلام أصلي."
+

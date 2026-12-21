@@ -1,0 +1,12 @@
+{
+  "profile": "MG External Freight / Port Warehouse / Road",
+  "as_of": "2026-12-21",
+  "acceptance_source": "docs/53_MG_PORT_SEA_ROAD_ACCEPTANCE_AR.md",
+  "requirements": [
+    {"id":"MG-PORT-01","module":"mg_port_native_receipt","model":"mg.port.receipt.evidence","test_ids":["TestNativePortReceipt.test_100_receipt_remains_stock_and_35_are_later_transferred_independently","TestNativePortReceipt.test_scope_duplicate_and_preserved_history"],"status":"Verified","limits":"Community, a native purchase receipt already completed into configured port stock; no customs release or road assignment."},
+    {"id":"MG-PORT-02","module":"mg_shipment","model":"mg.shipment.leg","test_ids":[],"status":"In Progress","limits":"Existing carrier role generic; external ship/booking/role qualification and supplier-service tendering remain."},
+    {"id":"MG-PORT-03","module":"mg_land_transport","model":"mg.transport.trip","test_ids":[],"status":"In Progress","limits":"Existing plan is not operational dispatch; legacy trip expects predefined route."},
+    {"id":"MG-PORT-04","module":"not assigned","model":"not assigned","test_ids":[],"status":"Blocked","limits":"No direct-transfer deployment until ownership, release, transit custody and concurrency gates pass."},
+    {"id":"MG-PORT-05","module":"account","model":"account.move","test_ids":[],"status":"Blocked","limits":"Enterprise, financial policy, scope-specific valuation and external connections unverified."}
+  ]
+}

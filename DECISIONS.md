@@ -252,3 +252,7 @@ See docs/sp08_verification.md for source hashes and evidence.
 ## SP08 recovery checkpoint
 
 Reconstruct on `feature/mg-mms19-sp08-claim-lifecycle-recovery` from released `0fa37e3209d2564047fc7572c7ce22a6cde746bd`; preserve native model/XML IDs and existing calculation source. Use a draft PR and GitHub Actions for actual Odoo19 common-code verification while Cloud execution is unavailable. Claim recognition associates one existing positive whole posted invoice/bill; it does not post accounting or certify bank execution. Original invoice identity and review history survive correction. Child ledger mutations publish a physical parent revision to force retry of stale concurrent review snapshots. No production policy/threshold, account code, company or time-bar period is seeded.
+
+## MG-PORT ADR-001 — فصل الحيازة المخزنية عن الرحلة (2026-12-21)
+
+يبقى أمر الشراء وحركة المخزون الأصليان المرجع؛ رابط الشحنة يسجل أثر استلام قائم ولا يولّد حركة أو رحلة أو إفراجًا. يُحفظ قيد التفرد للحركة الأصلية مع قفل سطر حوكمة الشحنة، ولا يُفعّل التحويل المباشر قبل اعتماد موقع العبور والملكية والإفراج واختبارات التزامن. نطاق هذا المسار لا يتطلب أسطولًا بحريًا؛ ملفات MG-MMS التاريخية محفوظة. التفاصيل ومصفوفة النواقص في `docs/53_MG_PORT_SEA_ROAD_ACCEPTANCE_AR.md`.

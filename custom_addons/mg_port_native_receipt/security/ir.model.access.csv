@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+port_receipt_evidence_manager,port.receipt.evidence.manager,model_mg_port_receipt_evidence,mg_logistics_core.group_logistics_manager,1,0,1,0

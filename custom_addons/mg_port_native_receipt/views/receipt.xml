@@ -1,0 +1,41 @@
+<odoo>
+  <record id="port_receipt_shipment_form" model="ir.ui.view">
+    <field name="name">mg.shipment.form.native.port.receipt</field>
+    <field name="model">mg.shipment</field>
+    <field name="inherit_id" ref="mg_shipment.view_shipment_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="//field[@name='destination_id']" position="after">
+        <field name="mg_port_warehouse_id" options="{'no_create': True}" groups="mg_logistics_core.group_logistics_manager"/>
+      </xpath>
+      <xpath expr="//header" position="inside">
+        <button name="action_open_native_port_receipts" string="Native port receipts" type="object"
+                groups="mg_logistics_core.group_logistics_manager"/>
+      </xpath>
+    </field>
+  </record>
+  <record id="port_receipt_list" model="ir.ui.view">
+    <field name="name">mg.port.receipt.evidence.list</field>
+    <field name="model">mg.port.receipt.evidence</field>
+    <field name="arch" type="xml"><list edit="false" delete="false">
+      <field name="shipment_line_id"/><field name="picking_id"/><field name="purchase_order_id"/>
+      <field name="warehouse_id"/><field name="receipt_quantity"/><field name="receipt_uom_id"/>
+    </list></field>
+  </record>
+  <record id="port_receipt_form" model="ir.ui.view">
+    <field name="name">mg.port.receipt.evidence.form</field>
+    <field name="model">mg.port.receipt.evidence</field>
+    <field name="arch" type="xml"><form edit="false" delete="false"><sheet>
+      <group>
+        <field name="shipment_line_id"
+               domain="[('shipment_id','=',context.get('mg_receipt_shipment_filter'))]"
+               readonly="id" options="{'no_create':True}"/>
+        <field name="move_id" domain="[('state','=','done'),('picking_id.picking_type_code','=','incoming')]"
+               readonly="id" options="{'no_create':True}"/>
+        <field name="purchase_line_id" invisible="not id"/><field name="picking_id" invisible="not id"/>
+        <field name="warehouse_id" invisible="not id"/><field name="receipt_quantity" invisible="not id"/>
+        <field name="receipt_uom_id" invisible="not id"/>
+      </group>
+      <p class="text-muted">This link records an existing receipt. It does not release cargo or create a road order.</p>
+    </sheet></form></field>
+  </record>
+</odoo>
