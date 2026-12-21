@@ -1,0 +1,80 @@
+<odoo>
+    <record id="tally_direct_button" model="ir.ui.view">
+        <field name="name">mg.port.discharge.direct.button</field>
+        <field name="model">mg.port.discharge.tally</field>
+        <field name="inherit_id" ref="mg_port_discharge.view_port_tally_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="action_mg_direct_review_requests" type="object" string="Direct transfer review requests"
+                            invisible="stage != 'final' or not id" groups="mg_logistics_core.group_logistics_manager"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+    <record id="direct_policy_list" model="ir.ui.view">
+        <field name="name">mg.direct.port.review.policy.list</field>
+        <field name="model">mg.direct.port.review.policy</field>
+        <field name="arch" type="xml">
+            <list delete="0" editable="bottom">
+                <field name="company_id"/><field name="port_id"/>
+                <field name="reference"/><field name="review_enabled"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_direct_policy" model="ir.actions.act_window">
+        <field name="name">Direct transfer document review policies</field>
+        <field name="res_model">mg.direct.port.review.policy</field>
+        <field name="view_mode">list</field>
+    </record>
+    <menuitem id="menu_direct_policy" name="Direct transfer document review policies"
+              parent="mg_logistics_core.menu_mg_configuration" action="action_direct_policy" groups="base.group_system"/>
+    <record id="direct_review_list" model="ir.ui.view">
+        <field name="name">mg.direct.port.review.list</field>
+        <field name="model">mg.direct.port.review</field>
+        <field name="arch" type="xml">
+            <list edit="0" delete="0">
+                <field name="reference"/><field name="port_id"/><field name="quantity"/>
+                <field name="unit_id"/><field name="carrier_id"/><field name="state"/>
+            </list>
+        </field>
+    </record>
+    <record id="direct_review_form" model="ir.ui.view">
+        <field name="name">mg.direct.port.review.form</field>
+        <field name="model">mg.direct.port.review</field>
+        <field name="arch" type="xml">
+            <form edit="0" delete="0">
+                <header>
+                    <button name="action_stock_review" type="object" string="Record Inventory review"
+                        groups="mg_direct_port_preflight.group_direct_stock_reviewer" invisible="state != 'recorded'"/>
+                    <button name="action_transport_review" type="object" string="Record Transport review"
+                        groups="mg_direct_port_preflight.group_direct_transport_reviewer" invisible="state != 'stock_reviewed'"/>
+                    <button name="action_withdraw" type="object" string="Withdraw proposal"
+                        invisible="not id or state == 'withdrawn'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p>Document review only. The request does not reserve stock, transfer custody or authorize gate exit.</p>
+                    <group>
+                        <field name="tally_id"/><field name="port_id"/><field name="unit_id"/>
+                        <field name="sea_revision_id" readonly="id"/><field name="release_id" readonly="id"/>
+                        <field name="carrier_id" readonly="id"/><field name="carrier_reference" readonly="id"/>
+                        <field name="destination_id" readonly="id"/><field name="quay_reference" readonly="id"/>
+                        <field name="reference" readonly="id"/><field name="reason" readonly="id"/>
+                        <field name="window_start" readonly="id"/><field name="window_end" readonly="id"/>
+                        <field name="cargo_kind" readonly="id"/><field name="quantity" readonly="id"/>
+                        <field name="packing_id" readonly="id" invisible="cargo_kind != 'packaged'"/>
+                        <field name="package_reference" readonly="id" invisible="cargo_kind != 'packaged'"/>
+                        <field name="warehouse_quantity" invisible="not stock_review_by"/>
+                        <field name="unplanned_quantity" invisible="not stock_review_by"/>
+                        <field name="stock_review_by" invisible="not stock_review_by"/>
+                        <field name="stock_review_at" invisible="not stock_review_at"/>
+                        <field name="transport_review_by" invisible="not transport_review_by"/>
+                        <field name="transport_review_at" invisible="not transport_review_at"/>
+                        <field name="withdrawn_by" invisible="not withdrawn_by"/><field name="withdrawn_at" invisible="not withdrawn_at"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>

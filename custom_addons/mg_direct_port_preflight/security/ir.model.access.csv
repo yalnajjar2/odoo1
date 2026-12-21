@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+acl_direct_policy_manager,direct.policy.manager,model_mg_direct_port_review_policy,base.group_system,1,1,1,0
+acl_direct_policy_read,direct.policy.read,model_mg_direct_port_review_policy,mg_logistics_core.group_logistics_manager,1,0,0,0
+acl_direct_proposal_record,direct.proposal.record,model_mg_direct_port_review,mg_logistics_core.group_logistics_manager,1,1,1,0

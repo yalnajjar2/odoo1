@@ -1,0 +1,344 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_direct_port_preflight
+#: model_terms:ir.ui.view,arch_db:mg_direct_port_preflight.tally_direct_button
+msgid "Direct transfer review requests"
+msgstr "طلبات مراجعة التحويل المباشر"
+
+#. module: mg_direct_port_preflight
+#: model_terms:ir.ui.view,arch_db:mg_direct_port_preflight.direct_review_form
+msgid "Record Inventory review"
+msgstr "تسجيل مراجعة المخزون"
+
+#. module: mg_direct_port_preflight
+#: model_terms:ir.ui.view,arch_db:mg_direct_port_preflight.direct_review_form
+msgid "Record Transport review"
+msgstr "تسجيل مراجعة النقل"
+
+#. module: mg_direct_port_preflight
+#: model_terms:ir.ui.view,arch_db:mg_direct_port_preflight.direct_review_form
+msgid "Withdraw proposal"
+msgstr "سحب الطلب"
+
+#. module: mg_direct_port_preflight
+#: model_terms:ir.ui.view,arch_db:mg_direct_port_preflight.direct_review_form
+msgid "Document review only. The request does not reserve stock, transfer custody or authorize gate exit."
+msgstr "مراجعة مستندية فقط. لا يحجز الطلب مخزونًا ولا ينقل العهدة ولا يأذن بالخروج من البوابة."
+
+#. module: mg_direct_port_preflight
+#: model:ir.actions.act_window,name:mg_direct_port_preflight.action_direct_policy
+#: model:ir.ui.menu,name:mg_direct_port_preflight.menu_direct_policy
+msgid "Direct transfer document review policies"
+msgstr "سياسات مراجعة مستندات التحويل المباشر"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__tally_id
+msgid "Tally"
+msgstr "محضر التفريغ النهائي"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__port_id
+msgid "Port"
+msgstr "ميناء التفريغ"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__unit_id
+msgid "Unit"
+msgstr "وحدة سطر الشحنة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__sea_revision_id
+msgid "Sea Revision"
+msgstr "نسخة ملف السفينة والرحلة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__release_id
+msgid "Release"
+msgstr "الإفراج الوثائقي"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__carrier_id
+msgid "Carrier"
+msgstr "الناقل المقترح"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__carrier_reference
+msgid "Carrier and applicable permit reference"
+msgstr "مرجع الناقل والتصريح المنطبق"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__destination_id
+msgid "Destination"
+msgstr "مستودع الوجهة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__quay_reference
+msgid "Quay and handling point reference"
+msgstr "مرجع الرصيف ونقطة المناولة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__reference
+msgid "Direct transfer request reference"
+msgstr "مرجع طلب التحويل المباشر"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__reason
+msgid "Reason"
+msgstr "سبب الاستثناء"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__window_start
+msgid "Window Start"
+msgstr "بداية الفترة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__window_end
+msgid "Window End"
+msgstr "نهاية الفترة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__cargo_kind
+msgid "Cargo Kind"
+msgstr "نوع التعبئة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__quantity
+msgid "Quantity"
+msgstr "الكمية المقترحة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__packing_id
+msgid "Original packing list"
+msgstr "قائمة التعبئة الأصلية"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__package_reference
+msgid "Proposed package identifiers"
+msgstr "معرّفات العبوات المقترحة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__warehouse_quantity
+msgid "Warehouse Quantity"
+msgstr "كمية المستودع الفعلية والملتزم بها"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__unplanned_quantity
+msgid "Unplanned Quantity"
+msgstr "الكمية غير المخصصة للمستودع"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__stock_review_by
+msgid "Stock Review By"
+msgstr "مراجع المخزون"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__stock_review_at
+msgid "Stock Review At"
+msgstr "وقت مراجعة المخزون"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__transport_review_by
+msgid "Transport Review By"
+msgstr "مراجع النقل"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__transport_review_at
+msgid "Transport Review At"
+msgstr "وقت مراجعة النقل"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__withdrawn_by
+msgid "Withdrawn By"
+msgstr "مسؤول السحب"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review__withdrawn_at
+msgid "Withdrawn At"
+msgstr "وقت السحب"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review_policy__review_enabled
+msgid "Enable document review only"
+msgstr "تفعيل مراجعة المستندات فقط"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields,field_description:mg_direct_port_preflight.field_mg_direct_port_review_policy__reference
+msgid "Document review policy reference"
+msgstr "مرجع سياسة مراجعة المستندات"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__cargo_kind__bulk
+msgid "Unpacked bulk"
+msgstr "بضاعة سائبة غير معبأة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__cargo_kind__packaged
+msgid "Packaged cargo"
+msgstr "بضاعة معبأة"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__state__recorded
+msgid "Recorded"
+msgstr "مسجل"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__state__stock_reviewed
+msgid "Inventory review recorded"
+msgstr "سُجلت مراجعة المخزون"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__state__reviewed
+msgid "Both document reviews recorded"
+msgstr "سُجلت المراجعتان المستنديتان"
+
+#. module: mg_direct_port_preflight
+#: model:ir.model.fields.selection,name:mg_direct_port_preflight.selection__mg_direct_port_review__state__withdrawn
+msgid "Withdrawn"
+msgstr "مسحوب"
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Use a port owned by the configured company."
+msgstr "اختر ميناء تابعًا للشركة المحددة."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Document the local review policy before enabling review."
+msgstr "وثّق سياسة المراجعة المحلية قبل تفعيلها."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Direct port review requires Logistics, Inventory and Purchase access."
+msgstr "تتطلب المراجعة صلاحيات اللوجستيات والمخزون والمشتريات."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "A current final discharge tally is required."
+msgstr "يلزم محضر تفريغ نهائي ساري."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Use the current filed external voyage and same bill of lading."
+msgstr "استخدم ملف الرحلة الخارجية المعتمد وبوليصة الشحن نفسها."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "The proposed time window must be covered by valid documentary release for this bill."
+msgstr "يجب أن تغطي مدة الإفراج الساري الفترة المقترحة للبوليصة نفسها."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Select an active proposed carrier and a distinct warehouse of this company."
+msgstr "اختر ناقلًا مقترحًا نشطًا ومستودع وجهة مختلفًا للشركة نفسها."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Enter the proposed carrier permit, handling point, request reference and reason."
+msgstr "أدخل مرجع تصريح الناقل ونقطة المناولة ومرجع الطلب والسبب."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Packaged cargo requires the original packing list and package identifiers."
+msgstr "تتطلب البضاعة المعبأة قائمة التعبئة الأصلية ومعرفات العبوات."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Automated review requires one exclusive native purchase allocation."
+msgstr "تتطلب المراجعة تخصيص شراء أصليًا واحدًا وحصريًا لسطر الشحنة."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Use a confirmed goods purchase and the original company port warehouse."
+msgstr "استخدم شراء بضاعة مؤكدًا ومستودع الميناء الأصلي للشركة."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "A native warehouse commitment is ambiguous; document it before review."
+msgstr "يوجد التزام مخزني أصلي غير واضح؛ وثّقه قبل المراجعة."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Record one proposal without supplying clearance or decision fields."
+msgstr "سجّل طلبًا واحدًا دون إدخال حقول الإفراج أو القرار."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Enter a positive quantity in the original cargo unit."
+msgstr "أدخل كمية موجبة بوحدة البضاعة الأصلية."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Recorded direct transfer proposals are read-only."
+msgstr "طلبات التحويل المباشر المسجلة للقراءة فقط."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Keep the original direct transfer proposal."
+msgstr "يجب الاحتفاظ بطلب التحويل المباشر الأصلي."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "A different authorized reviewer is required."
+msgstr "يلزم مراجع آخر ومخوّل."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Document review for this company and port is disabled."
+msgstr "مراجعة مستندات التحويل المباشر معطّلة لهذه الشركة وهذا الميناء."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Packaged, tracked or hazardous cargo requires separate native evidence and is not reviewable here."
+msgstr "تتطلب البضاعة المعبأة أو المتتبعة أو الخطرة أدلة أصلية منفصلة ولا تدخل في هذه المراجعة."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "The proposal exceeds discharged goods not already committed to the warehouse or another document review."
+msgstr "تتجاوز الكمية المقترحة ما بقي من التفريغ خارج التزام المستودع أو مراجعة أخرى."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Only a recorded proposal can enter Inventory review."
+msgstr "لا تبدأ مراجعة المخزون إلا لطلب مسجل."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Transport review requires a separate actor after Inventory review."
+msgstr "تتطلب مراجعة النقل موظفًا مختلفًا بعد مراجعة المخزون."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "The warehouse or policy evidence changed; submit a new proposal."
+msgstr "تغيّرت أدلة المستودع أو السياسة؛ قدم طلبًا جديدًا."
+
+#. module: mg_direct_port_preflight
+#. odoo-python
+#: code:addons/mg_direct_port_preflight/models/preflight.py:0
+msgid "Only the author or Inventory reviewer can withdraw a proposal."
+msgstr "يسحب الطلب مقدمه أو مراجع المخزون فقط."

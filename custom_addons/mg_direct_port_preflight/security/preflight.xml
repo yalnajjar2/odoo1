@@ -1,0 +1,18 @@
+<odoo>
+    <record id="group_direct_stock_reviewer" model="res.groups">
+        <field name="name">Direct transfer Inventory reviewer</field>
+    </record>
+    <record id="group_direct_transport_reviewer" model="res.groups">
+        <field name="name">Direct transfer Transport reviewer</field>
+    </record>
+    <record id="direct_preflight_policy_rule" model="ir.rule">
+        <field name="name">Direct documentary review policy by company</field>
+        <field name="model_id" ref="model_mg_direct_port_review_policy"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="direct_preflight_company_rule" model="ir.rule">
+        <field name="name">Direct port proposals: company, Logistics, Inventory and Purchase</field>
+        <field name="model_id" ref="model_mg_direct_port_review"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)] if user.has_group('stock.group_stock_user') and user.has_group('purchase.group_purchase_user') else [(0, '=', 1)]</field>
+    </record>
+</odoo>
