@@ -197,6 +197,17 @@
       "limits": "Synthetic Community only. Company opt-in off by default; reviewed internal resource assignment serialized against legacy. No departure, cancellation, stock reservation, billing or Enterprise."
     },
     {
+      "id": "MG-PORT-03K",
+      "module": "mg_internal_assignment_release",
+      "model": "mg.internal.assignment.release / mg.transport.trip",
+      "test_ids": [
+        "TestInternalAssignmentRelease.test_release_preserves_custody_and_requires_new_review",
+        "TestInternalAssignmentRelease.test_release_refuses_other_company_and_departed_trip"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Community only, same-company unused assignment; no stock reversal, launch, POD, finance or Enterprise."
+    },
+    {
       "id": "MG-PORT-03",
       "module": "mg_land_transport",
       "model": "mg.transport.trip",

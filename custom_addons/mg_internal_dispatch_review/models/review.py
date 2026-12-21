@@ -189,5 +189,10 @@ class Review(models.Model):
         self._mg_reviewer()
         if self.state == 'retired':
             raise ValidationError(_('This review was already retired.'))
+        return self._mg_retire_evidence(self.env.uid)
+
+    @api.private
+    def _mg_retire_evidence(self, actor_id):
+        self.ensure_one()
         return super().write({'state': 'retired', 'slot': -self.id,
-                              'retired_by': self.env.uid, 'retired_at': fields.Datetime.now()})
+                              'retired_by': actor_id, 'retired_at': fields.Datetime.now()})

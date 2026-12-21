@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_assignment_release,assignment.release,model_mg_internal_assignment_release,mg_land_transport.group_transport_manager,1,0,1,0
+access_assignment_release_wizard,assignment.release.wizard,model_mg_internal_assignment_release_wizard,mg_land_transport.group_transport_manager,1,1,1,1

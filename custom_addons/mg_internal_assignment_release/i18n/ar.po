@@ -1,0 +1,146 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_wizard_form
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_trip_form
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Release internal assignment"
+msgstr "تحرير إسناد الرحلة الداخلية"
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_trip_form
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Assignment release history"
+msgstr "سجل تحرير الإسنادات"
+
+#. module: mg_internal_assignment_release
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_wizard_form
+msgid "The vehicle reservation is released. Stock and custody are not reversed."
+msgstr "يُحرَّر حجز المركبة فقط، دون عكس حركة المخزون أو نقل العهدة."
+
+#. module: mg_internal_assignment_release
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_wizard_form
+msgid "Confirm release"
+msgstr "تأكيد تحرير الإسناد"
+
+#. module: mg_internal_assignment_release
+#: model_terms:ir.ui.view,arch_db:mg_internal_assignment_release.release_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Release is only available for an internal transfer."
+msgstr "تحرير الإسناد متاح للتحويل الداخلي فقط."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Fleet access is required to release an internal assignment."
+msgstr "يلزم الوصول إلى الأسطول لتحرير الإسناد الداخلي."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "There is no active internal assignment to release."
+msgstr "لا يوجد إسناد داخلي سارٍ للتحرير."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Enter a release reason of 1 to 2000 characters."
+msgstr "أدخل سبب التحرير بطول من حرف واحد إلى ٢٠٠٠ حرف."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Only the selected unused internal assignment can be released."
+msgstr "لا يمكن تحرير الإسناد المحدد إلا إذا لم يبدأ تنفيذه."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "The assigned review does not match the current internal trip."
+msgstr "المراجعة المستند إليها لا تطابق الرحلة الداخلية الحالية."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Use the internal assignment release action."
+msgstr "استخدم إجراء تحرير الإسناد الداخلي."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Assignment release evidence is read-only."
+msgstr "أدلة تحرير الإسناد للقراءة فقط."
+
+#. module: mg_internal_assignment_release
+#. odoo-python
+#: code:addons/mg_internal_assignment_release/models/release.py:0
+msgid "Keep assignment release history."
+msgstr "يجب الاحتفاظ بسجل تحرير الإسناد."
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__trip_id
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release_wizard__trip_id
+msgid "Trip"
+msgstr "الرحلة"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__review_id
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release_wizard__review_id
+msgid "Review"
+msgstr "مراجعة الجاهزية"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__assigned_by
+msgid "Assigned By"
+msgstr "مسؤول الإسناد"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__assigned_at
+msgid "Assigned At"
+msgstr "وقت الإسناد"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__released_by
+msgid "Released By"
+msgstr "مسؤول التحرير"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__released_at
+msgid "Released At"
+msgstr "وقت التحرير"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__reason
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release_wizard__reason
+msgid "Reason"
+msgstr "سبب التحرير"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__loading_id
+msgid "Loading"
+msgstr "إذن التحميل الأصلي"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__receiving_id
+msgid "Receiving"
+msgstr "استلام الوجهة"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__loading_state
+msgid "Loading State"
+msgstr "حالة التحميل عند التحرير"
+
+#. module: mg_internal_assignment_release
+#: model:ir.model.fields,field_description:mg_internal_assignment_release.field_mg_internal_assignment_release__receiving_state
+msgid "Receiving State"
+msgstr "حالة استلام الوجهة عند التحرير"
