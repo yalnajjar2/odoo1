@@ -30,6 +30,10 @@ class PortReceiptEvidence(models.Model):
     receipt_uom_id = fields.Many2one('uom.uom', string='Shipment base unit', required=True,
                                      readonly=True, ondelete='restrict', copy=False)
 
+    receipt_stage = fields.Selection([('stock_entry', 'Warehouse stock entry'),
+                                      ('controlled_input', 'Controlled port intake, not stock availability')],
+                                     default='stock_entry', required=True, readonly=True, copy=False)
+
     _unique_source = models.Constraint(
         'UNIQUE(move_id)', 'The completed native move is already attributed to a shipment.')
 
@@ -53,6 +57,15 @@ class PortReceiptEvidence(models.Model):
         return super()._check_access(operation)
 
     @api.model
+    @api.private
+    def _mg_receipt_stage(self, warehouse, move):
+        location = move.location_dest_id
+        if (warehouse.lot_stock_id and location and location.usage == 'internal'
+                and location.parent_path.startswith(warehouse.lot_stock_id.parent_path)):
+            return 'stock_entry'
+        return False
+
+    @api.model
     def _mg_source_data(self, line, move):
         line.check_access('read')
         shipment = line.shipment_id
@@ -73,9 +86,7 @@ class PortReceiptEvidence(models.Model):
         warehouse = shipment.mg_port_warehouse_id
         warehouse.check_access('read')
         location = move.location_dest_id
-        if (not warehouse or not shipment.mg_port_warehouse_id.lot_stock_id
-                or location.usage != 'internal'
-                or not location.parent_path.startswith(warehouse.lot_stock_id.parent_path)
+        if (not warehouse or not self._mg_receipt_stage(warehouse, move)
                 or any(item.location_dest_id != location for item in move.move_line_ids if item.quantity > 0)):
             raise ValidationError(_('The move must physically enter the configured port stock location.'))
         if (shipment.company_id not in self.env.companies
@@ -131,7 +142,7 @@ class PortReceiptEvidence(models.Model):
                 raise ValidationError(_('Linked receipt quantity exceeds the shipment cargo allocation.'))
             rows.append({'shipment_line_id': line.id, 'move_id': move.id,
                          'warehouse_id': warehouse.id, 'receipt_uom_id': line.uom_id.id,
-                         'receipt_quantity': quantity})
+                         'receipt_quantity': quantity, 'receipt_stage': self._mg_receipt_stage(warehouse, move)})
         safe = {key: value for key, value in self.env.context.items() if not key.startswith('default_')}
         return super(PortReceiptEvidence, self.with_context(safe)).create(rows)
 

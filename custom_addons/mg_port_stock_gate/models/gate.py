@@ -210,3 +210,16 @@ class Quant(models.Model):
         if self.env['stock.warehouse']._mg_controlled_inputs(self.location_id):
             raise ValidationError(_('Inventory adjustments are disabled in controlled port Input.'))
         return super()._apply_inventory(date=date)
+
+
+class PortReceiptEvidence(models.Model):
+    _inherit = 'mg.port.receipt.evidence'
+
+    @api.model
+    @api.private
+    def _mg_receipt_stage(self, warehouse, move):
+        if (warehouse.sudo().mg_port_control_input and move.picking_type_id == warehouse.in_type_id
+                and move.location_dest_id == warehouse.wh_input_stock_loc_id):
+            warehouse._mg_check_input_topology()
+            return 'controlled_input'
+        return super()._mg_receipt_stage(warehouse, move)

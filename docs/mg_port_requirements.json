@@ -314,6 +314,16 @@
       "test_ids": [],
       "status": "Blocked",
       "limits": "Enterprise, financial policy, scope-specific valuation and external connections unverified."
+    },
+    {
+      "id": "MG-PORT-06A",
+      "module": "mg_port_e2e_acceptance / mg_port_native_receipt / mg_port_stock_gate",
+      "model": "mg.port.receipt.evidence / stock.picking / mg.internal.receipt.match",
+      "test_ids": [
+        "TestPortCorridor.test_one_purchase_from_port_discharge_to_native_partial_destination_receipt"
+      ],
+      "status": "Verified",
+      "limits": "Synthetic Odoo 19 Community grouped acceptance of regular warehouse corridor only. No direct transfer, launch, POD, external service, accounting acceptance or Enterprise."
     }
   ]
 }

@@ -148,3 +148,18 @@ msgstr "لا يمكن تغيير مخزن الميناء بعد ربط استل�
 msgid "Cargo allocation is locked after native receipt evidence is linked."
 msgstr "لا يمكن تعديل تخصيص البضاعة بعد ربط إثبات استلام أصلي."
 
+
+#. module: mg_port_native_receipt
+#: model:ir.model.fields,field_description:mg_port_native_receipt.field_mg_port_receipt_evidence__receipt_stage
+msgid "Receipt Stage"
+msgstr "مرحلة الاستلام الفعلي"
+
+#. module: mg_port_native_receipt
+#: model:ir.model.fields.selection,name:mg_port_native_receipt.selection__mg_port_receipt_evidence__receipt_stage__stock_entry
+msgid "Warehouse stock entry"
+msgstr "دخول موقع المخزون"
+
+#. module: mg_port_native_receipt
+#: model:ir.model.fields.selection,name:mg_port_native_receipt.selection__mg_port_receipt_evidence__receipt_stage__controlled_input
+msgid "Controlled port intake, not stock availability"
+msgstr "استلام مقيد في منطقة الميناء، وليس إتاحة للمخزون"
