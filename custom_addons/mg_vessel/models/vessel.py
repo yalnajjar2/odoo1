@@ -247,6 +247,11 @@ class VesselCrewAssignment(models.Model):
             ]):
                 raise ValidationError(_('Crew member has an overlapping vessel assignment.'))
 
+    @api.constrains('rank_id')
+    def _check_mg_crew_rank(self):
+        if any(assignment.rank_id.kind != 'rank' for assignment in self):
+            raise ValidationError(_('Select a reference of type maritime rank.'))
+
 
 class MaintenanceEquipment(models.Model):
     _inherit = 'maintenance.equipment'
