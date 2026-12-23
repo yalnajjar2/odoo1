@@ -1,0 +1,36 @@
+{
+  "source": {
+    "custom_addons/mg_bunker/__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+    "custom_addons/mg_bunker/__manifest__.py": "f69b6cdddbcc98ced107291a950b0cbe095716f8c4c9d96cd81ee02c37fe2066",
+    "custom_addons/mg_bunker/models/__init__.py": "b1fa5056e1b4006a760537787726b2702b3ebb779b470b5a95177cb160b13fd0",
+    "custom_addons/mg_bunker/models/reading.py": "3c9047e9a3738d34135fb0cd3bc36a30953ccb29d6f066bf9e60536f9d4208f0",
+    "custom_addons/mg_bunker/models/rob.py": "2fda0954e06ae429c0e8978cf9374a2f395dabfbd9e4a1065461a406b4f71fe9",
+    "custom_addons/mg_bunker/models/stock_comparison.py": "09dec9671ceb9d12f3ab8696519a34574a915e5c055ee0d14a0bc7385bcd5060",
+    "custom_addons/mg_bunker/models/tank.py": "1342f922083690ef2d9b4502932bf8da86b413695cf62233823b2799fcd15af1",
+    "custom_addons/mg_bunker/models/voyage.py": "5e90f0ca5c23d1e72f98747ec9e916918f27bf29024d1ad197ccd76bb9e41ed4",
+    "custom_addons/mg_bunker/security/ir.model.access.csv": "9e79bd0caca72fb73cdf9b9d9dc6fb5e86f2bfcca0b8cbe3de480372c3cf05fa",
+    "custom_addons/mg_bunker/security/rules.xml": "c4d597032bf7f1d9e8f959ac110e36ad384450cd597cd819ce7e4a5428859113",
+    "custom_addons/mg_bunker/tests/__init__.py": "bbb3446ae0a3a77a75a28009817b648c74e260fa698fd15a17a3a2633d30e5b9",
+    "custom_addons/mg_bunker/tests/test_reading.py": "d01758c095b9372aaef3930e4578874b988adc28bb315d04d975b05035cfa6d3",
+    "custom_addons/mg_bunker/tests/test_stock_comparison.py": "b187684b959307f102957d2dd76c8251313e6bfb11d66d39b9d05d459e0001e9",
+    "custom_addons/mg_bunker/tests/test_tank.py": "2f473fa8273edd4bf54d47fdc76263e5f36940920cdc4bab43759917222eb397",
+    "custom_addons/mg_bunker/views/stock_comparison_views.xml": "7e7a3aa78a4f113603683108ba697aa0765f5374c36d8900ceda5d23e0696835",
+    "custom_addons/mg_bunker/views/tank_views.xml": "6d6d91686b7c08f11be44eaff5f36dd5c435a5ecd50da9a402697227de8a1c77"
+  },
+  "fuelup": {
+    "result": "2026-12-23 14:06:43,812 4799 INFO mg_mms_sp09_test_rob_clean odoo.tests.result: 0 failed, 0 error(s) of 33 tests when loading database 'mg_mms_sp09_test_rob_clean' ",
+    "sha256": "33d460a2e81b329731dc6055a8b823327af9fac04e48daa785af29803ae6db5c",
+    "methods": [
+      "TestBunkerStockComparison.test_consumption_role_and_destination",
+      "TestBunkerStockComparison.test_consumption_versions_and_suspension"
+    ]
+  },
+  "fuelclean": {
+    "result": "2026-12-23 14:07:52,651 4792 INFO mg_mms_sp09_test_consumption_new odoo.tests.result: 0 failed, 0 error(s) of 33 tests when loading database 'mg_mms_sp09_test_consumption_new' ",
+    "sha256": "c082d5c34f331e40e94e5988c811bbd084443b49e37829f6346f61b62b5053c7",
+    "methods": [
+      "TestBunkerStockComparison.test_consumption_role_and_destination",
+      "TestBunkerStockComparison.test_consumption_versions_and_suspension"
+    ]
+  }
+}

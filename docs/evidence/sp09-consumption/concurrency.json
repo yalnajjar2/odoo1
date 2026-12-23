@@ -1,0 +1,62 @@
+{
+  "passed": true,
+  "database": "mg_mms_sp09_test_rob_clean",
+  "source_sha256_before": "24384a4f74a735a8bf4d883400372d1451eddbfdde905678a04ce3b5a959138b",
+  "races": {
+    "capture_before_rebind": {
+      "passed": true,
+      "backend_pids": [
+        561,
+        563
+      ],
+      "stale": "SerializationFailure",
+      "fresh": "UserError"
+    },
+    "rebind_before_capture": {
+      "passed": true,
+      "backend_pids": [
+        561,
+        563
+      ],
+      "stale": "SerializationFailure",
+      "fresh": "ValidationError"
+    },
+    "duplicate_uuid": {
+      "passed": true,
+      "backend_pids": [
+        561,
+        563
+      ],
+      "stale": "UniqueViolation",
+      "fresh_reuses_original": true
+    },
+    "correction_fork": {
+      "passed": true,
+      "backend_pids": [
+        561,
+        563
+      ],
+      "stale": "UniqueViolation",
+      "original_preserved": true
+    }
+  },
+  "started_at_utc": "2026-12-23T14:07:06.793828+00:00",
+  "scope": "اتصالات PostgreSQL مستقلة ومستخدم تشغيل عادي؛ لا حركات مخزون أو محاسبة.",
+  "installed_custom_modules": [
+    "mg_bunker",
+    "mg_logistics_approval",
+    "mg_logistics_core",
+    "mg_maritime_core",
+    "mg_maritime_governance",
+    "mg_maritime_security",
+    "mg_shipment",
+    "mg_vessel",
+    "mg_voyage"
+  ],
+  "cleanup": {
+    "synthetic_company_and_user_archived": true,
+    "no_stock_moves": true
+  },
+  "source_sha256_after": "24384a4f74a735a8bf4d883400372d1451eddbfdde905678a04ce3b5a959138b",
+  "completed_at_utc": "2026-12-23T14:07:07.853861+00:00"
+}

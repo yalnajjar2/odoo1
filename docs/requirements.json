@@ -2524,6 +2524,25 @@
         "docs/sp09_execution_ar.md",
         "docs/evidence/sp09-rob/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP09-CONS-001",
+      "phase": "MG-SP09",
+      "section": 21,
+      "title": "تصنيف استهلاك الوقود حسب تاريخ الحركة",
+      "module": "mg_bunker",
+      "model": "mg.bunker.consumption.rule",
+      "business_rule": "وجهة إنتاجية لنفس الشركة وإصدار نافذ للخزان، وتعليق التصنيف بإصدار بلا وجهة.",
+      "acceptance": "اختبار فصل الصرف قبل النفاذ وعنده وبعد التعليق ومنع التعديل والحذف ورفض المستخدم غير المخول والوجهة الداخلية.",
+      "test_ids": [
+        "TestBunkerStockComparison.test_consumption_role_and_destination",
+        "TestBunkerStockComparison.test_consumption_versions_and_suspension"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/sp09_execution_ar.md",
+        "docs/evidence/sp09-consumption/native-results.json"
+      ]
     }
   ]
 }
