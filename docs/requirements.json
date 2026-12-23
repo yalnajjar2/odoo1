@@ -2463,13 +2463,17 @@
       "business_rule": "تفوز معاملة واحدة دون تغيير هوية السفينة أو تكرار UUID أو تفريع التصحيح؛ التراجع وإعادة المحاولة في معاملة جديدة.",
       "acceptance": "أربعة سيناريوهات باتصالات PostgreSQL مستقلة ومستخدم عادي، على التثبيت المحدود والحزمة البحرية؛ دون شمول المخزون أو التقييم المحاسبي.",
       "test_ids": [
-        "scripts/sp09_concurrency.py"
+        "TestBunkerReading.test_voyage_link_and_source_identity",
+        "TestBunkerReading.test_receipt_identity_retry_and_zero",
+        "TestBunkerReading.test_immutable_and_append_correction"
       ],
       "status": "Verified",
       "evidence": [
         "docs/evidence/sp09-concurrency/bunker-profile.json",
-        "docs/evidence/sp09-concurrency/maritime-profile.json"
-      ]
+        "docs/evidence/sp09-concurrency/maritime-profile.json",
+        "scripts/sp09_concurrency.py"
+      ],
+      "physical_test_driver": "scripts/sp09_concurrency.py"
     }
   ]
 }
