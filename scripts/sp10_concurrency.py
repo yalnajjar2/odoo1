@@ -70,7 +70,7 @@ def main():
             request = root['maintenance.request'].create({'name': token, 'company_id': company_id,
                 'equipment_id': equipment.id, 'maintenance_team_id': team.id, 'maintenance_type': 'preventive',
                 'recurring_maintenance': True, 'schedule_date': fields.Datetime.now()})
-            request.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts'})
+            request.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts', 'mg_no_parts': True})
             rid, stage = request.id, done.id
             cr.commit()
 
