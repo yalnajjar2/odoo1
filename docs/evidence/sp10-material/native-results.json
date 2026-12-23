@@ -1,0 +1,59 @@
+{
+  "gate": "MG-SP10-MAT-001",
+  "implementation_commit": "fa64405c2f3b5d87610be995da9d8fee86522660",
+  "base_commit": "432c5480643dc631797fb5baa0dc7e6b438bb269",
+  "runtime": "Odoo 19.0 Community / PostgreSQL 16.2 (isolated synthetic databases)",
+  "modules": [
+    "mg_bunker",
+    "mg_marine_pms",
+    "mg_marine_supply"
+  ],
+  "upgrade": {
+    "module": "mg_marine_pms",
+    "from": "19.0.11.1.0",
+    "to": "19.0.11.2.0"
+  },
+  "runs": {
+    "baseline": {
+      "completed_utc": "2026-12-23T23:34:27.012Z",
+      "total": 59,
+      "failed": 0,
+      "errors": 0,
+      "material_cases": []
+    },
+    "upgrade": {
+      "completed_utc": "2026-12-23T23:34:57.963Z",
+      "total": 64,
+      "failed": 0,
+      "errors": 0,
+      "material_cases": [
+        "TestMarineEquipment.test_material_balance_arabic_in_native_form",
+        "TestMarineEquipment.test_material_balance_from_actual_native_movements",
+        "TestMarineEquipment.test_material_balance_not_partial_under_stock_rules",
+        "TestMarineEquipment.test_material_returns_requiring_review_have_no_net",
+        "TestMarineEquipment.test_over_return_has_no_net"
+      ]
+    },
+    "clean": {
+      "completed_utc": "2026-12-23T23:36:37.858Z",
+      "total": 64,
+      "failed": 0,
+      "errors": 0,
+      "material_cases": [
+        "TestMarineEquipment.test_material_balance_arabic_in_native_form",
+        "TestMarineEquipment.test_material_balance_from_actual_native_movements",
+        "TestMarineEquipment.test_material_balance_not_partial_under_stock_rules",
+        "TestMarineEquipment.test_material_returns_requiring_review_have_no_net",
+        "TestMarineEquipment.test_over_return_has_no_net"
+      ]
+    }
+  },
+  "correction_retested": "Explicit native searches compare visible versus complete detail before calculating the displayed net. The initial incomplete-permissions assertion failed; all five cases passed in both final runs.",
+  "not_run": [
+    "Enterprise",
+    "browser desktop/mobile",
+    "new independent-session race (read-only slice)",
+    "owner UAT",
+    "production deployment"
+  ]
+}
