@@ -180,3 +180,5 @@ The suite now selects `mg_voyage_control`; it selects `mg_voyage_estimation` tra
 ## اعتماديات شريحة سجل الخزانات
 
 `mg_bunker → mg_maritime_security → mg_maritime_governance → mg_maritime_core`. لا اعتماد عكسي؛ الوحدة اختيارية ولم تضاف لحزمة التثبيت الشاملة.
+
+تتطلب إضافة mg_marine_pms وحدتي maintenance وmg_maritime_security مباشرة. تُثبّت اختيارياً بجانب mg_bunker ولا تعتمد أي منهما على الأخرى.

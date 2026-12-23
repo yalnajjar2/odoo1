@@ -28,7 +28,7 @@
                 </group>
                 <group string="حركة الوقود">
                     <field name="receipts"/><field name="inbound"/><field name="outbound"/>
-                    <field name="consumption"/>
+                    <field name="consumption"/><field name="daily_rate"/>
                     <field name="adjustments"/><field name="other"/><field name="review_count"/>
                 </group>
                 <group string="نتيجة المراجعة"><field name="expected"/><field name="variance"/></group>

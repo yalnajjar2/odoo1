@@ -103,3 +103,6 @@ These are per-allocation operational quantity projections, not the full cargo-pr
 | Filed-fact availability | Whether any effective filed tally exists | Distinguishes absence of filed observations from a positive operational quantity; Cargo operations |
 
 A draft correction does not change any projection. On replacement filing, subtract the old effective head and add the new one exactly once. Do not sum line kg, allocation tonnes and repeated sequential-voyage quantities as one fleet quantity. Shipping performance, shortage/claim economics, financial cargo profitability and aggregated throughput require separately specified period/denominator/source rules in later reporting phases.
+
+### متوسط استهلاك الوقود المصنف لكل ٢٤ ساعة
+مسؤول المتابعة هو مشرف الوقود. في تقرير الخزان بين قراءتين يحسب daily_rate بقسمة الاستهلاك المصنف بوحدة القراءة على عدد ثواني الفترة وضرب الناتج في 86400. يتضمن زمن التوقف. يستبعد الصرف غير المصنف والجرد. لا يدل الصفر على انتفاء الاستهلاك عند غياب سياسة الوجهة أو وجود حركات قيد المراجعة.
