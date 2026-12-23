@@ -8,6 +8,10 @@
                 <group string="معدات السفينة" groups="mg_logistics_core.group_logistics_user">
                     <field name="mg_vessel_id" string="السفينة"/>
                     <field name="mg_critical" string="معدة حرجة" invisible="not mg_vessel_id"/>
+                    <field name="mg_hours" invisible="not mg_vessel_id"/>
+                    <field name="mg_target_hours" invisible="not mg_vessel_id"/>
+                    <field name="mg_condition_ref" invisible="not mg_vessel_id"/>
+                    <button name="action_mg_evaluate" type="object" string="فحص استحقاق الصيانة" invisible="not mg_vessel_id" groups="maintenance.group_equipment_manager"/>
                     <field name="mg_parent_equipment_id" invisible="not mg_vessel_id"
                            domain="[('mg_vessel_id','=',mg_vessel_id),('id','!=',id)]" options="{'no_create': True}"/>
                     <field name="mg_component_ids" readonly="1" invisible="not mg_vessel_id">
@@ -31,6 +35,9 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
+                <group string="مصدر الاستحقاق" invisible="not mg_trigger_key">
+                    <field name="mg_trigger_key"/><field name="mg_trigger_hours"/>
+                </group>
                 <group string="دورات الصيانة البحرية" invisible="not mg_previous_id and not mg_next_ids">
                     <field name="mg_previous_id" invisible="not mg_previous_id"/>
                     <field name="mg_next_ids" invisible="not mg_next_ids">

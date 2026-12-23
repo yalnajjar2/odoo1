@@ -86,3 +86,35 @@ class TestMarineEquipment(TransactionCase):
         with self.assertRaises(ValidationError):
             request.stage_id = done
         self.assertFalse(request.mg_next_ids)
+
+    def test_meter_due_retry_and_next_target(self):
+        self.pump.write({'mg_hours': 99, 'mg_target_hours': 100})
+        with self.assertRaises(ValidationError):
+            self.pump.action_mg_evaluate()
+        self.pump.mg_hours = 100
+        first = self.pump.action_mg_evaluate()
+        self.assertEqual(first, self.pump.action_mg_evaluate())
+        request = self.env['maintenance.request'].search(first['domain'])
+        self.assertEqual(request.mg_trigger_hours, 100)
+        request.archive = True
+        self.assertEqual(first, self.pump.action_mg_evaluate())
+        self.pump.write({'mg_hours': 205, 'mg_target_hours': 200})
+        self.assertNotEqual(first, self.pump.action_mg_evaluate())
+        with self.assertRaises(ValidationError):
+            self.pump.mg_hours = 90
+
+    def test_condition_independent_and_protected(self):
+        self.engine.write({'mg_hours': 10, 'mg_target_hours': 10, 'mg_condition_ref': ' VIB-1 '})
+        action = self.engine.action_mg_evaluate()
+        self.engine.mg_condition_ref = 'vib-1'
+        self.assertEqual(action, self.engine.action_mg_evaluate())
+        rows = self.env['maintenance.request'].search(action['domain'])
+        self.assertEqual(len(rows), 2)
+        with self.assertRaises(AccessError):
+            rows.write({'mg_trigger_key': False})
+        with self.assertRaises(ValidationError):
+            rows.unlink()
+        with self.assertRaises(ValidationError):
+            rows.write({'equipment_id': self.pump.id})
+        with self.assertRaises(AccessError):
+            rows.with_context(default_mg_trigger_key='fake').create({'name': 'Fake'})

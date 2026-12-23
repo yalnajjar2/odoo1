@@ -1366,11 +1366,14 @@
       "test_ids": [
         "TestMarineEquipment.test_cross_ship",
         "TestMarineEquipment.test_excluded_parent",
-        "TestMarineEquipment.test_hierarchy"
+        "TestMarineEquipment.test_hierarchy",
+        "TestMarineEquipment.test_condition_independent_and_protected",
+        "TestMarineEquipment.test_meter_due_retry_and_next_target"
       ],
       "status": "In Progress",
       "evidence": [
-        "docs/evidence/sp10-equipment/native-results.json"
+        "docs/evidence/sp10-equipment/native-results.json",
+        "docs/evidence/sp10-meter/native-results.json"
       ]
     },
     {
@@ -2597,6 +2600,26 @@
       "evidence": [
         "docs/evidence/sp10-recurrence/native-results.json",
         "docs/evidence/sp10-recurrence/sp10-concurrency.json"
+      ]
+    },
+    {
+      "id": "MG-SP10-METER-001",
+      "phase": "MG-SP10",
+      "section": 18,
+      "title": "استحقاق الصيانة حسب العداد ومرجع البلاغ",
+      "module": "mg_marine_pms",
+      "model": "maintenance.equipment / maintenance.request",
+      "business_rule": "طلب واحد لكل معدة وموعد تراكمي أو مرجع بلاغ مستقل عند الفحص اليدوي",
+      "acceptance": "منع خفض العداد وإعادة إنشاء الطلب المؤرشف وتكرار طلب العداد عند التزامن.",
+      "test_ids": [
+        "TestMarineEquipment.test_condition_independent_and_protected",
+        "TestMarineEquipment.test_meter_due_retry_and_next_target"
+      ],
+      "physical_test_driver": "scripts/sp10_concurrency.py",
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp10-meter/native-results.json",
+        "docs/evidence/sp10-meter/sp10-concurrency.json"
       ]
     }
   ]
