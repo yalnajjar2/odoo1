@@ -1,0 +1,76 @@
+{
+  "gate": "MG-SP12-ASSIGN-001",
+  "implementation_commit": "a092915b85079ab6e62334fd2af3e11793f56f0d",
+  "integration_fix_commit": "777e6220e4d52663eb1ff2edac6e1080ea8ce204",
+  "runtime": "Odoo 19.0 Community / PostgreSQL 16.2 (isolated synthetic databases)",
+  "versions_before_crew_upgrade": {
+    "mg_maritime_security": "19.0.7.0.0",
+    "mg_vessel": "19.0.1.0.0"
+  },
+  "verified_versions": {
+    "mg_vessel": "19.0.1.0.1",
+    "mg_maritime_security": "19.0.7.0.1",
+    "mg_marine_pms_combined": "19.0.11.2.1"
+  },
+  "new_test_methods": [
+    "test_crew_dates_respected_without_exposing_other_vessels",
+    "test_crew_rank_enforced_by_native_model"
+  ],
+  "tests": {
+    "crew_baseline": {
+      "total": 19,
+      "failed": 0,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:36:26.536Z"
+    },
+    "targeted_unpatched_control": {
+      "total": 2,
+      "failed": 1,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:36:18.923Z"
+    },
+    "crew_own_clean": {
+      "total": 21,
+      "failed": 0,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:38:25.266Z"
+    },
+    "crew_own_upgrade": {
+      "total": 21,
+      "failed": 0,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:37:12.989Z"
+    },
+    "combined_pre_fix": {
+      "total": 85,
+      "failed": 0,
+      "errors": 1,
+      "completed_utc": "2026-12-23T23:38:59.348Z"
+    },
+    "combined_corrected_clean": {
+      "total": 85,
+      "failed": 0,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:41:33.126Z"
+    },
+    "combined_corrected_upgrade": {
+      "total": 85,
+      "failed": 0,
+      "errors": 0,
+      "completed_utc": "2026-12-23T23:40:28.872Z"
+    }
+  },
+  "expected_unpatched_failure": "A non-rank reference was accepted by the baseline native assignment model.",
+  "integration_correction": "Authorize the proposed destination vessel before the internal maintenance-history check. Both original guards remain active.",
+  "postgres_concurrency": {
+    "separate_backends": true,
+    "waited_on_employee_lock": true,
+    "second_attempt": "serialization",
+    "fresh_retry": "rejected",
+    "surviving_assignments": 1
+  },
+  "limits": [
+    "No new access roles, policies, payroll, medical data or credentials",
+    "No Enterprise/UAT or production deployment"
+  ]
+}
