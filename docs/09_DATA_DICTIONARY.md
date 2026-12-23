@@ -221,3 +221,6 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 
 ### mg.bunker.rob.wizard
 معالج مؤقت يربط binding_id بقراءتي opening_id وclosing_id. يستمد company_id من الربط. حقول receipts وinbound وoutbound كميات موجبة، وadjustments وother صافية بإشارتها. حقلا expected وvariance محسوبان وقت العرض. يعدّ review_count سطور الجرد والحركات الأخرى بصرف النظر عن صافي الكمية.
+
+### mg.bunker.consumption.rule
+يشكل binding_id وeffective_at مفتاحًا فريدًا للإصدار. يحدد destination_id وجهة استهلاك واحدة أو يوقف التصنيف إذا خلا. يسجل reference مرجع السياسة. يشير consumption في معالج الرصيد إلى مجموع الصرف المطابق بوحدة القراءة.

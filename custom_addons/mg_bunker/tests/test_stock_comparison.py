@@ -202,3 +202,34 @@ class TestBunkerStockComparison(TransactionCase):
         with self.assertRaises(AccessError):
             period.with_user(user).create({'binding_id': self.binding.id,
                 'opening_id': period.opening_id.id, 'closing_id': self.reading.id})
+
+    def _policy_manager(self):
+        return new_test_user(self.env, login='fuel_policy_mgr', groups='mg_logistics_core.group_logistics_manager,mg_maritime_security.group_fleet_wide,stock.group_stock_manager')
+
+    def test_consumption_versions_and_suspension(self):
+        period = self._period()
+        dest = self.env['stock.location'].create({'name': 'Engine', 'usage': 'production', 'company_id': self.env.company.id})
+        start = period.closing_at - timedelta(minutes=10)
+        self._movement(self.env.ref('stock.stock_location_suppliers'), self.location, 10, period.opening_at)
+        for offset, qty in [(-1, 1), (0, 2), (1, 3)]:
+            self._movement(self.location, dest, qty, start + timedelta(seconds=offset))
+        rules = self.env['mg.bunker.consumption.rule'].with_user(self._policy_manager())
+        rule = rules.create({'binding_id': self.binding.id, 'destination_id': dest.id,
+                             'effective_at': start, 'reference': 'Test policy'})
+        rules.create({'binding_id': self.binding.id, 'effective_at': start + timedelta(seconds=1),
+                      'reference': 'Suspend'})
+        self.assertEqual((period.consumption, period.other, period.review_count), (2, -4, 2))
+        self.assertEqual((period.expected, period.variance), (4, 28))
+        with self.assertRaises(ValidationError):
+            rule.write({'reference': 'Change'})
+        with self.assertRaises(ValidationError):
+            rule.unlink()
+
+    def test_consumption_role_and_destination(self):
+        vals = {'binding_id': self.binding.id, 'effective_at': self.reading.observed_at,
+                'destination_id': self.location.id, 'reference': 'Test'}
+        rules = self.env['mg.bunker.consumption.rule']
+        with self.assertRaises(AccessError):
+            rules.with_user(self.operator).create(vals)
+        with self.assertRaises(ValidationError):
+            rules.with_user(self._policy_manager()).create(vals)

@@ -22,6 +22,7 @@ class BunkerPeriod(models.TransientModel):
     closing = fields.Float(related='closing_id.quantity', compute_sudo=False, string='الرصيد المقاس')
     receipts = fields.Float(compute='_compute_period', string='وارد من الموردين')
     inbound = fields.Float(compute='_compute_period', string='تحويلات واردة')
+    consumption = fields.Float(compute="_compute_period", string="الاستهلاك المصنف")
     outbound = fields.Float(compute='_compute_period', string='تحويلات صادرة')
     adjustments = fields.Float(compute='_compute_period', string='صافي الجرد قيد المراجعة')
     other = fields.Float(compute='_compute_period', string='صافي الحركات الأخرى')
@@ -59,15 +60,26 @@ class BunkerPeriod(models.TransientModel):
     @api.depends('binding_id', 'opening_id', 'closing_id')
     def _compute_period(self):
         for row in self:
-            totals = dict.fromkeys(('receipts', 'inbound', 'outbound', 'adjustments', 'other'), 0.0)
+            totals = dict.fromkeys(('receipts', 'inbound', 'outbound', 'consumption', 'adjustments', 'other'), 0.0)
             review = 0
             complete = row.binding_id and row.opening_id and row.closing_id
             if complete:
-                for line in row._lines():
+                rules = self.env['mg.bunker.consumption.rule'].search([
+                    ('binding_id', '=', row.binding_id.id), ('effective_at', '<=', row.closing_at)
+                ], order='effective_at asc')
+                index = 0
+                destination = False
+                for line in row._lines().sorted('date'):
+                    while index < len(rules) and rules[index].effective_at <= line.date:
+                        destination = rules[index].destination_id
+                        index += 1
                     incoming = line.location_dest_id == row.binding_id.location_id
                     peer = line.location_id if incoming else line.location_dest_id
                     if line.is_inventory:
                         key = 'adjustments'
+                    elif (not incoming and peer == destination and peer.usage == 'production'
+                          and peer.company_id == row.binding_id.company_id):
+                        key = 'consumption'
                     elif peer.usage in ('internal', 'transit'):
                         key = 'inbound' if incoming else 'outbound'
                     elif incoming and peer.usage == 'supplier':
@@ -80,12 +92,12 @@ class BunkerPeriod(models.TransientModel):
                     qty = line.product_uom_id._compute_quantity(line.quantity, row.unit_id, round=False)
                     if not math.isfinite(qty) or qty < 0:
                         raise ValidationError(_('راجع كمية حركة الوقود.'))
-                    totals[key] += qty if incoming or key == 'outbound' else -qty
+                    totals[key] += qty if incoming or key in ('outbound', 'consumption') else -qty
             for key, value in totals.items():
                 row[key] = value
             row.review_count = review
             row.expected = (row.opening + row.receipts + row.inbound - row.outbound
-                            + row.adjustments + row.other) if complete else 0
+                            - row.consumption + row.adjustments + row.other) if complete else 0
             row.variance = row.closing - row.expected if complete else 0
 
     def action_lines(self):
@@ -94,3 +106,42 @@ class BunkerPeriod(models.TransientModel):
         return {'type': 'ir.actions.act_window', 'name': _('تفاصيل حركات الوقود'),
                 'res_model': 'stock.move.line', 'view_mode': 'list,form',
                 'domain': [('id', 'in', self._lines().ids)], 'context': {'create': False}}
+
+
+class ConsumptionRule(models.Model):
+    _name = 'mg.bunker.consumption.rule'
+    _description = 'إصدار تصنيف استهلاك الوقود'
+    _order = 'effective_at desc'
+    _rec_name = 'reference'
+    _check_company_auto = True
+
+    binding_id = fields.Many2one('mg.bunker.stock.binding', string='ربط الخزان', required=True,
+                                 check_company=True, ondelete='restrict', index=True)
+    company_id = fields.Many2one(related='binding_id.company_id', store=True, index=True)
+    effective_at = fields.Datetime(string='بدء النفاذ', required=True)
+    destination_id = fields.Many2one('stock.location', string='وجهة الاستهلاك', check_company=True,
+                                     domain=[('usage', '=', 'production')], ondelete='restrict')
+    reference = fields.Char(string='مرجع سياسة التصنيف', required=True)
+    _unique_start = models.Constraint('UNIQUE(binding_id, effective_at)', 'يوجد إصدار للخزان في هذا التوقيت.')
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        authorize_stock(self.env)
+        rules = super().create(vals_list)
+        for rule in rules:
+            rule.binding_id.check_access('read')
+            rule.binding_id._validate_native_scope()
+            dest = rule.destination_id
+            if dest:
+                dest.check_access('read')
+                if dest.usage != 'production' or dest.company_id != rule.binding_id.company_id:
+                    raise ValidationError(_('اختر موقع استهلاك إنتاجيًا تابعًا لشركة الخزان.'))
+            if not rule.reference.strip():
+                raise ValidationError(_('أدخل مرجع السياسة.'))
+        return rules
+
+    def write(self, vals):
+        raise ValidationError(_('أضف إصدارًا جديدًا لتغيير التصنيف.'))
+
+    def unlink(self):
+        raise ValidationError(_('لا يمكن حذف إصدار التصنيف.'))
