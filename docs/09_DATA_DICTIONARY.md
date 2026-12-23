@@ -209,3 +209,12 @@ Case retains actual fixed-fixture/voyage identity and captured vessel scope. Ope
 | `account.move` (inherit) | Private shared physical revision for stale child-edit/review races; no parallel posting. Reviewed source edits and settled reconciliation changes require audited claim reopen. |
 
 Native Accounting retains invoices, receivables/payables, residuals, partial/full reconciliation, currency and analytics. A claim review associates one whole positive posted invoice/bill. Credit/replacement and partial multi-claim allocation are not delivered. Settlement is an accounting statement and never bank-execution certification.
+
+
+## شريحة مقارنة الوقود بالمخزون
+
+| النموذج | المصدر والحقول الرئيسية | الضابط |
+|---|---|---|
+| mg.bunker.stock.binding | tank_id، location_id، الشركة والسفينة مشتقتان | ربط فريد ثابت، موقع داخلي نهائي ضمن مخزون السفينة |
+| mg.bunker.stock.comparison | binding_id، reading_id، كميات الشركة والأطراف الأخرى، الكمية المقاسة، الفرق، الوحدة، الأوقات والمسجل والغرض | اشتقاق من المخزون الأصلي، منع الإنشاء المباشر والتعديل والحذف |
+| mg.bunker.comparison.wizard | الربط والقراءة والغرض | معالج مؤقت ينفذ إجراء الخادم بصلاحية المستخدم الأصلي |

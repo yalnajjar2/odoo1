@@ -204,3 +204,22 @@ bunker dependency profile and the twenty-addon maritime profile. Evidence is in
 docs/evidence/sp09-concurrency. The UUID race must commit the competing transaction
 to flush stored company_id before asserting uniqueness. This closes only reading/
 voyage/correction concurrency; stock reconciliation/valuation remains unimplemented.
+
+## SP09 stock comparison scope
+
+New immutable stock binding/comparison and a functional transient wizard read
+stock.quant under original actor rights; no sudo quantity reads, stock moves or
+accounting entries. Both fleet-wide and stock-user roles are required globally
+for new models, plus company rules. Wizard create/write validates source access
+before any client projection. Original Inventory ACLs are unchanged; assigned-
+vessel stock operations, periodic ROB, adjustments and valuation remain pending.
+
+## SP09 stock comparison verified backend checkpoint
+
+Current bunker source passed clean27, upgrade27 and shared140 native methods.
+Four original capture races also passed on both dependency profiles after this
+change. Evidence docs/evidence/sp09-stock. Wizard has stored derived company and
+global company/role rules, including when selected companies change; all three
+new source models have attachment protection. No quantity read uses sudo and no
+stock move or accounting entry is created. Continue physical fuel movements and
+periodic ROB/valuation next; do not restart this source or call phase09 complete.
