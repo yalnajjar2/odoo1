@@ -1,0 +1,28 @@
+<odoo>
+    <record id="marine_equipment_form" model="ir.ui.view">
+        <field name="name">maintenance.equipment.marine.form</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='service_info_group']" position="after">
+                <group string="معدات السفينة" groups="mg_logistics_core.group_logistics_user">
+                    <field name="mg_vessel_id" string="السفينة"/>
+                    <field name="mg_critical" string="معدة حرجة" invisible="not mg_vessel_id"/>
+                    <field name="mg_parent_equipment_id" invisible="not mg_vessel_id"
+                           domain="[('mg_vessel_id','=',mg_vessel_id),('id','!=',id)]" options="{'no_create': True}"/>
+                    <field name="mg_component_ids" readonly="1" invisible="not mg_vessel_id">
+                        <list><field name="name"/><field name="serial_no"/><field name="mg_critical" string="حرجة"/></list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="marine_equipment" model="ir.actions.act_window">
+        <field name="name">معدات السفن</field>
+        <field name="res_model">maintenance.equipment</field>
+        <field name="domain">[('mg_vessel_id','!=',False)]</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_equipment" name="معدات السفن" parent="mg_maritime_core.menu_maritime_root"
+              action="marine_equipment" groups="mg_logistics_core.group_logistics_user"/>
+</odoo>

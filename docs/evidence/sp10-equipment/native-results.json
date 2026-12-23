@@ -1,0 +1,20 @@
+{
+  "pmsup": {
+    "result": "2026-12-23 14:17:33,302 5555 INFO mg_mms_sp09_test_rob_clean odoo.tests.result: 0 failed, 0 error(s) of 36 tests when loading database 'mg_mms_sp09_test_rob_clean' ",
+    "sha256": "15f94ed342d4967a1166fe13a8bf9a552f841340e8863ce174b6f49cdbcb3dc1",
+    "methods": [
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy"
+    ]
+  },
+  "pmsfinal": {
+    "result": "2026-12-23 14:18:52,289 5575 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 36 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "d28e44e8e7de1b1cd2489409d066fbc87e9ca0b5bebf74339cc4c5dfe1547bab",
+    "methods": [
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy"
+    ]
+  }
+}

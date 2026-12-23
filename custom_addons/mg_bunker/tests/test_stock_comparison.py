@@ -219,6 +219,7 @@ class TestBunkerStockComparison(TransactionCase):
         rules.create({'binding_id': self.binding.id, 'effective_at': start + timedelta(seconds=1),
                       'reference': 'Suspend'})
         self.assertEqual((period.consumption, period.other, period.review_count), (2, -4, 2))
+        self.assertEqual(period.daily_rate, 48)
         self.assertEqual((period.expected, period.variance), (4, 28))
         with self.assertRaises(ValidationError):
             rule.write({'reference': 'Change'})

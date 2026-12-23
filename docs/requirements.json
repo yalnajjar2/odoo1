@@ -1363,9 +1363,15 @@
       "model": "maintenance.equipment / planned plan",
       "business_rule": "Vessel→system→equipment→component→task→spares supports preventive/corrective/calendar/hours/condition/critical/defect/breakdown/overhaul history.",
       "acceptance": "Changing meter/time/condition produces correct due plan with parent/equipment/company consistency.",
-      "test_ids": [],
-      "status": "Not Implemented",
-      "evidence": []
+      "test_ids": [
+        "TestMarineEquipment.test_cross_ship",
+        "TestMarineEquipment.test_excluded_parent",
+        "TestMarineEquipment.test_hierarchy"
+      ],
+      "status": "In Progress",
+      "evidence": [
+        "docs/evidence/sp10-equipment/native-results.json"
+      ]
     },
     {
       "id": "MG-REQ-18-002",
@@ -2542,6 +2548,25 @@
       "evidence": [
         "docs/sp09_execution_ar.md",
         "docs/evidence/sp09-consumption/native-results.json"
+      ]
+    },
+    {
+      "id": "MG-SP10-EQUIP-001",
+      "phase": "MG-SP10",
+      "section": 18,
+      "title": "تسلسل معدات السفن",
+      "module": "mg_marine_pms",
+      "model": "maintenance.equipment",
+      "business_rule": "المكونات والمعدات الرئيسية للسفينة والشركة نفسيهما",
+      "acceptance": "رفض الدورات ونقل المعدة ذات المكوّن المؤرشف والربط بمعدة محجوبة. اختبار خادم فقط.",
+      "test_ids": [
+        "TestMarineEquipment.test_cross_ship",
+        "TestMarineEquipment.test_excluded_parent",
+        "TestMarineEquipment.test_hierarchy"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp10-equipment/native-results.json"
       ]
     }
   ]

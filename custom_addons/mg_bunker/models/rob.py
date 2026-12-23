@@ -22,6 +22,7 @@ class BunkerPeriod(models.TransientModel):
     closing = fields.Float(related='closing_id.quantity', compute_sudo=False, string='الرصيد المقاس')
     receipts = fields.Float(compute='_compute_period', string='وارد من الموردين')
     inbound = fields.Float(compute='_compute_period', string='تحويلات واردة')
+    daily_rate = fields.Float(compute="_compute_period", string="متوسط الاستهلاك المصنف لكل ٢٤ ساعة")
     consumption = fields.Float(compute="_compute_period", string="الاستهلاك المصنف")
     outbound = fields.Float(compute='_compute_period', string='تحويلات صادرة')
     adjustments = fields.Float(compute='_compute_period', string='صافي الجرد قيد المراجعة')
@@ -99,6 +100,8 @@ class BunkerPeriod(models.TransientModel):
             row.expected = (row.opening + row.receipts + row.inbound - row.outbound
                             - row.consumption + row.adjustments + row.other) if complete else 0
             row.variance = row.closing - row.expected if complete else 0
+            row.daily_rate = (row.consumption * 86400 / (row.closing_at - row.opening_at).total_seconds()
+                              if complete else 0)
 
     def action_lines(self):
         self.ensure_one()
