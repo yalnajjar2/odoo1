@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_supply,marine supply,model_mg_marine_requisition,mg_maritime_security.group_fleet_wide,1,1,1,0
