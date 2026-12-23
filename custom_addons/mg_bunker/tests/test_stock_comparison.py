@@ -1,0 +1,142 @@
+from uuid import uuid4
+from odoo import Command, fields
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import TransactionCase, tagged, new_test_user
+
+
+@tagged('post_install', '-at_install')
+class TestBunkerStockComparison(TransactionCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.root = cls.env['stock.location'].create({'name': 'Synthetic vessel stores', 'usage': 'internal', 'company_id': cls.env.company.id})
+        cls.location = cls.env['stock.location'].create({'name': 'Synthetic fuel tank', 'usage': 'internal', 'location_id': cls.root.id, 'company_id': cls.env.company.id})
+        kind = cls.env['mg.vessel.type'].create({'name': 'Synthetic stock comparison type'})
+        cls.vessel = cls.env['mg.vessel'].create({'name': 'Stock comparison vessel', 'code': 'BS-1', 'vessel_type_id': kind.id, 'stock_location_id': cls.root.id})
+        cls.product = cls.env['product.product'].create({'name': 'Synthetic tracked fuel', 'is_storable': True, 'uom_id': cls.env.ref('uom.product_uom_kgm').id})
+        cls.tank = cls.env['mg.bunker.tank'].create({'name': 'Synthetic mapped tank', 'code': 'BS-T1', 'vessel_id': cls.vessel.id, 'product_id': cls.product.id, 'capacity': 100, 'uom_id': cls.product.uom_id.id, 'specification_reference': 'Synthetic test drawing'})
+        cls.operator = new_test_user(cls.env, login='bunker_stock_operator', groups='mg_logistics_core.group_logistics_manager,mg_maritime_security.group_fleet_wide,stock.group_stock_user')
+        cls.binding = cls.env['mg.bunker.stock.binding'].with_user(cls.operator).create({'tank_id': cls.tank.id, 'location_id': cls.location.id})
+        cls.reading = cls.env['mg.bunker.reading'].with_user(cls.operator).create({'tank_id': cls.tank.id, 'client_reference': str(uuid4()), 'quantity': 32, 'observed_at': fields.Datetime.now()})
+
+    def test_native_owned_and_consigned_quantities_and_immutable_result(self):
+        owner = self.env['res.partner'].create({'name': 'Synthetic consigned fuel owner'})
+        quant = self.env['stock.quant']
+        quant._update_available_quantity(self.product, self.location, 20)
+        quant._update_available_quantity(self.product, self.location, 7, owner_id=owner)
+        model = self.env['mg.bunker.stock.comparison'].with_user(self.operator)
+        stock_count = self.env['stock.move'].search_count([])
+        row = model.browse(model.capture(self.binding.id, self.reading.id, 'Synthetic comparison'))
+        self.assertEqual(row.owned_quantity, 20)
+        self.assertEqual(row.consigned_quantity, 7)
+        self.assertEqual(row.variance, 5)
+        self.assertEqual(row.actor_id, self.operator)
+        self.assertEqual(self.env['stock.move'].search_count([]), stock_count)
+        quant._update_available_quantity(self.product, self.location, 2)
+        self.assertEqual(row.owned_quantity, 20)
+        with self.assertRaises(UserError):
+            row.write({'owned_quantity': 999})
+        with self.assertRaises(UserError):
+            row.unlink()
+        with self.assertRaises(AccessError):
+            model.create({'owned_quantity': 999})
+
+    def test_stock_role_without_fleet_wide_cannot_access_comparison(self):
+        user = new_test_user(self.env, login='bunker_stock_restricted', groups='mg_logistics_core.group_logistics_manager,mg_maritime_security.group_vessel_restricted,stock.group_stock_user')
+        user.mg_allowed_vessel_ids = [Command.set(self.vessel.ids)]
+        with self.assertRaises(AccessError):
+            self.env['mg.bunker.stock.comparison'].with_user(user).capture(self.binding.id, self.reading.id, 'Denied')
+        with self.assertRaises(AccessError):
+            self.binding.with_user(user).read(['location_id'])
+
+    def test_fleet_wide_without_stock_role_cannot_capture(self):
+        user = new_test_user(self.env, login='bunker_wide_without_stock', groups='mg_logistics_core.group_logistics_user,mg_maritime_security.group_fleet_wide')
+        with self.assertRaises(AccessError):
+            self.env['mg.bunker.stock.comparison'].with_user(user).capture(self.binding.id, self.reading.id, 'Denied')
+
+    def test_empty_native_stock_is_zero_and_wizard_is_functional(self):
+        wizard = self.env['mg.bunker.comparison.wizard'].with_user(self.operator).create({'binding_id': self.binding.id, 'reading_id': self.reading.id, 'reason': 'Synthetic empty book comparison'})
+        action = wizard.action_capture()
+        row = self.env['mg.bunker.stock.comparison'].browse(action['res_id'])
+        self.assertEqual(row.owned_quantity, 0)
+        self.assertEqual(row.consigned_quantity, 0)
+        self.assertEqual(row.variance, 32)
+
+    def test_live_mapping_scope_is_revalidated(self):
+        outside = self.env['stock.location'].create({'name': 'Outside stores', 'usage': 'internal', 'company_id': self.env.company.id})
+        self.location.location_id = outside
+        with self.assertRaises(ValidationError):
+            self.env['mg.bunker.stock.comparison'].with_user(self.operator).capture(self.binding.id, self.reading.id, 'Invalid moved source')
+        with self.assertRaises(UserError):
+            self.binding.write({'location_id': outside.id})
+
+    def test_wrong_reading_and_forged_binding_context_are_denied(self):
+        other = self.env['mg.bunker.tank'].create({'name': 'Other tank', 'code': 'BS-T2', 'vessel_id': self.vessel.id, 'product_id': self.product.id, 'capacity': 100, 'uom_id': self.product.uom_id.id, 'specification_reference': 'TEST'})
+        reading = self.env['mg.bunker.reading'].create({'tank_id': other.id, 'client_reference': str(uuid4()), 'quantity': 1, 'observed_at': fields.Datetime.now()})
+        with self.assertRaises(ValidationError):
+            self.env['mg.bunker.stock.comparison'].with_user(self.operator).capture(self.binding.id, reading.id, 'Wrong tank')
+        with self.assertRaises(AccessError):
+            self.env['mg.bunker.stock.binding'].with_user(self.operator).with_context(default_company_id=999).create({'tank_id': other.id, 'location_id': self.location.id})
+
+    def test_mass_conversion_uses_native_uom(self):
+        ton = self.env.ref('uom.product_uom_ton')
+        location = self.env['stock.location'].create({'name': 'Second synthetic tank', 'usage': 'internal', 'location_id': self.root.id, 'company_id': self.env.company.id})
+        tank = self.env['mg.bunker.tank'].create({'name': 'Tonne tank', 'code': 'BS-TON', 'vessel_id': self.vessel.id, 'product_id': self.product.id, 'capacity': 1, 'uom_id': ton.id, 'specification_reference': 'TEST'})
+        binding = self.env['mg.bunker.stock.binding'].with_user(self.operator).create({'tank_id': tank.id, 'location_id': location.id})
+        reading = self.env['mg.bunker.reading'].create({'tank_id': tank.id, 'client_reference': str(uuid4()), 'quantity': .032, 'observed_at': fields.Datetime.now()})
+        self.env['stock.quant']._update_available_quantity(self.product, location, 20)
+        model = self.env['mg.bunker.stock.comparison'].with_user(self.operator)
+        row = model.browse(model.capture(binding.id, reading.id, 'Unit conversion'))
+        self.assertAlmostEqual(row.owned_quantity, .02)
+        self.assertAlmostEqual(row.variance, .012)
+        self.assertEqual(row.uom_id, ton)
+
+    def test_comparison_context_cannot_forge_quantity_or_clock(self):
+        for field in ('owned_quantity', 'company_id', 'compared_at', 'actor_id'):
+            with self.assertRaises(AccessError):
+                self.env['mg.bunker.stock.comparison'].with_user(self.operator).with_context(**{'default_' + field: 999}).capture(self.binding.id, self.reading.id, 'Denied forged context')
+
+    def test_comparison_and_binding_follow_company_rules(self):
+        company = self.env['res.company'].create({'name': 'Synthetic isolated stock company'})
+        self.operator.company_ids = [Command.link(company.id)]
+        root = self.env['stock.location'].create({'name': 'Other company stores', 'usage': 'internal', 'company_id': company.id})
+        location = self.env['stock.location'].create({'name': 'Other company tank', 'usage': 'internal', 'location_id': root.id, 'company_id': company.id})
+        kind = self.env['mg.vessel.type'].create({'name': 'Other type', 'company_id': company.id})
+        vessel = self.env['mg.vessel'].create({'name': 'Other company vessel', 'code': 'BS-OTHER', 'company_id': company.id, 'vessel_type_id': kind.id, 'stock_location_id': root.id})
+        tank = self.env['mg.bunker.tank'].create({'name': 'Other company tank', 'code': 'BS-OTHER', 'vessel_id': vessel.id, 'product_id': self.product.id, 'capacity': 100, 'uom_id': self.product.uom_id.id, 'specification_reference': 'TEST'})
+        actor = self.operator.with_company(company)
+        binding = self.env['mg.bunker.stock.binding'].with_user(actor).with_company(company).create({'tank_id': tank.id, 'location_id': location.id})
+        reading = self.env['mg.bunker.reading'].create({'tank_id': tank.id, 'client_reference': str(uuid4()), 'quantity': 1, 'observed_at': fields.Datetime.now()})
+        model = self.env['mg.bunker.stock.comparison'].with_user(actor).with_company(company)
+        row = model.browse(model.capture(binding.id, reading.id, 'Other company comparison'))
+        wizard = self.env['mg.bunker.comparison.wizard'].with_user(actor).with_company(company).create({'binding_id': binding.id, 'reading_id': reading.id, 'reason': 'Company projection'})
+        with self.assertRaises(AccessError):
+            wizard.with_context(allowed_company_ids=self.env.company.ids).read(['binding_id'])
+        with self.assertRaises(AccessError):
+            row.with_context(allowed_company_ids=self.env.company.ids).read(['owned_quantity'])
+        with self.assertRaises(AccessError):
+            binding.with_user(self.operator).with_context(allowed_company_ids=self.env.company.ids).read(['location_id'])
+
+    def test_comparison_attachments_follow_parent_access(self):
+        model = self.env['mg.bunker.stock.comparison'].with_user(self.operator)
+        row = model.browse(model.capture(self.binding.id, self.reading.id, 'Attachment scope'))
+        attachment = self.env['ir.attachment'].create({'name': 'synthetic-comparison.txt', 'raw': b'synthetic stock evidence', 'res_model': row._name, 'res_id': row.id})
+        user = new_test_user(self.env, login='bunker_attachment_restricted', groups='mg_logistics_core.group_logistics_user,stock.group_stock_user')
+        with self.assertRaises(AccessError):
+            attachment.with_user(user).read(['raw'])
+
+    def test_fleet_wide_without_stock_role_cannot_read_saved_quantities(self):
+        model = self.env['mg.bunker.stock.comparison'].with_user(self.operator)
+        row = model.browse(model.capture(self.binding.id, self.reading.id, 'Role intersection'))
+        user = new_test_user(self.env, login='bunker_stock_no_role_reader', groups='mg_logistics_core.group_logistics_user,mg_maritime_security.group_fleet_wide')
+        with self.assertRaises(AccessError):
+            row.with_user(user).read(['owned_quantity'])
+        with self.assertRaises(AccessError):
+            self.binding.with_user(user).read(['location_id'])
+
+    def test_wizard_does_not_bind_hidden_company_sources(self):
+        user = new_test_user(self.env, login='bunker_foreign_company_operator', groups='mg_logistics_core.group_logistics_user,mg_maritime_security.group_fleet_wide,stock.group_stock_user')
+        company = self.env['res.company'].create({'name': 'Synthetic wizard company'})
+        user.write({'company_ids': [Command.set(company.ids)], 'company_id': company.id})
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self.env['mg.bunker.comparison.wizard'].with_user(user).with_company(company).create({'binding_id': self.binding.id, 'reading_id': self.reading.id, 'reason': 'Hidden sources denied before projection'})

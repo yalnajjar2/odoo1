@@ -249,3 +249,15 @@ erDiagram
 The statement and result retain company/currency from their original source;
 source anchors cannot rebind around active or archived historical statements.
 There is no new ledger or invoice relation from calculation in this subset.
+
+
+## روابط مقارنة مخزون الوقود
+
+```mermaid
+graph LR
+ T[mg.bunker.tank] --> B[mg.bunker.stock.binding]
+ B --> L[stock.location]
+ C[mg.bunker.stock.comparison] --> B
+ C --> R[mg.bunker.reading]
+ Q[stock.quant] -. قراءة الكميات دون تعديل .-> C
+```

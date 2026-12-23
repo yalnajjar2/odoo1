@@ -2474,6 +2474,35 @@
         "scripts/sp09_concurrency.py"
       ],
       "physical_test_driver": "scripts/sp09_concurrency.py"
+    },
+    {
+      "id": "MG-SP09-STOCK-COMP-001",
+      "phase": "MG-SP09",
+      "section": 21,
+      "title": "مقارنة قراءة الوقود بالمخزون القياسي دون تعديل الأرصدة",
+      "module": "mg_bunker",
+      "model": "mg.bunker.stock.binding; mg.bunker.stock.comparison; mg.bunker.comparison.wizard",
+      "business_rule": "ربط ثابت بموقع داخلي نهائي تابع للسفينة؛ كميات stock.quant الأصلية بفصل الملكية وتحويل الكتلة؛ مصدر محمي ومقارنة ثابتة، ودوران إلزاميان مع قواعد الشركة.",
+      "acceptance": "اجتياز اختبارات ORM للربط والملكية والوحدات والمقارنة والمعالج والصلاحيات والمرفقات ومصادر الشركات. لا يشمل معادلة ROB الدورية أو تعديل المخزون أو التقييم أو القبول المرئي.",
+      "test_ids": [
+        "TestBunkerStockComparison.test_native_owned_and_consigned_quantities_and_immutable_result",
+        "TestBunkerStockComparison.test_stock_role_without_fleet_wide_cannot_access_comparison",
+        "TestBunkerStockComparison.test_fleet_wide_without_stock_role_cannot_capture",
+        "TestBunkerStockComparison.test_empty_native_stock_is_zero_and_wizard_is_functional",
+        "TestBunkerStockComparison.test_live_mapping_scope_is_revalidated",
+        "TestBunkerStockComparison.test_wrong_reading_and_forged_binding_context_are_denied",
+        "TestBunkerStockComparison.test_mass_conversion_uses_native_uom",
+        "TestBunkerStockComparison.test_comparison_context_cannot_forge_quantity_or_clock",
+        "TestBunkerStockComparison.test_comparison_and_binding_follow_company_rules",
+        "TestBunkerStockComparison.test_comparison_attachments_follow_parent_access",
+        "TestBunkerStockComparison.test_fleet_wide_without_stock_role_cannot_read_saved_quantities",
+        "TestBunkerStockComparison.test_wizard_does_not_bind_hidden_company_sources"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/sp09_execution_ar.md",
+        "docs/evidence/sp09-stock/native-results.json"
+      ]
     }
   ]
 }

@@ -252,3 +252,8 @@ See docs/sp08_verification.md for source hashes and evidence.
 ## SP08 recovery checkpoint
 
 Reconstruct on `feature/mg-mms19-sp08-claim-lifecycle-recovery` from released `0fa37e3209d2564047fc7572c7ce22a6cde746bd`; preserve native model/XML IDs and existing calculation source. Use a draft PR and GitHub Actions for actual Odoo19 common-code verification while Cloud execution is unavailable. Claim recognition associates one existing positive whole posted invoice/bill; it does not post accounting or certify bank execution. Original invoice identity and review history survive correction. Child ledger mutations publish a physical parent revision to force retry of stale concurrent review snapshots. No production policy/threshold, account code, company or time-bar period is seeded.
+
+
+## SP09 — قراءة المخزون دون دفتر موازٍ
+
+تعتمد مقارنة الوقود الجديدة كميات stock.quant الأصلية دون كتابة حركة أو تقييم أو قيد. سجل المقارنة دليل اشتقاق محفوظ، وليس دفتر أرصدة متراكمًا. تقتصر العملية على صاحب صلاحية الإشراف الشامل ودور المخزون معًا، مع قواعد الشركة وقراءة المصدر دون sudo؛ لا توسعة لصلاحيات Inventory. يظل تاريخ القياس مستقلًا عن لقطة المخزون الحالية، والملكية منفصلة قبل أي معالجة مالية مستقبلية.

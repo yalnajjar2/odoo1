@@ -184,3 +184,8 @@ file access without sudo or a public-context authorization switch.
 ## MG-SP08 native statement controls
 
 Laytime Analyst operates only accessible actual voyage/fixture sources; Commercial Claims Review is required for both actual and represented approver. Standard source roles are independently required. Global company/full-source/captured-vessel rules intersect case, children, immutable results, approvals and source metadata audit. No unsigned uploads can be bound as contractual evidence. Reviewed statements cannot reset or mutate; reasoned revisions preserve originals.
+
+
+## مقارنة مخزون الوقود
+
+يتطلب إنشاء الربط والمقارنة صلاحية الإشراف الشامل على الأسطول ودور مستخدم المخزون معًا. المستخدم المخصص لسفينة دون الإشراف الشامل لا يقرأ الربط أو المقارنة حتى إن حمل دور مخزون قياسيًا. قواعد الشركة عامة على سجلات الربط والمقارنة، وتبقى قراءة كميات المخزون الأصلية خاضعة لصلاحيات المستخدم. لا تمنح الشريحة أدوارًا أصلية إضافية ولا تدعي تغيير صلاحيات Inventory عبر بقية قنواته.
