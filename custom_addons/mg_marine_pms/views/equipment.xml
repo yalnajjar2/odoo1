@@ -25,4 +25,19 @@
     </record>
     <menuitem id="menu_equipment" name="معدات السفن" parent="mg_maritime_core.menu_maritime_root"
               action="marine_equipment" groups="mg_logistics_core.group_logistics_user"/>
+    <record id="marine_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.marine.recurrence</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="دورات الصيانة البحرية" invisible="not mg_previous_id and not mg_next_ids">
+                    <field name="mg_previous_id" invisible="not mg_previous_id"/>
+                    <field name="mg_next_ids" invisible="not mg_next_ids">
+                        <list><field name="name"/><field name="schedule_date"/><field name="stage_id"/></list>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
 </odoo>

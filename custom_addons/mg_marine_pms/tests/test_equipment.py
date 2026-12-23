@@ -38,3 +38,51 @@ class TestMarineEquipment(TransactionCase):
         with self.assertRaises(AccessError):
             self.assets.with_user(user).create({'name': 'Hidden', 'mg_vessel_id': self.b.id,
                                                 'mg_parent_equipment_id': self.engine.id})
+
+    def _scheduled(self):
+        return self.env['maintenance.request'].create({
+            'name': 'Pump service', 'equipment_id': self.pump.id,
+            'maintenance_type': 'preventive', 'recurring_maintenance': True,
+            'repeat_interval': 2, 'repeat_unit': 'week', 'repeat_type': 'forever',
+            'schedule_date': '2030-01-01 10:00:00'})
+
+    def test_repeat_close_and_next_cycle(self):
+        from datetime import timedelta
+        request = self._scheduled()
+        done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        original = request.stage_id
+        request.stage_id = done
+        child = request.mg_next_ids
+        self.assertEqual(child.schedule_date, request.schedule_date + timedelta(days=14))
+        self.assertEqual(child.mg_previous_id, request)
+        request.stage_id = done
+        request.stage_id = original
+        request.stage_id = done
+        self.assertEqual(self.env['maintenance.request'].search_count([('equipment_id', '=', self.pump.id)]), 2)
+        child.stage_id = done
+        self.assertEqual(child.mg_next_ids.schedule_date, child.schedule_date + timedelta(days=14))
+        with self.assertRaises(ValidationError):
+            child.equipment_id = self.engine
+        with self.assertRaises(ValidationError):
+            child.mg_next_ids.unlink()
+
+    def test_end_date_and_manual_links(self):
+        request = self._scheduled()
+        request.write({'repeat_type': 'until', 'repeat_until': '2030-01-10'})
+        done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        request.stage_id = done
+        self.assertFalse(request.mg_next_ids)
+        with self.assertRaises(AccessError):
+            request.write({'mg_previous_id': request.id})
+        with self.assertRaises(AccessError):
+            request.with_context(default_mg_previous_id=request.id).create({'name': 'Invalid'})
+
+    def test_missing_schedule_and_atomic_close(self):
+        request = self._scheduled()
+        done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        with self.assertRaises(ValidationError):
+            request.write({'stage_id': done.id, 'repeat_interval': 3})
+        request.schedule_date = False
+        with self.assertRaises(ValidationError):
+            request.stage_id = done
+        self.assertFalse(request.mg_next_ids)

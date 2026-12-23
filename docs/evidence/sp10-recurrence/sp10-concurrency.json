@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "database": "mg_mms_sp09_test_pms_final",
+  "source_sha256_before": "448c2e557451ee03d02db8d6ae09a3f977d04dfce0976b6dd671fff0e631cb96",
+  "started_at_utc": "2026-12-23T14:35:17.335960+00:00",
+  "scope": "اتصالات PostgreSQL مستقلة ومستخدم تشغيل عادي؛ لا حركات مخزون أو محاسبة.",
+  "installed_custom_modules": [
+    "mg_marine_pms"
+  ],
+  "pids": [
+    850,
+    853
+  ],
+  "stale": "SerializationFailure",
+  "successors_after_retry": 1,
+  "cleanup": {
+    "synthetic_company_and_user_archived": true,
+    "no_stock_moves": true
+  },
+  "source_sha256_after": "448c2e557451ee03d02db8d6ae09a3f977d04dfce0976b6dd671fff0e631cb96",
+  "completed_at_utc": "2026-12-23T14:35:18.796345+00:00"
+}

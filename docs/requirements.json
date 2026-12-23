@@ -1382,9 +1382,18 @@
       "model": "planned plan occurrence / maintenance.request",
       "business_rule": "One due occurrence creates one standard work request even concurrent/repeated cron.",
       "acceptance": "Two schedulers produce one occurrence; later due cycle creates a different request.",
-      "test_ids": [],
-      "status": "Not Implemented",
-      "evidence": []
+      "test_ids": [
+        "TestMarineEquipment.test_cross_ship",
+        "TestMarineEquipment.test_end_date_and_manual_links",
+        "TestMarineEquipment.test_excluded_parent",
+        "TestMarineEquipment.test_hierarchy",
+        "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+        "TestMarineEquipment.test_repeat_close_and_next_cycle"
+      ],
+      "status": "In Progress",
+      "evidence": [
+        "docs/evidence/sp10-recurrence/native-results.json"
+      ]
     },
     {
       "id": "MG-REQ-18-003",
@@ -2567,6 +2576,27 @@
       "status": "Verified",
       "evidence": [
         "docs/evidence/sp10-equipment/native-results.json"
+      ]
+    },
+    {
+      "id": "MG-SP10-CALENDAR-001",
+      "phase": "MG-SP10",
+      "section": 18,
+      "title": "التكرار التقويمي للطلب الوقائي البحري",
+      "module": "mg_marine_pms",
+      "model": "maintenance.request",
+      "business_rule": "طلب تالٍ واحد عند إغلاق كل طلب وقائي بحري متكرر ضمن فترة النفاذ",
+      "acceptance": "إعادة الإغلاق وإعادة المحاولة بعد تعارض معاملتين لا تكرران الطلب. الالتزام بنهاية التكرار.",
+      "test_ids": [
+        "TestMarineEquipment.test_end_date_and_manual_links",
+        "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+        "TestMarineEquipment.test_repeat_close_and_next_cycle"
+      ],
+      "physical_test_driver": "scripts/sp10_concurrency.py",
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp10-recurrence/native-results.json",
+        "docs/evidence/sp10-recurrence/sp10-concurrency.json"
       ]
     }
   ]
