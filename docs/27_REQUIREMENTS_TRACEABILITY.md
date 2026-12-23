@@ -163,3 +163,7 @@ Implementation: `mg_laytime_claims` models `mg.maritime.claim`, `.agreement`, `.
 
 ## MG-SP09-ROB-001
 يتتبع المتطلب 21 في mg_bunker من خلال mg.bunker.rob.wizard. تغطي اختبارات test_rob_* في TestBunkerStockComparison حدود الفترة وكميات التحويل وفتح السطور الأصلية والجرد والمرتجعات ورفض القراءة المصححة وغياب دور المخزون. راجع docs/sp09_execution_ar.md لحدود الاستخدام.
+
+## MG-SP11-QUALITY-001
+
+يرتبط الفحص بحركة الاستلام المكتملة وبطلب الإمداد. يحمي التفويض وقاعدة العزل وقيد التفرد سجل الفحص. تغطي حالتا `TestMarineMatch.test_receipt_quality_*` المصدر والنتيجة وعزل الشركات والاستقلال وحماية الحقول وعدم إنشاء حركات أو قيود. ينفذ `scripts/check_sp11_receipt_review_race.py` فحصًا على اتصالين PostgreSQL. [النتائج الفعلية](evidence/sp11-quality/native-results.json).

@@ -14,4 +14,9 @@
         <field name="model_id" ref="purchase.model_purchase_order_line"/>
         <field name="domain_force">[('order_id.mg_supply_id','=',False)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
     </record>
+    <record id="scope_receipt_review" model="ir.rule">
+        <field name="name">عزل فحص الإمداد البحري حسب الشركة والدور</field>
+        <field name="model_id" ref="model_mg_marine_receipt_review"/>
+        <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('stock.group_stock_manager') and user.has_group('purchase.group_purchase_user') and user.has_group('mg_maritime_security.group_fleet_wide') else [('id','=',0)]</field>
+    </record>
 </odoo>
