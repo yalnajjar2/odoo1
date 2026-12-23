@@ -196,3 +196,11 @@ Latest bunker voyage-link source: clean15, upgrade15, shared voyage/claims128
 passed. Evidence docs/evidence/sp09-voyage/native-results.json. Native parent
 counter elevation is limited and documented in docs/sp09_execution_ar.md;
 physical concurrency verification and stock/valuation remain pending.
+
+## SP09 physical concurrency gate
+
+Four physical snapshot races passed with ordinary operators on both the nine-addon
+bunker dependency profile and the twenty-addon maritime profile. Evidence is in
+docs/evidence/sp09-concurrency. The UUID race must commit the competing transaction
+to flush stored company_id before asserting uniqueness. This closes only reading/
+voyage/correction concurrency; stock reconciliation/valuation remains unimplemented.

@@ -1,7 +1,7 @@
 name: MG-MMS SP09 tank registry
 'on':
   pull_request:
-    paths: ['custom_addons/**', 'scripts/runtime_*', '.github/workflows/mg-mms-sp09.yml']
+    paths: ['custom_addons/**', 'scripts/runtime_*', 'scripts/sp09_*', '.github/workflows/mg-mms-sp09.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -53,8 +53,12 @@ jobs:
                   for module in ('mg_bunker', 'mg_voyage', 'mg_voyage_control', 'mg_laytime_claims'):
                       assert f'odoo.addons.{module}.tests.' in text, module
           PY
+      - name: Physical reading and voyage races
+        run: .venv/bin/python scripts/sp09_concurrency.py --database "$MG_DB_NAME"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: sp09-native-tank-tests
-          path: .runtime/sp09-tanks-*.log
+          path: |
+            .runtime/sp09-tanks-*.log
+            .runtime/sp09-concurrency.json

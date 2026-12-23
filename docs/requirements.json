@@ -2441,6 +2441,24 @@
       "evidence": [
         "docs/evidence/sp09-voyage/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP09-CONCURRENCY-001",
+      "phase": "MG-SP09",
+      "section": 47,
+      "title": "التزامن الفعلي لقراءات الوقود وربط الرحلات والتصحيحات",
+      "module": "mg_bunker",
+      "model": "mg.bunker.reading; mg.voyage",
+      "business_rule": "تفوز معاملة واحدة دون تغيير هوية السفينة أو تكرار UUID أو تفريع التصحيح؛ التراجع وإعادة المحاولة في معاملة جديدة.",
+      "acceptance": "أربعة سيناريوهات باتصالات PostgreSQL مستقلة ومستخدم عادي، على التثبيت المحدود والحزمة البحرية؛ دون شمول المخزون أو التقييم المحاسبي.",
+      "test_ids": [
+        "scripts/sp09_concurrency.py"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp09-concurrency/bunker-profile.json",
+        "docs/evidence/sp09-concurrency/maritime-profile.json"
+      ]
     }
   ]
 }

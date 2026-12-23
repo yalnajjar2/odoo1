@@ -1,0 +1,73 @@
+{
+  "passed": true,
+  "database": "mg_mms_sp08_test_final_maritime",
+  "source_sha256_before": "4e15498e94e267649d1cad3770782566a3c3b4665c4bcc7e008b681b464ae3cf",
+  "races": {
+    "capture_before_rebind": {
+      "passed": true,
+      "backend_pids": [
+        390,
+        392
+      ],
+      "stale": "SerializationFailure",
+      "fresh": "UserError"
+    },
+    "rebind_before_capture": {
+      "passed": true,
+      "backend_pids": [
+        390,
+        392
+      ],
+      "stale": "SerializationFailure",
+      "fresh": "ValidationError"
+    },
+    "duplicate_uuid": {
+      "passed": true,
+      "backend_pids": [
+        390,
+        392
+      ],
+      "stale": "UniqueViolation",
+      "fresh_reuses_original": true
+    },
+    "correction_fork": {
+      "passed": true,
+      "backend_pids": [
+        390,
+        392
+      ],
+      "stale": "UniqueViolation",
+      "original_preserved": true
+    }
+  },
+  "started_at_utc": "2026-12-19T23:42:42.583331+00:00",
+  "scope": "اتصالات PostgreSQL مستقلة ومستخدم تشغيل عادي؛ لا حركات مخزون أو محاسبة.",
+  "installed_custom_modules": [
+    "mg_bunker",
+    "mg_chartering",
+    "mg_general_cargo",
+    "mg_laytime_claims",
+    "mg_logistics_approval",
+    "mg_logistics_core",
+    "mg_maritime_audit",
+    "mg_maritime_core",
+    "mg_maritime_dashboard",
+    "mg_maritime_documents",
+    "mg_maritime_governance",
+    "mg_maritime_security",
+    "mg_maritime_suite",
+    "mg_port_agency",
+    "mg_shipment",
+    "mg_vessel",
+    "mg_vessel_management",
+    "mg_voyage",
+    "mg_voyage_control",
+    "mg_voyage_estimation"
+  ],
+  "cleanup": {
+    "synthetic_company_and_user_archived": true,
+    "no_stock_moves": true
+  },
+  "source_sha256_after": "4e15498e94e267649d1cad3770782566a3c3b4665c4bcc7e008b681b464ae3cf",
+  "completed_at_utc": "2026-12-19T23:42:44.090380+00:00"
+}
