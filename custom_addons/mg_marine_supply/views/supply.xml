@@ -6,6 +6,7 @@
             <form edit="0" duplicate="0">
                 <header><button name="action_quotes" type="object" string="إنشاء العروض أو فتحها" class="btn-primary"/></header>
                 <sheet>
+                    <group invisible="not winner_id"><field name="winner_id"/><field name="reviewer_id"/><field name="reviewed_at"/><field name="decision"/><button type="object" name="action_revoke" string="سحب الاختيار" groups="purchase.group_purchase_manager"/></group>
                     <div class="alert alert-info" role="status">راجع البيانات قبل الحفظ. ينشئ الفحص مسودة لكل مورد دون إرسال أو تأكيد. ميناء التسليم المطلوب لا يغيّر عنوان الاستلام القياسي.</div>
                     <group>
                         <group><field name="company_id"/><field name="name"/><field name="vessel_id"/>
@@ -18,6 +19,7 @@
                         <list><field name="name"/><field name="partner_id"/><field name="state"/><field name="currency_id"/><field name="amount_total"/></list>
                     </field>
                 </sheet>
+                <chatter/>
             </form>
         </field>
     </record>
@@ -35,6 +37,8 @@
         <field name="arch" type="xml">
             <field name="partner_ref" position="after">
                 <field name="mg_supply_id" groups="mg_maritime_security.group_fleet_wide" invisible="not mg_supply_id"/>
+                <field name="mg_reason" groups="mg_maritime_security.group_fleet_wide" invisible="not mg_supply_id"/>
+                <button type="object" name="action_mg_select" string="اختيار هذا العرض" groups="mg_maritime_security.group_fleet_wide" invisible="not mg_supply_id or state not in ('draft', 'sent')"/>
             </field>
         </field>
     </record>
