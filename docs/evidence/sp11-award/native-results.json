@@ -1,0 +1,41 @@
+{
+  "awardup": {
+    "result": "2026-12-23 18:39:00,772 13661 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 7 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "f23832262b82db8c70b75cf917c0d5ae57c6661467e0052dcf3df1366562e3c0",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_manager_cannot_select_own_requisition",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders",
+      "TestMarineSupply.test_revoke_and_reprice",
+      "TestMarineSupply.test_single_selection"
+    ]
+  },
+  "awardclean": {
+    "result": "2026-12-23 18:40:22,452 13650 INFO mg_mms_sp09_test_award_clean odoo.tests.result: 0 failed, 0 error(s) of 7 tests when loading database 'mg_mms_sp09_test_award_clean' ",
+    "sha256": "facdf6183633b21ae0f5ea56d87868718d3ab56066974df60b3f3d63f7241932",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_manager_cannot_select_own_requisition",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders",
+      "TestMarineSupply.test_revoke_and_reprice",
+      "TestMarineSupply.test_single_selection"
+    ]
+  },
+  "awardcombined": {
+    "result": "2026-12-23 18:39:50,271 13746 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 53 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "5d2a69ce82bcad0b854d3a905033a699e057f63790c7405b57152c5aa76a2902",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_manager_cannot_select_own_requisition",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders",
+      "TestMarineSupply.test_revoke_and_reprice",
+      "TestMarineSupply.test_single_selection"
+    ]
+  }
+}

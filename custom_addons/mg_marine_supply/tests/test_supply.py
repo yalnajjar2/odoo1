@@ -69,3 +69,59 @@ class TestMarineSupply(TransactionCase):
             req.order_ids.order_line.with_user(user).read(['product_qty'])
         ordinary = self.env['purchase.order'].with_user(user).create({'partner_id': self.vendors[0].id})
         self.assertEqual(ordinary.state, 'draft')
+
+    def _bids(self):
+        req = self.model.create(self.values)
+        req.action_quotes()
+        manager = new_test_user(self.env, login='marine_review',
+            groups='mg_maritime_security.group_fleet_wide,mg_logistics_core.group_logistics_manager,purchase.group_purchase_manager')
+        first, second = req.order_ids
+        first.order_line.price_unit = 20
+        second.order_line.price_unit = 25
+        first.mg_reason = 'Lower cost'
+        return req, first, second, manager
+
+    def test_single_selection(self):
+        req, first, second, manager = self._bids()
+        with self.assertRaises(AccessError):
+            first.action_mg_select()
+        first.with_user(manager).action_mg_select()
+        self.assertEqual(req.winner_id, first)
+        with self.assertRaises(ValidationError):
+            second.button_confirm()
+        with self.assertRaises(AccessError):
+            first.write({'state': 'purchase'})
+        with self.assertRaises(ValidationError):
+            first.order_line.price_unit = 99
+        first.with_user(manager).button_confirm()
+        self.assertEqual(first.state, 'purchase')
+        with self.assertRaises(ValidationError):
+            first.write({'state': 'draft'})
+        with self.assertRaises(AccessError):
+            first.write({'state': 'cancel'})
+        with self.assertRaises(ValidationError):
+            req.with_user(manager).action_revoke()
+
+    def test_revoke_and_reprice(self):
+        req, first, second, manager = self._bids()
+        first.with_user(manager).action_mg_select()
+        req.with_user(manager).action_revoke()
+        first.order_line.price_unit = 27
+        with self.assertRaises(ValidationError):
+            first.button_confirm()
+        second.mg_reason = 'Revised competition'
+        second.with_user(manager).action_mg_select()
+        self.assertEqual(req.winner_id, second)
+
+    def test_manager_cannot_select_own_requisition(self):
+        manager = new_test_user(self.env, login='self_manager',
+            groups='mg_maritime_security.group_fleet_wide,mg_logistics_core.group_logistics_manager,purchase.group_purchase_manager')
+        req = self.model.with_user(manager).create(self.values)
+        req.action_quotes()
+        offer = req.order_ids[0]
+        offer.order_line.price_unit = 10
+        offer.mg_reason = 'Self'
+        with self.assertRaises(AccessError):
+            offer.action_mg_select()
+        with self.assertRaises(ValidationError):
+            req.write({'winner_id': offer.id})

@@ -2690,6 +2690,25 @@
       "evidence": [
         "docs/evidence/sp11-rfq/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP11-AWARD-001",
+      "phase": "MG-SP11",
+      "section": 22,
+      "title": "اختيار عرض مورد مستقل",
+      "module": "mg_marine_supply",
+      "model": "mg.marine.requisition / purchase.order",
+      "business_rule": "اختيار واحد ومراجعة مستقلة ومطابقة الأسعار قبل تأكيد الشراء القياسي",
+      "acceptance": "رفض الاعتماد الذاتي وتغيير السعر وتأكيد العرض المنافس والحالة المباشرة. إعادة التسعير بعد السحب.",
+      "test_ids": [
+        "TestMarineSupply.test_manager_cannot_select_own_requisition",
+        "TestMarineSupply.test_revoke_and_reprice",
+        "TestMarineSupply.test_single_selection"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp11-award/native-results.json"
+      ]
     }
   ]
 }
