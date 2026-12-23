@@ -1,0 +1,26 @@
+{
+  "recfinal": {
+    "result": "2026-12-23 14:34:14,362 6247 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 6 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "12c01c17f6ccbda270eb4f3567f37b3dd7f7630d457168a504b8fe367a897986",
+    "methods": [
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_end_date_and_manual_links",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy",
+      "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+      "TestMarineEquipment.test_repeat_close_and_next_cycle"
+    ]
+  },
+  "recclean": {
+    "result": "2026-12-23 14:35:42,608 6258 INFO mg_mms_sp09_test_rec_new odoo.tests.result: 0 failed, 0 error(s) of 6 tests when loading database 'mg_mms_sp09_test_rec_new' ",
+    "sha256": "ed28102d4fb24f9d62402159bccb4bcf41ef37f60ede91c05ced6555bc135956",
+    "methods": [
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_end_date_and_manual_links",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy",
+      "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+      "TestMarineEquipment.test_repeat_close_and_next_cycle"
+    ]
+  }
+}

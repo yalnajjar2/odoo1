@@ -226,3 +226,5 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 يشكل binding_id وeffective_at مفتاحًا فريدًا للإصدار. يحدد destination_id وجهة استهلاك واحدة أو يوقف التصنيف إذا خلا. يسجل reference مرجع السياسة. يشير consumption في معالج الرصيد إلى مجموع الصرف المطابق بوحدة القراءة.
 
 يمثل mg_parent_equipment_id المعدة الرئيسية على maintenance.equipment، ويعرض mg_component_ids العلاقة العكسية. تُستخدم mg_vessel_id وmg_critical من mg_vessel دون تكرار.
+
+يحدد maintenance.request.mg_previous_id الطلب السابق في التكرار البحري، ويمنع قيد فريد تكرار الخلف. يعرض mg_next_ids العلاقة العكسية. تعتمد الدورية على حقول الصيانة الوقائية القياسية.
