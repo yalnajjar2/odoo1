@@ -1,3 +1,4 @@
+from datetime import timedelta
 from uuid import uuid4
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -140,3 +141,64 @@ class TestBunkerStockComparison(TransactionCase):
         user.write({'company_ids': [Command.set(company.ids)], 'company_id': company.id})
         with self.assertRaises(AccessError), self.cr.savepoint():
             self.env['mg.bunker.comparison.wizard'].with_user(user).with_company(company).create({'binding_id': self.binding.id, 'reading_id': self.reading.id, 'reason': 'Hidden sources denied before projection'})
+
+    def _period(self):
+        opening = self.env['mg.bunker.reading'].with_user(self.operator).create({
+            'client_reference': str(uuid4()), 'tank_id': self.tank.id,
+            'observed_at': self.reading.observed_at - timedelta(hours=1), 'quantity': 10})
+        return self.env['mg.bunker.rob.wizard'].with_user(self.operator).create({
+            'binding_id': self.binding.id, 'opening_id': opening.id, 'closing_id': self.reading.id})
+
+    def _movement(self, src, dest, qty, date, inventory=False):
+        move = self.env['stock.move'].create({
+            'product_id': self.product.id, 'location_id': src.id, 'location_dest_id': dest.id,
+            'product_uom_qty': qty, 'product_uom': self.product.uom_id.id,
+            'is_inventory': inventory})
+        move._action_confirm(merge=False)
+        move.quantity = qty
+        move.picked = True
+        move._action_done()
+        move.move_line_ids.date = date
+        return move.move_line_ids
+
+    def test_rob_done_lines_boundaries_and_drilldown(self):
+        period = self._period()
+        supplier = self.env.ref('stock.stock_location_suppliers')
+        self._movement(supplier, self.location, 10, period.opening_at)
+        receipt = self._movement(supplier, self.location, 20, period.closing_at)
+        peer = self.env["stock.location"].create({"name": "Peer tank", "location_id": self.root.id, "usage": "internal", "company_id": self.env.company.id})
+        outgoing = self._movement(self.location, peer, 4, period.closing_at)
+        incoming = self._movement(peer, self.location, 2, period.closing_at)
+        self._movement(supplier, self.location, 5, period.closing_at + timedelta(seconds=1))
+        before = self.env['stock.move'].search_count([])
+        self.assertEqual((period.receipts, period.inbound, period.outbound), (20, 2, 4))
+        self.assertEqual((period.expected, period.variance, period.review_count), (28, 4, 0))
+        self.assertEqual(set(period.action_lines()['domain'][0][2]), set((receipt | outgoing | incoming).ids))
+        self.assertEqual(self.env['stock.move'].search_count([]), before)
+
+    def test_rob_inventory_and_returns_require_review(self):
+        period = self._period()
+        self._movement(self.product.property_stock_inventory, self.location, 8, period.closing_at, True)
+        self._movement(self.location, self.env.ref('stock.stock_location_suppliers'), 3, period.closing_at)
+        self.assertEqual((period.adjustments, period.other, period.review_count), (8, -3, 2))
+        self.assertEqual(period.expected, 15)
+
+    def test_rob_invalid_period_and_corrected_source(self):
+        period = self._period()
+        with self.assertRaises(ValidationError):
+            period.write({'opening_id': self.reading.id})
+        self.env['mg.bunker.reading'].with_user(self.operator).create({
+            'client_reference': str(uuid4()), 'tank_id': self.tank.id,
+            'observed_at': self.reading.observed_at, 'quantity': 31,
+            'correction_of_id': self.reading.id, 'correction_reason': 'Correction'})
+        with self.assertRaises(ValidationError):
+            period.action_lines()
+
+    def test_rob_stock_role_required(self):
+        period = self._period()
+        user = new_test_user(self.env, login='rob_no_stock', groups='mg_logistics_core.group_logistics_user,mg_maritime_security.group_fleet_wide')
+        with self.assertRaises(AccessError):
+            period.with_user(user).action_lines()
+        with self.assertRaises(AccessError):
+            period.with_user(user).create({'binding_id': self.binding.id,
+                'opening_id': period.opening_id.id, 'closing_id': self.reading.id})

@@ -5,3 +5,4 @@ access_reading_user,reading user,model_mg_bunker_reading,mg_logistics_core.group
 access_stock_binding,stock binding,model_mg_bunker_stock_binding,mg_maritime_security.group_fleet_wide,1,0,1,0
 access_stock_comparison,stock comparison,model_mg_bunker_stock_comparison,mg_maritime_security.group_fleet_wide,1,0,1,0
 access_comparison_wizard,comparison wizard,model_mg_bunker_comparison_wizard,mg_maritime_security.group_fleet_wide,1,1,1,1
+access_rob_wizard,rob wizard,model_mg_bunker_rob_wizard,mg_maritime_security.group_fleet_wide,1,1,1,1

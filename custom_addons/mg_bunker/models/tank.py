@@ -58,4 +58,4 @@ class Attachment(models.Model):
 
     @api.model
     def _mg_maritime_models(self):
-        return super()._mg_maritime_models() | {'mg.bunker.tank', 'mg.bunker.reading', 'mg.bunker.stock.binding', 'mg.bunker.stock.comparison', 'mg.bunker.comparison.wizard'}
+        return super()._mg_maritime_models() | {'mg.bunker.tank', 'mg.bunker.reading', 'mg.bunker.stock.binding', 'mg.bunker.stock.comparison', 'mg.bunker.comparison.wizard', 'mg.bunker.rob.wizard'}
