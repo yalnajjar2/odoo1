@@ -39,6 +39,12 @@ class TestMarineEquipment(TransactionCase):
             self.assets.with_user(user).create({'name': 'Hidden', 'mg_vessel_id': self.b.id,
                                                 'mg_parent_equipment_id': self.engine.id})
 
+    def _reviewer(self, login='pms_review'):
+        return new_test_user(self.env, login=login, groups='maintenance.group_equipment_manager,mg_logistics_core.group_logistics_manager,mg_maritime_security.group_fleet_wide')
+
+    def _prepare(self, row):
+        row.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts'})
+
     def _scheduled(self):
         return self.env['maintenance.request'].create({
             'name': 'Pump service', 'equipment_id': self.pump.id,
@@ -50,6 +56,9 @@ class TestMarineEquipment(TransactionCase):
         from datetime import timedelta
         request = self._scheduled()
         done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        reviewer = self._reviewer()
+        self._prepare(request)
+        request = request.with_user(reviewer)
         original = request.stage_id
         request.stage_id = done
         child = request.mg_next_ids
@@ -57,9 +66,13 @@ class TestMarineEquipment(TransactionCase):
         self.assertEqual(child.mg_previous_id, request)
         request.stage_id = done
         request.stage_id = original
+        self._prepare(request.with_env(self.env))
         request.stage_id = done
         self.assertEqual(self.env['maintenance.request'].search_count([('equipment_id', '=', self.pump.id)]), 2)
-        child.stage_id = done
+        self._prepare(child.with_env(self.env))
+        with self.assertRaises(AccessError):
+            child.stage_id = done
+        child.with_user(self._reviewer('pms_second')).stage_id = done
         self.assertEqual(child.mg_next_ids.schedule_date, child.schedule_date + timedelta(days=14))
         with self.assertRaises(ValidationError):
             child.equipment_id = self.engine
@@ -70,7 +83,8 @@ class TestMarineEquipment(TransactionCase):
         request = self._scheduled()
         request.write({'repeat_type': 'until', 'repeat_until': '2030-01-10'})
         done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
-        request.stage_id = done
+        self._prepare(request)
+        request.with_user(self._reviewer()).stage_id = done
         self.assertFalse(request.mg_next_ids)
         with self.assertRaises(AccessError):
             request.write({'mg_previous_id': request.id})
@@ -80,9 +94,73 @@ class TestMarineEquipment(TransactionCase):
     def test_missing_schedule_and_atomic_close(self):
         request = self._scheduled()
         done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        self._prepare(request)
+        request = request.with_user(self._reviewer())
         with self.assertRaises(ValidationError):
             request.write({'stage_id': done.id, 'repeat_interval': 3})
         request.schedule_date = False
         with self.assertRaises(ValidationError):
             request.stage_id = done
         self.assertFalse(request.mg_next_ids)
+
+    def test_meter_due_retry_and_next_target(self):
+        self.pump.write({'mg_hours': 99, 'mg_target_hours': 100})
+        with self.assertRaises(ValidationError):
+            self.pump.action_mg_evaluate()
+        self.pump.mg_hours = 100
+        first = self.pump.action_mg_evaluate()
+        self.assertEqual(first, self.pump.action_mg_evaluate())
+        request = self.env['maintenance.request'].search(first['domain'])
+        self.assertEqual(request.mg_trigger_hours, 100)
+        request.archive = True
+        self.assertEqual(first, self.pump.action_mg_evaluate())
+        self.pump.write({'mg_hours': 205, 'mg_target_hours': 200})
+        self.assertNotEqual(first, self.pump.action_mg_evaluate())
+        with self.assertRaises(ValidationError):
+            self.pump.mg_hours = 90
+
+    def test_condition_independent_and_protected(self):
+        self.engine.write({'mg_hours': 10, 'mg_target_hours': 10, 'mg_condition_ref': ' VIB-1 '})
+        action = self.engine.action_mg_evaluate()
+        self.engine.mg_condition_ref = 'vib-1'
+        self.assertEqual(action, self.engine.action_mg_evaluate())
+        rows = self.env['maintenance.request'].search(action['domain'])
+        self.assertEqual(len(rows), 2)
+        with self.assertRaises(AccessError):
+            rows.write({'mg_trigger_key': False})
+        with self.assertRaises(ValidationError):
+            rows.unlink()
+        with self.assertRaises(ValidationError):
+            rows.write({'equipment_id': self.pump.id})
+        with self.assertRaises(AccessError):
+            rows.with_context(default_mg_trigger_key='fake').create({'name': 'Fake'})
+
+    def test_completion_controls(self):
+        request = self._scheduled()
+        reviewer = self._reviewer()
+        done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        with self.assertRaises(ValidationError):
+            request.with_user(reviewer).stage_id = done
+        with self.assertRaises(AccessError):
+            request.write({'mg_approved_by': reviewer.id})
+        self._prepare(request)
+        with self.assertRaises(AccessError):
+            request.stage_id = done
+        request.with_user(reviewer).stage_id = done
+        self.assertEqual(request.mg_approved_by, reviewer)
+        self.assertFalse(request.mg_next_ids.mg_work)
+        with self.assertRaises(ValidationError):
+            request.mg_work = 'Changed'
+
+    def test_no_indirect_completion(self):
+        request = self._scheduled()
+        done = self.env['maintenance.stage'].create({'name': 'Completed', 'done': True, 'sequence': 900})
+        with self.assertRaises(ValidationError):
+            request.stage_id.done = True
+        with self.assertRaises(ValidationError):
+            request.equipment_id = False
+        with self.assertRaises(ValidationError):
+            self.env['maintenance.request'].with_context(default_stage_id=done.id).create({
+                'name': 'Invalid', 'equipment_id': self.engine.id})
+        with self.assertRaises(ValidationError):
+            self.pump.mg_vessel_id = False

@@ -1366,11 +1366,14 @@
       "test_ids": [
         "TestMarineEquipment.test_cross_ship",
         "TestMarineEquipment.test_excluded_parent",
-        "TestMarineEquipment.test_hierarchy"
+        "TestMarineEquipment.test_hierarchy",
+        "TestMarineEquipment.test_condition_independent_and_protected",
+        "TestMarineEquipment.test_meter_due_retry_and_next_target"
       ],
       "status": "In Progress",
       "evidence": [
-        "docs/evidence/sp10-equipment/native-results.json"
+        "docs/evidence/sp10-equipment/native-results.json",
+        "docs/evidence/sp10-meter/native-results.json"
       ]
     },
     {
@@ -1404,9 +1407,14 @@
       "model": "maintenance.request / checklist / stock.move",
       "business_rule": "Completion requires configured work/checklist/inspection/material issue/approval evidence; deferment is dated and explained.",
       "acceptance": "Direct stage/write/API cannot close missing evidence; spares/work history and downtime/cost source are traceable.",
-      "test_ids": [],
-      "status": "Not Implemented",
-      "evidence": []
+      "test_ids": [
+        "TestMarineEquipment.test_completion_controls",
+        "TestMarineEquipment.test_no_indirect_completion"
+      ],
+      "status": "In Progress",
+      "evidence": [
+        "docs/evidence/sp10-close/native-results.json"
+      ]
     },
     {
       "id": "MG-REQ-19-001",
@@ -2597,6 +2605,44 @@
       "evidence": [
         "docs/evidence/sp10-recurrence/native-results.json",
         "docs/evidence/sp10-recurrence/sp10-concurrency.json"
+      ]
+    },
+    {
+      "id": "MG-SP10-METER-001",
+      "phase": "MG-SP10",
+      "section": 18,
+      "title": "استحقاق الصيانة حسب العداد ومرجع البلاغ",
+      "module": "mg_marine_pms",
+      "model": "maintenance.equipment / maintenance.request",
+      "business_rule": "طلب واحد لكل معدة وموعد تراكمي أو مرجع بلاغ مستقل عند الفحص اليدوي",
+      "acceptance": "منع خفض العداد وإعادة إنشاء الطلب المؤرشف وتكرار طلب العداد عند التزامن.",
+      "test_ids": [
+        "TestMarineEquipment.test_condition_independent_and_protected",
+        "TestMarineEquipment.test_meter_due_retry_and_next_target"
+      ],
+      "physical_test_driver": "scripts/sp10_concurrency.py",
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp10-meter/native-results.json",
+        "docs/evidence/sp10-meter/sp10-concurrency.json"
+      ]
+    },
+    {
+      "id": "MG-SP10-CLOSE-001",
+      "phase": "MG-SP10",
+      "section": 18,
+      "title": "ضبط إقفال طلب الصيانة البحرية",
+      "module": "mg_marine_pms",
+      "model": "maintenance.request",
+      "business_rule": "توثيق نصي للعمل والفحص والمواد وإغلاق بواسطة مدير مستقل عن المنشئ ومعد الأدلة",
+      "acceptance": "رفض نقص الأدلة والاعتماد الذاتي وتغيير المرحلة المستخدمة لإنجاز الطلبات ضمنيًا. لا يشمل مطابقة الصرف الفعلي.",
+      "test_ids": [
+        "TestMarineEquipment.test_completion_controls",
+        "TestMarineEquipment.test_no_indirect_completion"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp10-close/native-results.json"
       ]
     }
   ]

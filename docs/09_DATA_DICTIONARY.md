@@ -228,3 +228,8 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 يمثل mg_parent_equipment_id المعدة الرئيسية على maintenance.equipment، ويعرض mg_component_ids العلاقة العكسية. تُستخدم mg_vessel_id وmg_critical من mg_vessel دون تكرار.
 
 يحدد maintenance.request.mg_previous_id الطلب السابق في التكرار البحري، ويمنع قيد فريد تكرار الخلف. يعرض mg_next_ids العلاقة العكسية. تعتمد الدورية على حقول الصيانة الوقائية القياسية.
+
+## الاستحقاق التشغيلي
+يتضمن سجل المعدة mg_hours للعداد التراكمي وmg_target_hours للموعد وmg_condition_ref لمرجع البلاغ. يحفظ الطلب mg_trigger_hours للقراءة وقت الإنشاء وmg_trigger_key لمفتاح الموعد أو البلاغ. قيد التفرد على المعدة والمفتاح يسري أيضًا بعد الأرشفة.
+
+توثق حقول mg_work وmg_inspection وmg_materials على maintenance.request الإنجاز والفحص ومرجع المواد نصيًا. يحدد النظام mg_prepared_by وmg_approved_by وmg_approved_at عند الحفظ والاعتماد. لا تنتقل الأدلة إلى الطلب التالي.

@@ -67,9 +67,10 @@ def main():
                 'mg_vessel_id': ship_id, 'maintenance_team_id': team.id})
             done = root['maintenance.stage'].search([('done', '=', True)], limit=1)
             assert done
-            request = env(cr)['maintenance.request'].create({'name': token, 'company_id': company_id,
+            request = root['maintenance.request'].create({'name': token, 'company_id': company_id,
                 'equipment_id': equipment.id, 'maintenance_team_id': team.id, 'maintenance_type': 'preventive',
                 'recurring_maintenance': True, 'schedule_date': fields.Datetime.now()})
+            request.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts'})
             rid, stage = request.id, done.id
             cr.commit()
 
@@ -93,6 +94,32 @@ def main():
             rows = env(fresh)['maintenance.request'].search([('equipment_id', '=', equipment.id)])
             assert len(rows) == 2 and len(rows.filtered('mg_previous_id')) == 1
             result['successors_after_retry'] = 1
+            env(fresh)['maintenance.equipment'].browse(equipment.id).write({
+                'mg_hours': 250, 'mg_target_hours': 250})
+            fresh.commit()
+
+        def evaluate(cursor):
+            action = env(cursor)['maintenance.equipment'].browse(equipment.id).action_mg_evaluate()
+            cursor.commit()
+            return action['domain'][0][2]
+
+        with registry.cursor() as old, registry.cursor() as first:
+            result['meter_pids'] = pids(old, first)
+            env(old)['maintenance.equipment'].browse(equipment.id).read(['mg_hours'])
+            expected = evaluate(first)
+            try:
+                evaluate(old)
+            except (SerializationFailure, LockError) as exc:
+                old.rollback()
+                result['meter_stale'] = type(exc).__name__
+            else:
+                raise AssertionError('Stale meter evaluation committed')
+        with registry.cursor() as fresh:
+            actual = evaluate(fresh)
+            assert actual == expected and len(actual) == 1
+            assert env(fresh)['maintenance.request'].search_count([
+                ('equipment_id', '=', equipment.id), ('mg_trigger_key', '!=', False)]) == 1
+            result['meter_requests_after_retry'] = 1
         result['passed'] = True
     finally:
         if company_id:
