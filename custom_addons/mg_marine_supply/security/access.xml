@@ -1,0 +1,17 @@
+<odoo>
+    <record id="scope_supply" model="ir.rule">
+        <field name="name">عزل طلبات الإمداد حسب الشركة ودور المشتريات</field>
+        <field name="model_id" ref="model_mg_marine_requisition"/>
+        <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('purchase.group_purchase_user') and user.has_group('mg_maritime_security.group_fleet_wide') else [('id','=',0)]</field>
+    </record>
+    <record id="scope_purchase" model="ir.rule">
+        <field name="name">حماية عروض الإمداد من المستخدم المقيد بسفينة</field>
+        <field name="model_id" ref="purchase.model_purchase_order"/>
+        <field name="domain_force">[('mg_supply_id','=',False)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+    <record id="scope_purchase_line" model="ir.rule">
+        <field name="name">حماية بنود عروض الإمداد من المستخدم المقيد بسفينة</field>
+        <field name="model_id" ref="purchase.model_purchase_order_line"/>
+        <field name="domain_force">[('order_id.mg_supply_id','=',False)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+</odoo>

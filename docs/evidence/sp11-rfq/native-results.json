@@ -1,0 +1,32 @@
+{
+  "rfqup": {
+    "result": "2026-12-23 18:22:57,036 12741 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 4 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "e3652274771e2a5d76889c874c19dd0b5775dee3e6eef27c83924eaf3e43580d",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders"
+    ]
+  },
+  "rfqclean": {
+    "result": "2026-12-23 18:24:27,791 12748 INFO mg_mms_sp09_test_rfq_clean odoo.tests.result: 0 failed, 0 error(s) of 4 tests when loading database 'mg_mms_sp09_test_rfq_clean' ",
+    "sha256": "c2bed243d1f68e39b9a879a84cb2478a874f61f0674c2d803e71901dfdaa496f",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders"
+    ]
+  },
+  "rfqcombined": {
+    "result": "2026-12-23 18:23:39,037 12818 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 50 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "2e252033d359c44d65b7cd41a9e064523823c27417dc37f00349c91837d51633",
+    "methods": [
+      "TestMarineSupply.test_invalid_sources",
+      "TestMarineSupply.test_missing_role",
+      "TestMarineSupply.test_native_quotes_retry",
+      "TestMarineSupply.test_restricted_native_orders"
+    ]
+  }
+}

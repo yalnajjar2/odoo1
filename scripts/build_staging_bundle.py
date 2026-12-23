@@ -29,7 +29,7 @@ def build():
             visit(dep)
         visiting.remove(name)
         selected.add(name)
-    for module in ('mg_maritime_suite', 'mg_bunker', 'mg_marine_pms'):
+    for module in ('mg_maritime_suite', 'mg_bunker', 'mg_marine_pms', 'mg_marine_supply'):
         visit(module)
     tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
     for name in selected:
@@ -57,7 +57,7 @@ def build():
     include('deployment/INSTALL_AR.md', 'README_AR.md')
     manifest = {'status': 'Staging candidate — not production approved',
                 'source_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT).decode().strip(),
-                'odoo_version': '19.0', 'roots': ['mg_maritime_suite', 'mg_bunker', 'mg_marine_pms'],
+                'odoo_version': '19.0', 'roots': ['mg_maritime_suite', 'mg_bunker', 'mg_marine_pms', 'mg_marine_supply'],
                 'custom_modules': sorted(selected), 'native_dependencies': sorted(native),
                 'enterprise_odoo_sh_verified': False, 'production_deployment_authorized': False,
                 'files_sha256': {name: hashlib.sha256(data).hexdigest() for name, data in sorted(entries.items())}}

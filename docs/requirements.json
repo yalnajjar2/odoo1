@@ -1490,9 +1490,16 @@
       "model": "planned requisition / purchase.order / stock.picking / account.move",
       "business_rule": "Request→technical→budget→RFQ/bids→approval→PO→vessel receipt/quality→invoice matching→payment/reconciliation with emergency evidence.",
       "acceptance": "All API/import/posting channels enforce configured authorizations; partial receipts/bills reconcile remaining quantities.",
-      "test_ids": [],
-      "status": "Not Implemented",
-      "evidence": []
+      "test_ids": [
+        "TestMarineSupply.test_invalid_sources",
+        "TestMarineSupply.test_missing_role",
+        "TestMarineSupply.test_native_quotes_retry",
+        "TestMarineSupply.test_restricted_native_orders"
+      ],
+      "status": "In Progress",
+      "evidence": [
+        "docs/evidence/sp11-rfq/native-results.json"
+      ]
     },
     {
       "id": "MG-REQ-22-002",
@@ -2662,6 +2669,26 @@
       "status": "Verified",
       "evidence": [
         "docs/evidence/sp11-issue/native-results.json"
+      ]
+    },
+    {
+      "id": "MG-SP11-RFQ-001",
+      "phase": "MG-SP11",
+      "section": 22,
+      "title": "طلب إمداد وإنشاء عروض موردين",
+      "module": "mg_marine_supply",
+      "model": "mg.marine.requisition / purchase.order",
+      "business_rule": "مسودة شراء واحدة لكل طلب ومورد دون إرسال أو اعتماد",
+      "acceptance": "إعادة الفتح تعيد العروض نفسها. رفض الكمية غير الموجبة والميناء غير الصالح وحجب الطلبات والبنود عن الدور المقيد.",
+      "test_ids": [
+        "TestMarineSupply.test_invalid_sources",
+        "TestMarineSupply.test_missing_role",
+        "TestMarineSupply.test_native_quotes_retry",
+        "TestMarineSupply.test_restricted_native_orders"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp11-rfq/native-results.json"
       ]
     }
   ]

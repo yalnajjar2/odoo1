@@ -236,3 +236,6 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 
 ## إذن الصرف
 يربط mg_issue_id طلب الصيانة بإذن stock.picking واحد عبر قيد تفرد. يستبعد mg_no_parts وجود إذن. عند عدم الصرف يثبت mg_materials السبب. لا تنتقل هذه الحقول إلى الدورة التالية.
+
+## طلب الإمداد البحري
+يربط mg.marine.requisition مرجعًا فريدًا داخل الشركة بسفينة وميناء وصنف وكمية وموعد وموردين مرشحين. تسجل purchase.order.mg_supply_id مصدر العرض. يمنع قيد فريد تكرار المورد والطلب. تبقى الأسعار والضرائب والعملات في جداول الشراء الأصلية.
