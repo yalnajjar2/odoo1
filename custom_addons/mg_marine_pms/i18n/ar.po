@@ -1,0 +1,42 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_marine_pms
+#: model:ir.model.fields,field_description:mg_marine_pms.field_maintenance_request__mg_material_balance
+msgid "Issued and returned spare parts"
+msgstr "مطابقة صرف ومرتجع قطع الغيار"
+
+#. module: mg_marine_pms
+#: model:ir.model.fields,help:mg_marine_pms.field_maintenance_request__mg_material_balance
+msgid "Live quantity reconciliation from the original stock movements. It does not determine accounting or authorize closure."
+msgstr "مطابقة مباشرة للكميات من حركات المخزون الأصلية. لا تحدد المعالجة المحاسبية ولا تمنح اعتماد الإغلاق."
+
+#. module: mg_marine_pms
+#. odoo-python
+#: code:addons/mg_marine_pms/models/materials.py:0
+msgid "%(part)s: %(issued)s issued, %(returned)s returned, %(net)s net %(unit)s"
+msgstr "%(part)s: المصروف %(issued)s، المرتجع %(returned)s، الصافي %(net)s %(unit)s"
+
+#. module: mg_marine_pms
+#. odoo-python
+#: code:addons/mg_marine_pms/models/materials.py:0
+msgid "%(product)s / %(lot)s"
+msgstr "%(product)s / %(lot)s"
+
+#. module: mg_marine_pms
+#. odoo-python
+#: code:addons/mg_marine_pms/models/materials.py:0
+msgid "Complete reconciliation is not available with these stock permissions."
+msgstr "صلاحيات المخزون الحالية لا تتيح عرض المطابقة كاملة."
+
+#. module: mg_marine_pms
+#. odoo-python
+#: code:addons/mg_marine_pms/models/materials.py:0
+msgid "Reconciliation requires review of the original issue and linked returns. No net quantity is shown."
+msgstr "تحتاج المطابقة إلى مراجعة إذن الصرف الأصلي والمرتجعات المرتبطة. لم يُعرض صافي الكمية."

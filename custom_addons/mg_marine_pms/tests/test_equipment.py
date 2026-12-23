@@ -227,3 +227,79 @@ class TestMarineEquipment(TransactionCase):
             self.env.flush_all()
         self.assertEqual(first.mg_issue_id, issue)
         self.assertFalse(second.mg_issue_id)
+
+    def _material_return(self, issue, quantity, complete=True):
+        wizard = self.env['stock.return.picking'].create({'picking_id': issue.id})
+        wizard.product_return_moves.quantity = quantity
+        picking = wizard._create_return()
+        if complete:
+            picking.move_ids.quantity = quantity
+            picking.move_ids.picked = True
+            picking._action_done()
+        return picking
+
+    def test_material_balance_from_actual_native_movements(self):
+        issue = self._issue()
+        request = self._scheduled()
+        request.mg_issue_id = issue
+        self.assertIn('2.00 issued, 0.00 returned, 2.00 net', request.mg_material_balance)
+        pending = self._material_return(issue, 1, complete=False)
+        self.assertIn('2.00 issued, 0.00 returned', request.mg_material_balance)
+        pending.action_cancel()
+        first = self._material_return(issue, 1)
+        self.assertIn('2.00 issued, 1.00 returned, 1.00 net', request.mg_material_balance)
+        self._material_return(issue, 1)
+        self.assertIn('2.00 issued, 2.00 returned, 0.00 net', request.mg_material_balance)
+        self.assertEqual(issue.move_line_ids.quantity, 2)
+        self.assertEqual(first.move_ids.origin_returned_move_id, issue.move_ids)
+        self.assertFalse(request.done)
+        manager = self._reviewer('pms_material_no_stock')
+        self.assertNotIn('mg_material_balance', request.with_user(manager).fields_get())
+        with self.assertRaises(AccessError):
+            request.with_user(manager).read(['mg_material_balance'])
+
+    def test_material_returns_requiring_review_have_no_net(self):
+        issue = self._issue()
+        request = self._scheduled()
+        request.mg_issue_id = issue
+        first = self._material_return(issue, 1)
+        self._material_return(first, 1)
+        self.assertIn('No net quantity is shown', request.mg_material_balance)
+
+    def test_over_return_has_no_net(self):
+        issue = self._issue()
+        next_request = self._scheduled()
+        next_request.mg_issue_id = issue
+        self._material_return(issue, 3)
+        self.assertIn('No net quantity is shown', next_request.mg_material_balance)
+
+    def test_material_balance_not_partial_under_stock_rules(self):
+        issue = self._issue()
+        request = self._scheduled()
+        request.mg_issue_id = issue
+        self._material_return(issue, 1)
+        returned = self._material_return(issue, 1)
+        reviewer = self._reviewer('pms_material_limited_stock')
+        reviewer.group_ids = [Command.link(self.env.ref('stock.group_stock_user').id)]
+        self.env['ir.rule'].create({
+            'name': 'Test inaccessible return detail',
+            'model_id': self.env['ir.model']._get_id('stock.move.line'),
+            'domain_force': str([('id', 'not in', returned.move_line_ids.ids)]),
+        })
+        info = request.with_user(reviewer).mg_material_balance
+        self.assertIn('not available with these stock permissions', info)
+        self.assertNotIn('Seal', info)
+
+    def test_material_balance_arabic_in_native_form(self):
+        issue = self._issue()
+        request = self._scheduled()
+        request.mg_issue_id = issue
+        self.env['res.lang']._activate_lang('ar_001')
+        module = self.env['ir.module.module'].search([('name', '=', 'mg_marine_pms')])
+        module._update_translations(filter_lang='ar_001')
+        ar = request.with_context(lang='ar_001')
+        self.assertEqual(ar.fields_get(['mg_material_balance'])['mg_material_balance']['string'],
+                         'مطابقة صرف ومرتجع قطع الغيار')
+        self.assertIn('المصروف', ar.mg_material_balance)
+        self.assertIn('mg_material_balance', ar.get_view(
+            self.env.ref('maintenance.hr_equipment_request_view_form').id, 'form')['arch'])
