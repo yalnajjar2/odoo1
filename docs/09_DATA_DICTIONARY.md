@@ -231,3 +231,5 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 
 ## الاستحقاق التشغيلي
 يتضمن سجل المعدة mg_hours للعداد التراكمي وmg_target_hours للموعد وmg_condition_ref لمرجع البلاغ. يحفظ الطلب mg_trigger_hours للقراءة وقت الإنشاء وmg_trigger_key لمفتاح الموعد أو البلاغ. قيد التفرد على المعدة والمفتاح يسري أيضًا بعد الأرشفة.
+
+توثق حقول mg_work وmg_inspection وmg_materials على maintenance.request الإنجاز والفحص ومرجع المواد نصيًا. يحدد النظام mg_prepared_by وmg_approved_by وmg_approved_at عند الحفظ والاعتماد. لا تنتقل الأدلة إلى الطلب التالي.

@@ -67,9 +67,10 @@ def main():
                 'mg_vessel_id': ship_id, 'maintenance_team_id': team.id})
             done = root['maintenance.stage'].search([('done', '=', True)], limit=1)
             assert done
-            request = env(cr)['maintenance.request'].create({'name': token, 'company_id': company_id,
+            request = root['maintenance.request'].create({'name': token, 'company_id': company_id,
                 'equipment_id': equipment.id, 'maintenance_team_id': team.id, 'maintenance_type': 'preventive',
                 'recurring_maintenance': True, 'schedule_date': fields.Datetime.now()})
+            request.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts'})
             rid, stage = request.id, done.id
             cr.commit()
 
