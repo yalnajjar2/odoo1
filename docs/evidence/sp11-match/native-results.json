@@ -1,0 +1,32 @@
+{
+  "matchup": {
+    "result": "2026-12-23 18:52:58,375 14609 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 11 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "6d56c11f46c115c2781a9e4c384aae1aefc556b56bd97b459cb03395e085c28e",
+    "methods": [
+      "TestMarineMatch.test_partial_and_credit",
+      "TestMarineMatch.test_price_and_missing_receipt",
+      "TestMarineMatch.test_split_credits_after_return",
+      "TestMarineMatch.test_supplier_return_reduces_receivable_quantity"
+    ]
+  },
+  "matchclean": {
+    "result": "2026-12-23 18:54:24,465 14620 INFO mg_mms_sp09_test_match_clean odoo.tests.result: 0 failed, 0 error(s) of 11 tests when loading database 'mg_mms_sp09_test_match_clean' ",
+    "sha256": "8102b6a819c5a08ffe12993df50e825f81cd3857a7342fc687b5d1c34ad700ee",
+    "methods": [
+      "TestMarineMatch.test_partial_and_credit",
+      "TestMarineMatch.test_price_and_missing_receipt",
+      "TestMarineMatch.test_split_credits_after_return",
+      "TestMarineMatch.test_supplier_return_reduces_receivable_quantity"
+    ]
+  },
+  "matchcombined": {
+    "result": "2026-12-23 18:53:46,878 14723 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 57 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "cd2785b53ff31acf98054cb107bce32f43dfe2d6062ffd713b554575917d6113",
+    "methods": [
+      "TestMarineMatch.test_partial_and_credit",
+      "TestMarineMatch.test_price_and_missing_receipt",
+      "TestMarineMatch.test_split_credits_after_return",
+      "TestMarineMatch.test_supplier_return_reduces_receivable_quantity"
+    ]
+  }
+}

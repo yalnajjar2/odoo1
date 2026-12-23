@@ -125,3 +125,6 @@ rate; implicit fallback1:1 is rejected and the conversion input is captured.
 ## MG-SP08 calculation boundary
 
 Laytime calculation and independent review never create or post native accounting, inventory or payment records. Gross authority exposure is calculated demurrage+despatch; it is neither net claim nor ledger. Full agreed-claim recognition and settlement bridge is Not Implemented.
+
+### تسوية كميات الإمداد البحري
+يقرأ الفحص الكمية المقبولة من purchase.order.line.qty_received. تجمع الكميات المرحّلة فقط من account.move.line المرتبطة ببند الشراء. تضيف فاتورة المورد الكمية ويخصم الإشعار الدائن الكمية. يتحقق الفحص ضمن معاملة ترحيل أودو ويرجع عن الترحيل عند عدم التطابق. لا تُنشأ قيود موازية. لا يصح اعتبار سد فرق الكمية دليل دفع.

@@ -2709,6 +2709,26 @@
       "evidence": [
         "docs/evidence/sp11-award/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP11-MATCH-001",
+      "phase": "MG-SP11",
+      "section": 22,
+      "title": "مطابقة الفواتير والاستلام الجزئي والمرتجعات",
+      "module": "mg_marine_supply",
+      "model": "purchase.order.line / account.move",
+      "business_rule": "صافي كمية الفواتير المرتبطة المرحّلة لا يتجاوز المطلوب والمستلم عند الفوترة. تصحيح المرتجعات بإشعارات دائنة جزئية.",
+      "acceptance": "رفض تجاوز الكمية والسعر المخالف والفوترة قبل الاستلام. اختبار التصحيح الجزئي ومنع صافي كمية سالب.",
+      "test_ids": [
+        "TestMarineMatch.test_partial_and_credit",
+        "TestMarineMatch.test_price_and_missing_receipt",
+        "TestMarineMatch.test_split_credits_after_return",
+        "TestMarineMatch.test_supplier_return_reduces_receivable_quantity"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp11-match/native-results.json"
+      ]
     }
   ]
 }
