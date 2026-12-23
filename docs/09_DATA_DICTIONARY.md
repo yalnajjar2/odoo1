@@ -218,3 +218,6 @@ Native Accounting retains invoices, receivables/payables, residuals, partial/ful
 | mg.bunker.stock.binding | tank_id، location_id، الشركة والسفينة مشتقتان | ربط فريد ثابت، موقع داخلي نهائي ضمن مخزون السفينة |
 | mg.bunker.stock.comparison | binding_id، reading_id، كميات الشركة والأطراف الأخرى، الكمية المقاسة، الفرق، الوحدة، الأوقات والمسجل والغرض | اشتقاق من المخزون الأصلي، منع الإنشاء المباشر والتعديل والحذف |
 | mg.bunker.comparison.wizard | الربط والقراءة والغرض | معالج مؤقت ينفذ إجراء الخادم بصلاحية المستخدم الأصلي |
+
+### mg.bunker.rob.wizard
+معالج مؤقت يربط binding_id بقراءتي opening_id وclosing_id. يستمد company_id من الربط. حقول receipts وinbound وoutbound كميات موجبة، وadjustments وother صافية بإشارتها. حقلا expected وvariance محسوبان وقت العرض. يعدّ review_count سطور الجرد والحركات الأخرى بصرف النظر عن صافي الكمية.

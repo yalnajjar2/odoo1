@@ -257,3 +257,6 @@ Reconstruct on `feature/mg-mms19-sp08-claim-lifecycle-recovery` from released `0
 ## SP09 — قراءة المخزون دون دفتر موازٍ
 
 تعتمد مقارنة الوقود الجديدة كميات stock.quant الأصلية دون كتابة حركة أو تقييم أو قيد. سجل المقارنة دليل اشتقاق محفوظ، وليس دفتر أرصدة متراكمًا. تقتصر العملية على صاحب صلاحية الإشراف الشامل ودور المخزون معًا، مع قواعد الشركة وقراءة المصدر دون sudo؛ لا توسعة لصلاحيات Inventory. يظل تاريخ القياس مستقلًا عن لقطة المخزون الحالية، والملكية منفصلة قبل أي معالجة مالية مستقبلية.
+
+## MG-SP09-ROB-001
+Use native completed move lines crossing the bound leaf, with interval (opening, closing]. Compare all physical owners. Preserve inventory and unclassified flows as signed movements with a separate review count. Supplier returns, losses and production transfers cannot be inferred to be engine consumption. No recognition, stock mutation or automatic approval.

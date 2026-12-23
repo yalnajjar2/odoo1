@@ -1,0 +1,50 @@
+{
+  "source": {
+    "custom_addons/mg_bunker/__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+    "custom_addons/mg_bunker/__manifest__.py": "3b23bd9fd6667de309b1fd7d8f818208692567e60d291601d366f512aab35f40",
+    "custom_addons/mg_bunker/models/__init__.py": "b1fa5056e1b4006a760537787726b2702b3ebb779b470b5a95177cb160b13fd0",
+    "custom_addons/mg_bunker/models/reading.py": "3c9047e9a3738d34135fb0cd3bc36a30953ccb29d6f066bf9e60536f9d4208f0",
+    "custom_addons/mg_bunker/models/rob.py": "bab16687cdc685e8a0861372e4f83d9a8b787614e45b44aea72b9830faa3c5d3",
+    "custom_addons/mg_bunker/models/stock_comparison.py": "09dec9671ceb9d12f3ab8696519a34574a915e5c055ee0d14a0bc7385bcd5060",
+    "custom_addons/mg_bunker/models/tank.py": "0b6775d65b041e22a260bd14aa8bfa28f297ad3b4bad5b7f36391f03933126f0",
+    "custom_addons/mg_bunker/models/voyage.py": "5e90f0ca5c23d1e72f98747ec9e916918f27bf29024d1ad197ccd76bb9e41ed4",
+    "custom_addons/mg_bunker/security/ir.model.access.csv": "ed9672de9d6ec2f1536581b2bb3278b7f23822759770940d3f785b609821c335",
+    "custom_addons/mg_bunker/security/rules.xml": "3b6189ab7db75975e6256bfb73ec067a0afb66e5c3b2fe2997eed889c8ea060d",
+    "custom_addons/mg_bunker/tests/__init__.py": "bbb3446ae0a3a77a75a28009817b648c74e260fa698fd15a17a3a2633d30e5b9",
+    "custom_addons/mg_bunker/tests/test_reading.py": "d01758c095b9372aaef3930e4578874b988adc28bb315d04d975b05035cfa6d3",
+    "custom_addons/mg_bunker/tests/test_stock_comparison.py": "4b7ed717f553ff502cebfbeab18970690feeb6154c9379a328774a357ee4af6c",
+    "custom_addons/mg_bunker/tests/test_tank.py": "2f473fa8273edd4bf54d47fdc76263e5f36940920cdc4bab43759917222eb397",
+    "custom_addons/mg_bunker/views/stock_comparison_views.xml": "02a4033947ed5b4b90f20c80d1dd901ad545551237fbd35aee93a13aa887db59",
+    "custom_addons/mg_bunker/views/tank_views.xml": "6d6d91686b7c08f11be44eaff5f36dd5c435a5ecd50da9a402697227de8a1c77"
+  },
+  "rob2": {
+    "result": "2026-12-23 13:31:09,565 3756 INFO mg_mms_sp09_test_voyage_clean odoo.tests.result: 0 failed, 0 error(s) of 31 tests when loading database 'mg_mms_sp09_test_voyage_clean' ",
+    "sha256": "0bd8fd9fbbac7e00cfc47baaad7b11f36da473492065cb5928cc1cc32dcc3e5a",
+    "methods": [
+      "TestBunkerStockComparison.test_rob_done_lines_boundaries_and_drilldown",
+      "TestBunkerStockComparison.test_rob_invalid_period_and_corrected_source",
+      "TestBunkerStockComparison.test_rob_inventory_and_returns_require_review",
+      "TestBunkerStockComparison.test_rob_stock_role_required"
+    ]
+  },
+  "robclean": {
+    "result": "2026-12-23 13:32:48,229 3745 INFO mg_mms_sp09_test_rob_clean odoo.tests.result: 0 failed, 0 error(s) of 31 tests when loading database 'mg_mms_sp09_test_rob_clean' ",
+    "sha256": "ea67a0ac227753cdbdfc5b8c054ef37240ef69fbfd6684fca45a46e246093cf9",
+    "methods": [
+      "TestBunkerStockComparison.test_rob_done_lines_boundaries_and_drilldown",
+      "TestBunkerStockComparison.test_rob_invalid_period_and_corrected_source",
+      "TestBunkerStockComparison.test_rob_inventory_and_returns_require_review",
+      "TestBunkerStockComparison.test_rob_stock_role_required"
+    ]
+  },
+  "robshared": {
+    "result": "2026-12-23 13:34:42,847 3830 INFO mg_mms_sp08_test_final_maritime odoo.tests.result: 0 failed, 0 error(s) of 144 tests when loading database 'mg_mms_sp08_test_final_maritime' ",
+    "sha256": "f8169079e58bbcd84ffb1191286d1d5cf6dc5ab36f8b12e5803f36c5793b5112",
+    "methods": [
+      "TestBunkerStockComparison.test_rob_done_lines_boundaries_and_drilldown",
+      "TestBunkerStockComparison.test_rob_invalid_period_and_corrected_source",
+      "TestBunkerStockComparison.test_rob_inventory_and_returns_require_review",
+      "TestBunkerStockComparison.test_rob_stock_role_required"
+    ]
+  }
+}

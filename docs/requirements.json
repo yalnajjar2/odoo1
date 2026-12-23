@@ -2503,6 +2503,27 @@
         "docs/sp09_execution_ar.md",
         "docs/evidence/sp09-stock/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP09-ROB-001",
+      "phase": "MG-SP09",
+      "section": 21,
+      "title": "مراجعة رصيد الخزان بين قراءتين",
+      "module": "mg_bunker",
+      "model": "mg.bunker.rob.wizard",
+      "business_rule": "الحركات المنجزة المرئية بعد البداية وحتى النهاية مع عزل الجرد والعمليات الأخرى للمراجعة.",
+      "acceptance": "مطابقة حركة خزانين وحدود الفترة والفرق وتفاصيل السطور ورفض القراءة المستبدلة وغياب دور المخزون. يقتصر التحقق على الخادم.",
+      "test_ids": [
+        "TestBunkerStockComparison.test_rob_done_lines_boundaries_and_drilldown",
+        "TestBunkerStockComparison.test_rob_invalid_period_and_corrected_source",
+        "TestBunkerStockComparison.test_rob_inventory_and_returns_require_review",
+        "TestBunkerStockComparison.test_rob_stock_role_required"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/sp09_execution_ar.md",
+        "docs/evidence/sp09-rob/native-results.json"
+      ]
     }
   ]
 }

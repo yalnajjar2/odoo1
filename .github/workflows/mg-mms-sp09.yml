@@ -48,8 +48,9 @@ jobs:
           for name in ('install', 'upgrade'):
               text = Path(f'.runtime/sp09-tanks-{name}.log').read_text()
               result = re.search(r'0 failed, 0 error\(s\) of (\d+) tests', text)
-              assert result and int(result.group(1)) >= 27, name
+              assert result and int(result.group(1)) >= 31, name
               assert 'mg_bunker.tests.test_stock_comparison' in text, name
+              assert "TestBunkerStockComparison.test_rob_done_lines_boundaries_and_drilldown" in text, name
               if name == 'upgrade':
                   for module in ('mg_bunker', 'mg_voyage', 'mg_voyage_control', 'mg_laytime_claims'):
                       assert f'odoo.addons.{module}.tests.' in text, module
