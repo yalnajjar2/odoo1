@@ -1,0 +1,40 @@
+{
+  "issueup": {
+    "result": "2026-12-23 18:02:12,214 11568 INFO mg_mms_sp09_test_pms_final odoo.tests.result: 0 failed, 0 error(s) of 13 tests when loading database 'mg_mms_sp09_test_pms_final' ",
+    "sha256": "4c4c62328b2ef180a76201e9b3ca68e1de83addcd6b7d1306ddd145af1f42baa",
+    "methods": [
+      "TestMarineEquipment.test_completion_controls",
+      "TestMarineEquipment.test_condition_independent_and_protected",
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_dedicated_issue_only",
+      "TestMarineEquipment.test_end_date_and_manual_links",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy",
+      "TestMarineEquipment.test_issue_disclosure_required",
+      "TestMarineEquipment.test_issue_scope_and_close",
+      "TestMarineEquipment.test_meter_due_retry_and_next_target",
+      "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+      "TestMarineEquipment.test_no_indirect_completion",
+      "TestMarineEquipment.test_repeat_close_and_next_cycle"
+    ]
+  },
+  "issueclean": {
+    "result": "2026-12-23 18:03:19,374 11579 INFO mg_mms_sp09_test_supply_clean odoo.tests.result: 0 failed, 0 error(s) of 13 tests when loading database 'mg_mms_sp09_test_supply_clean' ",
+    "sha256": "1f61018a2243a858513608c8da92565cf2c0994d3ce5b2ba00e43a98e5813234",
+    "methods": [
+      "TestMarineEquipment.test_completion_controls",
+      "TestMarineEquipment.test_condition_independent_and_protected",
+      "TestMarineEquipment.test_cross_ship",
+      "TestMarineEquipment.test_dedicated_issue_only",
+      "TestMarineEquipment.test_end_date_and_manual_links",
+      "TestMarineEquipment.test_excluded_parent",
+      "TestMarineEquipment.test_hierarchy",
+      "TestMarineEquipment.test_issue_disclosure_required",
+      "TestMarineEquipment.test_issue_scope_and_close",
+      "TestMarineEquipment.test_meter_due_retry_and_next_target",
+      "TestMarineEquipment.test_missing_schedule_and_atomic_close",
+      "TestMarineEquipment.test_no_indirect_completion",
+      "TestMarineEquipment.test_repeat_close_and_next_cycle"
+    ]
+  }
+}

@@ -2644,6 +2644,25 @@
       "evidence": [
         "docs/evidence/sp10-close/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP11-ISSUE-001",
+      "phase": "MG-SP11",
+      "section": 23,
+      "title": "ربط صرف مواد الصيانة بمخزون السفينة",
+      "module": "mg_marine_pms",
+      "model": "maintenance.request / stock.picking",
+      "business_rule": "إذن منجز مخصص لطلب واحد أو إقرار صريح بعدم الصرف مع السبب",
+      "acceptance": "رفض التكرار والتعارض وغياب صلاحية المخزون وتغير موقع السفينة قبل الاعتماد. لا يشمل الإرجاع أو تجميع الأذون.",
+      "test_ids": [
+        "TestMarineEquipment.test_dedicated_issue_only",
+        "TestMarineEquipment.test_issue_disclosure_required",
+        "TestMarineEquipment.test_issue_scope_and_close"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp11-issue/native-results.json"
+      ]
     }
   ]
 }

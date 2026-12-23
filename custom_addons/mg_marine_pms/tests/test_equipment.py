@@ -43,7 +43,7 @@ class TestMarineEquipment(TransactionCase):
         return new_test_user(self.env, login=login, groups='maintenance.group_equipment_manager,mg_logistics_core.group_logistics_manager,mg_maritime_security.group_fleet_wide')
 
     def _prepare(self, row):
-        row.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts'})
+        row.write({'mg_work': 'Service', 'mg_inspection': 'Checked', 'mg_materials': 'No parts', 'mg_no_parts': True})
 
     def _scheduled(self):
         return self.env['maintenance.request'].create({
@@ -164,3 +164,66 @@ class TestMarineEquipment(TransactionCase):
                 'name': 'Invalid', 'equipment_id': self.engine.id})
         with self.assertRaises(ValidationError):
             self.pump.mg_vessel_id = False
+
+    def _issue(self):
+        root = self.env['stock.location'].create({'name': 'Vessel stores', 'usage': 'internal',
+                                                  'company_id': self.env.company.id})
+        self.a.stock_location_id = root
+        target = self.env['stock.location'].create({'name': 'Workshop', 'usage': 'production',
+                                                    'company_id': self.env.company.id})
+        part = self.env['product.product'].create({'name': 'Seal', 'is_storable': True})
+        self.env['stock.quant']._update_available_quantity(part, root, 4)
+        picking = self.env['stock.picking'].create({
+            'picking_type_id': self.env['stock.warehouse'].search([
+                ('company_id', '=', self.env.company.id)], limit=1).int_type_id.id,
+            'location_id': root.id, 'location_dest_id': target.id,
+            'move_ids': [Command.create({'product_id': part.id, 'product_uom_qty': 2,
+                'product_uom': part.uom_id.id, 'location_id': root.id, 'location_dest_id': target.id})]})
+        picking.action_confirm()
+        picking.action_assign()
+        picking.move_ids.picked = True
+        picking._action_done()
+        return picking
+
+    def test_issue_scope_and_close(self):
+        issue = self._issue()
+        request = self._scheduled()
+        request.write({'mg_issue_id': issue.id, 'mg_work': 'Replaced seals',
+                       'mg_inspection': 'Tested', 'mg_materials': 'Two seals'})
+        reviewer = self._reviewer()
+        done = self.env['maintenance.stage'].create({'name': 'Finished', 'done': True, 'sequence': 900})
+        with self.assertRaises(AccessError):
+            request.with_user(reviewer).stage_id = done
+        reviewer.group_ids = [Command.link(self.env.ref('stock.group_stock_user').id)]
+        root = self.a.stock_location_id
+        self.a.stock_location_id = False
+        with self.assertRaises(ValidationError):
+            request.with_user(reviewer).stage_id = done
+        self.a.stock_location_id = root
+        request.with_user(reviewer).stage_id = done
+        self.assertFalse(request.mg_next_ids.mg_issue_id)
+        self.assertEqual(issue.move_line_ids.quantity, 2)
+
+    def test_issue_disclosure_required(self):
+        request = self._scheduled()
+        self._prepare(request)
+        request.mg_no_parts = False
+        reviewer = self._reviewer()
+        done = self.env['maintenance.stage'].create({'name': 'Finished', 'done': True, 'sequence': 900})
+        with self.assertRaises(ValidationError):
+            request.with_user(reviewer).stage_id = done
+        issue = self._issue()
+        with self.assertRaises(ValidationError):
+            request.write({'mg_no_parts': True, 'mg_issue_id': issue.id})
+
+    def test_dedicated_issue_only(self):
+        from psycopg2.errors import UniqueViolation
+        issue = self._issue()
+        first, second = self._scheduled(), self._scheduled()
+        first.mg_issue_id = issue
+        self.env.flush_all()
+        with self.assertRaises(UniqueViolation), self.env.cr.savepoint():
+            second.mg_issue_id = issue
+            self.env.flush_all()
+        self.assertEqual(first.mg_issue_id, issue)
+        self.assertFalse(second.mg_issue_id)
