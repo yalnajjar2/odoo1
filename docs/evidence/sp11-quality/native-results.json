@@ -21,6 +21,16 @@
       "failed": 0,
       "errors": 0,
       "scope": "mg_marine_supply"
+    },
+    "combined_upgrade": {
+      "passed": 59,
+      "failed": 0,
+      "errors": 0,
+      "scope": [
+        "mg_bunker",
+        "mg_marine_pms",
+        "mg_marine_supply"
+      ]
     }
   },
   "physical_race": "Two separate users/backends; unique slot forced real blocking; second rolled back; one record retained; retry denied",
