@@ -1584,13 +1584,19 @@
       "section": 25,
       "title": "Emergency incident reporting",
       "phase": "MG-SP13",
-      "module": "mg_marine_qhse",
-      "model": "planned incident / investigation",
+      "module": "mg_marine_safety",
+      "model": "mg.marine.safety.event / investigation pending",
       "business_rule": "Near miss/incident/accident/emergency/root cause capture must not await financial or administrative approval.",
       "acceptance": "Authorized ship reporter records emergency immediately; investigation/approval workflow cannot erase initial report.",
-      "test_ids": [],
-      "status": "Not Implemented",
-      "evidence": []
+      "test_ids": [
+        "TestSafetyRegister.test_independent_acknowledgement_repeat_and_audit",
+        "TestSafetyRegister.test_scope_on_create_search_read_and_action",
+        "TestSafetyRegister.test_controls_and_immutable_facts"
+      ],
+      "status": "In Progress",
+      "evidence": [
+        "docs/52_SP13_SAFETY_REGISTER_AR.md"
+      ]
     },
     {
       "id": "MG-REQ-26-001",
