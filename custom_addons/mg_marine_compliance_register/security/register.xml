@@ -1,0 +1,31 @@
+<odoo>
+    <record id="privilege_compliance_register" model="res.groups.privilege">
+        <field name="name">Maritime Compliance Draft Register</field>
+        <field name="category_id" ref="mg_maritime_governance.category_maritime_governance"/>
+    </record>
+    <record id="group_drafter" model="res.groups">
+        <field name="name">Maritime Compliance Drafter</field>
+        <field name="privilege_id" ref="privilege_compliance_register"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="group_reviewer" model="res.groups">
+        <field name="name">Maritime Compliance Reviewer</field>
+        <field name="privilege_id" ref="privilege_compliance_register"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_drafter'))]"/>
+    </record>
+    <record id="rule_reference_company" model="ir.rule">
+        <field name="name">Compliance reference company boundary</field>
+        <field name="model_id" ref="model_mg_marine_compliance_reference"/>
+        <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id','=',0)]</field>
+    </record>
+    <record id="rule_proposal_company" model="ir.rule">
+        <field name="name">Applicability proposal company boundary</field>
+        <field name="model_id" ref="model_mg_marine_compliance_proposal"/>
+        <field name="domain_force">[('company_id','in',company_ids), ('vessel_id.company_id','in',company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id','=',0)]</field>
+    </record>
+    <record id="rule_proposal_vessel" model="ir.rule">
+        <field name="name">Applicability proposal vessel boundary</field>
+        <field name="model_id" ref="model_mg_marine_compliance_proposal"/>
+        <field name="domain_force">[('vessel_id','in',user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+</odoo>

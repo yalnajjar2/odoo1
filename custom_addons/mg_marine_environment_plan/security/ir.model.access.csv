@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_measurement_plan,environment.plan.filer,model_mg_marine_environment_plan,mg_marine_environment_factor.group_filer,1,0,1,0
+access_observation_link,environment.observation.link.filer,model_mg_marine_environment_observation_link,mg_marine_environment_factor.group_filer,1,0,1,0

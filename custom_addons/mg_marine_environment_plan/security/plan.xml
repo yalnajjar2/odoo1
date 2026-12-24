@@ -1,0 +1,22 @@
+<odoo>
+    <record id="rule_plan_company" model="ir.rule">
+        <field name="name">Measurement plan company boundary</field>
+        <field name="model_id" ref="model_mg_marine_environment_plan"/>
+        <field name="domain_force">[('company_id','in',company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id','=',0)]</field>
+    </record>
+    <record id="rule_plan_vessel" model="ir.rule">
+        <field name="name">Measurement plan vessel boundary</field>
+        <field name="model_id" ref="model_mg_marine_environment_plan"/>
+        <field name="domain_force">[('vessel_id','in',user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+    <record id="rule_link_company" model="ir.rule">
+        <field name="name">Observation reference company boundary</field>
+        <field name="model_id" ref="model_mg_marine_environment_observation_link"/>
+        <field name="domain_force">[('company_id','in',company_ids),('reading_id.company_id','in',company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id','=',0)]</field>
+    </record>
+    <record id="rule_link_vessel" model="ir.rule">
+        <field name="name">Observation reference vessel boundary</field>
+        <field name="model_id" ref="model_mg_marine_environment_observation_link"/>
+        <field name="domain_force">[('vessel_id','in',user.mg_allowed_vessel_ids.ids),('reading_id.vessel_id','in',user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+</odoo>
