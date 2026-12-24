@@ -1,0 +1,59 @@
+<odoo>
+    <record id="safety_event_list" model="ir.ui.view">
+        <field name="name">mg.marine.safety.event.list</field>
+        <field name="model">mg.marine.safety.event</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="occurred_at"/>
+                <field name="name"/>
+                <field name="vessel_id"/>
+                <field name="event_kind"/>
+                <field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="safety_event_form" model="ir.ui.view">
+        <field name="name">mg.marine.safety.event.form</field>
+        <field name="model">mg.marine.safety.event</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_acknowledge" type="object" string="Acknowledge report"
+                            groups="mg_marine_safety.group_safety_reviewer"
+                            invisible="not id or state != 'reported' or create_uid == uid"
+                            class="oe_highlight"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <field name="create_uid" invisible="1"/>
+                    <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="company_id" readonly="id" groups="base.group_multi_company"/>
+                            <field name="vessel_id" readonly="id" options="{'no_create': True}"/>
+                            <field name="occurred_at" readonly="id"/>
+                            <field name="event_kind" readonly="id"/>
+                        </group>
+                        <group invisible="state != 'acknowledged'">
+                            <field name="acknowledged_by_id"/>
+                            <field name="acknowledged_at"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="observation" readonly="id"
+                               placeholder="Describe operational facts only. Do not enter names, medical details, or personal information."/>
+                    </group>
+                    <p>Acknowledgement records receipt only. It does not close an investigation or notify authorities.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_safety_events" model="ir.actions.act_window">
+        <field name="name">Maritime Safety Events</field>
+        <field name="res_model">mg.marine.safety.event</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_safety_events" name="Maritime Safety Events" parent="mg_vessel.menu_mg_marine"
+              action="action_safety_events" groups="mg_marine_safety.group_safety_reporter" sequence="65"/>
+</odoo>
