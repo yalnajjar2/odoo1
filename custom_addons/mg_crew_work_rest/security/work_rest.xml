@@ -1,0 +1,21 @@
+<odoo>
+    <record id="privilege_work_rest" model="res.groups.privilege">
+        <field name="name">Crew Work and Rest Log</field>
+        <field name="category_id" ref="mg_maritime_governance.category_maritime_governance"/>
+    </record>
+    <record id="group_work_rest_registrar" model="res.groups">
+        <field name="name">Crew Work and Rest Registrar</field>
+        <field name="privilege_id" ref="privilege_work_rest"/>
+        <field name="implied_ids" eval="[Command.link(ref('base.group_user'))]"/>
+    </record>
+    <record id="group_work_rest_supervisor" model="res.groups">
+        <field name="name">Crew Work and Rest Supervisor</field>
+        <field name="privilege_id" ref="privilege_work_rest"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_work_rest_registrar'))]"/>
+    </record>
+    <record id="rule_work_rest_company_hr_scope" model="ir.rule">
+        <field name="name">Work and rest: enabled company and private HR scope</field>
+        <field name="model_id" ref="model_mg_crew_work_rest"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('employee_id.company_id', 'in', company_ids)] if user.has_group('hr.group_hr_user') and (not user.has_group('mg_maritime_security.group_vessel_restricted') or user.has_group('mg_maritime_security.group_fleet_wide')) else [('id', '=', 0)]</field>
+    </record>
+</odoo>

@@ -389,3 +389,15 @@ msgstr "اسم السفينة"
 #: model:ir.ui.menu,name:mg_vessel.menu_vessels
 msgid "Vessels"
 msgstr "السفن"
+
+#. module: mg_vessel
+#. odoo-python
+#: code:addons/mg_vessel/models/vessel.py:0
+msgid "Select a reference of type maritime rank."
+msgstr "اختر رتبة بحرية من السجل المرجعي للرتب."
+
+#. module: mg_vessel
+#. odoo-python
+#: code:addons/mg_vessel/models/vessel.py:0
+msgid "Crew member has an overlapping vessel assignment."
+msgstr "للبحّار تعيين آخر يتداخل مع الفترة المطلوبة. راجع مسؤول الأطقم."

@@ -1,0 +1,227 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_crew
+#: model:res.groups.privilege,name:mg_crew.privilege_crew_qualification
+msgid "Crew Qualification Evidence"
+msgstr "إثبات مؤهلات البحّارة"
+
+#. module: mg_crew
+#: model:res.groups,name:mg_crew.group_qualification_registrar
+msgid "Crew Qualification Registrar"
+msgstr "مسجّل مؤهلات البحّارة"
+
+#. module: mg_crew
+#: model:res.groups,name:mg_crew.group_qualification_reviewer
+msgid "Crew Qualification Reviewer"
+msgstr "مراجع مؤهلات البحّارة"
+
+#. module: mg_crew
+#: model:ir.ui.menu,name:mg_crew.menu_crew_qualifications
+#: model:ir.ui.menu,name:mg_crew.menu_hr_crew_qualifications
+#: model:ir.actions.act_window,name:mg_crew.action_crew_qualifications
+msgid "Crew Qualifications"
+msgstr "مؤهلات البحّارة"
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Enter the qualification, issuer and professional evidence reference."
+msgstr "أدخل المؤهل وجهة الإصدار ومرجع الإثبات المهني."
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__state__reviewed
+msgid "Evidence reviewed"
+msgstr "رُوجع الإثبات"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__reviewer_id
+msgid "Evidence reviewer"
+msgstr "مراجع الإثبات"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Evidence workflow fields cannot be supplied."
+msgstr "لا يمكن إدخال حقول مراجعة الإثبات مباشرة."
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Evidence workflow, company and employee fields cannot be changed directly."
+msgstr "لا يمكن تعديل حالة الإثبات أو الشركة أو البحّار مباشرة."
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__validity__expired
+msgid "Expired"
+msgstr "منتهي الصلاحية"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__issuer
+msgid "Issuing body"
+msgstr "جهة الإصدار"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__draft_editor_id
+msgid "Last draft editor"
+msgstr "آخر محرر للمسودة"
+
+#. module: mg_crew
+#: model:ir.model,name:mg_crew.model_mg_crew_qualification
+msgid "Maritime Crew Qualification"
+msgstr "مؤهل بحّار"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Mark evidence reviewed"
+msgstr "توثيق مراجعة الإثبات"
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__validity__future
+msgid "Not yet effective"
+msgstr "لم تبدأ الصلاحية"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Only a draft can be reviewed."
+msgstr "يمكن مراجعة المسودة فقط."
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Only an authorized qualification reviewer can perform this action."
+msgstr "يقتصر هذا الإجراء على المراجع المخوّل."
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Only reviewed evidence can be voided."
+msgstr "لا يمكن إبطال الإثبات قبل مراجعته."
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__evidence_ref
+msgid "Professional evidence reference"
+msgstr "مرجع إثبات المؤهل المهني"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__name
+msgid "Qualification"
+msgstr "المؤهل المهني"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Qualification evidence is retained and cannot be deleted."
+msgstr "يُحفظ إثبات المؤهل ولا يمكن حذفه."
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Record only a professional reference. This is not approval of a crew assignment or departure."
+msgstr "يُسجّل هنا المرجع المهني فقط. لا يعني تسجيله الموافقة على تعيين البحّار أو مغادرة السفينة."
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__validity
+msgid "Recorded date status"
+msgstr "حالة فترة الصلاحية المسجلة"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Review history"
+msgstr "سجل المراجعة"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__reviewed_at
+msgid "Reviewed at"
+msgstr "وقت المراجعة"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Reviewed or voided evidence cannot be changed. Register a new record."
+msgstr "لا يمكن تعديل إثبات رُوجع أو أُبطل. سجّل إثباتًا جديدًا."
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__employee_id
+msgid "Seafarer"
+msgstr "البحّار"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/attachment.py:0
+msgid "Store only a professional reference here, not an attached document."
+msgstr "سجّل المرجع المهني هنا دون إرفاق مستند."
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "The reviewer must be independent of the creator and last draft editor."
+msgstr "يجب ألا يكون مراجع الإثبات منشئه أو آخر محرر لمسودته."
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "The validity end must not precede the start."
+msgstr "لا يمكن أن تسبق نهاية الصلاحية تاريخ بدايتها."
+
+#. module: mg_crew
+#: model:ir.model.constraint,message:mg_crew.constraint_mg_crew_qualification_unique_qualification
+msgid "This professional evidence is already registered for the employee and start date."
+msgstr "سبق تسجيل الإثبات المهني لهذا البحّار وبتاريخ البداية نفسه."
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__valid_from
+msgid "Valid from"
+msgstr "ساري من"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__valid_until
+msgid "Valid through"
+msgstr "ساري حتى"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Void evidence"
+msgstr "إبطال الإثبات"
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__state__void
+msgid "Voided"
+msgstr "مبطل"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__voided_at
+msgid "Voided at"
+msgstr "وقت الإبطال"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__voided_by_id
+msgid "Voided by"
+msgstr "أبطل الإثبات"
+
+#. module: mg_crew
+#: model:ir.model.fields.selection,name:mg_crew.selection__mg_crew_qualification__validity__current
+msgid "Within stated dates"
+msgstr "ضمن فترة الصلاحية المسجلة"
+
+#. module: mg_crew
+#. odoo-python
+#: code:addons/mg_crew/models/qualification.py:0
+msgid "Choose an employee from an enabled company."
+msgstr "اختر موظفًا من شركة مفعّلة ضمن صلاحياتك."

@@ -1,6 +1,6 @@
 from odoo import Command, fields
 from odoo.addons.account.tests.common import AccountTestInvoicingCommon
-from odoo.exceptions import ValidationError
+from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import tagged, new_test_user
 
 
@@ -11,8 +11,17 @@ class TestMarineMatch(AccountTestInvoicingCommon):
         super().setUpClass()
         env = cls.env(su=True)
         reviewer = new_test_user(env, login='supply_match_reviewer',
-            groups='mg_maritime_security.group_fleet_wide,mg_logistics_core.group_logistics_manager,purchase.group_purchase_manager',
+            groups='mg_maritime_security.group_fleet_wide,mg_logistics_core.group_logistics_manager,purchase.group_purchase_manager,stock.group_stock_manager',
             company_id=env.company.id, company_ids=[Command.set(env.company.ids)])
+        cls.purchasing_reviewer = reviewer
+        quality_groups = 'mg_maritime_security.group_fleet_wide,purchase.group_purchase_user,stock.group_stock_manager'
+        cls.inspector = new_test_user(env, login='supply_receipt_inspector', groups=quality_groups,
+            company_id=env.company.id, company_ids=[Command.set(env.company.ids)])
+        cls.stock_only = new_test_user(env, login='supply_stock_only', groups='stock.group_stock_manager',
+            company_id=env.company.id, company_ids=[Command.set(env.company.ids)])
+        other = env['res.company'].create({'name': 'Independent receipt company'})
+        cls.foreign_inspector = new_test_user(env, login='supply_foreign_inspector', groups=quality_groups,
+            company_id=other.id, company_ids=[Command.set(other.ids)])
         kind = env['mg.vessel.type'].create({'name': 'Supply test'})
         ship = env['mg.vessel'].create({'name': 'Test supply', 'code': 'MATCH', 'vessel_type_id': kind.id})
         port = env['mg.location'].create({'name': 'Test port', 'code': 'MATCH', 'country_id': env.ref('base.tr').id})
@@ -94,3 +103,52 @@ class TestMarineMatch(AccountTestInvoicingCommon):
         self.assertEqual(self.line.mg_receipt_gap, 0)
         with self.assertRaises(ValidationError):
             self._bill(2, kind='in_refund').action_post()
+
+    def _inspection_values(self):
+        return {'move_id': self.line.move_ids.filtered(lambda m: not m.origin_returned_move_id)[:1].id,
+                'outcome': 'exception', 'notes': '  Visible transport damage  '}
+
+    def test_receipt_quality_records_native_snapshot_without_accounting_side_effects(self):
+        self._receive()
+        Review = self.env['mg.marine.receipt.review'].with_user(self.inspector)
+        vals = self._inspection_values()
+        counts = {name: self.env[name].search_count([]) for name in ('stock.move', 'account.move')}
+        review = Review.create(vals)
+        self.assertEqual(review.received_qty, 3)
+        self.assertEqual(review.unit_id, review.move_id.product_uom)
+        self.assertEqual(review.product_id, self.part)
+        self.assertEqual(review.supply_id, self.order.mg_supply_id)
+        self.assertEqual(review.reviewer_id, self.inspector)
+        self.assertEqual(review.notes, 'Visible transport damage')
+        self.assertEqual(review.outcome, 'exception')
+        self.assertEqual(counts, {name: self.env[name].search_count([]) for name in counts})
+        self.assertEqual(self.line.qty_received, 3)
+        with self.assertRaises(ValidationError):
+            Review.create(vals)
+        with self.assertRaises(AccessError):
+            review.write({'outcome': 'conforming'})
+        with self.assertRaises(AccessError):
+            review.unlink()
+
+    def test_receipt_quality_requires_completed_original_and_checks_actors(self):
+        Review = self.env['mg.marine.receipt.review'].with_user(self.inspector)
+        vals = self._inspection_values()
+        with self.assertRaises(ValidationError):
+            Review.create(vals)
+        self._receive()
+        with self.assertRaises(AccessError):
+            Review.with_user(self.purchasing_reviewer).create(vals)
+        with self.assertRaises(AccessError):
+            Review.with_user(self.stock_only).create(vals)
+        with self.assertRaises(AccessError):
+            Review.create(dict(vals, reviewer_id=self.inspector.id))
+        self._return(1)
+        returned = self.line.move_ids.filtered('origin_returned_move_id')
+        self.assertEqual(len(returned), 1)
+        with self.assertRaises(ValidationError):
+            Review.create(dict(vals, move_id=returned.id))
+        review = Review.with_context(default_reviewer_id=self.purchasing_reviewer.id).create(vals)
+        self.assertEqual(review.reviewer_id, self.inspector)
+        self.assertFalse(Review.with_user(self.foreign_inspector).search([('id', '=', review.id)]))
+        with self.assertRaises(AccessError):
+            review.with_user(self.foreign_inspector).read(['received_qty'])

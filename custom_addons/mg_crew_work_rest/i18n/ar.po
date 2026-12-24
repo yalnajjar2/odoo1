@@ -1,0 +1,180 @@
+# Translation of Odoo Server.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Choose an employee from an enabled company."
+msgstr "اختر موظفًا من شركة مفعّلة ضمن صلاحياتك."
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Correction history"
+msgstr "سجل التصحيح"
+
+#. module: mg_crew_work_rest
+#: model:ir.ui.menu,name:mg_crew_work_rest.menu_work_rest
+#: model:ir.ui.menu,name:mg_crew_work_rest.menu_hr_work_rest
+#: model:ir.actions.act_window,name:mg_crew_work_rest.action_work_rest
+msgid "Crew Work and Rest"
+msgstr "عمل وراحة البحّارة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model,name:mg_crew_work_rest.model_mg_crew_work_rest
+msgid "Crew Work and Rest Interval"
+msgstr "فترة عمل أو راحة لبحّار"
+
+#. module: mg_crew_work_rest
+#: model:res.groups.privilege,name:mg_crew_work_rest.privilege_work_rest
+msgid "Crew Work and Rest Log"
+msgstr "سجل عمل وراحة البحّارة"
+
+#. module: mg_crew_work_rest
+#: model:res.groups,name:mg_crew_work_rest.group_work_rest_registrar
+msgid "Crew Work and Rest Registrar"
+msgstr "مسجّل فترات عمل وراحة البحّارة"
+
+#. module: mg_crew_work_rest
+#: model:res.groups,name:mg_crew_work_rest.group_work_rest_supervisor
+msgid "Crew Work and Rest Supervisor"
+msgstr "مشرف سجل عمل وراحة البحّارة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__end_at
+msgid "End time"
+msgstr "وقت النهاية"
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+#: model:ir.model.constraint,message:mg_crew_work_rest.constraint_mg_crew_work_rest_positive_interval
+msgid "End time must be later than start time."
+msgstr "يجب أن يكون وقت النهاية بعد وقت البداية."
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__kind
+msgid "Interval type"
+msgstr "نوع الفترة"
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Only a recorded interval can be voided."
+msgstr "يمكن إبطال فترة مسجلة فقط."
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Only an authorized work and rest supervisor may void an entry."
+msgstr "لا يُبطل القيد إلا مشرف سجل العمل والراحة المخوّل."
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Record actual periods only. Missing time is not treated as rest. This log does not certify compliance."
+msgstr "سجّل الفترات الفعلية فقط. الوقت غير المسجّل لا يُحتسب راحة. هذا السجل لا يُثبت الامتثال."
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields.selection,name:mg_crew_work_rest.selection__mg_crew_work_rest__state__recorded
+msgid "Recorded"
+msgstr "مسجلة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__duration_hours
+msgid "Recorded hours"
+msgstr "الساعات المسجلة"
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Recorded interval control fields cannot be supplied."
+msgstr "لا يمكن إدخال الحقول الرقابية للفترة المسجلة مباشرة."
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Recorded intervals are immutable. Void an incorrect entry and enter its replacement."
+msgstr "لا يمكن تعديل الفترة المسجلة. أبطل القيد الخاطئ وسجّل بديله."
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_search
+msgid "Recorded only"
+msgstr "الفترات المسجلة فقط"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.constraint,message:mg_crew_work_rest.constraint_mg_crew_work_rest_no_recorded_overlap
+msgid "Recorded work and rest intervals for the same seafarer cannot overlap."
+msgstr "لا يجوز تداخل فترات العمل أو الراحة المسجلة للبحّار نفسه."
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields.selection,name:mg_crew_work_rest.selection__mg_crew_work_rest__kind__rest
+msgid "Rest"
+msgstr "راحة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__employee_id
+msgid "Seafarer"
+msgstr "البحّار"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__start_at
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_search
+msgid "Start time"
+msgstr "وقت البداية"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "The entry will be retained as voided. Record the replacement separately."
+msgstr "سيُحفظ الأصل كمبطل. سجّل الفترة البديلة بصورة مستقلة."
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/attachment.py:0
+msgid "The work and rest log does not accept attachments."
+msgstr "لا يقبل سجل العمل والراحة مرفقات."
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Void for correction"
+msgstr "إبطال للتصحيح"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields.selection,name:mg_crew_work_rest.selection__mg_crew_work_rest__state__void
+msgid "Voided"
+msgstr "مبطلة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__voided_at
+msgid "Voided at"
+msgstr "وقت الإبطال"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__voided_by_id
+msgid "Voided by"
+msgstr "أبطل السجل"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_search
+msgid "Voided entries"
+msgstr "الفترات المبطلة"
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields.selection,name:mg_crew_work_rest.selection__mg_crew_work_rest__kind__work
+msgid "Work"
+msgstr "عمل"
+
+#. module: mg_crew_work_rest
+#. odoo-python
+#: code:addons/mg_crew_work_rest/models/work_rest.py:0
+msgid "Work and rest entries are retained and cannot be deleted."
+msgstr "تُحفظ قيود العمل والراحة ولا يسمح بحذفها."

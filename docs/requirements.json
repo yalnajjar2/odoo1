@@ -2729,6 +2729,25 @@
       "evidence": [
         "docs/evidence/sp11-match/native-results.json"
       ]
+    },
+    {
+      "id": "MG-SP11-QUALITY-001",
+      "phase": "MG-SP11",
+      "section": 22,
+      "title": "توثيق فحص استلام الإمداد البحري",
+      "module": "mg_marine_supply",
+      "model": "mg.marine.receipt.review / stock.move",
+      "business_rule": "فحص واحد ثابت لكل حركة استلام أصلية مكتملة للعرض المختار؛ توثيق فقط دون إثبات إتاحة أو ترحيل مخزني أو محاسبي.",
+      "acceptance": "اختبارات تثبيت وترقية لنطاق الصلاحيات والاستقلال وسلامة المصدر، واختبار تزامن بمعاملتين مستقلتين.",
+      "test_ids": [
+        "TestMarineMatch.test_receipt_quality_records_native_snapshot_without_accounting_side_effects",
+        "TestMarineMatch.test_receipt_quality_requires_completed_original_and_checks_actors"
+      ],
+      "status": "Verified",
+      "evidence": [
+        "docs/evidence/sp11-quality/native-results.json",
+        "docs/47_MARINE_RECEIPT_REVIEW_AR.md"
+      ]
     }
   ]
 }

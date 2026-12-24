@@ -151,6 +151,9 @@ class Equipment(models.Model):
     def write(self, vals):
         if 'mg_vessel_id' in vals:
             self.check_access('write')
+            # Check target scope before any internal maintenance-history lookup.
+            if vals['mg_vessel_id']:
+                self.env['mg.vessel'].browse(vals['mg_vessel_id']).check_access('write')
             self.lock_for_update()
             changed = self.filtered(lambda item: item.mg_vessel_id.id != vals['mg_vessel_id'])
             if changed and self.env['maintenance.request'].sudo().search_count([

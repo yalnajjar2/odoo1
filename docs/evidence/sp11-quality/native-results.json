@@ -1,0 +1,61 @@
+{
+  "base": "cfe40dd4c32c78a518464d2c14c9be072d365b8c",
+  "runtime": "Odoo 19 Community / isolated PostgreSQL 16 / synthetic data",
+  "version_before": "19.0.11.4.0",
+  "version_after": "19.0.11.5.0",
+  "results": {
+    "baseline": {
+      "passed": 11,
+      "failed": 0,
+      "errors": 0,
+      "scope": "mg_marine_supply"
+    },
+    "clean": {
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "scope": "mg_marine_supply"
+    },
+    "upgrade": {
+      "passed": 13,
+      "failed": 0,
+      "errors": 0,
+      "scope": "mg_marine_supply"
+    },
+    "combined_upgrade": {
+      "passed": 59,
+      "failed": 0,
+      "errors": 0,
+      "scope": [
+        "mg_bunker",
+        "mg_marine_pms",
+        "mg_marine_supply"
+      ]
+    }
+  },
+  "physical_race": "Two separate users/backends; unique slot forced real blocking; second rolled back; one record retained; retry denied",
+  "scope_exclusions": [
+    "Enterprise",
+    "browser validation",
+    "quality quarantine",
+    "changes to receiving or invoicing policy",
+    "production"
+  ],
+  "sha256": {
+    "custom_addons/mg_marine_supply/README.md": "784f6828168728379d27d79174d4ee2cc66169def5775169027b0e1a40e62b9f",
+    "custom_addons/mg_marine_supply/__init__.py": "5fd10918e1361ad65b4b41bcd8fb525e659267f47c8c4334ae52530e58908e9e",
+    "custom_addons/mg_marine_supply/__manifest__.py": "56e83b4858ea267930460fd4530d8b1c0ce8331cab724529b7955b9eda127a30",
+    "custom_addons/mg_marine_supply/models/__init__.py": "2123ee616fc8d42fa08fbb6750689f1f3a0f887ed57f7681dccf6cd3b42a04ba",
+    "custom_addons/mg_marine_supply/models/matching.py": "9cb3e1bab25bbdbc2a5e80df5c73bb8088b4e6ca1d5a58ad5a18ddd175365832",
+    "custom_addons/mg_marine_supply/models/receipt_review.py": "621d4ebdb2b36e4a316b032791d00e96747a73589edc1cbaaeb95bef9ad52960",
+    "custom_addons/mg_marine_supply/models/requisition.py": "e9c9bae37b209e54a62889439fe14894a1f32a9f7c86fa82cbd037dd6132569a",
+    "custom_addons/mg_marine_supply/security/access.xml": "e42abd37ea0be768b5b866e8b51881fb0797b5750b4ae6b42a699f254f5c9540",
+    "custom_addons/mg_marine_supply/security/ir.model.access.csv": "a35051c9499430a47f06289e41398fd498b911eab82ce204abdc7e76e624bfa5",
+    "custom_addons/mg_marine_supply/tests/__init__.py": "6fa875cc562cefa69b215ec1a5adfbdc1f6ca1afb6b7ae192f12233fc7a519e3",
+    "custom_addons/mg_marine_supply/tests/test_matching.py": "f10a323bee1f2ed5968d915571f24e5df306b7d54bd7b4a77f844a13c58b381d",
+    "custom_addons/mg_marine_supply/tests/test_supply.py": "4023870ec20fee9db39f423d02b352346afb7122e8352c3a047f1e38419e20d5",
+    "custom_addons/mg_marine_supply/views/receipt_review.xml": "318fce6db639d02969055f1c8dcbf9af5d1a61f5936a0ff5e250070f8d866595",
+    "custom_addons/mg_marine_supply/views/supply.xml": "4ead66d5b972b767d9884752a21f4f0d20e49decf52b1d8281eda98a540c8007",
+    "scripts/check_sp11_receipt_review_race.py": "9a6cd87562abb89c2f4086a06f5a32b06ef1052408fd99aa8433759954b3284b"
+  }
+}

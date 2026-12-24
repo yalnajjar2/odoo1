@@ -118,6 +118,44 @@ class TestVesselScope(ScopeFixture, TransactionCase):
             self.assertEqual(record.vessel_id, self.a)
             self._as(record).write({'vessel_id': self.a.id})
 
+    def test_crew_dates_respected_without_exposing_other_vessels(self):
+        day = fields.Date.today()
+        rank = self.env['mg.reference.type'].create({
+            'name': 'Deck rank', 'code': 'DECK-S12', 'kind': 'rank', 'company_id': self.company.id,
+        })
+        employee = self.env['hr.employee'].create({
+            'name': 'Dispatch fixture', 'company_id': self.company.id,
+        })
+        crew = self.env['mg.vessel.crew.assignment']
+        source = {
+            'company_id': self.company.id, 'employee_id': employee.id, 'rank_id': rank.id,
+        }
+        original = crew.create(dict(
+            source, vessel_id=self.b.id, date_start=day, date_end=day + timedelta(days=2),
+        ))
+        actor = self._as(crew)
+        self.assertTrue(self._as(employee).has_access('write'))
+        self.assertFalse(actor.search([('id', '=', original.id)]))
+        with self.assertRaisesRegex(ValidationError, 'overlapping vessel assignment'), self.env.cr.savepoint():
+            actor.create(dict(source, vessel_id=self.a.id, date_start=day + timedelta(days=2)))
+        permitted = actor.create(dict(source, vessel_id=self.a.id, date_start=day + timedelta(days=3)))
+        with self.assertRaisesRegex(ValidationError, 'overlapping vessel assignment'), self.env.cr.savepoint():
+            permitted.date_start = day + timedelta(days=1)
+        self.assertEqual(permitted.date_start, day + timedelta(days=3))
+        self.assertEqual(actor.search([('employee_id', '=', employee.id)]), permitted)
+        self.assertEqual(original.date_end, day + timedelta(days=2))
+
+    def test_crew_rank_enforced_by_native_model(self):
+        rank = self.env['mg.reference.type'].create({
+            'name': 'Non-rank reference', 'code': 'WRONG-S12', 'kind': 'cargo', 'company_id': self.company.id,
+        })
+        employee = self.env['hr.employee'].create({'name': 'Rank fixture', 'company_id': self.company.id})
+        with self.assertRaisesRegex(ValidationError, 'type maritime rank'), self.env.cr.savepoint():
+            self.env['mg.vessel.crew.assignment'].create({
+                'company_id': self.company.id, 'employee_id': employee.id, 'rank_id': rank.id,
+                'vessel_id': self.a.id, 'date_start': fields.Date.today(),
+            })
+
     def test_maintenance_destination_scope_cannot_be_injected_through_write(self):
         allowed, excluded = self.env['maintenance.equipment'].create([
             {'name': 'Target allowed equipment', 'company_id': self.company.id, 'mg_vessel_id': self.a.id},
