@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_investigator,safety.investigator,model_mg_safety_investigation,group_investigator,1,0,1,0
+access_action_investigator,safety.action.investigator,model_mg_safety_corrective_action,group_investigator,1,0,1,0
+access_action_verifier,safety.action.verifier,model_mg_safety_corrective_action,group_verifier,1,1,0,0

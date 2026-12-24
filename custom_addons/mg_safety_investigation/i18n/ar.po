@@ -1,0 +1,248 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "An investigation already exists for this report."
+msgstr "يوجد تحقيق مرتبط بهذا البلاغ بالفعل."
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__company_id
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Complete all evidence fields before filing."
+msgstr "أكمل جميع حقول الأدلة قبل الحفظ."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Confirm receipt of the report before filing its investigation."
+msgstr "أكّد استلام البلاغ قبل تسجيل التحقيق المرتبط به."
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__contributing_factors
+msgid "Contributing factors"
+msgstr "العوامل المساهمة"
+
+#. module: mg_safety_investigation
+#: model:ir.actions.act_window,name:mg_safety_investigation.action_corrective_actions
+#: model:ir.ui.menu,name:mg_safety_investigation.menu_actions
+msgid "Corrective Actions"
+msgstr "الإجراءات التصحيحية"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__name
+msgid "Corrective action"
+msgstr "الإجراء التصحيحي"
+
+#. module: mg_safety_investigation
+#: model:ir.rule,name:mg_safety_investigation.rule_action_company
+msgid "Corrective action company boundary"
+msgstr "حصر الإجراء التصحيحي في الشركات المصرح بها"
+
+#. module: mg_safety_investigation
+#: model:ir.rule,name:mg_safety_investigation.rule_action_vessel
+msgid "Corrective action vessel boundary"
+msgstr "حصر الإجراء التصحيحي في السفن المصرح بها"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__action_ids
+msgid "Corrective actions"
+msgstr "الإجراءات التصحيحية"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Do not supply internal evidence fields."
+msgstr "لا يجوز إدخال الحقول الرقابية للأدلة مباشرة."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Filed investigation evidence cannot be deleted."
+msgstr "لا يمكن حذف دليل تحقيق محفوظ."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Filed investigation evidence cannot be duplicated."
+msgstr "لا يمكن نسخ دليل تحقيق محفوظ."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Filed investigation evidence cannot be edited."
+msgstr "لا يمكن تعديل دليل تحقيق محفوظ."
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__findings
+msgid "Findings"
+msgstr "النتائج"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__implementation
+msgid "Implementation evidence"
+msgstr "دليل التنفيذ"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__evidence_ref
+msgid "Implementation reference"
+msgstr "مرجع التنفيذ"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__implemented_at
+msgid "Implementation time"
+msgstr "وقت التنفيذ"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Implementation time must be between the occurrence and the current time."
+msgstr "يجب أن يقع وقت التنفيذ بين وقوع الحدث والوقت الحالي."
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.investigation_form
+msgid "Implemented corrective actions"
+msgstr "الإجراءات التصحيحية المنفّذة"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__investigation_id
+msgid "Investigation"
+msgstr "التحقيق"
+
+#. module: mg_safety_investigation
+#: model:ir.rule,name:mg_safety_investigation.rule_investigation_company
+msgid "Investigation company boundary"
+msgstr "حصر التحقيق في الشركات المصرح بها"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__name
+msgid "Investigation summary"
+msgstr "ملخص التحقيق"
+
+#. module: mg_safety_investigation
+#: model:ir.rule,name:mg_safety_investigation.rule_investigation_vessel
+msgid "Investigation vessel boundary"
+msgstr "حصر التحقيق في السفن المصرح بها"
+
+#. module: mg_safety_investigation
+#: model:ir.model,name:mg_safety_investigation.model_mg_safety_corrective_action
+msgid "Maritime Corrective Action"
+msgstr "إجراء تصحيحي بحري"
+
+#. module: mg_safety_investigation
+#: model:res.groups,name:mg_safety_investigation.group_verifier
+msgid "Maritime Corrective Action Verifier"
+msgstr "مراجع تنفيذ الإجراءات التصحيحية"
+
+#. module: mg_safety_investigation
+#: model:ir.model,name:mg_safety_investigation.model_mg_safety_investigation
+msgid "Maritime Safety Investigation"
+msgstr "تحقيق السلامة البحرية"
+
+#. module: mg_safety_investigation
+#: model:res.groups.privilege,name:mg_safety_investigation.privilege_investigation
+msgid "Maritime Safety Investigations"
+msgstr "تحقيقات السلامة البحرية"
+
+#. module: mg_safety_investigation
+#: model:res.groups,name:mg_safety_investigation.group_investigator
+msgid "Maritime Safety Investigator"
+msgstr "محقّق السلامة البحرية"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Only a designated safety investigator may file evidence."
+msgstr "لا يجوز حفظ الأدلة إلا لمحقّق السلامة المخوّل."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Only a designated safety verifier may verify implementation."
+msgstr "لا يجوز التحقق من التنفيذ إلا لمراجع السلامة المخوّل."
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__event_id
+msgid "Original safety report"
+msgstr "بلاغ السلامة الأصلي"
+
+#. module: mg_safety_investigation
+#: model:ir.actions.act_window,name:mg_safety_investigation.action_investigations
+#: model:ir.ui.menu,name:mg_safety_investigation.menu_investigations
+msgid "Safety Investigations"
+msgstr "تحقيقات السلامة"
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Select the original investigation."
+msgstr "اختر التحقيق الأصلي."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "Select the original safety report."
+msgstr "اختر بلاغ السلامة الأصلي."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "The reporter, investigator and action recorder cannot verify this implementation."
+msgstr "لا يجوز لمقدّم البلاغ أو محقّقه أو مسجّل الإجراء التحقق من تنفيذه."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/investigation.py:0
+msgid "This implementation reference is already used in the investigation."
+msgstr "مرجع التنفيذ مستخدم بالفعل في هذا التحقيق."
+
+#. module: mg_safety_investigation
+#. odoo-python
+#: code:addons/mg_safety_investigation/models/attachment.py:0
+msgid "This investigation register does not accept attachments."
+msgstr "لا يقبل سجل التحقيق هذا المرفقات."
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.investigation_form
+msgid ""
+"Use operational facts only. Do not record names, health information or personal details."
+msgstr "سجّل الوقائع التشغيلية فقط. لا تُدخل أسماء أو معلومات صحية أو تفاصيل شخصية."
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.corrective_action_form
+msgid ""
+"Verification records the review of implementation evidence only. It does not close the "
+"investigation."
+msgstr "يوثّق التحقق مراجعة دليل التنفيذ فقط، ولا يُغلق التحقيق."
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__verified_at
+msgid "Verification time"
+msgstr "وقت التحقق"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__verified_by_id
+msgid "Verified by"
+msgstr "تحقّق منه"
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.corrective_action_form
+msgid "Verify implementation"
+msgstr "التحقق من التنفيذ"
+
+#. module: mg_safety_investigation
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_investigation__vessel_id
+#: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__vessel_id
+msgid "Vessel"
+msgstr "السفينة"
