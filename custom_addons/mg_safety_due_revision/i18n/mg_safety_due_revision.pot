@@ -1,0 +1,183 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_safety_due_revision
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "A plan with linked implementation evidence cannot be rescheduled."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__company_id
+msgid "Company"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_mg_safety_due_revision
+msgid "Corrective Action Due Date Revision"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:res.groups.privilege,name:mg_safety_due_revision.privilege_due_revision
+msgid "Corrective Action Due Date Revisions"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__plan_id
+msgid "Corrective action plan"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__effective_due_on
+msgid "Current due date"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__current_deadline_revision_id
+msgid "Current due date revision"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__display_name
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.actions.act_window,name:mg_safety_due_revision.action_due_revisions
+#: model:ir.ui.menu,name:mg_safety_due_revision.menu_due_revisions
+msgid "Due Date Revisions"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__deadline_revision_ids
+msgid "Due date history"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Enter a date different from the current due date."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "File only one revision per plan in a single submission."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__id
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__id
+msgid "ID"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:res.groups,name:mg_safety_due_revision.group_deadline_editor
+msgid "Maritime Corrective Action Due Date Editor"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_mg_safety_action_plan
+msgid "Maritime Corrective Action Plan"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__new_due_on
+msgid "New due date"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Only a designated due date editor may file a revision."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.plan_form_due_history
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.plan_list_due_history
+msgid "Original due date"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__previous_due_on
+msgid "Previous due date"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__reason
+msgid "Reason for change"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.due_revision_form
+msgid ""
+"Revising an operational deadline does not change approvals or close the "
+"investigation."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__revision_no
+msgid "Revision number"
+msgstr ""
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Select the original plan."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.constraint,message:mg_safety_due_revision.constraint_mg_safety_due_revision_unique_sequence
+msgid "The revision number is already used for this plan."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/attachment.py:0
+msgid "This due date register does not accept attachments."
+msgstr ""
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__vessel_id
+msgid "Vessel"
+msgstr ""

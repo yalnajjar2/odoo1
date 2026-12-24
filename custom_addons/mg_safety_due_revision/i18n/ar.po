@@ -1,0 +1,184 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_safety_due_revision
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "A plan with linked implementation evidence cannot be rescheduled."
+msgstr "لا يجوز تعديل موعد خطة رُبطت بدليل التنفيذ."
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_mg_safety_due_revision
+msgid "Corrective Action Due Date Revision"
+msgstr "تعديل موعد الإجراء التصحيحي"
+
+#. module: mg_safety_due_revision
+#: model:res.groups.privilege,name:mg_safety_due_revision.privilege_due_revision
+msgid "Corrective Action Due Date Revisions"
+msgstr "تعديلات مواعيد الإجراءات التصحيحية"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__plan_id
+msgid "Corrective action plan"
+msgstr "خطة الإجراء التصحيحي"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__create_uid
+msgid "Created by"
+msgstr "سجّله"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__create_date
+msgid "Created on"
+msgstr "تاريخ التسجيل"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__effective_due_on
+msgid "Current due date"
+msgstr "الموعد الساري"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__current_deadline_revision_id
+msgid "Current due date revision"
+msgstr "تعديل الموعد الساري"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__display_name
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: mg_safety_due_revision
+#: model:ir.actions.act_window,name:mg_safety_due_revision.action_due_revisions
+#: model:ir.ui.menu,name:mg_safety_due_revision.menu_due_revisions
+msgid "Due Date Revisions"
+msgstr "تعديلات المواعيد"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__deadline_revision_ids
+msgid "Due date history"
+msgstr "سجل تعديل المواعيد"
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Enter a date different from the current due date."
+msgstr "أدخل موعدًا مختلفًا عن الموعد الساري."
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "File only one revision per plan in a single submission."
+msgstr "سجّل تعديلًا واحدًا لكل خطة في الطلب الواحد."
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_action_plan__id
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__write_uid
+msgid "Last Updated by"
+msgstr "آخر من حدّث السجل"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__write_date
+msgid "Last Updated on"
+msgstr "وقت آخر تحديث"
+
+#. module: mg_safety_due_revision
+#: model:res.groups,name:mg_safety_due_revision.group_deadline_editor
+msgid "Maritime Corrective Action Due Date Editor"
+msgstr "معدّل مواعيد الإجراءات التصحيحية البحرية"
+
+#. module: mg_safety_due_revision
+#: model:ir.model,name:mg_safety_due_revision.model_mg_safety_action_plan
+msgid "Maritime Corrective Action Plan"
+msgstr "خطة إجراء تصحيحي بحري"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__new_due_on
+msgid "New due date"
+msgstr "الموعد الجديد"
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Only a designated due date editor may file a revision."
+msgstr "لا يجوز تسجيل التعديل إلا لمعدّل المواعيد المخوّل."
+
+#. module: mg_safety_due_revision
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.plan_form_due_history
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.plan_list_due_history
+msgid "Original due date"
+msgstr "الموعد الأصلي"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__previous_due_on
+msgid "Previous due date"
+msgstr "الموعد السابق"
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__reason
+msgid "Reason for change"
+msgstr "سبب التغيير"
+
+#. module: mg_safety_due_revision
+#: model_terms:ir.ui.view,arch_db:mg_safety_due_revision.due_revision_form
+msgid ""
+"Revising an operational deadline does not change approvals or close the "
+"investigation."
+msgstr "لا يغيّر تعديل الموعد التشغيلي الاعتمادات ولا يُغلق التحقيق."
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__revision_no
+msgid "Revision number"
+msgstr "رقم التعديل"
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/revision.py:0
+msgid "Select the original plan."
+msgstr "اختر الخطة الأصلية."
+
+#. module: mg_safety_due_revision
+#: model:ir.model.constraint,message:mg_safety_due_revision.constraint_mg_safety_due_revision_unique_sequence
+msgid "The revision number is already used for this plan."
+msgstr "رقم التعديل مستخدم بالفعل لهذه الخطة."
+
+#. module: mg_safety_due_revision
+#. odoo-python
+#: code:addons/mg_safety_due_revision/models/attachment.py:0
+msgid "This due date register does not accept attachments."
+msgstr "لا يقبل سجل تعديل المواعيد المرفقات."
+
+#. module: mg_safety_due_revision
+#: model:ir.model.fields,field_description:mg_safety_due_revision.field_mg_safety_due_revision__vessel_id
+msgid "Vessel"
+msgstr "السفينة"
