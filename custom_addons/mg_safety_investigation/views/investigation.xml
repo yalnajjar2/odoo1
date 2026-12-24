@@ -1,0 +1,81 @@
+<odoo>
+    <record id="investigation_list" model="ir.ui.view">
+        <field name="name">mg.safety.investigation.list</field>
+        <field name="model">mg.safety.investigation</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="name"/><field name="event_id"/><field name="vessel_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="investigation_form" model="ir.ui.view">
+        <field name="name">mg.safety.investigation.form</field>
+        <field name="model">mg.safety.investigation</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
+                    <group>
+                        <field name="event_id" readonly="id" domain="[('state', '=', 'acknowledged')]"
+                               options="{'no_create': True}"/>
+                        <field name="vessel_id"/><field name="findings" readonly="id"/>
+                        <field name="contributing_factors" readonly="id"/>
+                    </group>
+                    <group string="Implemented corrective actions" invisible="not id">
+                        <field name="action_ids" readonly="1">
+                            <list><field name="name"/><field name="implemented_at"/><field name="verified_at"/></list>
+                        </field>
+                    </group>
+                    <p>Use operational facts only. Do not record names, health information or personal details.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="corrective_action_list" model="ir.ui.view">
+        <field name="name">mg.safety.corrective.action.list</field>
+        <field name="model">mg.safety.corrective.action</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="name"/><field name="investigation_id"/><field name="vessel_id"/>
+                <field name="implemented_at"/><field name="verified_at"/>
+            </list>
+        </field>
+    </record>
+    <record id="corrective_action_form" model="ir.ui.view">
+        <field name="name">mg.safety.corrective.action.form</field>
+        <field name="model">mg.safety.corrective.action</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_verify_implementation" type="object" string="Verify implementation"
+                            groups="mg_safety_investigation.group_verifier" invisible="not id or verified_at"
+                            class="oe_highlight"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
+                    <group>
+                        <field name="investigation_id" readonly="id" options="{'no_create': True}"/>
+                        <field name="implemented_at" readonly="id"/>
+                        <field name="evidence_ref" readonly="id"/>
+                        <field name="implementation" readonly="id"/>
+                        <field name="verified_by_id" invisible="not verified_at"/><field name="verified_at"/>
+                    </group>
+                    <p>Verification records the review of implementation evidence only. It does not close the investigation.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_investigations" model="ir.actions.act_window">
+        <field name="name">Safety Investigations</field><field name="res_model">mg.safety.investigation</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_corrective_actions" model="ir.actions.act_window">
+        <field name="name">Corrective Actions</field><field name="res_model">mg.safety.corrective.action</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_investigations" name="Safety Investigations" parent="mg_vessel.menu_mg_marine"
+              action="action_investigations" groups="mg_safety_investigation.group_investigator" sequence="66"/>
+    <menuitem id="menu_actions" name="Corrective Actions" parent="mg_vessel.menu_mg_marine"
+              action="action_corrective_actions" groups="mg_safety_investigation.group_investigator" sequence="67"/>
+</odoo>

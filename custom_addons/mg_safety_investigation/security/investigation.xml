@@ -1,0 +1,36 @@
+<odoo>
+    <record id="privilege_investigation" model="res.groups.privilege">
+        <field name="name">Maritime Safety Investigations</field>
+        <field name="category_id" ref="mg_maritime_governance.category_maritime_governance"/>
+    </record>
+    <record id="group_investigator" model="res.groups">
+        <field name="name">Maritime Safety Investigator</field>
+        <field name="privilege_id" ref="privilege_investigation"/>
+        <field name="implied_ids" eval="[Command.link(ref('mg_marine_safety.group_safety_reporter'))]"/>
+    </record>
+    <record id="group_verifier" model="res.groups">
+        <field name="name">Maritime Corrective Action Verifier</field>
+        <field name="privilege_id" ref="privilege_investigation"/>
+        <field name="implied_ids" eval="[Command.link(ref('group_investigator'))]"/>
+    </record>
+    <record id="rule_investigation_company" model="ir.rule">
+        <field name="name">Investigation company boundary</field>
+        <field name="model_id" ref="model_mg_safety_investigation"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('vessel_id.company_id', 'in', company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id', '=', 0)]</field>
+    </record>
+    <record id="rule_investigation_vessel" model="ir.rule">
+        <field name="name">Investigation vessel boundary</field>
+        <field name="model_id" ref="model_mg_safety_investigation"/>
+        <field name="domain_force">[('vessel_id', 'in', user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+    <record id="rule_action_company" model="ir.rule">
+        <field name="name">Corrective action company boundary</field>
+        <field name="model_id" ref="model_mg_safety_corrective_action"/>
+        <field name="domain_force">[('company_id', 'in', company_ids), ('vessel_id.company_id', 'in', company_ids)] if user.has_group('mg_logistics_core.group_logistics_user') else [('id', '=', 0)]</field>
+    </record>
+    <record id="rule_action_vessel" model="ir.rule">
+        <field name="name">Corrective action vessel boundary</field>
+        <field name="model_id" ref="model_mg_safety_corrective_action"/>
+        <field name="domain_force">[('vessel_id', 'in', user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else []</field>
+    </record>
+</odoo>
