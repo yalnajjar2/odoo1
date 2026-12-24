@@ -8,7 +8,9 @@ ACTIVE = ('recognized', 'settled', 'closed')
 class Move(models.Model):
     _inherit = 'account.move'
 
-    mg_claim_revision = fields.Integer(default=0, readonly=True, copy=False)
+    # A field default would be copied by delegated bank statement line creation
+    # into account.move.create as though provided by the caller.
+    mg_claim_revision = fields.Integer(readonly=True, copy=False)
 
     def _mg_claim_touch(self):
         self.check_access('write')
@@ -39,7 +41,9 @@ class Move(models.Model):
     def create(self, vals_list):
         if 'default_mg_claim_revision' in self.env.context or any('mg_claim_revision' in v for v in vals_list):
             raise AccessError(_('Claim integrity metadata is server controlled.'))
-        return super().create(vals_list)
+        # Initialize only after rejecting every caller-supplied value. This also
+        # prevents ir.default from choosing a non-canonical initial revision.
+        return super().create([dict(vals, mg_claim_revision=0) for vals in vals_list])
 
     def write(self, vals):
         if 'mg_claim_revision' in vals:
