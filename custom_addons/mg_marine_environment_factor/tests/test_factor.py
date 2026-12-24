@@ -62,8 +62,9 @@ class TestMarineEnvironmentalFactors(TransactionCase):
             with self.assertRaises(AccessError), self.env.cr.savepoint():
                 row.with_user(actor).read(['source_reference'])
         for actor in (self.no_role, self.no_logistics):
-            with self.assertRaises(AccessError), self.env.cr.savepoint():
-                self._file(actor)
+            for edition in ('E1', 'UNFILED'):
+                with self.assertRaises(AccessError), self.env.cr.savepoint():
+                    self._file(actor, edition=edition)
         with self.assertRaises(AccessError), self.env.cr.savepoint():
             self._file(company_id=self.other.id)
         self.assertEqual(self._file(self.foreign).company_id, self.other)

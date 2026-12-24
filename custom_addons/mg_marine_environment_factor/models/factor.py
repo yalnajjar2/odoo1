@@ -45,7 +45,8 @@ class MaritimeEnvironmentalFactor(models.Model):
             'company_id', 'code', 'edition', 'indicator', 'source_reference', 'scope_notes', 'observed_from',
             'observed_to', 'product_id', 'result_uom_id', 'basis_uom_id', 'coefficient',
         }
-        if not self.env.user.has_group('mg_marine_environment_factor.group_filer'):
+        if (not self.env.user.has_group('mg_marine_environment_factor.group_filer')
+                or not self.env.user.has_group('mg_logistics_core.group_logistics_user')):
             raise AccessError(_('Only a designated environmental filer may register an edition.'))
         if (any(values.keys() - allowed for values in vals_list)
                 or any(name.startswith('default_') and name[8:] not in allowed for name in self.env.context)):
