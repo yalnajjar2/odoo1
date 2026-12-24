@@ -1,0 +1,22 @@
+<odoo>
+    <record id="view_voyage_leg_projection" model="ir.ui.view">
+        <field name="name">mg.voyage.leg.load.projection</field>
+        <field name="model">mg.voyage</field>
+        <field name="inherit_id" ref="mg_voyage_control.voyage_control_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='leg_ids']" position="before">
+                <group string="Cargo over the itinerary">
+                    <field name="mg_leg_projection_status"/>
+                    <field name="mg_leg_projection_peak_t" invisible="mg_leg_projection_status in ('invalid','no_cargo','restricted')"/>
+                    <field name="mg_leg_projection_unresolved" invisible="not mg_leg_projection_unresolved"/>
+                </group>
+                <p>Only explicitly matched maritime legs contribute. This is not actual cargo onboard or stability clearance.</p>
+            </xpath>
+            <xpath expr="//field[@name='leg_ids']/list/field[@name='distance_nm']" position="after">
+                <field name="mg_planned_leg_cargo_t" readonly="1" column_invisible="parent.mg_leg_projection_status in ('invalid','no_cargo','restricted')"/>
+                <field name="mg_planned_leg_cargo_lines" readonly="1" column_invisible="parent.mg_leg_projection_status in ('invalid','no_cargo','restricted')" optional="show"/>
+                <field name="mg_planned_leg_customers" readonly="1" column_invisible="parent.mg_leg_projection_status in ('invalid','no_cargo','restricted')" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
