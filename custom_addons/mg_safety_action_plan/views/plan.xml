@@ -1,0 +1,54 @@
+<odoo>
+    <record id="plan_list" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.list</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="plan_ref"/><field name="name"/><field name="vessel_id"/>
+                <field name="responsibility"/><field name="due_on"/><field name="status" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="plan_form" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.form</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
+                    <group>
+                        <field name="investigation_id" readonly="id" options="{'no_create': True}"/>
+                        <field name="plan_ref" readonly="id"/><field name="responsibility" readonly="id"/>
+                        <field name="due_on" readonly="id"/><field name="status" invisible="not id"/>
+                    </group>
+                    <group invisible="not id">
+                        <field name="implementation_id" readonly="linked_at"
+                               domain="[('investigation_id','=',investigation_id),('verified_at','!=',False)]"
+                               options="{'no_create': True}"/>
+                        <field name="linked_at" invisible="not linked_at"/>
+                        <field name="linked_by_id" invisible="not linked_at"/>
+                    </group>
+                    <p>Linking verified evidence does not close the investigation or establish effectiveness.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="plan_search" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.search</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="plan_ref"/><field name="name"/><field name="vessel_id"/>
+                <filter name="open" string="Awaiting evidence" domain="[('implementation_id','=',False)]"/>
+                <filter name="overdue" string="Overdue" domain="[('implementation_id','=',False),('due_on','&lt;',context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="linked" string="Evidence linked" domain="[('implementation_id','!=',False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_plans" model="ir.actions.act_window">
+        <field name="name">Corrective Action Plans</field><field name="res_model">mg.safety.action.plan</field>
+        <field name="view_mode">list,form</field><field name="search_view_id" ref="plan_search"/>
+    </record>
+    <menuitem id="menu_plans" name="Corrective Action Plans" parent="mg_vessel.menu_mg_marine"
+              action="action_plans" groups="mg_safety_action_plan.group_action_planner" sequence="69"/>
+</odoo>
