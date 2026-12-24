@@ -1,0 +1,32 @@
+<odoo>
+    <record id="view_voyage_original_evidence_workspace" model="ir.ui.view">
+        <field name="name">mg.voyage.original.evidence.workspace</field>
+        <field name="model">mg.voyage</field>
+        <field name="inherit_id" ref="mg_voyage_control.voyage_control_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="mg_release_evidence" string="Voyage evidence">
+                    <group>
+                        <group string="Ports and agents">
+                            <button name="action_mg_release_port_calls" string="Voyage port calls" type="object" class="btn btn-outline-primary"/>
+                            <button name="action_mg_release_agency" string="Appointed agents" type="object" class="btn btn-outline-primary"
+                                    groups="mg_port_agency.group_agency_user,mg_logistics_core.group_logistics_auditor"/>
+                        </group>
+                        <group string="Fuel, crew and documents">
+                            <button name="action_mg_release_bunker" string="Voyage fuel readings" type="object" class="btn btn-outline-primary"/>
+                            <button name="action_mg_release_crew_assignments" string="Crew assignments overlapping the voyage" type="object" class="btn btn-outline-primary"/>
+                            <button name="action_mg_release_documents" string="Voyage documents" type="object" class="btn btn-outline-primary"/>
+                        </group>
+                    </group>
+                    <group string="Port cost evidence" groups="mg_port_agency.group_agency_user,mg_logistics_core.group_logistics_auditor">
+                        <button name="action_mg_release_estimated_port_cost" string="Estimated port accounts" type="object" class="btn btn-outline-primary"/>
+                        <button name="action_mg_release_final_port_cost" string="Final port claims" type="object" class="btn btn-outline-primary"/>
+                        <button name="action_mg_release_posted_port_references" string="Port supplier bill references" type="object" class="btn btn-outline-primary"
+                                groups="mg_port_agency.group_agency_finance,mg_logistics_core.group_logistics_auditor"/>
+                    </group>
+                    <p class="text-muted">These links read the original records. They do not certify bank reconciliation or all-in voyage profitability.</p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

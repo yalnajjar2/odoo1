@@ -1,0 +1,216 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_marine_environment_plan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 04:49+0000\n"
+"PO-Revision-Date: 2026-12-24 04:49+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid ""
+"A tank observation records a measured balance. It is not evidence of fuel "
+"consumption."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model,name:mg_marine_environment_plan.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__company_id
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__company_id
+msgid "Company"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Complete the plan reference and purpose."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__create_uid
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__create_date
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__display_name
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__display_name
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan_frozen__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Do not supply internal measurement planning fields."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model,name:mg_marine_environment_plan.model_mg_marine_environment_plan
+msgid "Environmental Measurement Plan"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.actions.act_window,name:mg_marine_environment_plan.action_plans
+#: model:ir.ui.menu,name:mg_marine_environment_plan.menu_plans
+msgid "Environmental Measurement Plans"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Environmental filing and maritime access are both required."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Filed measurement plans and links cannot be deleted."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Filed measurement plans and links cannot be duplicated."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Filed measurement plans and links cannot be edited."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__id
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__id
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan_frozen__id
+msgid "ID"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__write_uid
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__write_date
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Link a tank observation"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__observation_ids
+msgid "Linked tank observations"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model,name:mg_marine_environment_plan.model_mg_marine_environment_observation_link
+msgid "Measurement Plan Observation Reference"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/attachment.py:0
+msgid "Measurement observation references do not accept attachments."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__plan_id
+msgid "Measurement plan"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__purpose
+msgid "Observation purpose"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.observation_link_form
+msgid "Open original observation"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__reading_id
+msgid "Original tank observation"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__code
+msgid "Plan reference"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__planned_on
+msgid "Planned observation date"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model,name:mg_marine_environment_plan.model_mg_marine_environment_plan_frozen
+msgid "Retained environmental planning evidence"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Select a measurement plan and an original tank observation."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid "Select a vessel."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#. odoo-python
+#: code:addons/mg_marine_environment_plan/models/plan.py:0
+msgid ""
+"The plan and tank observation must belong to the same vessel and company."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.constraint,message:mg_marine_environment_plan.constraint_mg_marine_environment_observation_link_observation_unique
+msgid "This original observation is already linked to the plan."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.constraint,message:mg_marine_environment_plan.constraint_mg_marine_environment_plan_reference_unique
+msgid "This plan reference already exists for the vessel and company."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_observation_link__vessel_id
+#: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__vessel_id
+msgid "Vessel"
+msgstr ""

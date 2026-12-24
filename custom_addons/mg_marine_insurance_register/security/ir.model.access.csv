@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_edition_filer,marine.insurance.edition.filer,model_mg_marine_insurance_edition,group_filer,1,0,1,0
+access_edition_reviewer,marine.insurance.edition.reviewer,model_mg_marine_insurance_edition,group_reviewer,1,1,0,0

@@ -1,0 +1,68 @@
+from odoo import _, fields, models
+from odoo.exceptions import AccessError
+
+
+class Voyage(models.Model):
+    _inherit = 'mg.voyage'
+
+    def _mg_package_open_evidence(self, model, label, domain):
+        self.ensure_one()
+        self.check_access('read')
+        self.vessel_id.check_access('read')
+        target = self.env[model]
+        target.check_access('read')
+        if self.company_id not in self.env.companies:
+            raise AccessError(_('This voyage is not in an enabled company.'))
+        return {
+            'type': 'ir.actions.act_window', 'name': label, 'res_model': model,
+            'view_mode': 'list,form', 'views': [(False, 'list'), (False, 'form')],
+            'domain': [('company_id', '=', self.company_id.id)] + domain,
+            'context': {'create': False, 'edit': False, 'delete': False},
+            'target': 'current',
+        }
+
+    def action_mg_release_port_calls(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.voyage.port.call', _('Voyage port calls'),
+                                              [('voyage_id', '=', self.id)])
+
+    def action_mg_release_agency(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.port.agency.appointment', _('Appointed agents'),
+                                              [('voyage_id', '=', self.id)])
+
+    def action_mg_release_estimated_port_cost(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.port.pda', _('Estimated port accounts'),
+                                              [('port_call_id.voyage_id', '=', self.id)])
+
+    def action_mg_release_final_port_cost(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.port.fda', _('Final port claims'),
+                                              [('port_call_id.voyage_id', '=', self.id)])
+
+    def action_mg_release_posted_port_references(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.port.invoice.reference', _('Port supplier bill references'),
+                                              [('fda_id.port_call_id.voyage_id', '=', self.id),
+                                               ('invoice_id.state', '=', 'posted')])
+
+    def action_mg_release_bunker(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.bunker.reading', _('Voyage fuel readings'),
+                                              [('voyage_id', '=', self.id)])
+
+    def action_mg_release_crew_assignments(self):
+        self.ensure_one()
+        self.check_access('read')
+        return self._mg_package_open_evidence(
+            'mg.vessel.crew.assignment', _('Crew assignments overlapping the voyage'),
+            [('vessel_id', '=', self.vessel_id.id),
+             ('date_start', '<=', fields.Date.to_date(self.actual_end or self.planned_end)),
+             '|', ('date_end', '=', False),
+             ('date_end', '>=', fields.Date.to_date(self.actual_start or self.planned_start))])
+
+    def action_mg_release_documents(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence('mg.maritime.document', _('Voyage documents'),
+                                              [('voyage_id', '=', self.id)])

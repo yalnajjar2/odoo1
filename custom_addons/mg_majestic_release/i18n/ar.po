@@ -1,0 +1,92 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5;\n"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage evidence"
+msgstr "أدلة الرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Ports and agents"
+msgstr "الموانئ والوكلاء الملاحيون"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage port calls"
+msgstr "زيارات موانئ الرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Appointed agents"
+msgstr "الوكلاء الملاحيون المعينون"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Fuel, crew and documents"
+msgstr "الوقود والطاقم والمستندات"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage fuel readings"
+msgstr "قراءات وقود الرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Crew assignments overlapping the voyage"
+msgstr "تعيينات الطاقم الموافقة لفترة الرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage documents"
+msgstr "مستندات الرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port cost evidence"
+msgstr "أدلة مصروفات الميناء"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Estimated port accounts"
+msgstr "حسابات الميناء التقديرية"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Final port claims"
+msgstr "حسابات الميناء النهائية"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port supplier bill references"
+msgstr "مراجع فواتير موردي الميناء المرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "These links read the original records. They do not certify bank reconciliation or all-in voyage profitability."
+msgstr "تعرض الروابط السجلات الأصلية ولا تثبت المطابقة البنكية أو ربحية الرحلة الشاملة."
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+msgid "This voyage is not in an enabled company."
+msgstr "الرحلة لا تنتمي إلى شركة مفعلة في الجلسة."

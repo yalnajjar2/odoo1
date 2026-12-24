@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_reference_drafter,marine.compliance.reference.drafter,model_mg_marine_compliance_reference,group_drafter,1,0,1,0
+access_proposal_drafter,marine.compliance.proposal.drafter,model_mg_marine_compliance_proposal,group_drafter,1,0,1,0
+access_proposal_reviewer,marine.compliance.proposal.reviewer,model_mg_marine_compliance_proposal,group_reviewer,1,1,0,0
