@@ -44,30 +44,7 @@ jobs:
           MG_FACTOR_MODE=seed .venv/bin/python odoo-bin shell --addons-path="$PWD/addons,$PWD/custom_addons" --data-dir="$PWD/.runtime/odoo" --db_host="$MG_DB_HOST" --db_port="$MG_DB_PORT" --db_user="$MG_DB_USER" -d "$MG_DB_NAME" --no-http < scripts/mg_sp14_factor_ci_preservation.py > .runtime/sp14-seed.log 2>&1
           bash scripts/runtime_odoo.sh -u mg_marine_safety,mg_safety_investigation,mg_safety_effectiveness,mg_safety_action_plan,mg_safety_due_revision,mg_safety_closure_evidence,mg_marine_compliance_register,mg_marine_insurance_register,mg_marine_environment_factor --test-tags /mg_marine_safety,/mg_safety_investigation,/mg_safety_effectiveness,/mg_safety_action_plan,/mg_safety_due_revision,/mg_safety_closure_evidence,/mg_marine_compliance_register,/mg_marine_insurance_register,/mg_marine_environment_factor --stop-after-init --http-interface=127.0.0.1 --http-port=18151 --logfile=.runtime/sp14-upgrade.log
           MG_FACTOR_MODE=check .venv/bin/python odoo-bin shell --addons-path="$PWD/addons,$PWD/custom_addons" --data-dir="$PWD/.runtime/odoo" --db_host="$MG_DB_HOST" --db_port="$MG_DB_PORT" --db_user="$MG_DB_USER" -d "$MG_DB_NAME" --no-http < scripts/mg_sp14_factor_ci_preservation.py > .runtime/sp14-preservation.log 2>&1
-          grep -q '^ENVIRONMENTAL_FACTORS_RETENTION_OK
-          from pathlib import Path
-          import re
-          for run in ('install', 'upgrade'):
-              log = Path(f'.runtime/sp14-{run}.log').read_text()
-              result = re.search(r'0 failed, 0 error\(s\) of (\d+) tests', log)
-              assert result and int(result.group(1)) == 38
-              assert log.count('Starting TestSafetyRegister.test_') == 4
-              assert log.count('Starting TestSafetyInvestigation.test_') == 4
-              assert log.count('Starting TestEffectivenessReview.test_') == 4
-              assert log.count('Starting TestSafetyActionPlan.test_') == 4
-              assert log.count('Starting TestSafetyDueRevision.test_') == 4
-              assert log.count('Starting TestClosureEvidence.test_') == 4
-              assert log.count('Starting TestMarineComplianceDrafts.test_') == 4
-              assert log.count('Starting TestMarineInsuranceEditions.test_') == 5
-              assert log.count('Starting TestMarineEnvironmentalFactors.test_') == 5
-          PY
-      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
-        if: always()
-        with:
-          name: sp14-environmental-factor-tests
-          path: |
-            .runtime/sp14-*.log
- .runtime/sp14-preservation.log
+          grep -qx 'ENVIRONMENTAL_FACTORS_RETENTION_OK' .runtime/sp14-preservation.log
           .venv/bin/python - <<'PY'
           from pathlib import Path
           import re
