@@ -156,5 +156,6 @@ class TestCrewQualification(TransactionCase):
         self.env['ir.module.module'].search([('name', '=', 'mg_crew')])._update_translations(filter_lang='ar_001')
         ar = self._as(row, self.reviewer).with_context(lang='ar_001')
         self.assertEqual(ar.fields_get(['evidence_ref'])['evidence_ref']['string'], 'مرجع إثبات المؤهل المهني')
+        self.assertEqual(ar.fields_get(['state'])['state']['string'], 'الحالة')
         view = ar.get_view(self.env.ref('mg_crew.crew_qualification_form').id, 'form')['arch']
         self.assertIn('توثيق مراجعة الإثبات', view)

@@ -159,7 +159,7 @@ msgstr "البحّار"
 
 #. module: mg_crew
 #: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__state
-msgid "Status"
+msgid "State"
 msgstr "الحالة"
 
 #. module: mg_crew
