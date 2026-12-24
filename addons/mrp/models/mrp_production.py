@@ -2355,7 +2355,6 @@ class MrpProduction(models.Model):
         return another_action
 
     def pre_button_mark_done(self):
-        self._button_mark_done_sanity_checks()
         production_auto_ids = set()
         production_missing_lot_ids = set()
         for production in self:
@@ -2377,6 +2376,7 @@ class MrpProduction(models.Model):
         ).picked = True
 
         self.move_raw_ids.filtered(lambda m: m._should_be_auto_picked()).picked = True
+        self._button_mark_done_sanity_checks()
 
         # Produce by-products also for not auto productions.
         (self - productions_auto)._mark_byproducts_as_produced()
@@ -2575,9 +2575,18 @@ class MrpProduction(models.Model):
         })
 
         # update linked picking
-        self.env['stock.move'].search([
+        moves = self.env['stock.move'].search([
             ('production_group_id', 'in', self.production_group_id.ids),
-        ]).production_group_id = production.production_group_id
+        ])
+        moves.production_group_id = production.production_group_id
+        merged_names = set(self.mapped('name'))
+        picking_moves = moves.filtered('picking_id')
+        for records in (picking_moves, picking_moves.picking_id):
+            for origin, records_with_origin in records.grouped('origin').items():
+                if not origin:
+                    continue
+                new_origin = [production.name if name in merged_names else name for name in origin.split(',')]
+                records_with_origin.origin = ','.join(new_origin)
 
         # update linked mos
         production.production_group_id.parent_ids = [Command.set(self.production_group_id.parent_ids.ids)]

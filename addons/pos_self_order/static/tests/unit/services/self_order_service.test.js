@@ -1,4 +1,4 @@
-import { test, describe, expect, beforeEach } from "@odoo/hoot";
+import { test, describe, expect, afterEach, beforeEach } from "@odoo/hoot";
 import { setupSelfPosEnv, getFilledSelfOrder, addComboProduct } from "../utils";
 import { mockDate } from "@odoo/hoot-mock";
 import { definePosSelfModels } from "../data/generate_model_definitions";
@@ -334,6 +334,18 @@ test("sendDraftOrderToServer", async () => {
     expect(store.models["pos.order"].length).toBe(1);
 });
 
+test("isValidSelection accepts an expired slot once the order is sent", async () => {
+    const store = await setupSelfPosEnv();
+    const order = await getFilledSelfOrder(store);
+    order.preset_id = store.models["pos.preset"].get(2);
+    const expiredSlot = luxon.DateTime.now().minus({ minutes: 1 }).toSQL();
+    const partner = { id: 1 };
+
+    expect(store.isValidSelection(expiredSlot, partner)).toBe(false);
+    await store.sendDraftOrderToServer();
+    expect(store.isValidSelection(expiredSlot, partner)).toBe(true);
+});
+
 test("sendDraftOrderToServer updateLastOrderChange", async () => {
     const store = await setupSelfPosEnv();
     const order = await getFilledSelfOrder(store);
@@ -451,6 +463,7 @@ test("resetCategorySelection", async () => {
 });
 
 describe("getKioskPrintingCategoriesChanges", () => {
+    let ctx;
     beforeEach(async () => {
         const store = await setupSelfPosEnv();
         store.config.self_ordering_mode = "kiosk";
@@ -502,54 +515,57 @@ describe("getKioskPrintingCategoriesChanges", () => {
         expect(orderLines[4].product_id.pos_categ_ids[0]).toBe(cat2);
         expect(orderLines[4].product_id.pos_categ_ids[1]).toBe(cat3);
 
-        this.store = store;
-        this.cat1 = cat1;
-        this.cat2 = cat2;
-        this.comboTemplateCat = cat3;
-
-        this.comboTemplate = comboTemplate;
-        this.comboProduct1 = comboItem1.product_id;
-        this.comboProduct2 = comboItem2.product_id;
-
-        this.testProduct1 = testProduct1;
-        this.testProduct2 = testProduct2;
+        ctx = {
+            store,
+            cat1,
+            cat2,
+            comboTemplateCat: cat3,
+            comboTemplate,
+            comboProduct1: comboItem1.product_id,
+            comboProduct2: comboItem2.product_id,
+            testProduct1,
+            testProduct2,
+        };
+    });
+    afterEach(() => {
+        ctx = null;
     });
 
     test("all matching lines", async () => {
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat1,
-            this.cat2,
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat1,
+            ctx.cat2,
         ]);
         expect(orderLines.length).toBe(5);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct2.id);
-        expect(orderLines[2].product_id.id).toBe(this.comboProduct1.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct2.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.comboProduct1.id);
 
-        expect(orderLines[3].product_id.id).toBe(this.testProduct1.id);
-        expect(orderLines[4].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[3].product_id.id).toBe(ctx.testProduct1.id);
+        expect(orderLines[4].product_id.id).toBe(ctx.testProduct2.id);
     });
 
     test("combo lines and other lines are filtered", async () => {
-        let orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat1,
+        let orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat1,
         ]);
 
         expect(orderLines.length).toBe(3);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct1.id);
-        expect(orderLines[2].product_id.id).toBe(this.testProduct1.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct1.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.testProduct1.id);
 
-        orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.cat2,
+        orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.cat2,
         ]);
         expect(orderLines.length).toBe(3);
-        expect(orderLines[0].product_id.id).toBe(this.comboTemplate.id);
-        expect(orderLines[1].product_id.id).toBe(this.comboProduct2.id);
-        expect(orderLines[2].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.comboTemplate.id);
+        expect(orderLines[1].product_id.id).toBe(ctx.comboProduct2.id);
+        expect(orderLines[2].product_id.id).toBe(ctx.testProduct2.id);
     });
 
     test("no category matches", async () => {
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
             { id: 999 },
         ]);
 
@@ -558,11 +574,11 @@ describe("getKioskPrintingCategoriesChanges", () => {
 
     test("ignores combo root category", async () => {
         // The combo root category is not taken into account for printing, only the categories of the combo items are.
-        const orderLines = this.store._getKioskPrintingCategoriesChanges(this.store.currentOrder, [
-            this.comboTemplateCat,
+        const orderLines = ctx.store._getKioskPrintingCategoriesChanges(ctx.store.currentOrder, [
+            ctx.comboTemplateCat,
         ]);
         expect(orderLines.length).toBe(1);
-        expect(orderLines[0].product_id.id).toBe(this.testProduct2.id);
+        expect(orderLines[0].product_id.id).toBe(ctx.testProduct2.id);
     });
 });
 

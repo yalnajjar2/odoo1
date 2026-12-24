@@ -1242,7 +1242,7 @@ class PosSession(models.Model):
             destination_account = accounting_partner.property_account_receivable_id
             vals_list.append(self._get_split_account_payment_vals(payment, amounts, accounting_partner, destination_account))
             entries.append((payment, amounts, destination_account))
-        account_payments = self.env['account.payment'].create(vals_list)
+        account_payments = self.env['account.payment'].with_context(pos_payment=True).create(vals_list)
         for account_payment, (payment, amounts, destination_account) in zip(account_payments, entries):
             self._ensure_payment_outstanding_account(account_payment, amounts['amount'])
         account_payments.action_post()
@@ -1412,8 +1412,13 @@ class PosSession(models.Model):
                 lines = combine_inv_payment_receivable_lines[payment_method] | combine_invoice_receivable_lines.get(payment_method, self.env['account.move.line'])
                 reconciliation_plan.append(lines.filtered(lambda line: not line.reconciled))
 
-            for payment in split_inv_payment_receivable_lines:
-                lines = split_inv_payment_receivable_lines[payment] | split_invoice_receivable_lines.get(payment, self.env['account.move.line'])
+            lines_to_payments = defaultdict(lambda: self.env['pos.payment'])
+            for payment, payment_line in split_inv_payment_receivable_lines.items():
+                lines_to_payments[payment_line] |= payment
+            for payment_line, payments in lines_to_payments.items():
+                lines = payment_line
+                for payment in payments:
+                    lines |= split_invoice_receivable_lines.get(payment, self.env['account.move.line'])
                 reconciliation_plan.append(lines.filtered(lambda line: not line.reconciled))
 
         if reconciliation_plan:
