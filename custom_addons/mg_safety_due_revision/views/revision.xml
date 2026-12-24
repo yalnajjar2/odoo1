@@ -1,0 +1,62 @@
+<odoo>
+    <record id="plan_list_due_history" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.list.due.history</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="inherit_id" ref="mg_safety_action_plan.plan_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='due_on']" position="attributes"><attribute name="optional">hide</attribute><attribute name="string">Original due date</attribute></xpath>
+            <xpath expr="//field[@name='due_on']" position="after"><field name="effective_due_on"/></xpath>
+        </field>
+    </record>
+    <record id="plan_form_due_history" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.form.due.history</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="inherit_id" ref="mg_safety_action_plan.plan_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='due_on']" position="attributes"><attribute name="string">Original due date</attribute></xpath>
+            <xpath expr="//field[@name='due_on']" position="after"><field name="effective_due_on" invisible="not id"/></xpath>
+            <xpath expr="//sheet/group[last()]" position="after">
+                <group groups="mg_safety_due_revision.group_deadline_editor" invisible="not id">
+                    <field name="deadline_revision_ids" readonly="1"><list>
+                        <field name="revision_no"/><field name="previous_due_on"/><field name="new_due_on"/><field name="create_uid"/>
+                    </list></field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <record id="plan_search_current_deadline" model="ir.ui.view">
+        <field name="name">mg.safety.action.plan.search.current.deadline</field>
+        <field name="model">mg.safety.action.plan</field>
+        <field name="inherit_id" ref="mg_safety_action_plan.plan_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='overdue']" position="attributes">
+                <attribute name="domain">[('implementation_id','=',False),('effective_due_on','&lt;',context_today().strftime('%Y-%m-%d'))]</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="due_revision_list" model="ir.ui.view">
+        <field name="name">mg.safety.due.revision.list</field><field name="model">mg.safety.due.revision</field>
+        <field name="arch" type="xml"><list delete="0" duplicate="0">
+            <field name="plan_id"/><field name="revision_no"/><field name="previous_due_on"/><field name="new_due_on"/>
+            <field name="create_uid"/><field name="create_date"/>
+        </list></field>
+    </record>
+    <record id="due_revision_form" model="ir.ui.view">
+        <field name="name">mg.safety.due.revision.form</field><field name="model">mg.safety.due.revision</field>
+        <field name="arch" type="xml"><form delete="0" duplicate="0"><sheet>
+            <group>
+                <field name="plan_id" readonly="id" domain="[('implementation_id','=',False)]" options="{'no_create':True}"/>
+                <field name="revision_no" invisible="not id"/><field name="previous_due_on" invisible="not id"/>
+                <field name="new_due_on" readonly="id"/><field name="reason" readonly="id"/>
+                <field name="create_uid" invisible="not id"/><field name="create_date" invisible="not id"/>
+            </group>
+            <p>Revising an operational deadline does not change approvals or close the investigation.</p>
+        </sheet></form></field>
+    </record>
+    <record id="action_due_revisions" model="ir.actions.act_window">
+        <field name="name">Due Date Revisions</field><field name="res_model">mg.safety.due.revision</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_due_revisions" name="Due Date Revisions" parent="mg_vessel.menu_mg_marine"
+              action="action_due_revisions" groups="mg_safety_due_revision.group_deadline_editor" sequence="70"/>
+</odoo>
