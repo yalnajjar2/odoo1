@@ -171,3 +171,33 @@ msgstr "لا يوجد سجل أصلي لهذه الخطوة حتى الآن."
 msgid "The original record must belong to the trip company."
 msgstr "يجب أن ينتمي السجل الأصلي إلى شركة الرحلة."
 
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Verified cargo weight (kg)"
+msgstr "وزن الحمولة المحقق (كجم)"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Planning distance (km)"
+msgstr "المسافة التخطيطية (كم)"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Independent readiness review"
+msgstr "مراجعة الجاهزية المستقلة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Recorded departure"
+msgstr "المغادرة المسجلة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Recorded destination arrival"
+msgstr "الوصول المسجل إلى الوجهة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Reviewed receipt match"
+msgstr "مطابقة الاستلام المراجعة"

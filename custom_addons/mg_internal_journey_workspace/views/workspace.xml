@@ -24,7 +24,7 @@
                                 <p>The native loading transfer is the source of the cargo weight.</p>
                                 <group>
                                     <field name="mg_journey_loading_id" options="{'no_open': True}"/>
-                                    <field name="mg_plan_payload_kg"/>
+                                    <field name="mg_plan_payload_kg" string="Verified cargo weight (kg)" options="{'digits': [16, 3]}"/>
                                 </group>
                                 <button type="object" name="action_mg_journey_open_loading" string="Open loading transfer" class="btn btn-outline-primary"/>
                             </section>
@@ -32,10 +32,10 @@
                                 <h2>02. Route and assignment</h2>
                                 <p>Planning measurements are not authorization for real departure.</p>
                                 <group>
-                                    <field name="mg_plan_distance_km"/>
+                                    <field name="mg_plan_distance_km" string="Planning distance (km)" options="{'digits': [16, 3]}"/>
                                     <field name="mg_journey_planned_minutes"/>
                                     <field name="mg_journey_measured_at"/>
-                                    <field name="mg_internal_assignment_review_id" options="{'no_open': True}"/>
+                                    <field name="mg_internal_assignment_review_id" string="Independent readiness review" options="{'no_open': True}"/>
                                 </group>
                                 <button type="object" name="action_mg_journey_open_plan" string="Open address plan" class="btn btn-outline-primary"/>
                             </section>
@@ -43,10 +43,10 @@
                                 <h2>03. Execution and destination</h2>
                                 <p>Departure and confirmed receipt are distinct events.</p>
                                 <group>
-                                    <field name="actual_start"/>
-                                    <field name="actual_end"/>
+                                    <field name="actual_start" string="Recorded departure"/>
+                                    <field name="actual_end" string="Recorded destination arrival"/>
                                     <field name="mg_journey_receiving_id" options="{'no_open': True}"/>
-                                    <field name="mg_destination_match_id" options="{'no_open': True}"/>
+                                    <field name="mg_destination_match_id" string="Reviewed receipt match" options="{'no_open': True}"/>
                                 </group>
                                 <div class="o_mg_journey_actions">
                                     <button type="object" name="action_mg_journey_open_destination" string="Open destination transfer" class="btn btn-outline-primary"/>
