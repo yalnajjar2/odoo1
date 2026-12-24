@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5;\n"
+
+#. module: mg_internal_journey_workspace
+#. odoo-python
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+#: code:addons/mg_internal_journey_workspace/models/trip.py:0
+msgid "Internal journey workspace"
+msgstr "مركز الرحلة الداخلية"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "One trip, with links to its original operational evidence."
+msgstr "رحلة واحدة ترتبط بأدلتها التشغيلية الأصلية."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+#: model:ir.model.fields,field_description:mg_internal_journey_workspace.field_mg_transport_trip__mg_journey_attention
+msgid "Next step"
+msgstr "الإجراء التالي"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "01. Loading and cargo"
+msgstr "01. التحميل والحمولة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "The native loading transfer is the source of the cargo weight."
+msgstr "إذن التحميل الأصلي هو مصدر وزن الحمولة."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Open loading transfer"
+msgstr "عرض إذن التحميل"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "02. Route and assignment"
+msgstr "02. المسار والإسناد"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Planning measurements are not authorization for real departure."
+msgstr "القياس التخطيطي لا يُخوّل الانطلاق الفعلي."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Open address plan"
+msgstr "عرض خطة العناوين"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "03. Execution and destination"
+msgstr "03. التنفيذ والاستلام"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Departure and confirmed receipt are distinct events."
+msgstr "المغادرة والاستلام المطابق حدثان مستقلان."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Open destination transfer"
+msgstr "عرض إذن استلام الوجهة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Open confirmed match"
+msgstr "عرض المطابقة المعتمدة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "04. Financial review"
+msgstr "04. المراجعة المالية"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "An internal warehouse transfer does not generate a customer invoice. Review eligible costs in the original accounting documents."
+msgstr "التحويل الداخلي بين المخازن لا يُنشئ فاتورة عميل. تُراجع التكاليف المؤهلة من مستنداتها المحاسبية الأصلية."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Delivery alone does not prove financial closure or bank reconciliation."
+msgstr "التسليم وحده لا يثبت الإقفال المالي أو المطابقة البنكية."
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_trip_workspace_link
+msgid "Open journey workspace"
+msgstr "مركز الرحلة"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields,field_description:mg_internal_journey_workspace.field_mg_transport_trip__mg_journey_planned_minutes
+msgid "Planned driving time (minutes)"
+msgstr "مدة القيادة المخططة (دقائق)"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields,field_description:mg_internal_journey_workspace.field_mg_transport_trip__mg_journey_measured_at
+msgid "Planning measurement time"
+msgstr "وقت القياس التخطيطي"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields,field_description:mg_internal_journey_workspace.field_mg_transport_trip__mg_journey_loading_id
+msgid "Original loading transfer"
+msgstr "إذن التحميل الأصلي"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields,field_description:mg_internal_journey_workspace.field_mg_transport_trip__mg_journey_receiving_id
+msgid "Original destination transfer"
+msgstr "إذن استلام الوجهة الأصلي"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__draft
+msgid "Complete loading evidence and independent assignment"
+msgstr "استكمل أدلة التحميل والإسناد المستقل"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__route_hold
+msgid "Actual departure blocked: operational route source unverified"
+msgstr "الانطلاق الفعلي محجوب: لم يُتحقق من مصدر قياس الطريق"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__destination
+msgid "Await original receipt and independent match"
+msgstr "بانتظار استلام الوجهة الأصلي والمطابقة المستقلة"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__delivered
+msgid "Delivery confirmed; financial review remains separate"
+msgstr "تم تأكيد التسليم؛ المراجعة المالية مستقلة"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__closed
+msgid "Financial closure recorded"
+msgstr "سُجّل الإقفال المالي"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__cancelled
+msgid "Trip cancelled"
+msgstr "الرحلة ملغاة"
+
+#. module: mg_internal_journey_workspace
+#: model:ir.model.fields.selection,name:mg_internal_journey_workspace.selection__mg_transport_trip__mg_journey_attention__unavailable
+msgid "Workspace not available for this trip"
+msgstr "مركز الرحلة غير متاح لهذه المعاملة"
+
+#. module: mg_internal_journey_workspace
+#. odoo-python
+#: code:addons/mg_internal_journey_workspace/models/trip.py:0
+msgid "Transport management and Inventory access are required."
+msgstr "يلزم دور إدارة النقل وصلاحية المخزون."
+
+#. module: mg_internal_journey_workspace
+#. odoo-python
+#: code:addons/mg_internal_journey_workspace/models/trip.py:0
+msgid "This workspace is for internal stock trips only."
+msgstr "هذا المركز مخصص لرحلات التحويل المخزني الداخلي فقط."
+
+#. module: mg_internal_journey_workspace
+#. odoo-python
+#: code:addons/mg_internal_journey_workspace/models/trip.py:0
+msgid "There is no original record for this step yet."
+msgstr "لا يوجد سجل أصلي لهذه الخطوة حتى الآن."
+
+#. module: mg_internal_journey_workspace
+#. odoo-python
+#: code:addons/mg_internal_journey_workspace/models/trip.py:0
+msgid "The original record must belong to the trip company."
+msgstr "يجب أن ينتمي السجل الأصلي إلى شركة الرحلة."
+
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Verified cargo weight (kg)"
+msgstr "وزن الحمولة المحقق (كجم)"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Planning distance (km)"
+msgstr "المسافة التخطيطية (كم)"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Independent readiness review"
+msgstr "مراجعة الجاهزية المستقلة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Recorded departure"
+msgstr "المغادرة المسجلة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Recorded destination arrival"
+msgstr "الوصول المسجل إلى الوجهة"
+
+#. module: mg_internal_journey_workspace
+#: model_terms:ir.ui.view,arch_db:mg_internal_journey_workspace.view_internal_journey_workspace
+msgid "Reviewed receipt match"
+msgstr "مطابقة الاستلام المراجعة"
