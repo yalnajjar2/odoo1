@@ -62,9 +62,19 @@ jobs:
               assert log.count('Starting TestMarineInsuranceEditions.test_') == 5
               assert log.count('Starting TestMarineEnvironmentalFactors.test_') == 5
           PY
+      - name: Show test diagnostics
+        if: always()
+        run: |
+          for f in .runtime/sp14-*.log; do
+            [ -f "$f" ] || continue
+            echo "=== $f ==="
+            grep -A 25 -E 'FAIL:|Traceback|[0-9]+ failed, [0-9]+ error|ENVIRONMENTAL_FACTORS_' "$f" || true
+            tail -8 "$f"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
           name: sp14-environmental-factor-tests
+          include-hidden-files: true
           path: |
             .runtime/sp14-*.log
