@@ -1,0 +1,48 @@
+<odoo>
+    <record id="edition_list" model="ir.ui.view">
+        <field name="name">mg.marine.insurance.edition.list</field>
+        <field name="model">mg.marine.insurance.edition</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="document_ref"/><field name="edition"/><field name="vessel_id"/>
+                <field name="issuer_label"/><field name="issued_on"/><field name="state" widget="badge"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="edition_form" model="ir.ui.view">
+        <field name="name">mg.marine.insurance.edition.form</field>
+        <field name="model">mg.marine.insurance.edition</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <header>
+                    <button name="action_record_reference_review" type="object" string="Record reference review"
+                            groups="mg_marine_insurance_register.group_reviewer" invisible="not id or state != 'filed'"
+                            class="oe_highlight"/><field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="document_ref" readonly="id"/></h1></div>
+                    <p>Filing or reviewing a reference does not prove coverage, renew a policy or authorize a voyage.</p>
+                    <group>
+                        <field name="company_id" readonly="id"/>
+                        <field name="vessel_id" readonly="id" domain="[('company_id','=',company_id)]" options="{'no_create':True}"/>
+                        <field name="issuer_id" readonly="id" options="{'no_create':True}"/>
+                        <field name="issuer_label" invisible="not id"/>
+                        <field name="edition" readonly="id"/><field name="source_reference" readonly="id"/>
+                        <field name="issued_on" readonly="id"/><field name="stated_start" readonly="id"/>
+                        <field name="stated_end" readonly="id"/><field name="scope_note" readonly="id"/>
+                        <field name="reviewed_by_id" invisible="state != 'reviewed'"/>
+                        <field name="reviewed_at" invisible="state != 'reviewed'"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_editions" model="ir.actions.act_window">
+        <field name="name">Insurance Document Editions</field>
+        <field name="res_model">mg.marine.insurance.edition</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_editions" name="Insurance Document Editions" parent="mg_vessel.menu_mg_marine"
+              action="action_editions" groups="mg_marine_insurance_register.group_filer" sequence="73"/>
+</odoo>
