@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_factor_filer,marine.environment.factor.filer,model_mg_marine_environment_factor,group_filer,1,0,1,0
+access_factor_reviewer,marine.environment.factor.reviewer,model_mg_marine_environment_factor,group_reviewer,1,1,0,0

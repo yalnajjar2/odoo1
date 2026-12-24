@@ -1,0 +1,80 @@
+name: MG-MMS SP14 environmental factor register
+'on':
+  pull_request:
+    paths: ['custom_addons/mg_marine_environment_factor/**', 'scripts/mg_sp14_factor_ci_preservation.py', '.github/workflows/mg-mms-sp14-environment.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native-environmental-factors:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: mg_test
+          POSTGRES_PASSWORD: ephemeral-ci-password
+          POSTGRES_DB: postgres
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U mg_test" --health-interval 5s
+          --health-timeout 5s --health-retries 10
+    env:
+      MG_DB_HOST: 127.0.0.1
+      MG_DB_PORT: '5432'
+      MG_DB_USER: mg_test
+      MG_DB_NAME: mg_mms_sp14_factors_ci
+      PGPASSWORD: ephemeral-ci-password
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Prepare native runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential libpq-dev libxml2-dev libxslt1-dev libjpeg-dev zlib1g-dev libssl-dev libxrender1 libxext6 libfontconfig1 fonts-dejavu-core xfonts-75dpi xfonts-base
+          python3 scripts/runtime_setup.py
+      - name: Native installation and upgrade
+        run: |
+          bash scripts/runtime_odoo.sh -i mg_maritime_suite,mg_bunker,mg_marine_pms,mg_marine_supply,mg_crew,mg_crew_work_rest,mg_marine_safety,mg_safety_investigation,mg_safety_effectiveness,mg_safety_action_plan,mg_safety_due_revision,mg_safety_closure_evidence,mg_marine_compliance_register,mg_marine_insurance_register,mg_marine_environment_factor --without-demo=True --test-tags /mg_marine_safety,/mg_safety_investigation,/mg_safety_effectiveness,/mg_safety_action_plan,/mg_safety_due_revision,/mg_safety_closure_evidence,/mg_marine_compliance_register,/mg_marine_insurance_register,/mg_marine_environment_factor --stop-after-init --http-interface=127.0.0.1 --http-port=18151 --logfile=.runtime/sp14-install.log
+          MG_FACTOR_MODE=seed .venv/bin/python odoo-bin shell --addons-path="$PWD/addons,$PWD/custom_addons" --data-dir="$PWD/.runtime/odoo" --db_host="$MG_DB_HOST" --db_port="$MG_DB_PORT" --db_user="$MG_DB_USER" -d "$MG_DB_NAME" --no-http < scripts/mg_sp14_factor_ci_preservation.py > .runtime/sp14-seed.log 2>&1
+          bash scripts/runtime_odoo.sh -u mg_marine_safety,mg_safety_investigation,mg_safety_effectiveness,mg_safety_action_plan,mg_safety_due_revision,mg_safety_closure_evidence,mg_marine_compliance_register,mg_marine_insurance_register,mg_marine_environment_factor --test-tags /mg_marine_safety,/mg_safety_investigation,/mg_safety_effectiveness,/mg_safety_action_plan,/mg_safety_due_revision,/mg_safety_closure_evidence,/mg_marine_compliance_register,/mg_marine_insurance_register,/mg_marine_environment_factor --stop-after-init --http-interface=127.0.0.1 --http-port=18151 --logfile=.runtime/sp14-upgrade.log
+          MG_FACTOR_MODE=check .venv/bin/python odoo-bin shell --addons-path="$PWD/addons,$PWD/custom_addons" --data-dir="$PWD/.runtime/odoo" --db_host="$MG_DB_HOST" --db_port="$MG_DB_PORT" --db_user="$MG_DB_USER" -d "$MG_DB_NAME" --no-http < scripts/mg_sp14_factor_ci_preservation.py > .runtime/sp14-preservation.log 2>&1
+          grep -qx 'ENVIRONMENTAL_FACTORS_RETENTION_OK' .runtime/sp14-preservation.log
+          .venv/bin/python - <<'PY'
+          from pathlib import Path
+          import re
+          for run in ('install', 'upgrade'):
+              log = Path(f'.runtime/sp14-{run}.log').read_text()
+              result = re.search(r'0 failed, 0 error\(s\) of (\d+) tests', log)
+              assert result and int(result.group(1)) == 38
+              assert log.count('Starting TestSafetyRegister.test_') == 4
+              assert log.count('Starting TestSafetyInvestigation.test_') == 4
+              assert log.count('Starting TestEffectivenessReview.test_') == 4
+              assert log.count('Starting TestSafetyActionPlan.test_') == 4
+              assert log.count('Starting TestSafetyDueRevision.test_') == 4
+              assert log.count('Starting TestClosureEvidence.test_') == 4
+              assert log.count('Starting TestMarineComplianceDrafts.test_') == 4
+              assert log.count('Starting TestMarineInsuranceEditions.test_') == 5
+              assert log.count('Starting TestMarineEnvironmentalFactors.test_') == 5
+          PY
+      - name: Show test diagnostics
+        if: always()
+        run: |
+          for f in .runtime/sp14-*.log; do
+            [ -f "$f" ] || continue
+            echo "=== $f ==="
+            grep -A 25 -E 'FAIL:|Traceback|[0-9]+ failed, [0-9]+ error|ENVIRONMENTAL_FACTORS_' "$f" || true
+            tail -8 "$f"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: sp14-environmental-factor-tests
+          include-hidden-files: true
+          path: |
+            .runtime/sp14-*.log

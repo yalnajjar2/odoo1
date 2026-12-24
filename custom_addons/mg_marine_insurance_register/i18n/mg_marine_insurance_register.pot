@@ -1,0 +1,256 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_marine_insurance_register
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 03:40+0000\n"
+"PO-Revision-Date: 2026-12-24 03:40+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: mg_marine_insurance_register
+#: model:ir.model,name:mg_marine_insurance_register.model_ir_attachment
+msgid "Attachment"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__company_id
+msgid "Company"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Complete the document reference, edition and archive reference."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Do not supply internal insurance register fields."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__edition
+msgid "Document edition"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__issued_on
+msgid "Document issue date"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__scope_note
+msgid "Document scope note"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__stated_end
+msgid "End date stated on document"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Filed insurance editions cannot be deleted."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Filed insurance editions cannot be duplicated."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid ""
+"Filed insurance editions cannot be edited. File a separate edition instead."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields.selection,name:mg_marine_insurance_register.selection__mg_marine_insurance_edition__state__filed
+msgid "Filed reference"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_form
+msgid ""
+"Filing or reviewing a reference does not prove coverage, renew a policy or "
+"authorize a voyage."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__id
+msgid "ID"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.actions.act_window,name:mg_marine_insurance_register.action_editions
+#: model:ir.ui.menu,name:mg_marine_insurance_register.menu_editions
+msgid "Insurance Document Editions"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:res.groups,name:mg_marine_insurance_register.group_filer
+msgid "Insurance Reference Filer"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:res.groups,name:mg_marine_insurance_register.group_reviewer
+msgid "Insurance Reference Reviewer"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__document_ref
+msgid "Insurance document reference"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__source_reference
+msgid "Internal archive reference"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__issuer_id
+msgid "Issuer contact"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__issuer_label
+msgid "Issuer name at filing"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model,name:mg_marine_insurance_register.model_mg_marine_insurance_edition
+msgid "Maritime Insurance Document Edition"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:res.groups.privilege,name:mg_marine_insurance_register.privilege_insurance_register
+msgid "Maritime Insurance Document Register"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Only a designated insurance filer may record an edition."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Only a designated insurance reviewer may record a reference review."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_form
+msgid "Record reference review"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__state
+msgid "Reference review status"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields.selection,name:mg_marine_insurance_register.selection__mg_marine_insurance_edition__state__reviewed
+msgid "Reference reviewed"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__reviewed_at
+msgid "Reference reviewed at"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__reviewed_by_id
+msgid "Reference reviewed by"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Select a vessel and an issuer contact."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "Select an enabled company."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__stated_start
+msgid "Start date stated on document"
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "The filer cannot review their own insurance reference."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.constraint,message:mg_marine_insurance_register.constraint_mg_marine_insurance_edition_date_order
+msgid "The stated end date cannot precede the stated start date."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/insurance.py:0
+msgid "The vessel and insurance edition must belong to the same company."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.constraint,message:mg_marine_insurance_register.constraint_mg_marine_insurance_edition_edition_unique
+msgid ""
+"This insurance document edition already exists for the company, vessel and "
+"issuer."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#. odoo-python
+#: code:addons/mg_marine_insurance_register/models/attachment.py:0
+msgid "This insurance reference register does not accept attachments."
+msgstr ""
+
+#. module: mg_marine_insurance_register
+#: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__vessel_id
+msgid "Vessel"
+msgstr ""
