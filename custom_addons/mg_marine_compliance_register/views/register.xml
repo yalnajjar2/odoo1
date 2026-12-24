@@ -1,0 +1,59 @@
+<odoo>
+    <record id="reference_list" model="ir.ui.view">
+        <field name="name">mg.marine.compliance.reference.list</field><field name="model">mg.marine.compliance.reference</field>
+        <field name="arch" type="xml"><list delete="0" duplicate="0">
+            <field name="code"/><field name="edition"/><field name="name"/><field name="company_id" groups="base.group_multi_company"/>
+        </list></field>
+    </record>
+    <record id="reference_form" model="ir.ui.view">
+        <field name="name">mg.marine.compliance.reference.form</field><field name="model">mg.marine.compliance.reference</field>
+        <field name="arch" type="xml"><form delete="0" duplicate="0"><sheet>
+            <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
+            <group>
+                <field name="company_id" readonly="id" groups="base.group_multi_company"/>
+                <field name="code" readonly="id"/><field name="edition" readonly="id"/>
+                <field name="source_reference" readonly="id"/><field name="scope_notes" readonly="id"/>
+            </group>
+            <p>A reference on file does not create an operational or regulatory requirement.</p>
+        </sheet></form></field>
+    </record>
+    <record id="proposal_list" model="ir.ui.view">
+        <field name="name">mg.marine.compliance.proposal.list</field><field name="model">mg.marine.compliance.proposal</field>
+        <field name="arch" type="xml"><list delete="0" duplicate="0">
+            <field name="proposal_ref"/><field name="vessel_id"/><field name="reference_id"/><field name="tentative"/>
+            <field name="state" widget="badge"/><field name="reviewed_at"/>
+        </list></field>
+    </record>
+    <record id="proposal_form" model="ir.ui.view">
+        <field name="name">mg.marine.compliance.proposal.form</field><field name="model">mg.marine.compliance.proposal</field>
+        <field name="arch" type="xml"><form delete="0" duplicate="0">
+            <header><button name="action_record_internal_review" type="object" string="Record internal review"
+                            groups="mg_marine_compliance_register.group_reviewer" invisible="not id or state != 'draft'"
+                            class="oe_highlight"/><field name="state" widget="statusbar"/></header>
+            <sheet>
+                <div class="oe_title"><h1><field name="proposal_ref" readonly="id"/></h1></div>
+                <group>
+                    <field name="company_id" invisible="1"/>
+                    <field name="reference_id" readonly="id" options="{'no_create':True}"/>
+                    <field name="vessel_id" readonly="id" domain="[('company_id','=',company_id)]" options="{'no_create':True}"/>
+                    <field name="tentative" readonly="id"/><field name="rationale" readonly="id"/>
+                    <field name="reviewed_by_id" invisible="state != 'reviewed'"/>
+                    <field name="reviewed_at" invisible="state != 'reviewed'"/>
+                </group>
+                <p>Internal review does not determine legal applicability or impose a restriction on the vessel.</p>
+            </sheet>
+        </form></field>
+    </record>
+    <record id="action_references" model="ir.actions.act_window">
+        <field name="name">Compliance Reference Editions</field><field name="res_model">mg.marine.compliance.reference</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_proposals" model="ir.actions.act_window">
+        <field name="name">Vessel Applicability Drafts</field><field name="res_model">mg.marine.compliance.proposal</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_references" name="Compliance Reference Editions" parent="mg_vessel.menu_mg_marine"
+              action="action_references" groups="mg_marine_compliance_register.group_drafter" sequence="71"/>
+    <menuitem id="menu_proposals" name="Vessel Applicability Drafts" parent="mg_vessel.menu_mg_marine"
+              action="action_proposals" groups="mg_marine_compliance_register.group_drafter" sequence="72"/>
+</odoo>
