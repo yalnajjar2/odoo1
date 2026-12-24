@@ -21,7 +21,7 @@ Accepted. No item is Accepted without named owner UAT evidence.
 | MG-SP11 | Marine requisition-to-pay and vessel inventory with channel-wide gates | Not Implemented |
 | MG-SP12 | Protected crew profile, qualifications, work/rest, agency/direct employment and localized payroll | Not Implemented beyond existing assignments |
 | MG-SP13 | QHSE/SMS, versioned applicability, statutory readiness and insurance | In Progress: internal safety evidence, draft compliance references and insurance document editions; closure authority, operational applicability and coverage/renewal policy remain pending |
-| MG-SP14 | Versioned environmental factors and applicable verified reporting | Not Implemented |
+| MG-SP14 | Versioned environmental factors and applicable verified reporting | In Progress: source factor editions, unit references and read-only links from plans to tank balance observations; method approval, source consumption provenance and verified reporting remain pending |
 | MG-SP15 | Maritime-only standard accounting dimensions, P&L and financial close | Not Implemented; legacy land-coupled accounting is not pulled into new suite |
 | MG-SP16 | Budget lifecycle/concurrency, treasury separation and intercompany controls | Not Implemented |
 | MG-SP17 | Authenticated adapters and encrypted tested ship/shore offline synchronization | Not Implemented beyond preserved mock outbox subset |
