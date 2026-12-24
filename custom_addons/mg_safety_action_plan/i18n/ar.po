@@ -1,0 +1,204 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_safety_action_plan
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_safety_action_plan
+#: model:ir.model,name:mg_safety_action_plan.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: mg_safety_action_plan
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_search
+msgid "Awaiting evidence"
+msgstr "بانتظار دليل التنفيذ"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_safety_action_plan
+#: model:res.groups.privilege,name:mg_safety_action_plan.privilege_action_plan
+msgid "Corrective Action Planning"
+msgstr "تخطيط الإجراءات التصحيحية"
+
+#. module: mg_safety_action_plan
+#: model:ir.actions.act_window,name:mg_safety_action_plan.action_plans
+#: model:ir.ui.menu,name:mg_safety_action_plan.menu_plans
+msgid "Corrective Action Plans"
+msgstr "خطط الإجراءات التصحيحية"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__create_uid
+msgid "Created by"
+msgstr "سجّله"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__create_date
+msgid "Created on"
+msgstr "تاريخ التسجيل"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields.selection,name:mg_safety_action_plan.selection__mg_safety_action_plan__status__linked
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_search
+msgid "Evidence linked"
+msgstr "رُبط دليل التنفيذ"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__investigation_id
+msgid "Investigation"
+msgstr "التحقيق"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__write_uid
+msgid "Last Updated by"
+msgstr "آخر من حدّث السجل"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__write_date
+msgid "Last Updated on"
+msgstr "وقت آخر تحديث"
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/plan.py:0
+msgid "Link an implementation that has been verified independently."
+msgstr "اربط تنفيذًا تم التحقق منه بصورة مستقلة."
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__linked_at
+msgid "Linked at"
+msgstr "وقت الربط"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__linked_by_id
+msgid "Linked by"
+msgstr "ربطه"
+
+#. module: mg_safety_action_plan
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_form
+msgid ""
+"Linking verified evidence does not close the investigation or establish "
+"effectiveness."
+msgstr ""
+"ربط دليل التنفيذ المتحقق منه لا يُغلق التحقيق ولا يثبت فعالية الإجراء."
+
+#. module: mg_safety_action_plan
+#: model:ir.model,name:mg_safety_action_plan.model_mg_safety_action_plan
+msgid "Maritime Corrective Action Plan"
+msgstr "خطة إجراء تصحيحي بحري"
+
+#. module: mg_safety_action_plan
+#: model:res.groups,name:mg_safety_action_plan.group_action_planner
+msgid "Maritime Corrective Action Planner"
+msgstr "مخطط الإجراءات التصحيحية البحرية"
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/plan.py:0
+msgid "Only a designated corrective action planner may change tracking."
+msgstr "لا يحق تغيير المتابعة إلا لمخطط الإجراءات التصحيحية المخوّل."
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields.selection,name:mg_safety_action_plan.selection__mg_safety_action_plan__status__open
+msgid "Open"
+msgstr "مفتوح"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__due_on
+msgid "Operational due date"
+msgstr "الموعد التشغيلي"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields.selection,name:mg_safety_action_plan.selection__mg_safety_action_plan__status__overdue
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_search
+msgid "Overdue"
+msgstr "متأخر"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__plan_ref
+msgid "Plan reference"
+msgstr "مرجع الخطة"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__name
+msgid "Planned action"
+msgstr "الإجراء المخطط"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__responsibility
+msgid "Responsible function"
+msgstr "الجهة الوظيفية المسؤولة"
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/plan.py:0
+msgid "Select an investigation and an operational due date."
+msgstr "اختر تحقيقًا وحدّد موعدًا تشغيليًا."
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/plan.py:0
+msgid "The filed plan and its evidence link cannot be altered."
+msgstr "لا يجوز تعديل الخطة المسجلة أو استبدال رابط دليلها."
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/plan.py:0
+msgid "The implementation must belong to the same investigation."
+msgstr "يجب أن يكون التنفيذ تابعًا للتحقيق نفسه."
+
+#. module: mg_safety_action_plan
+#: model:ir.model.constraint,message:mg_safety_action_plan.constraint_mg_safety_action_plan_unique_plan_ref
+msgid "This plan reference is already used in the investigation."
+msgstr "مرجع الخطة مستخدم بالفعل في هذا التحقيق."
+
+#. module: mg_safety_action_plan
+#. odoo-python
+#: code:addons/mg_safety_action_plan/models/attachment.py:0
+msgid "This planning register does not accept attachments."
+msgstr "لا يقبل سجل التخطيط المرفقات."
+
+#. module: mg_safety_action_plan
+#: model:ir.model.constraint,message:mg_safety_action_plan.constraint_mg_safety_action_plan_unique_implementation
+msgid "This verified implementation is already linked to another plan."
+msgstr "دليل التنفيذ المتحقق منه مرتبط بخطة أخرى بالفعل."
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__status
+msgid "Tracking status"
+msgstr "حالة المتابعة"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__implementation_id
+msgid "Verified implementation"
+msgstr "التنفيذ المتحقق منه"
+
+#. module: mg_safety_action_plan
+#: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__vessel_id
+msgid "Vessel"
+msgstr "السفينة"
