@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_work_rest_registrar,Crew work and rest registrar,model_mg_crew_work_rest,mg_crew_work_rest.group_work_rest_registrar,1,0,1,0
+access_work_rest_supervisor,Crew work and rest supervisor,model_mg_crew_work_rest,mg_crew_work_rest.group_work_rest_supervisor,1,1,1,0
