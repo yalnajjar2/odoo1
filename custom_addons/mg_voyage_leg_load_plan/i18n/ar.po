@@ -1,0 +1,70 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage__mg_leg_projection_status
+msgid "Planning coverage"
+msgstr "اكتمال ربط خطة الحمولة"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage__mg_leg_projection_peak_t
+msgid "Peak mapped load (t)"
+msgstr "ذروة الحمولة المرتبطة (طن)"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage__mg_leg_projection_unresolved
+msgid "Unmatched cargo allocations"
+msgstr "تخصيصات حمولة غير مرتبطة بموانئ واضحة"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage_leg__mg_planned_leg_cargo_t
+msgid "Mapped load (t)"
+msgstr "الحمولة المخططة المرتبطة (طن)"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage_leg__mg_planned_leg_cargo_lines
+msgid "Mapped allocations"
+msgstr "تخصيصات الحمولة"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields,field_description:mg_voyage_leg_load_plan.field_mg_voyage_leg__mg_planned_leg_customers
+msgid "Distinct cargo customers"
+msgstr "عدد عملاء الحمولة دون تكرار"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields.selection,name:mg_voyage_leg_load_plan.selection__mg_voyage__mg_leg_projection_status__invalid
+msgid "Itinerary not continuous or schedule overlaps"
+msgstr "خط السير غير متصل أو تتداخل مواعيد مراحله"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields.selection,name:mg_voyage_leg_load_plan.selection__mg_voyage__mg_leg_projection_status__restricted
+msgid "Access to the cargo or voyage sources is restricted"
+msgstr "الوصول إلى مصادر الحمولة أو الرحلة مقيّد"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields.selection,name:mg_voyage_leg_load_plan.selection__mg_voyage__mg_leg_projection_status__no_cargo
+msgid "No planned cargo to project"
+msgstr "لا توجد حمولة مخططة للعرض"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields.selection,name:mg_voyage_leg_load_plan.selection__mg_voyage__mg_leg_projection_status__partial
+msgid "Some cargo cannot be uniquely matched to calls"
+msgstr "بعض الحمولات لا تقابل زيارات موانئ محددة بوضوح"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model.fields.selection,name:mg_voyage_leg_load_plan.selection__mg_voyage__mg_leg_projection_status__mapped
+msgid "Planned cargo mapped; no operational or stability approval"
+msgstr "رُبطت الحمولة المخططة؛ لا يُعدّ ذلك اعتمادًا تشغيليًا أو اعتماد ثبات"
+
+#. module: mg_voyage_leg_load_plan
+#: model_terms:ir.ui.view,arch_db:mg_voyage_leg_load_plan.view_voyage_leg_projection
+msgid "Cargo over the itinerary"
+msgstr "خطة الحمولة على خط سير السفينة"
+
+#. module: mg_voyage_leg_load_plan
+#: model_terms:ir.ui.view,arch_db:mg_voyage_leg_load_plan.view_voyage_leg_projection
+msgid "Only explicitly matched maritime legs contribute. This is not actual cargo onboard or stability clearance."
+msgstr "يُحتسب فقط ما ارتبط بمراحل بحرية واضحة. لا يثبت هذا التقدير الحمولة الفعلية أو اعتماد ثبات السفينة."
+
