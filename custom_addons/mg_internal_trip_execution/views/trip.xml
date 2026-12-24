@@ -1,0 +1,23 @@
+<odoo>
+    <record id="internal_trip_execution_form" model="ir.ui.view">
+        <field name="name">mg.transport.trip.internal.execution.form</field>
+        <field name="model">mg.transport.trip</field>
+        <field name="inherit_id" ref="mg_internal_trip_assignment.assignment_trip_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_start']" position="after">
+                <button name="action_start" type="object" string="Verify and record internal departure"
+                        groups="mg_land_transport.group_transport_manager"
+                        invisible="not mg_internal_trip_order_id or state != 'assigned'"/>
+            </xpath>
+            <xpath expr="//button[@name='action_close']" position="attributes">
+                <attribute name="invisible" add="mg_internal_trip_order_id" separator=" or "/>
+            </xpath>
+            <xpath expr="//field[@name='actual_end']" position="after">
+                <field name="mg_departure_assessment_id" invisible="not mg_departure_assessment_id"
+                       groups="mg_land_transport.group_transport_manager"/>
+                <field name="mg_destination_match_id" invisible="not mg_destination_match_id"
+                       groups="mg_land_transport.group_transport_manager"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

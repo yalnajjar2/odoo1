@@ -1,0 +1,63 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=6; plural=n==0?0:n==1?1:n==2?2:n%100>=3 && n%100<=10?3:n%100>=11 && n%100<=99?4:5;\n"
+
+#. module: mg_internal_trip_execution
+#: model_terms:ir.ui.view,arch_db:mg_internal_trip_execution.internal_trip_execution_form
+msgid "Verify and record internal departure"
+msgstr "التحقق من مغادرة رحلة النقل الداخلي وتسجيلها"
+
+#. module: mg_internal_trip_execution
+#: model:ir.model.fields,field_description:mg_internal_trip_execution.field_mg_transport_trip__mg_departure_assessment_id
+msgid "Departure route assessment"
+msgstr "تقييم مسار المغادرة"
+
+#. module: mg_internal_trip_execution
+#: model:ir.model.fields,field_description:mg_internal_trip_execution.field_mg_transport_trip__mg_destination_match_id
+msgid "Confirmed destination match"
+msgstr "مطابقة استلام الوجهة المعتمدة"
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "Trip execution evidence is controlled by the workflow."
+msgstr "لا يجوز تسجيل أدلة تنفيذ الرحلة إلا عبر إجراءاتها المعتمدة."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "Departure requires current, independently reviewed route evidence."
+msgstr "تتطلب المغادرة دليلاً سارياً على تقييم المسار ومراجعته بشكل مستقل."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "Departure must occur within the approved assignment window."
+msgstr "يجب تسجيل المغادرة ضمن الفترة المعتمدة للإسناد."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "A selected resource is already in transit."
+msgstr "إحدى المركبات أو المقطورات أو السائقين مرتبطة برحلة جارية."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "A recorded internal departure is required before delivery."
+msgstr "يجب تسجيل مغادرة رحلة النقل الداخلي قبل تأكيد التسليم."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "Delivery requires the independently confirmed match for the complete original receipt."
+msgstr "لا يُؤكّد التسليم إلا بعد مراجعة مستقلة ومطابقة كامل استلام الوجهة مع التحميل الأصلي."
+
+#. module: mg_internal_trip_execution
+#. odoo-python
+#: code:addons/mg_internal_trip_execution/models/execution.py:0
+msgid "The linked warehouse receipts must follow the recorded departure."
+msgstr "يجب أن تكون إيصالات المخزن المرتبطة لاحقة للمغادرة المسجّلة."
+
