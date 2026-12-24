@@ -1,0 +1,99 @@
+{
+  "gate": "MG-SP12-QUAL-001",
+  "base_commit": "b352154a0d509d368291da746ad44840ff12690b",
+  "implementation_commit": "8dc379ce58a3d03741a8f81dfc823e9e02ce4491",
+  "runtime": "Odoo 19.0 Community / PostgreSQL 16.2, isolated synthetic databases",
+  "module": "mg_crew",
+  "version": "19.0.12.1.0",
+  "runs": {
+    "baseline_maritime": {
+      "completed_utc": "2026-12-24T00:03:54.014 39Z",
+      "total": 85,
+      "failed": 0,
+      "errors": 0,
+      "qualification_cases": []
+    },
+    "focused_after_fixture_fix": {
+      "completed_utc": "2026-12-24T00:06:41.879 22Z",
+      "total": 7,
+      "failed": 0,
+      "errors": 0,
+      "qualification_cases": [
+        "TestCrewQualification.test_company_hr_and_vessel_restrictions_intersect",
+        "TestCrewQualification.test_employee_company_change_does_not_reassign_private_evidence",
+        "TestCrewQualification.test_forged_defaults_and_direct_writes_are_rejected",
+        "TestCrewQualification.test_no_self_review_or_reviewer_who_edited_draft",
+        "TestCrewQualification.test_private_record_is_reference_only_and_arabic",
+        "TestCrewQualification.test_review_is_independent_immutable_and_audited",
+        "TestCrewQualification.test_validity_dates_duplicates_and_renewals"
+      ]
+    },
+    "clean_maritime_with_addon": {
+      "completed_utc": "2026-12-24T00:09:29.877 29Z",
+      "total": 92,
+      "failed": 0,
+      "errors": 0,
+      "qualification_cases": [
+        "TestCrewQualification.test_company_hr_and_vessel_restrictions_intersect",
+        "TestCrewQualification.test_employee_company_change_does_not_reassign_private_evidence",
+        "TestCrewQualification.test_forged_defaults_and_direct_writes_are_rejected",
+        "TestCrewQualification.test_no_self_review_or_reviewer_who_edited_draft",
+        "TestCrewQualification.test_private_record_is_reference_only_and_arabic",
+        "TestCrewQualification.test_review_is_independent_immutable_and_audited",
+        "TestCrewQualification.test_validity_dates_duplicates_and_renewals"
+      ]
+    },
+    "existing_maritime_upgrade_and_new_addon": {
+      "completed_utc": "2026-12-24T00:08:37.279 28Z",
+      "total": 92,
+      "failed": 0,
+      "errors": 0,
+      "qualification_cases": [
+        "TestCrewQualification.test_company_hr_and_vessel_restrictions_intersect",
+        "TestCrewQualification.test_employee_company_change_does_not_reassign_private_evidence",
+        "TestCrewQualification.test_forged_defaults_and_direct_writes_are_rejected",
+        "TestCrewQualification.test_no_self_review_or_reviewer_who_edited_draft",
+        "TestCrewQualification.test_private_record_is_reference_only_and_arabic",
+        "TestCrewQualification.test_review_is_independent_immutable_and_audited",
+        "TestCrewQualification.test_validity_dates_duplicates_and_renewals"
+      ]
+    },
+    "repeat_addon_upgrade_with_stored_review": {
+      "completed_utc": "2026-12-24T00:09:45.581 70Z",
+      "total": 7,
+      "failed": 0,
+      "errors": 0,
+      "qualification_cases": [
+        "TestCrewQualification.test_company_hr_and_vessel_restrictions_intersect",
+        "TestCrewQualification.test_employee_company_change_does_not_reassign_private_evidence",
+        "TestCrewQualification.test_forged_defaults_and_direct_writes_are_rejected",
+        "TestCrewQualification.test_no_self_review_or_reviewer_who_edited_draft",
+        "TestCrewQualification.test_private_record_is_reference_only_and_arabic",
+        "TestCrewQualification.test_review_is_independent_immutable_and_audited",
+        "TestCrewQualification.test_validity_dates_duplicates_and_renewals"
+      ]
+    }
+  },
+  "preservation": {
+    "native_crew_assignment_same_employee_vessel_rank_and_record": true,
+    "stored_review_and_single_audit_after_addon_upgrade": true,
+    "existing_staff_no_automatic_qualification_creation": true
+  },
+  "two_postgresql_sessions": {
+    "separate_backends": true,
+    "second_session": "locked",
+    "retry": "refused",
+    "review_audits": 1
+  },
+  "arabic": {
+    "active_terms": 41,
+    "empty_or_fuzzy": 0,
+    "native_model_and_form_tested": true
+  },
+  "limits": [
+    "No Enterprise or owner UAT",
+    "No assignment or departure gates",
+    "No actual employee records or file uploads",
+    "No deployment, merge or production changes"
+  ]
+}
