@@ -1,0 +1,37 @@
+<odoo>
+    <record id="review_list" model="ir.ui.view">
+        <field name="name">mg.safety.effectiveness.review.list</field>
+        <field name="model">mg.safety.effectiveness.review</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="evidence_ref"/><field name="action_id"/><field name="vessel_id"/>
+                <field name="observed_at"/><field name="outcome" widget="badge"/><field name="create_uid"/>
+            </list>
+        </field>
+    </record>
+    <record id="review_form" model="ir.ui.view">
+        <field name="name">mg.safety.effectiveness.review.form</field>
+        <field name="model">mg.safety.effectiveness.review</field>
+        <field name="arch" type="xml">
+            <form delete="0" duplicate="0">
+                <sheet>
+                    <div class="oe_title"><h1><field name="evidence_ref" readonly="id"/></h1></div>
+                    <group>
+                        <field name="action_id" readonly="id" domain="[('verified_at','!=',False)]"
+                               options="{'no_create': True}"/>
+                        <field name="observed_at" readonly="id"/><field name="outcome" readonly="id"/>
+                        <field name="observation" readonly="id"/><field name="create_uid" invisible="not id"/>
+                    </group>
+                    <p>An observation does not close the investigation or establish regulatory compliance.</p>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_reviews" model="ir.actions.act_window">
+        <field name="name">Effectiveness Reviews</field>
+        <field name="res_model">mg.safety.effectiveness.review</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <menuitem id="menu_reviews" name="Effectiveness Reviews" parent="mg_vessel.menu_mg_marine"
+              action="action_reviews" groups="mg_safety_effectiveness.group_effectiveness_reviewer" sequence="68"/>
+</odoo>

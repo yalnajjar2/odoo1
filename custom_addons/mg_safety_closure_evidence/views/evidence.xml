@@ -1,0 +1,37 @@
+<odoo>
+    <record id="investigation_closure_evidence_form" model="ir.ui.view">
+        <field name="name">mg.safety.investigation.closure.evidence.form</field>
+        <field name="model">mg.safety.investigation</field>
+        <field name="inherit_id" ref="mg_safety_investigation.investigation_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group name="closure_evidence" string="Closure Evidence Overview" invisible="not id">
+                    <div class="alert alert-info" role="note" colspan="2">
+                        Evidence is shown for review only. This overview does not authorize or close the investigation.
+                    </div>
+                    <field name="closure_plan_visible" invisible="1"/>
+                    <field name="closure_review_visible" invisible="1"/>
+                    <div colspan="2" invisible="closure_plan_visible">Action plans are not visible with your current permissions.</div>
+                    <field name="closure_plan_ids" readonly="1" invisible="not closure_plan_visible" colspan="2">
+                        <list create="0" edit="0" delete="0" open_form_view="0">
+                            <field name="plan_ref"/><field name="name"/><field name="effective_due_on"/><field name="status"/>
+                            <field name="implementation_id"/>
+                        </list>
+                    </field>
+                    <field name="closure_implementation_ids" readonly="1" colspan="2">
+                        <list create="0" edit="0" delete="0" open_form_view="0">
+                            <field name="name"/><field name="evidence_ref"/><field name="implemented_at"/><field name="verified_at"/>
+                        </list>
+                    </field>
+                    <div colspan="2" invisible="closure_review_visible">Effectiveness reviews are not visible with your current permissions.</div>
+                    <field name="closure_review_ids" readonly="1" invisible="not closure_review_visible" colspan="2">
+                        <list create="0" edit="0" delete="0" open_form_view="0">
+                            <field name="action_id"/><field name="evidence_ref"/><field name="observed_at"/><field name="outcome"/>
+                        </list>
+                    </field>
+                    <div colspan="2">An empty list shows no evidence visible to you. It does not establish that no records exist.</div>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

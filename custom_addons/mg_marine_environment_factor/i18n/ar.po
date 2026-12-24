@@ -1,0 +1,261 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_marine_environment_factor
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-24 04:03+0000\n"
+"PO-Revision-Date: 2026-12-24 04:03+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model,name:mg_marine_environment_factor.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Complete the factor identity, indicator, citation and scope."
+msgstr "أكمل تعريف العامل والمؤشر ومرجع المصدر والنطاق."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__basis_uom_id
+msgid "Denominator unit"
+msgstr "وحدة المقام"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Do not supply internal environmental register fields."
+msgstr "لا تُدخل قيمًا في الحقول الداخلية لسجل العوامل البيئية."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__scope_notes
+msgid "Documented factor scope"
+msgstr "نطاق العامل كما ورد في المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__observed_to
+msgid "End date stated by source"
+msgstr "تاريخ النهاية الوارد في المصدر"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Enter a positive finite factor below one trillion with at most 12 decimal places."
+msgstr "أدخل عاملًا موجبًا ومحددًا أقل من تريليون، وبحد أقصى 12 منزلة عشرية."
+
+#. module: mg_marine_environment_factor
+#: model:ir.actions.act_window,name:mg_marine_environment_factor.action_factors
+#: model:ir.ui.menu,name:mg_marine_environment_factor.menu_factors
+msgid "Environmental Factor Editions"
+msgstr "إصدارات العوامل البيئية"
+
+#. module: mg_marine_environment_factor
+#: model:res.groups,name:mg_marine_environment_factor.group_filer
+msgid "Environmental Factor Filer"
+msgstr "مسؤول قيد العوامل البيئية"
+
+#. module: mg_marine_environment_factor
+#: model:res.groups,name:mg_marine_environment_factor.group_reviewer
+msgid "Environmental Factor Reviewer"
+msgstr "مراجع مصادر العوامل البيئية"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__edition
+msgid "Factor edition"
+msgstr "إصدار العامل"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__code
+msgid "Factor reference code"
+msgstr "رمز مرجع العامل"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__coefficient
+msgid "Factor value per one denominator unit"
+msgstr "قيمة العامل لكل وحدة واحدة من المقام"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "File new editions using active units of measure."
+msgstr "استخدم وحدات قياس مفعلة عند قيد إصدار جديد."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields.selection,name:mg_marine_environment_factor.selection__mg_marine_environment_factor__state__filed
+msgid "Filed factor edition"
+msgstr "إصدار مقيد"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Filed factor editions cannot be deleted."
+msgstr "لا يمكن حذف إصدارات العوامل المقيدة."
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Filed factor editions cannot be duplicated."
+msgstr "لا يمكن نسخ إصدارات العوامل المقيدة."
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Filed factor editions cannot be edited. File a separate edition instead."
+msgstr "لا يمكن تعديل إصدار مقيد. سجّل إصدارًا منفصلًا بدلًا من ذلك."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model,name:mg_marine_environment_factor.model_mg_marine_environment_factor
+msgid "Maritime Environmental Factor Edition"
+msgstr "إصدار عامل بيئي بحري"
+
+#. module: mg_marine_environment_factor
+#: model:res.groups.privilege,name:mg_marine_environment_factor.privilege_environment_factor
+msgid "Maritime Environmental Factor Register"
+msgstr "سجل العوامل البيئية البحرية"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__result_uom_id
+msgid "Numerator unit"
+msgstr "وحدة البسط"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Only a designated environmental filer may register an edition."
+msgstr "لا يجوز قيد إصدار إلا لمسؤول قيد العوامل البيئية المكلّف."
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Only a designated environmental reviewer may document a source review."
+msgstr "لا يجوز تسجيل مراجعة المصدر إلا لمراجع العوامل البيئية المكلّف."
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Record source review"
+msgstr "تسجيل مراجعة المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__product_id
+msgid "Referenced fuel product"
+msgstr "منتج الوقود المرجعي"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__indicator
+msgid "Reported indicator"
+msgstr "المؤشر الوارد في المصدر"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Select an enabled company."
+msgstr "اختر شركة مفعّلة في الجلسة الحالية."
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "Select explicit numerator and denominator units."
+msgstr "حدّد وحدتي البسط والمقام بوضوح."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__source_reference
+msgid "Source citation and section"
+msgstr "مرجع المصدر والقسم"
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Source review does not approve an emissions factor for reporting or change any fuel record."
+msgstr "لا تعتمد مراجعة المصدر عامل انبعاثات لأغراض التقارير ولا تغيّر أي سجل للوقود."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__state
+msgid "Source review status"
+msgstr "حالة مراجعة المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__reviewed_at
+msgid "Source review time"
+msgstr "وقت مراجعة المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields.selection,name:mg_marine_environment_factor.selection__mg_marine_environment_factor__state__reviewed
+msgid "Source reviewed"
+msgstr "تمت مراجعة المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__reviewed_by_id
+msgid "Source reviewed by"
+msgstr "مراجع المصدر"
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.fields,field_description:mg_marine_environment_factor.field_mg_marine_environment_factor__observed_from
+msgid "Start date stated by source"
+msgstr "تاريخ البداية الوارد في المصدر"
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/factor.py:0
+msgid "The filer cannot review their own factor source."
+msgstr "لا يجوز لمسؤول القيد مراجعة مصدر العامل الذي سجّله بنفسه."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.constraint,message:mg_marine_environment_factor.constraint_mg_marine_environment_factor_valid_dates
+msgid "The source end date cannot precede its start date."
+msgstr "لا يمكن أن يسبق تاريخ النهاية الوارد في المصدر تاريخ بدايته."
+
+#. module: mg_marine_environment_factor
+#. odoo-python
+#: code:addons/mg_marine_environment_factor/models/attachment.py:0
+msgid "This environmental register does not accept attachments."
+msgstr "لا يقبل سجل العوامل البيئية هذا مرفقات."
+
+#. module: mg_marine_environment_factor
+#: model:ir.model.constraint,message:mg_marine_environment_factor.constraint_mg_marine_environment_factor_edition_unique
+msgid "This factor edition already exists for the company."
+msgstr "إصدار العامل البيئي مسجّل مسبقًا لهذه الشركة."

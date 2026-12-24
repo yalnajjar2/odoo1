@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_safety_reporter,marine.safety.event.reporter,model_mg_marine_safety_event,group_safety_reporter,1,0,1,0
+access_safety_reviewer,marine.safety.event.reviewer,model_mg_marine_safety_event,group_safety_reviewer,1,1,0,0

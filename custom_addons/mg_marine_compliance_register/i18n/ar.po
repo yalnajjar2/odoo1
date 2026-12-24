@@ -1,0 +1,300 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_marine_compliance_register
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.reference_form
+msgid ""
+"A reference on file does not create an operational or regulatory "
+"requirement."
+msgstr "تسجيل المرجع لا ينشئ متطلبًا تشغيليًا أو تنظيميًا."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model,name:mg_marine_compliance_register.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__rationale
+msgid "Basis for proposal"
+msgstr "مسوّغ الاقتراح"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__company_id
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Complete the reference and supporting information."
+msgstr "أكمل المرجع والبيانات الداعمة."
+
+#. module: mg_marine_compliance_register
+#: model:ir.actions.act_window,name:mg_marine_compliance_register.action_references
+#: model:ir.ui.menu,name:mg_marine_compliance_register.menu_references
+msgid "Compliance Reference Editions"
+msgstr "إصدارات مراجع الامتثال"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__create_uid
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__create_uid
+msgid "Created by"
+msgstr "سجّله"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__create_date
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__create_date
+msgid "Created on"
+msgstr "تاريخ التسجيل"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_frozen__display_name
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__display_name
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Do not supply internal register fields."
+msgstr "لا يجوز إدخال الحقول الرقابية للسجل مباشرة."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields.selection,name:mg_marine_compliance_register.selection__mg_marine_compliance_proposal__state__draft
+msgid "Draft proposal"
+msgstr "مسودة اقتراح"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__scope_notes
+msgid "Draft scope notes"
+msgstr "ملاحظات النطاق المبدئي"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__edition
+msgid "Edition identifier"
+msgstr "معرّف الإصدار"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Filed compliance drafts are retained and cannot be edited."
+msgstr "تُحفظ مسودات الامتثال المسجلة ولا يجوز تعديلها."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Filed compliance drafts cannot be deleted."
+msgstr "لا يجوز حذف مسودات الامتثال المسجلة."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Filed compliance drafts cannot be duplicated."
+msgstr "لا يجوز نسخ مسودات الامتثال المسجلة."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_frozen__id
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__id
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid ""
+"Internal review does not determine legal applicability or impose a "
+"restriction on the vessel."
+msgstr ""
+"لا تحدد المراجعة الداخلية الانطباق القانوني ولا تفرض قيدًا على السفينة."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__write_uid
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__write_uid
+msgid "Last Updated by"
+msgstr "آخر من حدّث السجل"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__write_date
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__write_date
+msgid "Last Updated on"
+msgstr "وقت آخر تحديث"
+
+#. module: mg_marine_compliance_register
+#: model:res.groups.privilege,name:mg_marine_compliance_register.privilege_compliance_register
+msgid "Maritime Compliance Draft Register"
+msgstr "سجل مسودات الامتثال البحري"
+
+#. module: mg_marine_compliance_register
+#: model:res.groups,name:mg_marine_compliance_register.group_drafter
+msgid "Maritime Compliance Drafter"
+msgstr "معدّ مسودات الامتثال البحري"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model,name:mg_marine_compliance_register.model_mg_marine_compliance_reference
+msgid "Maritime Compliance Reference"
+msgstr "مرجع امتثال بحري"
+
+#. module: mg_marine_compliance_register
+#: model:res.groups,name:mg_marine_compliance_register.group_reviewer
+msgid "Maritime Compliance Reviewer"
+msgstr "مراجع الامتثال البحري"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields.selection,name:mg_marine_compliance_register.selection__mg_marine_compliance_proposal__tentative__possible
+msgid "May apply"
+msgstr "قد ينطبق"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields.selection,name:mg_marine_compliance_register.selection__mg_marine_compliance_proposal__tentative__unlikely
+msgid "May not apply"
+msgstr "قد لا ينطبق"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields.selection,name:mg_marine_compliance_register.selection__mg_marine_compliance_proposal__tentative__undetermined
+msgid "Needs assessment"
+msgstr "يتطلب تقييمًا"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Only a designated compliance drafter may file this record."
+msgstr "لا يجوز تسجيل هذا السجل إلا لمعدّ الامتثال المخوّل."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Only a designated compliance reviewer may record a review."
+msgstr "لا يجوز تسجيل المراجعة إلا لمراجع الامتثال المخوّل."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__proposal_ref
+msgid "Proposal reference"
+msgstr "مرجع الاقتراح"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid "Record internal review"
+msgstr "تسجيل المراجعة الداخلية"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__code
+msgid "Reference code"
+msgstr "رمز المرجع"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__reference_id
+msgid "Reference edition"
+msgstr "إصدار المرجع"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__name
+msgid "Reference title"
+msgstr "عنوان المرجع"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model,name:mg_marine_compliance_register.model_mg_marine_compliance_frozen
+msgid "Retained compliance draft record"
+msgstr "سجل محفوظ لمسودة الامتثال"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__state
+msgid "Review status"
+msgstr "حالة المراجعة"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__reviewed_at
+msgid "Reviewed at"
+msgstr "وقت المراجعة"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__reviewed_by_id
+msgid "Reviewed by"
+msgstr "راجعه"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields.selection,name:mg_marine_compliance_register.selection__mg_marine_compliance_proposal__state__reviewed
+msgid "Reviewed internally"
+msgstr "تمت المراجعة الداخلية"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Select a reference edition and a vessel."
+msgstr "اختر إصدار المرجع والسفينة."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "Select an enabled company."
+msgstr "اختر شركة مفعّلة ضمن صلاحياتك."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_reference__source_reference
+msgid "Source citation supplied by the team"
+msgstr "الإحالة المصدرية التي أدخلها الفريق"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__tentative
+msgid "Tentative applicability"
+msgstr "الانطباق المبدئي"
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "The proposal author cannot record the independent review."
+msgstr "لا يجوز لمقدّم الاقتراح تسجيل المراجعة المستقلة."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/register.py:0
+msgid "The vessel and reference edition must belong to the same company."
+msgstr "يجب أن تنتمي السفينة وإصدار المرجع إلى الشركة نفسها."
+
+#. module: mg_marine_compliance_register
+#. odoo-python
+#: code:addons/mg_marine_compliance_register/models/attachment.py:0
+msgid "This draft register does not accept attachments."
+msgstr "لا يقبل سجل المسودات المرفقات."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.constraint,message:mg_marine_compliance_register.constraint_mg_marine_compliance_proposal_proposal_unique
+msgid "This proposal reference already exists for the vessel and edition."
+msgstr "مرجع الاقتراح مستخدم بالفعل لهذه السفينة وهذا الإصدار."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.constraint,message:mg_marine_compliance_register.constraint_mg_marine_compliance_reference_edition_unique
+msgid "This reference edition already exists for the company."
+msgstr "إصدار المرجع موجود بالفعل لهذه الشركة."
+
+#. module: mg_marine_compliance_register
+#: model:ir.model.fields,field_description:mg_marine_compliance_register.field_mg_marine_compliance_proposal__vessel_id
+msgid "Vessel"
+msgstr "السفينة"
+
+#. module: mg_marine_compliance_register
+#: model:ir.actions.act_window,name:mg_marine_compliance_register.action_proposals
+#: model:ir.ui.menu,name:mg_marine_compliance_register.menu_proposals
+msgid "Vessel Applicability Drafts"
+msgstr "مسودات انطباق المراجع على السفن"
+
+#. module: mg_marine_compliance_register
+#: model:ir.model,name:mg_marine_compliance_register.model_mg_marine_compliance_proposal
+msgid "Vessel Applicability Proposal"
+msgstr "اقتراح انطباق مرجع على سفينة"

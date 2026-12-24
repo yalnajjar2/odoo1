@@ -1,0 +1,224 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* mg_marine_safety
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 && n%100<=99 ? 4 : 5;\n"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid "Acknowledge report"
+msgstr "تأكيد استلام البلاغ"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields.selection,name:mg_marine_safety.selection__mg_marine_safety_event__state__acknowledged
+msgid "Acknowledged"
+msgstr "تم تأكيد الاستلام"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__acknowledged_at
+msgid "Acknowledged At"
+msgstr "وقت تأكيد الاستلام"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__acknowledged_by_id
+msgid "Acknowledged by"
+msgstr "أكّد الاستلام"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid ""
+"Acknowledgement records receipt only. It does not close an investigation or "
+"notify authorities."
+msgstr ""
+"يُثبت تأكيد الاستلام وصول البلاغ فقط، ولا يُغلق التحقيق ولا يُخطر الجهات "
+"المختصة."
+
+#. module: mg_marine_safety
+#: model:ir.model,name:mg_marine_safety.model_ir_attachment
+msgid "Attachment"
+msgstr "مرفق"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid ""
+"Describe operational facts only. Do not enter names, medical details, or "
+"personal information."
+msgstr ""
+"صِف الوقائع التشغيلية فقط، ولا تُدخل أسماء أو تفاصيل طبية أو بيانات شخصية."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_ir_attachment__display_name
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__display_name
+msgid "Display Name"
+msgstr "الاسم المعروض"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Enter an event summary and an operational observation."
+msgstr "أدخل ملخص الحدث ووصف الوقائع التشغيلية."
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Enter an occurrence time that is not in the future."
+msgstr "أدخل وقت وقوع الحدث، على ألّا يكون في المستقبل."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__name
+msgid "Event summary"
+msgstr "ملخص الحدث"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__event_kind
+msgid "Event type"
+msgstr "نوع الحدث"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Filed safety events cannot be deleted."
+msgstr "لا يمكن حذف بلاغ سلامة مسجّل."
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Filed safety events cannot be edited."
+msgstr "لا يمكن تعديل بلاغ سلامة مسجّل."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_ir_attachment__id
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__id
+msgid "ID"
+msgstr "المعرّف"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields.selection,name:mg_marine_safety.selection__mg_marine_safety_event__event_kind__incident
+msgid "Incident"
+msgstr "حادث"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__write_uid
+msgid "Last Updated by"
+msgstr "آخر من حدّث السجل"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__write_date
+msgid "Last Updated on"
+msgstr "آخر تحديث"
+
+#. module: mg_marine_safety
+#: model:ir.model,name:mg_marine_safety.model_mg_marine_safety_event
+msgid "Maritime Safety Event"
+msgstr "حدث سلامة بحري"
+
+#. module: mg_marine_safety
+#: model:res.groups.privilege,name:mg_marine_safety.privilege_safety
+msgid "Maritime Safety Event Register"
+msgstr "سجل أحداث السلامة البحرية"
+
+#. module: mg_marine_safety
+#: model:ir.actions.act_window,name:mg_marine_safety.action_safety_events
+#: model:ir.ui.menu,name:mg_marine_safety.menu_safety_events
+msgid "Maritime Safety Events"
+msgstr "أحداث السلامة البحرية"
+
+#. module: mg_marine_safety
+#: model:res.groups,name:mg_marine_safety.group_safety_reporter
+msgid "Maritime Safety Reporter"
+msgstr "مسجّل بلاغات السلامة البحرية"
+
+#. module: mg_marine_safety
+#: model:res.groups,name:mg_marine_safety.group_safety_reviewer
+msgid "Maritime Safety Reviewer"
+msgstr "مراجع السلامة البحرية"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields.selection,name:mg_marine_safety.selection__mg_marine_safety_event__event_kind__near_miss
+msgid "Near miss"
+msgstr "حادث وشيك"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__occurred_at
+msgid "Occurrence time"
+msgstr "وقت وقوع الحدث"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Only a safety reviewer may acknowledge a report."
+msgstr "لا يجوز تأكيد استلام البلاغ إلا لمراجع السلامة المخوّل."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__observation
+msgid "Operational observation"
+msgstr "وصف الوقائع التشغيلية"
+
+#. module: mg_marine_safety
+#: model:ir.model.fields.selection,name:mg_marine_safety.selection__mg_marine_safety_event__state__reported
+msgid "Reported"
+msgstr "تم الإبلاغ"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Safety event control fields cannot be supplied."
+msgstr "لا يجوز إدخال الحقول الرقابية لبلاغ السلامة مباشرة."
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "Select an accessible vessel in the event company."
+msgstr "اختر سفينة في شركة البلاغ ضمن صلاحياتك."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/attachment.py:0
+msgid "This safety register does not accept attachments."
+msgstr "لا يقبل سجل السلامة هذا المرفقات."
+
+#. module: mg_marine_safety
+#: model:ir.model.fields,field_description:mg_marine_safety.field_mg_marine_safety_event__vessel_id
+msgid "Vessel"
+msgstr "السفينة"
+
+#. module: mg_marine_safety
+#. odoo-python
+#: code:addons/mg_marine_safety/models/safety.py:0
+msgid "You cannot acknowledge your own safety report."
+msgstr "لا يجوز لك تأكيد استلام بلاغ السلامة الذي سجلته بنفسك."
