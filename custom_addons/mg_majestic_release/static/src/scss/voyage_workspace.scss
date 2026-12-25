@@ -1,0 +1,106 @@
+.o_mg_voyage_workspace {
+    --mg-ink: #172e49;
+    --mg-muted: #45617a;
+    --mg-teal: #116767;
+    margin-block: 1rem;
+    container-type: inline-size;
+
+    .o_mg_voyage_hero {
+        padding: clamp(1rem, 4cqi, 2.5rem);
+        margin-block-end: 1rem;
+        color: #fff;
+        border-radius: 1rem;
+        background: radial-gradient(ellipse at 80% 10%, #185c69, transparent 64%), #132c46;
+
+        h3 {
+            margin-block: .6rem;
+            font-size: clamp(1.35rem, 3.5cqi, 2.05rem);
+            font-weight: 700;
+            line-height: 1.25;
+            color: #fff;
+        }
+
+        p {
+            margin: 0;
+            max-inline-size: 47rem;
+            color: #e7f1f9;
+            line-height: 1.5;
+        }
+    }
+
+    .o_mg_voyage_brand {
+        font-weight: 700;
+        color: #f2dca8;
+    }
+
+    .o_mg_voyage_stages {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem;
+    }
+
+    .o_mg_voyage_stage {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        padding: clamp(1rem, 2.5cqi, 1.4rem);
+        border: 1px solid #d6e2ec;
+        border-radius: .9rem;
+        background: #f7fafd;
+        color: var(--mg-ink);
+
+        h4 {
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--mg-ink);
+            margin-block: .75rem .4rem;
+        }
+
+        p {
+            color: var(--mg-muted);
+            line-height: 1.5;
+        }
+    }
+
+    .o_mg_voyage_stage_number {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        color: var(--mg-teal);
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        .fa { font-size: 1.25rem; }
+    }
+
+    .o_mg_voyage_stage_actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .45rem;
+        margin-block-start: auto;
+
+        .btn {
+            min-block-size: 2.75rem;
+            max-inline-size: 100%;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            text-align: start;
+            border-color: #427678;
+            color: #11595d;
+            background: #fff;
+        }
+
+        .btn:hover {
+            color: #fff;
+            background: #11595d;
+        }
+
+        .btn:focus-visible {
+            outline: 3px solid #165c86;
+            outline-offset: 2px;
+        }
+    }
+
+    @container (max-width: 620px) {
+        .o_mg_voyage_stages { grid-template-columns: minmax(0, 1fr); }
+    }
+}
