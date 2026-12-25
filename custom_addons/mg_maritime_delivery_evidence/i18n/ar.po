@@ -1,0 +1,285 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Customer delivery receipt"
+msgstr "إثبات استلام العميل"
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+msgid "Customer delivery receipts"
+msgstr "محاضر استلام العميل"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+msgid "Customer receipt"
+msgstr "إثبات استلام العميل"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Confirm customer receipt"
+msgstr "اعتماد استلام العميل"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Void draft receipt"
+msgstr "إبطال محضر الاستلام غير المعتمد"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Record the signed customer receipt, not a port discharge or delivery order."
+msgstr "سجّل محضر الاستلام الموقّع من المستلم، لا محضر التفريغ أو إذن التسليم."
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_shipment__mg_customer_receipt_required
+msgid "Require reviewed customer receipt"
+msgstr "اشتراط اعتماد إثبات استلام العميل"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,help:mg_maritime_delivery_evidence.field_mg_shipment__mg_customer_receipt_required
+msgid "Optional policy for a new maritime shipment. Existing shipments are unchanged."
+msgstr "سياسة اختيارية لشحنة بحرية جديدة. لا تتغير الشحنات الحالية."
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__document_id
+msgid "Signed receipt document"
+msgstr "محضر الاستلام الموقّع"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__receiver_id
+msgid "Receiving party"
+msgstr "الطرف المستلم"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__received_at
+msgid "Actual receipt time"
+msgstr "وقت الاستلام الفعلي"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__quantity
+msgid "Received quantity"
+msgstr "الكمية المستلمة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__reviewer_id
+msgid "Reviewed by"
+msgstr "المراجع"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__reviewed_at
+msgid "Reviewed on"
+msgstr "تاريخ المراجعة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_receipt__state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_receipt__state__confirmed
+msgid "Confirmed"
+msgstr "معتمد"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_receipt__state__void
+msgid "Voided"
+msgstr "مُبطل"
+
+#. module: mg_maritime_delivery_evidence
+#: model:res.groups,name:mg_maritime_delivery_evidence.group_delivery_reviewer
+msgid "Maritime Delivery Reviewer"
+msgstr "مراجع إثبات التسليم البحري"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.module.module,shortdesc:base.module_mg_maritime_delivery_evidence
+msgid "Majestic Maritime Delivery Evidence"
+msgstr "إثبات التسليم البحري لماجيستك جلوبل"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.module.module,summary:base.module_mg_maritime_delivery_evidence
+msgid "Optional review of signed customer receipts per cargo line"
+msgstr "اعتماد اختياري لمحاضر استلام العملاء حسب بند الشحنة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__shipment_id
+msgid "Shipment"
+msgstr "الشحنة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__line_id
+msgid "Line"
+msgstr "بند الشحنة"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__leg_id
+msgid "Leg"
+msgstr "مرحلة النقل النهائية"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__receipt_key
+msgid "Receipt Key"
+msgstr "معرّف محضر الاستلام"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__uom_id
+msgid "Uom"
+msgstr "وحدة القياس"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Only a maritime delivery reviewer can change this policy."
+msgstr "لا يمكن تعديل هذه السياسة إلا لمراجع إثبات التسليم البحري."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The customer receipt policy is locked once shipment planning starts."
+msgstr "لا يمكن تغيير سياسة إثبات الاستلام بعد بدء تخطيط الشحنة."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The receipt policy requires a maritime shipment with a sea leg."
+msgstr "تُطبّق هذه السياسة على شحنة بحرية تشمل مرحلة نقل بحري."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Set the intended consignee before planning this shipment."
+msgstr "حدّد المرسل إليه قبل تخطيط الشحنة."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The independently confirmed customer receipts must cover every cargo line."
+msgstr "يجب أن تغطي محاضر الاستلام المعتمدة بمراجعة مستقلة كامل كمية كل بند في الشحنة."
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.constraint,message:mg_maritime_delivery_evidence.constraint_mg_maritime_delivery_receipt_document_once
+msgid "This receipt number was already recorded for this cargo line."
+msgstr "سُجّل رقم محضر الاستلام هذا مسبقًا لهذا البند."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Receipt review fields are controlled by the workflow."
+msgstr "تُحدّث حقول المراجعة عبر إجراءات الاعتماد فقط."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Select the source shipment before recording a receipt."
+msgstr "حدّد الشحنة الأصلية قبل تسجيل محضر الاستلام."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Select the original signed receipt document."
+msgstr "حدّد محضر الاستلام الأصلي الموقّع."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The signed receipt document must have a document number."
+msgstr "أدخل رقمًا للمحضر الموقّع."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Receipt facts are append-only; void the incorrect receipt and create a new record."
+msgstr "بيانات المحضر لا تُعدّل. أبطل المسودة غير الصحيحة وأنشئ محضرًا جديدًا."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Delivery receipt history cannot be deleted."
+msgstr "لا يمكن حذف سجل محاضر الاستلام."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Receipts apply only to enabled maritime shipments in transit."
+msgstr "تُسجّل المحاضر للشحنات البحرية قيد النقل التي فُعّل فيها هذا الشرط."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Use a cargo line from this shipment and its completed final leg to the consignee destination."
+msgstr "اختر بندًا من الشحنة ومرحلتها النهائية المكتملة إلى وجهة المرسل إليه."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The receiving party must match the consignee and the receipt time must follow actual arrival."
+msgstr "يجب أن يطابق الطرف المستلم المرسل إليه وأن يكون وقت الاستلام من وقت الوصول الفعلي وحتى الآن."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Use a private, nonempty signed receipt file attached to this shipment, not a discharge document."
+msgstr "أرفق بالشحنة ملفًا خاصًا غير فارغ لمحضر استلام موقّع، لا مستند تفريغ."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Enter a positive quantity in this line’s unit of measure and within its declared quantity."
+msgstr "أدخل كمية موجبة بوحدة قياس البند لا تتجاوز الكمية المصرّح بها."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "A different, authorized reviewer must confirm the customer receipt."
+msgstr "يجب أن يعتمد المحضر مراجع مخوّل غير منشئه."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Only a draft receipt can be confirmed."
+msgstr "لا يمكن اعتماد محضر الاستلام إلا إذا كان مسودة."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The total confirmed quantity exceeds the shipment line quantity."
+msgstr "إجمالي الكميات المعتمدة يتجاوز الكمية المحددة في بند الشحنة."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "A different, authorized reviewer must void the customer receipt."
+msgstr "يجب أن يبطل المحضر مراجع مخوّل غير منشئه."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "Only an unconfirmed receipt for a shipment in transit can be voided."
+msgstr "لا يمكن إبطال المحضر إلا قبل اعتماده ما دامت الشحنة قيد النقل."
+
+#. module: mg_maritime_delivery_evidence
+#. odoo-python
+#: code:addons/mg_maritime_delivery_evidence/models/delivery.py:0
+msgid "The signed receipt file must not be empty."
+msgstr "يجب ألا يكون ملف محضر الاستلام الموقّع فارغًا."
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.constraint,message:mg_maritime_delivery_evidence.constraint_mg_maritime_delivery_receipt_file_once
+msgid "This receipt file was already recorded for this cargo line."
+msgstr "سُجّل ملف محضر الاستلام هذا مسبقًا لهذا البند."
