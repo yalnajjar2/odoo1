@@ -4,6 +4,43 @@
         <field name="model">mg.voyage</field>
         <field name="inherit_id" ref="mg_voyage_control.voyage_control_form"/>
         <field name="arch" type="xml">
+            <xpath expr="//notebook/page[1]" position="before">
+                <page name="mg_release_control_tower" string="Voyage workspace">
+                    <div class="o_mg_voyage_workspace">
+                        <div class="o_mg_voyage_hero">
+                            <div class="o_mg_voyage_brand">Majestic Global Maritime</div>
+                            <h3>One voyage, from planning to closure</h3>
+                            <p>Open source records directly. This overview does not approve or certify any stage.</p>
+                        </div>
+                        <div class="o_mg_voyage_stages">
+                    <section class="o_mg_voyage_stage">
+                        <div class="o_mg_voyage_stage_number"><span>01</span><i class="fa fa-anchor" aria-hidden="true"/></div>
+                        <h4>Plan and prepare</h4>
+                        <p>Review the route, port calls, agent appointment and readiness before departure.</p>
+                        <div class="o_mg_voyage_stage_actions"><button name="action_mg_release_port_calls" type="object" string="Voyage port calls" class="btn btn-outline-primary"/><button name="action_mg_release_agency" type="object" string="Appointed agents" class="btn btn-outline-primary" groups="mg_port_agency.group_agency_user,mg_logistics_core.group_logistics_auditor"/></div>
+                    </section>
+                    <section class="o_mg_voyage_stage">
+                        <div class="o_mg_voyage_stage_number"><span>02</span><i class="fa fa-ship" aria-hidden="true"/></div>
+                        <h4>Load and sail</h4>
+                        <p>Use the original cargo tallies and separate fuel and crew records.</p>
+                        <div class="o_mg_voyage_stage_actions"><button name="action_mg_release_tallies" type="object" string="Loading and discharge tallies" class="btn btn-outline-primary"/><button name="action_mg_release_bunker" type="object" string="Voyage fuel readings" class="btn btn-outline-primary"/><button name="action_mg_release_crew_assignments" type="object" string="Crew assignments overlapping the voyage" class="btn btn-outline-primary"/></div>
+                    </section>
+                    <section class="o_mg_voyage_stage">
+                        <div class="o_mg_voyage_stage_number"><span>03</span><i class="fa fa-file-text-o" aria-hidden="true"/></div>
+                        <h4>Discharge and hand over</h4>
+                        <p>Port discharge does not prove that the customer received the cargo.</p>
+                        <div class="o_mg_voyage_stage_actions"><button name="action_mg_release_documents" type="object" string="Voyage documents" class="btn btn-outline-primary"/><button name="action_mg_release_shipments" type="object" string="Linked shipments" class="btn btn-outline-primary"/></div>
+                    </section>
+                    <section class="o_mg_voyage_stage">
+                        <div class="o_mg_voyage_stage_number"><span>04</span><i class="fa fa-check-square-o" aria-hidden="true"/></div>
+                        <h4>Reconcile and close</h4>
+                        <p>Administrative closure is separate from settlement and voyage profitability.</p>
+                        <div class="o_mg_voyage_stage_actions"><button name="action_mg_release_estimated_port_cost" type="object" string="Estimated port accounts" class="btn btn-outline-primary" groups="mg_port_agency.group_agency_user,mg_logistics_core.group_logistics_auditor"/><button name="action_mg_release_final_port_cost" type="object" string="Final port claims" class="btn btn-outline-primary" groups="mg_port_agency.group_agency_user,mg_logistics_core.group_logistics_auditor"/><button name="action_mg_release_posted_port_references" type="object" string="Port supplier bill references" class="btn btn-outline-primary" groups="mg_port_agency.group_agency_finance,mg_logistics_core.group_logistics_auditor"/></div>
+                    </section>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="mg_release_evidence" string="Voyage evidence">
                     <group>

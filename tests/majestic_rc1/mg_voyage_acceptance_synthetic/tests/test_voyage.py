@@ -6,7 +6,7 @@ from uuid import uuid4
 from unittest.mock import patch
 
 from odoo import Command, fields
-from odoo.exceptions import UserError
+from odoo.exceptions import AccessError, UserError
 from odoo.tests import HttpCase, tagged
 from odoo.tests.common import ChromeBrowser
 from odoo.addons.mg_general_cargo.tests.common import CargoFixture
@@ -19,7 +19,8 @@ log = logging.getLogger(__name__)
 @tagged('post_install', '-at_install')
 class TestCompleteSyntheticVoyage(CargoFixture, HttpCase):
     def _screen(self, voyage, name, user=None, tab=None, action_xmlid='mg_voyage.action_voyages'):
-        if os.environ.get("VOYAGE_SCREEN_MODE") != "on":
+        mode = os.environ.get("VOYAGE_SCREEN_MODE")
+        if mode != "on" and not (mode == "workspace" and name.startswith('workspace_')):
             return
         expected = json.dumps(voyage.display_name)
         ready = (f"Boolean(document.querySelector('.o_form_view')?.innerText.includes({expected}))"
@@ -38,6 +39,19 @@ class TestCompleteSyntheticVoyage(CargoFixture, HttpCase):
             await new Promise(resolve => setTimeout(resolve, 350));
             console.log('test successful');
         })();""".replace('TAB', json.dumps(tab))
+        if tab == ['مركز الرحلة البحرية', 'Voyage workspace']:
+            code = code.replace("console.log('test successful');", '''const panel = document.querySelector('.o_mg_voyage_workspace');
+            if (!panel || panel.querySelectorAll('.o_mg_voyage_stage').length !== 4) {
+                throw new Error('Expected four source evidence stages');
+            }
+            const columns = getComputedStyle(panel.querySelector('.o_mg_voyage_stages')).gridTemplateColumns.split(' ');
+            if (columns.length !== (window.innerWidth < 620 ? 1 : 2)) throw new Error('Incorrect responsive grid');
+            if (panel.scrollWidth > panel.clientWidth + 1) throw new Error('Workspace has horizontal overflow');
+            const arabic = panel.innerText.includes('مركز الرحلة') || panel.innerText.includes('التفريغ والتسليم');
+            if (getComputedStyle(panel).direction !== (arabic ? 'rtl' : 'ltr')) throw new Error('Wrong layout direction');
+            const tab = document.querySelector('.o_mg_voyage_stage_actions button');
+            if (!tab || tab.getBoundingClientRect().height < 40) throw new Error('Small touch target');
+            console.log('test successful');''')
         original = ChromeBrowser._wait_code_ok
 
         def capture(browser, script, timeout, error_checker=None):
@@ -116,12 +130,19 @@ class TestCompleteSyntheticVoyage(CargoFixture, HttpCase):
     def test_single_voyage_from_planning_to_administrative_close(self):
         self.env['res.lang']._activate_lang('ar_001')
         self.env['ir.module.module'].search([('name', 'in', ['mg_voyage','mg_voyage_control','mg_general_cargo',
-            'mg_maritime_documents','mg_port_agency','web'])])._update_translations(filter_lang='ar_001')
+            'mg_maritime_documents','mg_port_agency','mg_majestic_release','mg_bunker','web'])])._update_translations(filter_lang='ar_001')
         for user in (self.maker, self.approver, self.manager):
             user.partner_id.lang = 'ar_001'
         
         ar = self._as(self.env['mg.voyage'], self.manager).with_context(lang='ar_001').get_view(
             self.env.ref('mg_voyage.voyage_form').id, 'form')['arch']
+        self.assertIn('مركز الرحلة البحرية', ar)
+        self.assertIn('التفريغ في الميناء لا يثبت استلام العميل للبضاعة.', ar)
+        self.assertIn('المطابقة والإقفال', ar)
+        en = self._as(self.env['mg.voyage'], self.manager).with_context(lang='en_US').get_view(
+            self.env.ref('mg_voyage.voyage_form').id, 'form')['arch']
+        self.assertIn('Voyage workspace', en)
+        self.assertIn('Port discharge does not prove that the customer received the cargo.', en)
         self.assertIn('تسجيل الإقفال الإداري', ar)
         self.assertIn('إعداد المراجعة الإدارية', ar)
         self.assertIn('الإقفال الإداري لا يعتمد تكاليف الرحلة', ar)
@@ -207,12 +228,30 @@ class TestCompleteSyntheticVoyage(CargoFixture, HttpCase):
         self._screen(v, '09_operations_completed')
         shipment_leg.actual_end = v.actual_end
         self.assertEqual(shipment.state, 'in_transit', 'Discharge is not customer proof of delivery')
+        unrelated = self._cargo_shipment()
+        actor = self._as(v, self.manager)
+        shipment_action = actor.action_mg_release_shipments()
+        tallies_action = actor.action_mg_release_tallies()
+        self.assertEqual(self._as(shipment, self.manager).search(shipment_action['domain']), shipment)
+        self.assertNotIn(unrelated.id, self._as(shipment, self.manager).search(shipment_action['domain']).ids)
+        self.assertEqual(self._as(cargo.tally_ids, self.manager).search(tallies_action['domain']), cargo.tally_ids)
+        self.assertFalse(shipment_action['context']['create'])
+        for method in ('action_mg_release_shipments', 'action_mg_release_tallies'):
+            with self.assertRaises(AccessError):
+                getattr(v.with_user(self.env.ref('base.public_user')), method)()
         v.write({'financial_review_note':'Synthetic administrative handover only',
                  'close_note':'Synthetic without financial certification'})
         v.action_financial_review()
         self._screen(v, '10_financial_handover', self.manager)
         self._as(v,self.manager).action_close()
-        self._screen(v, '11_administrative_close', self.manager)
+        workspace = ['مركز الرحلة البحرية', 'Voyage workspace']
+        self.browser_size = '1300,1040'
+        self._screen(v, 'workspace_ar_desktop', self.manager, tab=workspace)
+        self.browser_size = '390,1050'
+        self._screen(v, 'workspace_ar_mobile', self.manager, tab=workspace)
+        self.manager.partner_id.lang = 'en_US'
+        self.browser_size = '1300,1040'
+        self._screen(v, 'workspace_en_desktop', self.manager, tab=workspace)
         closure = v.close_ids.filtered(lambda r: r.kind == 'administrative_close')
         self.assertEqual(v.state,'closed')
         self.assertEqual(closure.snapshot['review_scope'],'administrative_handover_only')

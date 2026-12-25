@@ -66,3 +66,21 @@ class Voyage(models.Model):
         self.ensure_one()
         return self._mg_package_open_evidence('mg.maritime.document', _('Voyage documents'),
                                               [('voyage_id', '=', self.id)])
+
+
+    def action_mg_release_tallies(self):
+        self.ensure_one()
+        return self._mg_package_open_evidence(
+            'mg.cargo.tally', _('Loading and discharge tallies'),
+            [('voyage_id', '=', self.id)])
+
+    def action_mg_release_shipments(self):
+        self.ensure_one()
+        self.check_access('read')
+        self.vessel_id.check_access('read')
+        allocations = self.env['mg.voyage.cargo'].search([
+            ('voyage_id', '=', self.id), ('company_id', '=', self.company_id.id)])
+        shipments = self.env['mg.shipment'].search([
+            ('id', 'in', allocations.shipment_id.ids), ('company_id', '=', self.company_id.id)])
+        return self._mg_package_open_evidence(
+            'mg.shipment', _('Linked shipments'), [('id', 'in', shipments.ids)])

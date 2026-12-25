@@ -90,3 +90,77 @@ msgstr "تعرض الروابط السجلات الأصلية ولا تثبت ا
 #: code:addons/mg_majestic_release/models/voyage.py:0
 msgid "This voyage is not in an enabled company."
 msgstr "الرحلة لا تنتمي إلى شركة مفعلة في الجلسة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Plan and prepare"
+msgstr "التخطيط والجاهزية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Review the route, port calls, agent appointment and readiness before departure."
+msgstr "راجع خط السير وزيارات الموانئ وتعيين الوكيل وجاهزية السفينة قبل المغادرة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+msgid "Loading and discharge tallies"
+msgstr "سجلات العد والوزن للتحميل والتفريغ"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Load and sail"
+msgstr "التحميل والإبحار"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Use the original cargo tallies and separate fuel and crew records."
+msgstr "راجع سجلات العد والوزن الأصلية، وسجلات الوقود والطاقم كلًّا على حدة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+msgid "Linked shipments"
+msgstr "الشحنات المرتبطة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Discharge and hand over"
+msgstr "التفريغ والتسليم"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port discharge does not prove that the customer received the cargo."
+msgstr "التفريغ في الميناء لا يثبت استلام العميل للبضاعة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Reconcile and close"
+msgstr "المطابقة والإقفال"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Administrative closure is separate from settlement and voyage profitability."
+msgstr "الإقفال الإداري مستقل عن التسوية المالية واحتساب ربحية الرحلة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage workspace"
+msgstr "مركز الرحلة البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Majestic Global Maritime"
+msgstr "ماجيستك جلوبل البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "One voyage, from planning to closure"
+msgstr "الرحلة البحرية من التخطيط إلى الإقفال"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Open source records directly. This overview does not approve or certify any stage."
+msgstr "افتح السجلات الأصلية مباشرةً. لا تُعتمد أي مرحلة من هذه الشاشة."
