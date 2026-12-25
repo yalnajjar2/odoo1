@@ -456,9 +456,11 @@ msgstr "وحدة القياس"
 #. module: mg_shipment
 #: model_terms:ir.ui.view,arch_db:mg_shipment.view_shipment_form
 msgid ""
-"Upload a private attachment to this shipment in the chatter, then register its document "
-"number and revision here."
-msgstr "ارفع مرفقًا خاصًا بهذه الشحنة في سجل المحادثات، ثم سجّل رقم المستند وإصداره هنا."
+"Upload a private attachment to this shipment in the chatter, then register "
+"its document number and revision here."
+msgstr ""
+"ارفع مرفقًا خاصًا بهذه الشحنة في سجل المحادثات، ثم سجّل رقم المستند وإصداره "
+"هنا."
 
 #. module: mg_shipment
 #: model:ir.model.fields,field_description:mg_shipment.field_mg_shipment__total_volume
@@ -470,3 +472,8 @@ msgstr "الحجم (م³)"
 #: model:ir.model.fields.selection,name:mg_shipment.selection__mg_shipment_leg__mode__warehouse
 msgid "Warehouse"
 msgstr "المستودع"
+
+#. module: mg_shipment
+#: model:ir.model.fields,field_description:mg_shipment.field_mg_shipment__operation_revision
+msgid "Operation Revision"
+msgstr "مراجعة العملية"

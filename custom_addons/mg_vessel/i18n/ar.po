@@ -401,3 +401,8 @@ msgstr "اختر رتبة بحرية من السجل المرجعي للرتب."
 #: code:addons/mg_vessel/models/vessel.py:0
 msgid "Crew member has an overlapping vessel assignment."
 msgstr "للبحّار تعيين آخر يتداخل مع الفترة المطلوبة. راجع مسؤول الأطقم."
+
+#. module: mg_vessel
+#: model:ir.model,name:mg_vessel.model_maintenance_equipment
+msgid "Maintenance Equipment"
+msgstr "معدات الصيانة"

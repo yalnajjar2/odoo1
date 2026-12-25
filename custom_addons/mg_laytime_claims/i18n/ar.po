@@ -10,13 +10,12 @@ msgstr ""
 "POT-Creation-Date: 2026-12-13 21:59+0000\n"
 "PO-Revision-Date: 2026-12-13 00:00+0000\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language: ar\n"
 "Language-Team: ar <LL@li.org>\n"
-"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && "
-"n%100<=2 ? 4 : 5);\n"
+"Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=(n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=0 && n%100<=2 ? 4 : 5);\n"
 "Generated-By: Babel 2.10.3\n"
 
 #. module: mg_laytime_claims
@@ -24,7 +23,9 @@ msgstr ""
 msgid ""
 "<span class=\"o_mg_cargo_eyebrow\">MAJESTIC GLOBAL · LAYTIME "
 "WORKSPACE</span>"
-msgstr "<span class=\"o_mg_cargo_eyebrow\">ماجيستك جلوبال · مساحة عمل مدة السماح</span>"
+msgstr ""
+"<span class=\"o_mg_cargo_eyebrow\">ماجيستك جلوبال · مساحة عمل مدة "
+"السماح</span>"
 
 #. module: mg_laytime_claims
 #. odoo-python
@@ -77,9 +78,9 @@ msgstr "حالة النشاط"
 msgid "Activity Type Icon"
 msgstr "أيقونة نوع النشاط"
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__actor_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__actor_id
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_result__actor_id
 msgid "Actor"
 msgstr "المنفّذ"
@@ -266,7 +267,9 @@ msgstr "وقت الحساب"
 msgid ""
 "Calculated claims are commercial estimates. This action does not recognize "
 "revenue, create an invoice, or certify settlement."
-msgstr "المطالبات المحسوبة تقديرات تجارية. لا يسجل هذا الإجراء إيرادًا ولا ينشئ فاتورة ولا يثبت التسوية."
+msgstr ""
+"المطالبات المحسوبة تقديرات تجارية. لا يسجل هذا الإجراء إيرادًا ولا ينشئ "
+"فاتورة ولا يثبت التسوية."
 
 #. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__calculation_id
@@ -290,8 +293,8 @@ msgstr "لا يمكن تعديل سجلات الحساب المحفوظة."
 msgid "Calendar"
 msgstr "التقويم"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__captured_vessel_ids
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__captured_vessel_ids
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__captured_vessel_ids
 msgid "Captured Vessel"
 msgstr "السفينة المحفوظة في النطاق"
@@ -315,11 +318,11 @@ msgstr "بدء الاحتساب"
 msgid "Commercial Claims Review"
 msgstr "مراجعة المطالبات التجارية"
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__company_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__company_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__company_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__company_id
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_calendar_window__company_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__company_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_child_mixin__company_id
@@ -379,8 +382,8 @@ msgstr "مرجع بند العقد أو بيان الوقائع"
 msgid "Contract Notice (elapsed hours)"
 msgstr "الإشعار التعاقدي بالساعات المنقضية"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__contract_reference
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__contract_reference
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__contract_reference
 msgid "Contract Reference"
 msgstr "مرجع العقد"
@@ -436,7 +439,8 @@ msgstr "الوقت المحتسب (%)"
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/statement.py:0
 msgid "Counted time must be0..100 percent with at most two decimal places."
-msgstr "يجب أن تكون نسبة الوقت المحتسب بين 0 و100 بمنزلتين عشريتين على الأكثر."
+msgstr ""
+"يجب أن تكون نسبة الوقت المحتسب بين 0 و100 بمنزلتين عشريتين على الأكثر."
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.result_form
@@ -466,9 +470,9 @@ msgstr "أنشئ بواسطة"
 msgid "Created on"
 msgstr "تاريخ الإنشاء"
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__currency_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__currency_id
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__currency_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_result__currency_id
 msgid "Currency"
@@ -479,8 +483,8 @@ msgstr "العملة"
 msgid "Customer"
 msgstr "العميل"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__claim_kind__demurrage
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__claim_kind__demurrage
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_laytime_exception__applies__demurrage
 msgid "Demurrage"
 msgstr "غرامة التأخير"
@@ -935,9 +939,9 @@ msgstr "الأولوية"
 msgid "Record the contractual NOR acceptance and its source reference."
 msgstr "سجل قبول إشعار الجاهزية التعاقدي ومرجع مصدره."
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__reference
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__reference
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_operation__reference
 msgid "Reference"
 msgstr "المرجع"
@@ -948,7 +952,9 @@ msgstr "المرجع"
 msgid ""
 "Reference immutable filed port facts; uploads are not contractual "
 "calculation evidence."
-msgstr "استند إلى وقائع الميناء الثابتة المودعة؛ الملفات المرفوعة ليست دليلًا لحساب تعاقدي."
+msgstr ""
+"استند إلى وقائع الميناء الثابتة المودعة؛ الملفات المرفوعة ليست دليلًا لحساب "
+"تعاقدي."
 
 #. module: mg_laytime_claims
 #: model:ir.model,name:mg_laytime_claims.model_mg_laytime_exception
@@ -960,8 +966,8 @@ msgstr "استثناء احتساب تعاقدي موثق بمرجع"
 msgid "Referenced Exceptions"
 msgstr "الاستثناءات الموثقة"
 
-#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.agreement_form
 #. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.agreement_form
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
 msgid "Reject"
 msgstr "رفض"
@@ -1023,9 +1029,9 @@ msgid ""
 "treasury phase."
 msgstr "معرّف نطاق فقط؛ رصيد الموازنة ومحرك الرقابة عليها ضمن مرحلة الخزينة."
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__sealed
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__sealed
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__sealed
 msgid "Sealed"
 msgstr "مجمد"
@@ -1074,9 +1080,9 @@ msgstr "وقت البداية"
 msgid "Start Event"
 msgstr "واقعة البداية"
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__state
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__state
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__state
 msgid "State"
 msgstr "الحالة"
@@ -1094,7 +1100,11 @@ msgid ""
 "Overdue: Due date is already passed\n"
 "Today: Activity date is today\n"
 "Planned: Future activities."
-msgstr "الحالة بحسب الأنشطة\nمتأخر: انقضى تاريخ الاستحقاق\nاليوم: موعد النشاط اليوم\nمخطط: أنشطة مستقبلية."
+msgstr ""
+"الحالة بحسب الأنشطة\n"
+"متأخر: انقضى تاريخ الاستحقاق\n"
+"اليوم: موعد النشاط اليوم\n"
+"مخطط: أنشطة مستقبلية."
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
@@ -1104,7 +1114,9 @@ msgstr "إرسال للمراجعة المستقلة"
 #. module: mg_laytime_claims
 #: model:ir.model.fields,help:mg_laytime_claims.field_mg_laytime_case__amount
 msgid "Sum of calculated demurrage and despatch, never an offset GL balance."
-msgstr "مجموع غرامة التأخير ومكافأة سرعة الإنجاز المحسوبتين؛ لا يمثل رصيدًا صافيًا في دفتر الأستاذ."
+msgstr ""
+"مجموع غرامة التأخير ومكافأة سرعة الإنجاز المحسوبتين؛ لا يمثل رصيدًا صافيًا "
+"في دفتر الأستاذ."
 
 #. module: mg_laytime_claims
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_laytime_calendar_window__weekday__6
@@ -1188,14 +1200,14 @@ msgstr "المستخدم"
 msgid "Versioned Contractual Laytime Statement"
 msgstr "بيان مدة سماح تعاقدية بإصدارات محفوظة"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__vessel_id
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__vessel_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__vessel_id
 msgid "Vessel"
 msgstr "السفينة"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__voyage_id
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__voyage_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__approval_voyage_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_laytime_case__voyage_id
 msgid "Voyage"
@@ -1229,15 +1241,19 @@ msgstr "وقت العمل الموفر"
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/security.py:0
-msgid "Preserve the commercial source and vessel of a voyage with contractual laytime history."
+msgid ""
+"Preserve the commercial source and vessel of a voyage with contractual "
+"laytime history."
 msgstr "احتفظ بالمصدر التجاري والسفينة للرحلة المرتبطة بسجل مدة سماح تعاقدي."
 
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/security.py:0
-msgid "Preserve port and voyage identities referenced by contractual laytime history."
-msgstr "احتفظ بهويات الميناء والرحلة المشار إليهما في سجل مدة السماح التعاقدي."
-
+msgid ""
+"Preserve port and voyage identities referenced by contractual laytime "
+"history."
+msgstr ""
+"احتفظ بهويات الميناء والرحلة المشار إليهما في سجل مدة السماح التعاقدي."
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
@@ -1341,13 +1357,21 @@ msgstr "السجل المحمي من التعديل"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
-msgid "Submission and agreement do not post accounting. Accounting settlement means native reconciliation; it does not certify bank execution."
-msgstr "تسجيل التقديم والاتفاق لا يرحّل قيودًا محاسبية. التسوية المحاسبية تعني المطابقة في أودو، ولا تُثبت التنفيذ البنكي."
+msgid ""
+"Submission and agreement do not post accounting. Accounting settlement means"
+" native reconciliation; it does not certify bank execution."
+msgstr ""
+"تسجيل التقديم والاتفاق لا يرحّل قيودًا محاسبية. التسوية المحاسبية تعني "
+"المطابقة في أودو، ولا تُثبت التنفيذ البنكي."
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
-msgid "<span class=\"o_mg_cargo_eyebrow\">MAJESTIC GLOBAL · COMMERCIAL CLAIMS</span>"
-msgstr "<span class=\"o_mg_cargo_eyebrow\">ماجيستك جلوبال · المطالبات التجارية</span>"
+msgid ""
+"<span class=\"o_mg_cargo_eyebrow\">MAJESTIC GLOBAL · COMMERCIAL "
+"CLAIMS</span>"
+msgstr ""
+"<span class=\"o_mg_cargo_eyebrow\">ماجيستك جلوبال · المطالبات "
+"التجارية</span>"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.agreement_form
@@ -1429,8 +1453,8 @@ msgstr "وقت تنبيه المهلة"
 msgid "Time Bar Overdue"
 msgstr "انقضاء مهلة المطالبة"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__stage
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__stage
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__stage
 msgid "Stage"
 msgstr "المرحلة"
@@ -1440,8 +1464,8 @@ msgstr "المرحلة"
 msgid "Agreement"
 msgstr "الاتفاقات"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__settlement_amount
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__settlement_amount
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__agreed_amount
 msgid "Agreed Gross Amount"
 msgstr "المبلغ الإجمالي المتفق عليه"
@@ -1451,8 +1475,8 @@ msgstr "المبلغ الإجمالي المتفق عليه"
 msgid "Event"
 msgstr "الأحداث"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__invoice_id
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__invoice_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__invoice_id
 msgid "Invoice"
 msgstr "الفاتورة"
@@ -1492,9 +1516,9 @@ msgstr "المبلغ الإجمالي للاتفاق المقترح"
 msgid "Existing Posted Invoice / Bill"
 msgstr "فاتورة عميل أو مورد مُرحّلة قائمة"
 
+#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__claim_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__claim_id
-#. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__claim_id
 msgid "Claim"
 msgstr "المطالبة"
@@ -1514,8 +1538,8 @@ msgstr "المبلغ الخاضع للتفويض"
 msgid "Version"
 msgstr "الإصدار"
 
-#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__recorded_at
 #. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_review__recorded_at
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_event__recorded_at
 msgid "Recorded At"
 msgstr "وقت التسجيل"
@@ -1540,50 +1564,50 @@ msgstr "النسخة الثابتة"
 msgid "Snapshot Hash"
 msgstr "بصمة النسخة الثابتة"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__estimated
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__estimated
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__estimated
 msgid "Estimated"
 msgstr "تقديرية"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__prepared
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__prepared
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__prepared
 msgid "Prepared"
 msgstr "مُعدّة"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__submitted
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__submitted
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__submitted
 msgid "Submitted"
 msgstr "مقدّمة"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__disputed
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__disputed
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__disputed
 msgid "Disputed"
 msgstr "محل اعتراض"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__agreed
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__agreed
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__agreed
 msgid "Agreed"
 msgstr "متفق عليها"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__recognized
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__recognized
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__recognized
 msgid "Accounting Recognition"
 msgstr "الإثبات المحاسبي"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__settled
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__settled
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__settled
 msgid "Accounting Settled"
 msgstr "مسوّاة محاسبيًا"
 
-#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__closed
 #. module: mg_laytime_claims
+#: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim_event__stage__closed
 #: model:ir.model.fields.selection,name:mg_laytime_claims.selection__mg_maritime_claim__stage__closed
 msgid "Closed"
 msgstr "مقفلة"
@@ -1808,8 +1832,12 @@ msgstr "استخدم اتفاقًا مُثبّتًا باعتماد مستقل."
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/claim.py:0
-msgid "Select a matching posted whole native invoice/bill for the agreed gross, entity, party and currency."
-msgstr "اختر فاتورة عميل أو مورد مُرحّلة كاملة تطابق المبلغ الإجمالي المتفق عليه والكيان والطرف والعملة."
+msgid ""
+"Select a matching posted whole native invoice/bill for the agreed gross, "
+"entity, party and currency."
+msgstr ""
+"اختر فاتورة عميل أو مورد مُرحّلة كاملة تطابق المبلغ الإجمالي المتفق عليه "
+"والكيان والطرف والعملة."
 
 #. module: mg_laytime_claims
 #. odoo-python
@@ -1820,8 +1848,12 @@ msgstr "يمكن الإثبات المحاسبي لمطالبة متفق علي�
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/claim.py:0
-msgid "Original invoice identity is permanent; replacement/credit allocation needs a separate reviewed workflow."
-msgstr "هوية الفاتورة الأصلية دائمة؛ ويلزم مسار مستقل خاضع للمراجعة للاستبدال أو توزيع الإشعارات الدائنة."
+msgid ""
+"Original invoice identity is permanent; replacement/credit allocation needs "
+"a separate reviewed workflow."
+msgstr ""
+"هوية الفاتورة الأصلية دائمة؛ ويلزم مسار مستقل خاضع للمراجعة للاستبدال أو "
+"توزيع الإشعارات الدائنة."
 
 #. module: mg_laytime_claims
 #. odoo-python
@@ -1856,7 +1888,8 @@ msgstr "يمكن إعادة فتح السجل المحاسبي المثبت فق
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/claim.py:0
-msgid "Use an independently approved zero agreement without recognized accounting."
+msgid ""
+"Use an independently approved zero agreement without recognized accounting."
 msgstr "يلزم اتفاق صفري معتمد بصورة مستقلة دون إثبات محاسبي مرتبط."
 
 #. module: mg_laytime_claims
@@ -1910,7 +1943,8 @@ msgstr "أنشئ اقتراح اتفاق جديدًا."
 #. module: mg_laytime_claims
 #. odoo-python
 #: code:addons/mg_laytime_claims/models/claim.py:0
-msgid "Agreement review must be independent of the claim preparer and counterparty."
+msgid ""
+"Agreement review must be independent of the claim preparer and counterparty."
 msgstr "يجب أن تكون مراجعة الاتفاق مستقلة عن مُعد المطالبة والطرف المقابل."
 
 #. module: mg_laytime_claims
@@ -1978,7 +2012,6 @@ msgstr "سجل المراجعة المحاسبية دائم."
 msgid "Claim Agreement Versions"
 msgstr "إصدارات اتفاق المطالبة"
 
-
 #. module: mg_laytime_claims
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__partner_id
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim_agreement__partner_id
@@ -2019,3 +2052,19 @@ msgstr "مرفوض"
 #: model:ir.model.fields.selection,name:mg_logistics_approval.selection__mg_maritime_claim_agreement__state__cancelled
 msgid "Cancelled"
 msgstr "ملغى"
+
+#. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_mg_maritime_claim__laytime_key
+msgid "Laytime Key"
+msgstr "مفتاح احتساب زمن السماح"
+
+#. module: mg_laytime_claims
+#: model:ir.actions.server,name:mg_laytime_claims.cron_claim_time_bars_ir_actions_server
+msgid "Maritime claim contractual deadline activities"
+msgstr "أنشطة المهل التعاقدية للمطالبات البحرية"
+
+#. module: mg_laytime_claims
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_account_bank_statement_line__mg_claim_revision
+#: model:ir.model.fields,field_description:mg_laytime_claims.field_account_move__mg_claim_revision
+msgid "Mg Claim Revision"
+msgstr "مراجعة المطالبة"

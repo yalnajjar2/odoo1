@@ -408,3 +408,33 @@ msgstr "مرجع الشهادة"
 #: model:ir.model.fields,field_description:mg_maritime_core.field_mg_vessel_crane__certification_expiry
 msgid "Certification Expiry"
 msgstr "انتهاء الشهادة"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_mg_vessel__crane_count
+msgid "Crane Count"
+msgstr "عدد الرافعات"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_mg_vessel_hold__hatch_ids
+msgid "Hatch"
+msgstr "فتحة العنبر"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_mg_vessel__hatch_count
+msgid "Hatch Count"
+msgstr "عدد فتحات العنابر"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_mg_vessel__hold_count
+msgid "Hold Count"
+msgstr "عدد العنابر"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_mg_reference_type__kind
+msgid "Kind"
+msgstr "النوع"
+
+#. module: mg_maritime_core
+#: model:ir.model.fields,field_description:mg_maritime_core.field_maintenance_equipment__mg_mms_crane_revision
+msgid "Mg Mms Crane Revision"
+msgstr "مراجعة بيانات الرافعة"

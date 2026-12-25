@@ -12,9 +12,9 @@
             <button name="action_resume" type="object" string="Resume" invisible="state != 'suspended'"/>
             <button name="action_replan" type="object" string="Return for Planning" invisible="state not in ['planned','approved','ready','suspended']"/>
             <button name="action_complete" type="object" string="Complete Operations" invisible="state != 'in_progress'"/>
-            <button name="action_financial_review" type="object" string="Financial Review" invisible="state != 'completed'"/>
-            <button name="action_close" type="object" string="Close" groups="mg_logistics_core.group_logistics_manager" invisible="state != 'financial_review'"/>
-            <button name="action_reopen" type="object" string="Reopen Financial Review" groups="mg_logistics_core.group_logistics_manager" invisible="state != 'closed'"/>
+            <button name="action_financial_review" type="object" string="Hand Over for Financial Review" invisible="state != 'completed'"/>
+            <button name="action_close" type="object" string="Close Administratively" groups="mg_logistics_core.group_logistics_manager" invisible="state != 'financial_review'"/>
+            <button name="action_reopen" type="object" string="Reopen Administrative Review" groups="mg_logistics_core.group_logistics_manager" invisible="state != 'closed'"/>
             <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft','planned','pending','approved','ready','rejected']"/>
             <field name="state" widget="statusbar" statusbar_visible="draft,planned,pending,approved,ready,in_progress,completed,financial_review,closed"/>
         </header>
@@ -26,7 +26,7 @@
                 <page string="Readiness"><field name="readiness_errors" readonly="1"/><div class="text-muted">Readiness uses configured certificate validity, minimum crew and critical equipment maintenance. The master retains legal responsibility.</div></page>
                 <page string="Events"><field name="event_ids" context="{'default_company_id': company_id}"><list editable="bottom"><field name="company_id" column_invisible="True"/><field name="occurred_at"/><field name="event_type"/><field name="name"/><field name="location_id"/><field name="note"/></list></field></page>
                 <page string="Noon Reports"><field name="noon_report_ids" context="{'default_company_id': company_id}"><list editable="bottom"><field name="company_id" column_invisible="True"/><field name="reported_at"/><field name="latitude"/><field name="longitude"/><field name="sailing_hours"/><field name="distance_nm"/><field name="fuel_consumed_tonnes"/><field name="remarks"/></list></field></page>
-                <page string="Commercial and Closure"><group><field name="amount"/><field name="currency_id"/><field name="analytic_account_id"/><field name="financial_review_note"/><field name="close_note"/><field name="financial_reviewer_id"/><field name="financial_reviewed_at"/><field name="reopen_reason"/></group></page>
+                <page string="Commercial and Closure"><div class="alert alert-info" role="status">Administrative closure does not certify costs, profitability or bank reconciliation.</div><group><field name="amount"/><field name="currency_id"/><field name="analytic_account_id"/><field name="financial_review_note"/><field name="close_note"/><field name="financial_reviewer_id"/><field name="financial_reviewed_at"/><field name="reopen_reason"/></group></page>
             </notebook>
         </sheet><chatter/></form></field></record>
     <record id="voyage_search" model="ir.ui.view"><field name="name">mg.voyage.search</field><field name="model">mg.voyage</field><field name="arch" type="xml"><search><field name="name"/><field name="vessel_id"/><field name="partner_id"/><filter name="active_operations" string="Active Operations" domain="[('state','in',['ready','in_progress','suspended'])]"/><filter name="awaiting_approval" string="Awaiting Approval" domain="[('state','=','pending')]"/><group><filter name="by_vessel" string="Vessel" context="{'group_by':'vessel_id'}"/><filter name="by_state" string="State" context="{'group_by':'state'}"/></group></search></field></record>

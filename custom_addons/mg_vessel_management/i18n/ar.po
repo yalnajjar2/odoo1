@@ -1065,3 +1065,44 @@ msgstr "الرحلات"
 #: code:addons/mg_vessel_management/models/vessel.py:0
 msgid "You need the standard application permissions to open this register."
 msgstr "تحتاج إلى صلاحيات التطبيق القياسي لفتح هذا السجل."
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.vessel_360_form
+msgid ""
+"<span class=\"o_mg_maritime_eyebrow\">MAJESTIC GLOBAL · MARITIME CONTROL "
+"CENTER</span>"
+msgstr ""
+"<span class=\"o_mg_maritime_eyebrow\">ماجيستك جلوبل · مركز التحكم "
+"البحري</span>"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid ""
+"<span class=\"o_mg_maritime_eyebrow\">MAJESTIC GLOBAL · VESSEL "
+"MANAGEMENT</span>"
+msgstr "<span class=\"o_mg_maritime_eyebrow\">ماجيستك جلوبل · إدارة السفن</span>"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "<span>Version</span>"
+msgstr "<span>الإصدار</span>"
+
+#. module: mg_vessel_management
+#: model:ir.model.fields,field_description:mg_vessel_management.field_mg_vessel_agreement__approval_voyage_id
+msgid "Approval Voyage"
+msgstr "الرحلة محل الاعتماد"
+
+#. module: mg_vessel_management
+#: model:ir.model.fields,field_description:mg_vessel_management.field_mg_vessel_history__flag_id
+msgid "Flag"
+msgstr "علم السفينة"
+
+#. module: mg_vessel_management
+#: model:ir.model.fields,field_description:mg_vessel_management.field_mg_vessel_history__operator_id
+msgid "Operator"
+msgstr "مشغّل السفينة"
+
+#. module: mg_vessel_management
+#: model:ir.model.fields,field_description:mg_vessel_management.field_mg_vessel_history__owner_id
+msgid "Owner"
+msgstr "مالك السفينة"
