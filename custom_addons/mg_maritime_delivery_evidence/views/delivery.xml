@@ -1,0 +1,79 @@
+<odoo>
+    <record id="receipt_list" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.receipt.list</field>
+        <field name="model">mg.maritime.delivery.receipt</field>
+        <field name="arch" type="xml">
+            <list delete="0" duplicate="0">
+                <field name="shipment_id"/><field name="document_id"/><field name="line_id"/>
+                <field name="receiver_id"/><field name="received_at"/><field name="quantity"/>
+                <field name="uom_id"/><field name="state" widget="badge"
+                     decoration-success="state == 'confirmed'" decoration-muted="state == 'void'"/>
+            </list>
+        </field>
+    </record>
+    <record id="receipt_form" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.receipt.form</field>
+        <field name="model">mg.maritime.delivery.receipt</field>
+        <field name="arch" type="xml">
+            <form string="Customer delivery receipt" duplicate="0" delete="0">
+                <header>
+                    <button name="action_confirm" string="Confirm customer receipt" type="object"
+                        groups="mg_maritime_delivery_evidence.group_delivery_reviewer" class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_void" string="Void draft receipt" type="object"
+                        groups="mg_maritime_delivery_evidence.group_delivery_reviewer" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"/>
+                </header>
+                <sheet>
+                    <p class="text-muted">Record the signed customer receipt, not a port discharge or delivery order.</p>
+                    <group>
+                        <group>
+                            <field name="shipment_id" force_save="1" options="{'no_create': True}"/>
+                            <field name="line_id" domain="[('shipment_id', '=', shipment_id)]" options="{'no_create': True}"/>
+                            <field name="leg_id" domain="[('shipment_id', '=', shipment_id)]" options="{'no_create': True}"/>
+                            <field name="document_id" domain="[('shipment_id', '=', shipment_id), ('document_type', '=', 'pod')]" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <field name="receiver_id" options="{'no_create': True}"/><field name="received_at"/>
+                            <field name="quantity"/><field name="uom_id"/><field name="reviewer_id"/><field name="reviewed_at"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="shipment_receipts_form" model="ir.ui.view">
+        <field name="name">mg.shipment.delivery.receipts.form</field>
+        <field name="model">mg.shipment</field>
+        <field name="inherit_id" ref="mg_shipment.view_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="before"><field name="maritime_cargo" invisible="1"/></xpath>
+            <xpath expr="//notebook" position="inside">
+                <page name="mg_customer_receipt" string="Customer receipt" invisible="not maritime_cargo and not mg_customer_receipt_required">
+                    <group>
+                        <field name="mg_customer_receipt_required" readonly="state != 'draft'" groups="mg_maritime_delivery_evidence.group_delivery_reviewer"/>
+                        <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>
+                        <button name="action_mg_customer_receipts" string="Customer delivery receipts" type="object"
+                                class="btn btn-outline-primary" invisible="not mg_customer_receipt_required"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+    <record id="cargo_shipment_receipts_form" model="ir.ui.view">
+        <field name="name">mg.shipment.cargo.delivery.receipts.form</field>
+        <field name="model">mg.shipment</field>
+        <field name="inherit_id" ref="mg_general_cargo.cargo_shipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page name="mg_customer_receipt" string="Customer receipt" invisible="not maritime_cargo and not mg_customer_receipt_required">
+                    <group>
+                        <field name="mg_customer_receipt_required" readonly="state != 'draft'" groups="mg_maritime_delivery_evidence.group_delivery_reviewer"/>
+                        <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>
+                        <button name="action_mg_customer_receipts" string="Customer delivery receipts" type="object"
+                                class="btn btn-outline-primary" invisible="not mg_customer_receipt_required"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
