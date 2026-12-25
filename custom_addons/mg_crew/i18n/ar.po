@@ -59,7 +59,8 @@ msgstr "لا يمكن إدخال حقول مراجعة الإثبات مباشر
 #. module: mg_crew
 #. odoo-python
 #: code:addons/mg_crew/models/qualification.py:0
-msgid "Evidence workflow, company and employee fields cannot be changed directly."
+msgid ""
+"Evidence workflow, company and employee fields cannot be changed directly."
 msgstr "لا يمكن تعديل حالة الإثبات أو الشركة أو البحّار مباشرة."
 
 #. module: mg_crew
@@ -128,8 +129,12 @@ msgstr "يُحفظ إثبات المؤهل ولا يمكن حذفه."
 
 #. module: mg_crew
 #: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
-msgid "Record only a professional reference. This is not approval of a crew assignment or departure."
-msgstr "يُسجّل هنا المرجع المهني فقط. لا يعني تسجيله الموافقة على تعيين البحّار أو مغادرة السفينة."
+msgid ""
+"Record only a professional reference. This is not approval of a crew "
+"assignment or departure."
+msgstr ""
+"يُسجّل هنا المرجع المهني فقط. لا يعني تسجيله الموافقة على تعيين البحّار أو "
+"مغادرة السفينة."
 
 #. module: mg_crew
 #: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__validity
@@ -182,7 +187,9 @@ msgstr "لا يمكن أن تسبق نهاية الصلاحية تاريخ بد�
 
 #. module: mg_crew
 #: model:ir.model.constraint,message:mg_crew.constraint_mg_crew_qualification_unique_qualification
-msgid "This professional evidence is already registered for the employee and start date."
+msgid ""
+"This professional evidence is already registered for the employee and start "
+"date."
 msgstr "سبق تسجيل الإثبات المهني لهذا البحّار وبتاريخ البداية نفسه."
 
 #. module: mg_crew
@@ -225,3 +232,38 @@ msgstr "ضمن فترة الصلاحية المسجلة"
 #: code:addons/mg_crew/models/qualification.py:0
 msgid "Choose an employee from an enabled company."
 msgstr "اختر موظفًا من شركة مفعّلة ضمن صلاحياتك."
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__company_id
+msgid "Company"
+msgstr "الشركة"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__create_uid
+msgid "Created by"
+msgstr "أنشأه"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__create_date
+msgid "Created on"
+msgstr "تاريخ الإنشاء"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__write_uid
+msgid "Last Updated by"
+msgstr "آخر تحديث بواسطة"
+
+#. module: mg_crew
+#: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__write_date
+msgid "Last Updated on"
+msgstr "تاريخ آخر تحديث"

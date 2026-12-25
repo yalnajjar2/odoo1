@@ -76,8 +76,12 @@ msgstr "لا يُبطل القيد إلا مشرف سجل العمل والرا�
 
 #. module: mg_crew_work_rest
 #: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
-msgid "Record actual periods only. Missing time is not treated as rest. This log does not certify compliance."
-msgstr "سجّل الفترات الفعلية فقط. الوقت غير المسجّل لا يُحتسب راحة. هذا السجل لا يُثبت الامتثال."
+msgid ""
+"Record actual periods only. Missing time is not treated as rest. This log "
+"does not certify compliance."
+msgstr ""
+"سجّل الفترات الفعلية فقط. الوقت غير المسجّل لا يُحتسب راحة. هذا السجل لا "
+"يُثبت الامتثال."
 
 #. module: mg_crew_work_rest
 #: model:ir.model.fields.selection,name:mg_crew_work_rest.selection__mg_crew_work_rest__state__recorded
@@ -98,7 +102,9 @@ msgstr "لا يمكن إدخال الحقول الرقابية للفترة ال
 #. module: mg_crew_work_rest
 #. odoo-python
 #: code:addons/mg_crew_work_rest/models/work_rest.py:0
-msgid "Recorded intervals are immutable. Void an incorrect entry and enter its replacement."
+msgid ""
+"Recorded intervals are immutable. Void an incorrect entry and enter its "
+"replacement."
 msgstr "لا يمكن تعديل الفترة المسجلة. أبطل القيد الخاطئ وسجّل بديله."
 
 #. module: mg_crew_work_rest
@@ -134,7 +140,8 @@ msgstr "الحالة"
 
 #. module: mg_crew_work_rest
 #: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
-msgid "The entry will be retained as voided. Record the replacement separately."
+msgid ""
+"The entry will be retained as voided. Record the replacement separately."
 msgstr "سيُحفظ الأصل كمبطل. سجّل الفترة البديلة بصورة مستقلة."
 
 #. module: mg_crew_work_rest
@@ -178,3 +185,8 @@ msgstr "عمل"
 #: code:addons/mg_crew_work_rest/models/work_rest.py:0
 msgid "Work and rest entries are retained and cannot be deleted."
 msgstr "تُحفظ قيود العمل والراحة ولا يسمح بحذفها."
+
+#. module: mg_crew_work_rest
+#: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__currency_id
+msgid "Currency"
+msgstr "العملة"

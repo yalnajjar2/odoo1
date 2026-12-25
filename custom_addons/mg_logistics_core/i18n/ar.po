@@ -158,3 +158,73 @@ msgstr "محطة"
 #: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_location__kind__warehouse
 msgid "Warehouse"
 msgstr "المستودع"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__cancellation
+msgid "Cancellation"
+msgstr "الإلغاء"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__cargo
+msgid "Cargo"
+msgstr "الحمولة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__certificate
+msgid "Certificate"
+msgstr "الشهادة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__container
+msgid "Container"
+msgstr "الحاوية"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__contract
+msgid "Contract"
+msgstr "العقد"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__cost
+msgid "Cost"
+msgstr "التكلفة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__delay
+msgid "Delay"
+msgstr "التأخير"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__equipment
+msgid "Equipment"
+msgstr "المعدات"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__incident
+msgid "Incident"
+msgstr "الحادثة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__permit
+msgid "Permit"
+msgstr "التصريح"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__rank
+msgid "Rank"
+msgstr "الرتبة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__risk
+msgid "Risk"
+msgstr "المخاطر"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__service
+msgid "Service"
+msgstr "الخدمة"
+
+#. module: mg_logistics_core
+#: model:ir.model.fields.selection,name:mg_logistics_core.selection__mg_reference_type__kind__vessel
+msgid "Vessel"
+msgstr "السفينة"

@@ -79,7 +79,8 @@ msgstr "المستخدم المعتمِد"
 #. module: mg_voyage
 #: model:ir.module.module,summary:base.module_mg_voyage
 msgid "Approval-controlled voyages, readiness and multimodal cargo allocation"
-msgstr "رحلات بحرية خاضعة للاعتماد وفحص الجاهزية وتخصيص الشحنات متعددة الوسائط"
+msgstr ""
+"رحلات بحرية خاضعة للاعتماد وفحص الجاهزية وتخصيص الشحنات متعددة الوسائط"
 
 #. module: mg_voyage
 #: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
@@ -129,8 +130,8 @@ msgstr "التحقق من الجاهزية"
 
 #. module: mg_voyage
 #: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
-msgid "Close"
-msgstr "إقفال"
+msgid "Close Administratively"
+msgstr "إقفال إداري"
 
 #. module: mg_voyage
 #: model:ir.model.fields,field_description:mg_voyage.field_mg_voyage__close_note
@@ -234,7 +235,6 @@ msgstr "الأحداث"
 
 #. module: mg_voyage
 #: model:ir.model.fields.selection,name:mg_voyage.selection__mg_voyage__state__financial_review
-#: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
 msgid "Financial Review"
 msgstr "المراجعة المالية"
 
@@ -385,11 +385,11 @@ msgstr "موانع الجاهزية"
 #. module: mg_voyage
 #: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
 msgid ""
-"Readiness uses configured certificate validity, minimum crew and critical equipment "
-"maintenance. The master retains legal responsibility."
+"Readiness uses configured certificate validity, minimum crew and critical "
+"equipment maintenance. The master retains legal responsibility."
 msgstr ""
-"تعتمد الجاهزية على صلاحية الشهادات والحد الأدنى للطاقم وصيانة المعدات الحرجة وفق "
-"الإعدادات. تبقى المسؤولية القانونية على عاتق الربان."
+"تعتمد الجاهزية على صلاحية الشهادات والحد الأدنى للطاقم وصيانة المعدات الحرجة"
+" وفق الإعدادات. تبقى المسؤولية القانونية على عاتق الربان."
 
 #. module: mg_voyage
 #: model:ir.model.fields.selection,name:mg_voyage.selection__mg_voyage__state__ready
@@ -413,8 +413,8 @@ msgstr "ملاحظات"
 
 #. module: mg_voyage
 #: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
-msgid "Reopen Financial Review"
-msgstr "إعادة فتح المراجعة المالية"
+msgid "Reopen Administrative Review"
+msgstr "إعادة فتح المراجعة الإدارية"
 
 #. module: mg_voyage
 #: model:ir.model.fields,field_description:mg_voyage.field_mg_voyage__reopen_reason
@@ -506,3 +506,27 @@ msgstr "الرحلات البحرية"
 #: model:ir.model.fields,field_description:mg_voyage.field_mg_voyage_cargo__weight_tonnes
 msgid "Weight Tonnes"
 msgstr "الوزن (طن)"
+
+#. module: mg_voyage
+#: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
+msgid "Hand Over for Financial Review"
+msgstr "إحالة للمراجعة المالية"
+
+#. module: mg_voyage
+#: model_terms:ir.ui.view,arch_db:mg_voyage.voyage_form
+msgid ""
+"Administrative closure does not certify costs, profitability or bank "
+"reconciliation."
+msgstr ""
+"الإقفال الإداري لا يعتمد تكاليف الرحلة أو ربحيتها أو مطابقتها البنكية."
+
+#. module: mg_voyage
+#: model:ir.model,name:mg_voyage.model_mg_voyage_cargo
+msgid "Voyage Cargo Allocation"
+msgstr "تخصيص حمولة الرحلة"
+
+#. module: mg_voyage
+#: model:ir.actions.act_window,name:mg_voyage.action_voyages
+#: model:ir.ui.menu,name:mg_voyage.menu_voyages
+msgid "Voyage Control Center"
+msgstr "مركز التحكم بالرحلات"

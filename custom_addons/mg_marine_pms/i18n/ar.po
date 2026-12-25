@@ -14,14 +14,20 @@ msgstr "مطابقة صرف ومرتجع قطع الغيار"
 
 #. module: mg_marine_pms
 #: model:ir.model.fields,help:mg_marine_pms.field_maintenance_request__mg_material_balance
-msgid "Live quantity reconciliation from the original stock movements. It does not determine accounting or authorize closure."
-msgstr "مطابقة مباشرة للكميات من حركات المخزون الأصلية. لا تحدد المعالجة المحاسبية ولا تمنح اعتماد الإغلاق."
+msgid ""
+"Live quantity reconciliation from the original stock movements. It does not "
+"determine accounting or authorize closure."
+msgstr ""
+"مطابقة مباشرة للكميات من حركات المخزون الأصلية. لا تحدد المعالجة المحاسبية "
+"ولا تمنح اعتماد الإغلاق."
 
 #. module: mg_marine_pms
 #. odoo-python
 #: code:addons/mg_marine_pms/models/materials.py:0
-msgid "%(part)s: %(issued)s issued, %(returned)s returned, %(net)s net %(unit)s"
-msgstr "%(part)s: المصروف %(issued)s، المرتجع %(returned)s، الصافي %(net)s %(unit)s"
+msgid ""
+"%(part)s: %(issued)s issued, %(returned)s returned, %(net)s net %(unit)s"
+msgstr ""
+"%(part)s: المصروف %(issued)s، المرتجع %(returned)s، الصافي %(net)s %(unit)s"
 
 #. module: mg_marine_pms
 #. odoo-python
@@ -38,5 +44,14 @@ msgstr "صلاحيات المخزون الحالية لا تتيح عرض الم
 #. module: mg_marine_pms
 #. odoo-python
 #: code:addons/mg_marine_pms/models/materials.py:0
-msgid "Reconciliation requires review of the original issue and linked returns. No net quantity is shown."
-msgstr "تحتاج المطابقة إلى مراجعة إذن الصرف الأصلي والمرتجعات المرتبطة. لم يُعرض صافي الكمية."
+msgid ""
+"Reconciliation requires review of the original issue and linked returns. No "
+"net quantity is shown."
+msgstr ""
+"تحتاج المطابقة إلى مراجعة إذن الصرف الأصلي والمرتجعات المرتبطة. لم يُعرض "
+"صافي الكمية."
+
+#. module: mg_marine_pms
+#: model:ir.model.fields,field_description:mg_marine_pms.field_maintenance_request__mg_ship_id
+msgid "Mg Vessel"
+msgstr "السفينة"

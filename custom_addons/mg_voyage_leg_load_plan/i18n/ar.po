@@ -1,3 +1,4 @@
+#
 msgid ""
 msgstr ""
 "Language: ar\n"
@@ -65,6 +66,14 @@ msgstr "خطة الحمولة على خط سير السفينة"
 
 #. module: mg_voyage_leg_load_plan
 #: model_terms:ir.ui.view,arch_db:mg_voyage_leg_load_plan.view_voyage_leg_projection
-msgid "Only explicitly matched maritime legs contribute. This is not actual cargo onboard or stability clearance."
-msgstr "يُحتسب فقط ما ارتبط بمراحل بحرية واضحة. لا يثبت هذا التقدير الحمولة الفعلية أو اعتماد ثبات السفينة."
+msgid ""
+"Only explicitly matched maritime legs contribute. This is not actual cargo "
+"onboard or stability clearance."
+msgstr ""
+"يُحتسب فقط ما ارتبط بمراحل بحرية واضحة. لا يثبت هذا التقدير الحمولة الفعلية "
+"أو اعتماد ثبات السفينة."
 
+#. module: mg_voyage_leg_load_plan
+#: model:ir.model,name:mg_voyage_leg_load_plan.model_mg_voyage_leg
+msgid "Voyage Leg"
+msgstr "مرحلة الإبحار"
