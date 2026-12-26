@@ -1,0 +1,43 @@
+<odoo>
+  <record id="exposure_form" model="ir.ui.view">
+    <field name="name">mg.voyage.purchase.exposure.form</field>
+    <field name="model">mg.voyage.purchase.exposure</field>
+    <field name="arch" type="xml">
+      <form string="Voyage purchase exposure" duplicate="0" delete="0">
+        <sheet>
+          <div class="alert alert-info" role="status">This view reports linked purchase lines only. It does not reserve budgets or authorize purchasing and payment.</div>
+          <group>
+            <group><field name="voyage_id" readonly="id"/><field name="budget_reference" readonly="id"/><field name="budget_limit" readonly="id"/><field name="currency_id" invisible="1"/></group>
+            <group><field name="state" widget="badge"/><field name="blocker" invisible="state == 'ready'"/></group>
+          </group>
+          <group string="Purchase exposure in company currency" invisible="state != 'ready'">
+            <field name="approved_order_value"/><field name="posted_billed_amount"/><field name="open_commitment"/>
+            <field name="exposure_amount"/><field name="remaining_budget"/><field name="has_overrun"/>
+          </group>
+          <field name="purchase_line_ids" readonly="not id">
+            <list editable="bottom" delete="0"><field name="purchase_line_id" options="{'no_create': True}"/></list>
+          </field>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="exposure_list" model="ir.ui.view">
+    <field name="name">mg.voyage.purchase.exposure.list</field>
+    <field name="model">mg.voyage.purchase.exposure</field>
+    <field name="arch" type="xml"><list duplicate="0" delete="0">
+      <field name="voyage_id"/><field name="budget_reference"/><field name="budget_limit"/>
+      <field name="currency_id" column_invisible="True"/><field name="state" widget="badge"/>
+    </list></field>
+  </record>
+  <record id="exposure_voyage_button" model="ir.ui.view">
+    <field name="name">mg.voyage.form.purchase.exposure</field>
+    <field name="model">mg.voyage</field>
+    <field name="inherit_id" ref="mg_voyage_financial_close.financial_close_voyage_button"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='action_mg_financial_close_reviews'][1]" position="after">
+        <button name="action_mg_purchase_exposure" string="Voyage purchase exposure" type="object"
+                class="btn btn-outline-primary" groups="mg_voyage_purchase_exposure.group_exposure"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,3 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_voyage_exposure,mg.voyage.purchase.exposure,model_mg_voyage_purchase_exposure,group_exposure,1,1,1,0
+access_voyage_exposure_line,mg.voyage.purchase.exposure.line,model_mg_voyage_purchase_exposure_line,group_exposure,1,0,1,0
