@@ -37,6 +37,10 @@
               <field name="require_other" readonly="record_state != 'draft'"/>
             </group>
           </group>
+          <group string="Linked document exceptions" groups="mg_voyage_settlement_evidence.group_voyage_settlement"
+                 invisible="not document_exceptions">
+            <field name="document_exceptions" nolabel="1" readonly="1"/>
+          </group>
           <group string="Current approval status">
             <field name="review_status" widget="badge"/><field name="review_message" invisible="not review_message"/>
             <field name="approved_at"/><field name="approver_id"/>

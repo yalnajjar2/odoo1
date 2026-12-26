@@ -113,3 +113,42 @@ class TestFinancialClose(TestVoyageSettlement):
         view = self.env.ref(MODULE + '.financial_close_form')
         self.assertIn('مراجعة الإقفال المالي للرحلة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
         self.assertIn('Voyage financial close review', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+        self.assertIn('استثناءات المستندات المرتبطة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Linked document exceptions', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+
+    def test_document_exceptions_are_specific_and_finance_only(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_' + MODULE)._update_translations(filter_lang='ar_001')
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        invoice = self._bill()
+        backup = self._bill()
+        self._link(voyage, invoice, 'fuel')
+        self._link(voyage, backup, 'crew')
+        unverified = self._bill(amount=30)
+        self._link(voyage, unverified, 'fuel')
+        self._bank_match(unverified, -30)
+        self.assertEqual(unverified.amount_residual, 0)
+        unrelated = self._bill()
+        self._link(self._voyage(analytic_account_id=self.analytic.id), unrelated, 'fuel')
+        review = self._review(voyage)
+        initial = review.with_context(lang='en_US').document_exceptions
+        self.assertIn('open balance', initial)
+        self.assertIn('no current bank reconciliation evidence', initial)
+        reversal = invoice._reverse_moves([{'invoice_date': invoice.invoice_date}])
+        reversal.action_post()
+        review.invalidate_recordset(['document_exceptions'])
+        for lang, reason in (('en_US', 'A posted reversal exists.'),
+                             ('ar_001', 'يوجد قيد عكسي مرحّل.')):
+            detail = review.with_context(lang=lang).document_exceptions
+            self.assertIn(reason, detail)
+            self.assertIn(invoice.name, detail)
+            self.assertIn(backup.name, detail)
+            self.assertNotIn(unrelated.name, detail)
+        public = self.env.ref('base.public_user')
+        with self.assertRaises(AccessError):
+            review.with_user(public).read(['document_exceptions'])
+        with self.assertRaises(AccessError):
+            review.with_user(public)._linked_close_documents()
+        self.maker.group_ids -= self.env.ref('mg_voyage_settlement_evidence.group_voyage_settlement')
+        with self.assertRaises(AccessError):
+            self._as(review, self.maker).read(['document_exceptions'])
