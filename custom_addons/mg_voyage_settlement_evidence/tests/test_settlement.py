@@ -1,6 +1,6 @@
 from datetime import timedelta
 from odoo import Command, fields
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import TransactionCase, tagged
 from odoo.addons.mg_general_cargo.tests.common import CargoFixture
 from odoo.addons.mg_port_agency.tests.test_agency import TestAgency
@@ -265,3 +265,38 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         view = self.env.ref(MODULE + '.settlement_form')
         self.assertIn('أدلة التسوية المالية للرحلة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
         self.assertIn('Voyage settlement evidence', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+        self.assertIn('فاتورة المورد الأصلية المرحّلة',
+                      model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Original posted vendor bill',
+                      model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+
+    def test_cost_drilldown_uses_current_posted_bills_only(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        bill = self._bill()
+        fuel = self._link(voyage, bill, 'fuel')
+        crew = self._link(voyage, self._bill(), 'crew')
+        other = self._link(voyage, self._bill(), 'other')
+
+        action = self._as(voyage, self.manager).action_mg_cost_evidence()
+        self.assertEqual(set(self._as(fuel, self.manager).search(action['domain']).ids),
+                         set((fuel | crew).ids))
+        self.assertEqual(fuel.action_open_original_cost_bill()['res_id'], bill.id)
+        self.assertEqual(crew.action_open_original_cost_bill()['res_id'], crew.invoice_id.id)
+        with self.assertRaises(UserError):
+            other.action_open_original_cost_bill()
+
+        self.maker.group_ids -= self.env.ref(MODULE + '.group_voyage_settlement')
+        with self.assertRaises(AccessError):
+            self._as(fuel, self.maker).action_open_original_cost_bill()
+        disallowed = self._voyage(vessel_id=self.vessel_b.id, analytic_account_id=self.analytic.id)
+        hidden = self._link(disallowed, self._bill(), 'fuel')
+        self.scoped.group_ids += self.env.ref(MODULE + '.group_voyage_settlement')
+        with self.assertRaises(AccessError):
+            self._as(hidden, self.scoped).action_open_original_cost_bill()
+
+        reversal = bill._reverse_moves([{'invoice_date': fields.Date.today()}])
+        reversal.action_post()
+        self.assertEqual(self._state(fuel), 'source')
+        with self.assertRaises(UserError):
+            fuel.action_open_original_cost_bill()
+        self.assertEqual(crew.action_open_original_cost_bill()['res_id'], crew.invoice_id.id)

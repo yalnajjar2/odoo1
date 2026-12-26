@@ -150,3 +150,23 @@ msgstr "أدلة التسوية المالية لرحلات ماجيستك"
 #: model:ir.module.module,summary:base.module_mg_voyage_settlement_evidence
 msgid "Live voyage checks against original posted documents and bank reconciliation"
 msgstr "تحقق مباشر من مستندات الرحلة المرحلة والمطابقة البنكية الأصلية"
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.voyage_settlement_button
+msgid "Fuel and crew accounting sources"
+msgstr "المصادر المحاسبية لتكاليف الوقود والطاقم"
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Original posted vendor bill"
+msgstr "فاتورة المورد الأصلية المرحّلة"
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Review the fuel or crew accounting source before opening it."
+msgstr "راجع المستند المحاسبي لتكلفة الوقود أو الطاقم قبل فتحه."

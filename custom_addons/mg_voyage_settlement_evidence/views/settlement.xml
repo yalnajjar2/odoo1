@@ -15,6 +15,11 @@
     <field name="model">mg.voyage.settlement.document</field>
     <field name="arch" type="xml">
       <form string="Voyage settlement evidence" delete="0" duplicate="0">
+        <header>
+          <button name="action_open_original_cost_bill" string="Original posted vendor bill" type="object"
+                  groups="mg_voyage_settlement_evidence.group_voyage_settlement"
+                  invisible="category not in ['fuel', 'crew'] or state == 'source'"/>
+        </header>
         <sheet>
           <div class="alert alert-info" role="status">This view checks the linked documents only. It does not close the voyage or certify complete costs.</div>
           <group>
@@ -40,6 +45,8 @@
     <field name="arch" type="xml">
       <xpath expr="//button[@name='action_mg_release_posted_port_references'][1]" position="after">
         <button name="action_mg_settlement_documents" string="Voyage settlement evidence" type="object"
+             class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
+        <button name="action_mg_cost_evidence" string="Fuel and crew accounting sources" type="object"
              class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
       </xpath>
     </field>
