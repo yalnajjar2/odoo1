@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_voyage_button
+msgid "Voyage purchase exposure"
+msgstr "التعرّض المالي لمشتريات الرحلة"
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Voyage purchase exposure access is required."
+msgstr "يلزم تخويل مراجعة التعرّض المالي لمشتريات الرحلة."
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__budget_reference
+msgid "Budget reference"
+msgstr "مرجع الموازنة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__budget_limit
+msgid "Reference budget ceiling"
+msgstr "السقف المرجعي للموازنة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__approved_order_value
+msgid "Confirmed purchase order value"
+msgstr "قيمة أوامر الشراء المؤكدة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__posted_billed_amount
+msgid "Net posted supplier bill amount"
+msgstr "صافي فواتير الموردين المرحلة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__open_commitment
+msgid "Remaining purchase commitment"
+msgstr "التزام الشراء المتبقي"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__exposure_amount
+msgid "Total purchase exposure"
+msgstr "إجمالي التعرّض المالي للمشتريات"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__remaining_budget
+msgid "Remaining reference budget"
+msgstr "المتبقي من سقف الموازنة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__has_overrun
+msgid "Above reference ceiling"
+msgstr "تجاوز السقف المرجعي"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields.selection,name:mg_voyage_purchase_exposure.selection__mg_voyage_purchase_exposure__state__ready
+msgid "Source amounts available"
+msgstr "المبالغ متاحة من المصادر"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields.selection,name:mg_voyage_purchase_exposure.selection__mg_voyage_purchase_exposure__state__blocked
+msgid "Source review required"
+msgstr "مراجعة المصادر مطلوبة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.constraint,message:mg_voyage_purchase_exposure.constraint_mg_voyage_purchase_exposure_one_per_voyage
+msgid "Use one purchase exposure scope per voyage."
+msgstr "استخدم نطاقًا واحدًا لمشتريات كل رحلة."
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.constraint,message:mg_voyage_purchase_exposure.constraint_mg_voyage_purchase_exposure_positive_budget
+msgid "The reference ceiling must be positive."
+msgstr "يجب أن يكون السقف المرجعي أكبر من الصفر."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Enter a traceable budget reference."
+msgstr "أدخل مرجع موازنة يمكن الرجوع إليه."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Amounts and source state are calculated from original documents."
+msgstr "تُحتسب المبالغ وحالة المصدر من المستندات الأصلية."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "The reference ceiling and voyage scope are retained as entered; use the authorized budget process for changes."
+msgstr "يُحفظ سقف الموازنة ونطاق الرحلة كما أُدخلا. استخدم إجراء الموازنة المعتمد لأي تعديل."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Purchase exposure history cannot be deleted."
+msgstr "لا يمكن حذف سجل التعرّض المالي للمشتريات."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Link at least one original purchase order line."
+msgstr "اربط بندًا أصليًا واحدًا على الأقل من أمر شراء."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Access to one or more original purchasing or accounting records is missing."
+msgstr "لا تتوفر صلاحية الوصول إلى واحد أو أكثر من مصادر المشتريات أو المحاسبة."
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.constraint,message:mg_voyage_purchase_exposure.constraint_mg_voyage_purchase_exposure_line_native_line_once
+msgid "An entire purchase line can belong to only one voyage scope."
+msgstr "يمكن ربط بند الشراء بكامل قيمته بنطاق رحلة واحدة فقط."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "The original purchase line cannot be reassigned."
+msgstr "لا يمكن إعادة إسناد بند أمر الشراء الأصلي."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "The original purchase line reference cannot be deleted."
+msgstr "لا يمكن حذف مرجع بند أمر الشراء الأصلي."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Use a positive original purchase line fully allocated to this voyage in the same company."
+msgstr "اختر بند شراء أصليًا موجب القيمة، مخصصًا بالكامل لهذه الرحلة وفي الشركة نفسها."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "A posted credit note is missing its original purchase line link."
+msgstr "يوجد إشعار دائن مرحّل غير مربوط ببند أمر الشراء الأصلي."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "A posted bill differs in currency or voyage allocation; review the native documents."
+msgstr "تختلف عملة فاتورة مرحلة أو نسبة تخصيصها للرحلة. راجع المستندات الأصلية."
+
+#. module: mg_voyage_purchase_exposure
+#. odoo-python
+#: code:addons/mg_voyage_purchase_exposure/models/exposure.py:0
+msgid "Posted credits exceed posted bills for this purchase line."
+msgstr "تتجاوز الإشعارات الدائنة المرحلة الفواتير المرحلة لهذا البند."
+
+#. module: mg_voyage_purchase_exposure
+#: model:res.groups,name:mg_voyage_purchase_exposure.group_exposure
+msgid "Voyage Purchase Exposure Reviewer"
+msgstr "مراجع التعرّض المالي لمشتريات الرحلات"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "This view reports linked purchase lines only. It does not reserve budgets or authorize purchasing and payment."
+msgstr "يعرض هذا التقرير بنود المشتريات المرتبطة فقط، ولا يحجز موازنة أو يعتمد شراءً أو دفعًا."
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Purchase exposure in company currency"
+msgstr "التعرّض المالي للمشتريات بعملة الشركة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__voyage_id
+msgid "Voyage"
+msgstr "الرحلة البحرية"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__blocker
+msgid "Blocker"
+msgstr "سبب التوقف"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__state
+msgid "State"
+msgstr "الحالة"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__purchase_line_ids
+msgid "Purchase Lines"
+msgstr "بنود المشتريات"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure_line__purchase_line_id
+msgid "Purchase Line"
+msgstr "بند أمر الشراء"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_purchase_exposure
+msgid "Majestic Voyage Purchase Exposure"
+msgstr "التعرّض المالي لمشتريات رحلات ماجيستك"
+
+#. module: mg_voyage_purchase_exposure
+#: model:ir.module.module,summary:base.module_mg_voyage_purchase_exposure
+msgid "Purchase commitments and posted supplier bills without double counting"
+msgstr "التزامات الشراء وفواتير الموردين المرحلة دون احتساب مزدوج"

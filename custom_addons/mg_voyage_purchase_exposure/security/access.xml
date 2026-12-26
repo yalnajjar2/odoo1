@@ -1,0 +1,16 @@
+<odoo>
+  <record id="group_exposure" model="res.groups">
+    <field name="name">Voyage Purchase Exposure Reviewer</field>
+    <field name="implied_ids" eval="[Command.link(ref('mg_voyage_settlement_evidence.group_voyage_settlement')), Command.link(ref('purchase.group_purchase_user'))]"/>
+  </record>
+  <record id="rule_exposure_scope" model="ir.rule">
+    <field name="name">Voyage exposure company and vessel scope</field>
+    <field name="model_id" ref="model_mg_voyage_purchase_exposure"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)] + ([('voyage_id.vessel_id', 'in', user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else [])</field>
+  </record>
+  <record id="rule_exposure_line_scope" model="ir.rule">
+    <field name="name">Voyage exposure source company and vessel scope</field>
+    <field name="model_id" ref="model_mg_voyage_purchase_exposure_line"/>
+    <field name="domain_force">[('company_id', 'in', company_ids)] + ([('scope_id.voyage_id.vessel_id', 'in', user.mg_allowed_vessel_ids.ids)] if user.has_group('mg_maritime_security.group_vessel_restricted') and not user.has_group('mg_maritime_security.group_fleet_wide') else [])</field>
+  </record>
+</odoo>
