@@ -2,56 +2,56 @@
 <record id="stock_binding_list" model="ir.ui.view"><field name="name">mg.bunker.stock.binding.list</field><field name="model">mg.bunker.stock.binding</field><field name="arch" type="xml"><list><field name="tank_id"/><field name="location_id"/><field name="company_id" groups="base.group_multi_company"/></list></field></record>
 <record id="stock_binding_form" model="ir.ui.view"><field name="name">mg.bunker.stock.binding.form</field><field name="model">mg.bunker.stock.binding</field><field name="arch" type="xml"><form edit="0" delete="0"><sheet><group><field name="tank_id"/><field name="location_id"/></group></sheet></form></field></record>
 <record id="comparison_list" model="ir.ui.view"><field name="name">mg.bunker.stock.comparison.list</field><field name="model">mg.bunker.stock.comparison</field><field name="arch" type="xml"><list create="0" edit="0" delete="0"><field name="reading_id"/><field name="binding_id"/><field name="observed_at"/><field name="compared_at"/><field name="owned_quantity"/><field name="consigned_quantity"/><field name="variance"/><field name="uom_id"/></list></field></record>
-<record id="comparison_form" model="ir.ui.view"><field name="name">mg.bunker.stock.comparison.form</field><field name="model">mg.bunker.stock.comparison</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><div class="alert alert-warning" role="status">هذه مقارنة بالكمية في لقطة معاملة المخزون وقت المقارنة، وليست رصيدًا تاريخيًا عند القياس أو تسوية مخزون أو قيدًا محاسبيًا. راجع فرق التوقيت وملكية الوقود قبل اتخاذ إجراء.</div><group><field name="binding_id"/><field name="reading_id"/><field name="observed_at"/><field name="compared_at"/><field name="actor_id"/><field name="observed_quantity"/><field name="owned_quantity"/><field name="consigned_quantity"/><field name="variance"/><field name="uom_id"/><field name="reason"/></group></sheet></form></field></record>
-<record id="comparison_wizard_form" model="ir.ui.view"><field name="name">mg.bunker.comparison.wizard.form</field><field name="model">mg.bunker.comparison.wizard</field><field name="arch" type="xml"><form string="مقارنة الوقود بالمخزون"><div class="alert alert-info" role="status">تقرأ العملية المخزون القياسي دون تعديله، وتتطلب صلاحية الإشراف على الأسطول وصلاحية قراءة المخزون الأصلية.</div><group><field name="binding_id"/><field name="reading_id"/><field name="reason"/></group><footer><button name="action_capture" type="object" string="حفظ المقارنة" class="btn-primary"/><button special="cancel" string="إلغاء"/></footer></form></field></record>
-<record id="action_stock_bindings" model="ir.actions.act_window"><field name="name">ربط الخزانات بالمخزون</field><field name="res_model">mg.bunker.stock.binding</field><field name="view_mode">list,form</field></record>
-<record id="action_comparisons" model="ir.actions.act_window"><field name="name">مقارنات الوقود والمخزون</field><field name="res_model">mg.bunker.stock.comparison</field><field name="view_mode">list,form</field></record>
-<record id="action_comparison_wizard" model="ir.actions.act_window"><field name="name">إعداد مقارنة مخزون</field><field name="res_model">mg.bunker.comparison.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
-<menuitem id="menu_stock_bindings" name="ربط الخزانات بالمخزون" parent="menu_bunker" action="action_stock_bindings" groups="mg_maritime_security.group_fleet_wide"/>
-<menuitem id="menu_comparisons" name="مقارنات المخزون" parent="menu_bunker" action="action_comparisons" groups="mg_maritime_security.group_fleet_wide"/>
-<menuitem id="menu_comparison_wizard" name="إعداد مقارنة مخزون" parent="menu_bunker" action="action_comparison_wizard" groups="mg_maritime_security.group_fleet_wide"/>
+<record id="comparison_form" model="ir.ui.view"><field name="name">mg.bunker.stock.comparison.form</field><field name="model">mg.bunker.stock.comparison</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><div class="alert alert-warning" role="status">This compares a stock snapshot taken at comparison time. It is not the historical balance at observation time, a stock adjustment, or an accounting entry. Review timing differences and fuel ownership before acting.</div><group><field name="binding_id"/><field name="reading_id"/><field name="observed_at"/><field name="compared_at"/><field name="actor_id"/><field name="observed_quantity"/><field name="owned_quantity"/><field name="consigned_quantity"/><field name="variance"/><field name="uom_id"/><field name="reason"/></group></sheet></form></field></record>
+<record id="comparison_wizard_form" model="ir.ui.view"><field name="name">mg.bunker.comparison.wizard.form</field><field name="model">mg.bunker.comparison.wizard</field><field name="arch" type="xml"><form string="Compare Fuel with Inventory"><div class="alert alert-info" role="status">This operation reads standard inventory without changing it and requires both fleet supervision and inventory read access.</div><group><field name="binding_id"/><field name="reading_id"/><field name="reason"/></group><footer><button name="action_capture" type="object" string="Save Comparison" class="btn-primary"/><button special="cancel" string="Cancel"/></footer></form></field></record>
+<record id="action_stock_bindings" model="ir.actions.act_window"><field name="name">Tank Inventory Links</field><field name="res_model">mg.bunker.stock.binding</field><field name="view_mode">list,form</field></record>
+<record id="action_comparisons" model="ir.actions.act_window"><field name="name">Fuel and Inventory Comparisons</field><field name="res_model">mg.bunker.stock.comparison</field><field name="view_mode">list,form</field></record>
+<record id="action_comparison_wizard" model="ir.actions.act_window"><field name="name">Prepare Inventory Comparison</field><field name="res_model">mg.bunker.comparison.wizard</field><field name="view_mode">form</field><field name="target">new</field></record>
+<menuitem id="menu_stock_bindings" name="Tank Inventory Links" parent="menu_bunker" action="action_stock_bindings" groups="mg_maritime_security.group_fleet_wide"/>
+<menuitem id="menu_comparisons" name="Inventory Comparisons" parent="menu_bunker" action="action_comparisons" groups="mg_maritime_security.group_fleet_wide"/>
+<menuitem id="menu_comparison_wizard" name="Prepare Inventory Comparison" parent="menu_bunker" action="action_comparison_wizard" groups="mg_maritime_security.group_fleet_wide"/>
 <record id="rob_form" model="ir.ui.view">
     <field name="name">mg.bunker.rob.wizard.form</field>
     <field name="model">mg.bunker.rob.wizard</field>
     <field name="arch" type="xml">
-        <form string="مراجعة رصيد الوقود">
-            <div class="alert alert-info" role="alert">يشمل التقرير الوقود بجميع ملكياته والحركات المنجزة المتاحة لك بعد البداية وحتى النهاية. لا يعتمد الجرد أو يثبت الاستهلاك محاسبيًا.</div>
+        <form string="Fuel Balance Review">
+            <div class="alert alert-info" role="alert">The report includes fuel under all ownerships and completed moves visible to you, after the start and through the end. It neither approves an inventory count nor posts fuel consumption.</div>
             <group>
                 <field name="binding_id" options="{'no_create': True}"/>
                 <field name="opening_id" options="{'no_create': True}"/>
                 <field name="closing_id" options="{'no_create': True}"/>
             </group>
             <group invisible="not binding_id or not opening_id or not closing_id">
-                <group string="الفترة والقياسات">
+                <group string="Period and Readings">
                     <field name="opening_at"/><field name="closing_at"/><field name="unit_id"/>
                     <field name="opening"/><field name="closing"/>
                 </group>
-                <group string="حركة الوقود">
+                <group string="Fuel Movements">
                     <field name="receipts"/><field name="inbound"/><field name="outbound"/>
                     <field name="consumption"/><field name="daily_rate"/>
                     <field name="adjustments"/><field name="other"/><field name="review_count"/>
                 </group>
-                <group string="نتيجة المراجعة"><field name="expected"/><field name="variance"/></group>
+                <group string="Review Result"><field name="expected"/><field name="variance"/></group>
             </group>
             <footer>
-                <button name="action_lines" type="object" string="عرض الحركات الأصلية" class="btn-primary"/>
-                <button special="cancel" string="إغلاق"/>
+                <button name="action_lines" type="object" string="View Original Moves" class="btn-primary"/>
+                <button special="cancel" string="Close"/>
             </footer>
         </form>
     </field>
 </record>
 <record id="rob_action" model="ir.actions.act_window">
-    <field name="name">مراجعة رصيد الوقود</field>
+    <field name="name">Fuel Balance Review</field>
     <field name="res_model">mg.bunker.rob.wizard</field>
     <field name="view_mode">form</field><field name="target">new</field>
 </record>
-<menuitem id="menu_rob" name="رصيد الوقود بين قراءتين" parent="menu_bunker" action="rob_action" groups="mg_maritime_security.group_fleet_wide"/>
+<menuitem id="menu_rob" name="Fuel Balance Between Readings" parent="menu_bunker" action="rob_action" groups="mg_maritime_security.group_fleet_wide"/>
 <record id="consumption_form" model="ir.ui.view">
     <field name="name">mg.bunker.consumption.rule.form</field>
     <field name="model">mg.bunker.consumption.rule</field>
     <field name="arch" type="xml">
         <form edit="0" delete="0" duplicate="0"><sheet>
-            <div role="status" class="alert alert-info">يحل الإصدار محل السابق من وقت النفاذ. اترك الوجهة فارغة لتعليق التصنيف. يسري التغيير بأثر رجعي عند اختيار تاريخ سابق.</div>
+            <div role="status" class="alert alert-info">This version replaces the previous version from its effective time. Leave the destination blank to suspend classification. Selecting a past effective time applies the change retrospectively.</div>
             <group><field name="binding_id"/><field name="effective_at"/><field name="destination_id"/><field name="reference"/></group>
         </sheet></form>
     </field>
@@ -64,9 +64,9 @@
     </field>
 </record>
 <record id="consumption_action" model="ir.actions.act_window">
-    <field name="name">سياسات تصنيف الاستهلاك</field>
+    <field name="name">Consumption Classification Policies</field>
     <field name="res_model">mg.bunker.consumption.rule</field>
     <field name="view_mode">list,form</field>
 </record>
-<menuitem id="menu_consumption" name="سياسات تصنيف الاستهلاك" parent="menu_bunker" action="consumption_action" groups="mg_maritime_security.group_fleet_wide"/>
+<menuitem id="menu_consumption" name="Consumption Classification Policies" parent="menu_bunker" action="consumption_action" groups="mg_maritime_security.group_fleet_wide"/>
 </odoo>

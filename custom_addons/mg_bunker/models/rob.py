@@ -8,28 +8,28 @@ from .stock_comparison import authorize_stock
 
 class BunkerPeriod(models.TransientModel):
     _name = 'mg.bunker.rob.wizard'
-    _description = 'مراجعة رصيد الوقود بين قراءتين'
+    _description = 'Fuel Balance Review Between Readings'
     _check_company_auto = True
 
-    binding_id = fields.Many2one('mg.bunker.stock.binding', string='ربط الخزان', required=True, check_company=True)
+    binding_id = fields.Many2one('mg.bunker.stock.binding', string='Tank Link', required=True, check_company=True)
     company_id = fields.Many2one(related='binding_id.company_id', store=True, index=True)
-    opening_id = fields.Many2one('mg.bunker.reading', string='قراءة البداية', required=True, check_company=True)
-    closing_id = fields.Many2one('mg.bunker.reading', string='قراءة النهاية', required=True, check_company=True)
-    opening_at = fields.Datetime(related='opening_id.observed_at', compute_sudo=False, string='بداية الفترة')
-    closing_at = fields.Datetime(related='closing_id.observed_at', compute_sudo=False, string='نهاية الفترة')
-    unit_id = fields.Many2one(related='opening_id.uom_id', compute_sudo=False, string='وحدة القياس')
-    opening = fields.Float(related='opening_id.quantity', compute_sudo=False, string='الرصيد الافتتاحي')
-    closing = fields.Float(related='closing_id.quantity', compute_sudo=False, string='الرصيد المقاس')
-    receipts = fields.Float(compute='_compute_period', string='وارد من الموردين')
-    inbound = fields.Float(compute='_compute_period', string='تحويلات واردة')
-    daily_rate = fields.Float(compute="_compute_period", string="متوسط الاستهلاك المصنف لكل ٢٤ ساعة")
-    consumption = fields.Float(compute="_compute_period", string="الاستهلاك المصنف")
-    outbound = fields.Float(compute='_compute_period', string='تحويلات صادرة')
-    adjustments = fields.Float(compute='_compute_period', string='صافي الجرد قيد المراجعة')
-    other = fields.Float(compute='_compute_period', string='صافي الحركات الأخرى')
-    expected = fields.Float(compute='_compute_period', string='الرصيد المتوقع وفق الحركات')
-    variance = fields.Float(compute='_compute_period', string='المقاس ناقص المتوقع')
-    review_count = fields.Integer(compute='_compute_period', string='حركات تتطلب التصنيف أو الاعتماد')
+    opening_id = fields.Many2one('mg.bunker.reading', string='Opening Reading', required=True, check_company=True)
+    closing_id = fields.Many2one('mg.bunker.reading', string='Closing Reading', required=True, check_company=True)
+    opening_at = fields.Datetime(related='opening_id.observed_at', compute_sudo=False, string='Period Start')
+    closing_at = fields.Datetime(related='closing_id.observed_at', compute_sudo=False, string='Period End')
+    unit_id = fields.Many2one(related='opening_id.uom_id', compute_sudo=False, string='Unit of Measure')
+    opening = fields.Float(related='opening_id.quantity', compute_sudo=False, string='Opening Balance')
+    closing = fields.Float(related='closing_id.quantity', compute_sudo=False, string='Measured Balance')
+    receipts = fields.Float(compute='_compute_period', string='Supplier Receipts')
+    inbound = fields.Float(compute='_compute_period', string='Inbound Transfers')
+    daily_rate = fields.Float(compute="_compute_period", string='Average Classified Consumption per 24 Hours')
+    consumption = fields.Float(compute="_compute_period", string='Classified Consumption')
+    outbound = fields.Float(compute='_compute_period', string='Outbound Transfers')
+    adjustments = fields.Float(compute='_compute_period', string='Net Inventory Adjustments Under Review')
+    other = fields.Float(compute='_compute_period', string='Net Other Movements')
+    expected = fields.Float(compute='_compute_period', string='Expected Balance from Movements')
+    variance = fields.Float(compute='_compute_period', string='Measured Less Expected')
+    review_count = fields.Integer(compute='_compute_period', string='Movements Requiring Classification or Approval')
 
     @api.constrains('binding_id', 'opening_id', 'closing_id')
     def _validate_period(self):
@@ -40,11 +40,11 @@ class BunkerPeriod(models.TransientModel):
             readings = row.opening_id | row.closing_id
             readings.check_access('read')
             if any(r.tank_id != row.binding_id.tank_id or r.uom_id != row.unit_id for r in readings):
-                raise ValidationError(_('اختر قراءتين لنفس الخزان وبوحدة واحدة.'))
+                raise ValidationError(_('Choose two readings for the same tank in the same unit.'))
             if row.opening_at >= row.closing_at:
-                raise ValidationError(_('يجب أن تسبق قراءة البداية قراءة النهاية.'))
+                raise ValidationError(_('The opening reading must precede the closing reading.'))
             if readings.search_count([('correction_of_id', 'in', readings.ids)], limit=1):
-                raise ValidationError(_('استخدم أحدث تصحيح للقراءة.'))
+                raise ValidationError(_('Use the latest correction of the reading.'))
 
     def _lines(self):
         self.ensure_one()
@@ -89,10 +89,10 @@ class BunkerPeriod(models.TransientModel):
                         key = 'other'
                     review += key in ('other', 'adjustments')
                     if not line.product_uom_id._has_common_reference(row.unit_id):
-                        raise ValidationError(_('وحدة الحركة غير متوافقة مع وحدة الخزان.'))
+                        raise ValidationError(_('The movement unit is incompatible with the tank unit.'))
                     qty = line.product_uom_id._compute_quantity(line.quantity, row.unit_id, round=False)
                     if not math.isfinite(qty) or qty < 0:
-                        raise ValidationError(_('راجع كمية حركة الوقود.'))
+                        raise ValidationError(_('Review the fuel movement quantity.'))
                     totals[key] += qty if incoming or key in ('outbound', 'consumption') else -qty
             for key, value in totals.items():
                 row[key] = value
@@ -106,26 +106,26 @@ class BunkerPeriod(models.TransientModel):
     def action_lines(self):
         self.ensure_one()
         self.check_access('read')
-        return {'type': 'ir.actions.act_window', 'name': _('تفاصيل حركات الوقود'),
+        return {'type': 'ir.actions.act_window', 'name': _('Fuel Movement Details'),
                 'res_model': 'stock.move.line', 'view_mode': 'list,form',
                 'domain': [('id', 'in', self._lines().ids)], 'context': {'create': False}}
 
 
 class ConsumptionRule(models.Model):
     _name = 'mg.bunker.consumption.rule'
-    _description = 'إصدار تصنيف استهلاك الوقود'
+    _description = 'Fuel Consumption Classification Version'
     _order = 'effective_at desc'
     _rec_name = 'reference'
     _check_company_auto = True
 
-    binding_id = fields.Many2one('mg.bunker.stock.binding', string='ربط الخزان', required=True,
+    binding_id = fields.Many2one('mg.bunker.stock.binding', string='Tank Link', required=True,
                                  check_company=True, ondelete='restrict', index=True)
     company_id = fields.Many2one(related='binding_id.company_id', store=True, index=True)
-    effective_at = fields.Datetime(string='بدء النفاذ', required=True)
-    destination_id = fields.Many2one('stock.location', string='وجهة الاستهلاك', check_company=True,
+    effective_at = fields.Datetime(string='Effective From', required=True)
+    destination_id = fields.Many2one('stock.location', string='Consumption Destination', check_company=True,
                                      domain=[('usage', '=', 'production')], ondelete='restrict')
-    reference = fields.Char(string='مرجع سياسة التصنيف', required=True)
-    _unique_start = models.Constraint('UNIQUE(binding_id, effective_at)', 'يوجد إصدار للخزان في هذا التوقيت.')
+    reference = fields.Char(string='Classification Policy Reference', required=True)
+    _unique_start = models.Constraint('UNIQUE(binding_id, effective_at)', 'A version already exists for the tank at this time.')
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -138,13 +138,13 @@ class ConsumptionRule(models.Model):
             if dest:
                 dest.check_access('read')
                 if dest.usage != 'production' or dest.company_id != rule.binding_id.company_id:
-                    raise ValidationError(_('اختر موقع استهلاك إنتاجيًا تابعًا لشركة الخزان.'))
+                    raise ValidationError(_("Choose a production consumption location belonging to the tank's company."))
             if not rule.reference.strip():
-                raise ValidationError(_('أدخل مرجع السياسة.'))
+                raise ValidationError(_('Enter the policy reference.'))
         return rules
 
     def write(self, vals):
-        raise ValidationError(_('أضف إصدارًا جديدًا لتغيير التصنيف.'))
+        raise ValidationError(_('Add a new version to change the classification.'))
 
     def unlink(self):
-        raise ValidationError(_('لا يمكن حذف إصدار التصنيف.'))
+        raise ValidationError(_('Classification versions cannot be deleted.'))
