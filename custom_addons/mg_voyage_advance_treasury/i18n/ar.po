@@ -1,0 +1,108 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_advance_treasury
+#. odoo-python
+#: code:addons/mg_voyage_advance_treasury/models/treasury.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.voyage_treasury_button
+msgid "Agent advances and bank evidence"
+msgstr "سلف الوكلاء والأدلة البنكية"
+
+#. module: mg_voyage_advance_treasury
+#. odoo-python
+#: code:addons/mg_voyage_advance_treasury/models/treasury.py:0
+msgid "Agency finance access is required."
+msgstr "يلزم تخويل محاسبة الوكلاء للوصول إلى الأدلة."
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_bank_evidence_state__unverified
+msgid "Bank debit not established"
+msgstr "الخصم البنكي غير مثبت"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_bank_evidence_state__matched
+msgid "Bank debit matched"
+msgstr "الخصم مطابق لكشف البنك"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_application_state__review
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_bank_evidence_state__review
+msgid "Source review required"
+msgstr "مراجعة المصادر مطلوبة"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_bank_evidence_state
+msgid "Bank debit evidence"
+msgstr "دليل الخصم البنكي"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_application_state__unused
+msgid "Unapplied"
+msgstr "غير مسوّاة"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_application_state__partial
+msgid "Partially applied"
+msgstr "مسوّاة جزئيًا"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields.selection,name:mg_voyage_advance_treasury.selection__mg_port_agent_advance__mg_application_state__complete
+msgid "Fully applied"
+msgstr "مسوّاة بالكامل"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_application_state
+msgid "Application to agent bills"
+msgstr "تسوية سلفة الوكيل مع الفواتير"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_applied_amount
+msgid "Applied to approved agent bills"
+msgstr "المسوّى مع فواتير الوكيل المعتمدة"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_unapplied_amount
+msgid "Unapplied advance amount"
+msgstr "المتبقي من السلفة غير المسوّى"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_statement_ids
+msgid "Original bank transaction lines"
+msgstr "سطور العمليات البنكية الأصلية"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.model.fields,field_description:mg_voyage_advance_treasury.field_mg_port_agent_advance__mg_applied_bill_ids
+msgid "Original bills matched to the advance"
+msgstr "الفواتير الأصلية المسوّاة مع السلفة"
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Agent advance treasury evidence"
+msgstr "أدلة خزينة سلفة الوكيل"
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Bank debit and application to supplier bills are separate. This view does not execute payments."
+msgstr "الخصم البنكي وتسوية السلفة مع الفواتير إثباتان منفصلان. لا تنفّذ هذه الشاشة أي دفعة."
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Bank debit"
+msgstr "الخصم البنكي"
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Application to supplier bills"
+msgstr "التسوية مع فواتير المورد"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_advance_treasury
+msgid "Majestic Voyage Advance Treasury"
+msgstr "خزينة سلف رحلات ماجيستك"
+
+#. module: mg_voyage_advance_treasury
+#: model:ir.module.module,summary:base.module_mg_voyage_advance_treasury
+msgid "Separate bank debit evidence from application of agent advances to bills"
+msgstr "فصل إثبات الخصم البنكي عن تسوية سلفة الوكيل مع الفواتير"

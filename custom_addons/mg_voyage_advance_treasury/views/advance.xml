@@ -1,0 +1,50 @@
+<odoo>
+  <record id="advance_treasury_list" model="ir.ui.view">
+    <field name="name">mg.port.agent.advance.treasury.list</field>
+    <field name="model">mg.port.agent.advance</field>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+      <list create="0" edit="0" delete="0" duplicate="0">
+        <field name="pda_id"/><field name="payment_id"/><field name="amount"/><field name="currency_id" column_invisible="True"/>
+        <field name="mg_bank_evidence_state" widget="badge" decoration-success="mg_bank_evidence_state == 'matched'" groups="mg_port_agency.group_agency_finance"/>
+        <field name="mg_application_state" widget="badge" decoration-success="mg_application_state == 'complete'" groups="mg_port_agency.group_agency_finance"/>
+      </list>
+    </field>
+  </record>
+  <record id="advance_treasury_form" model="ir.ui.view">
+    <field name="name">mg.port.agent.advance.treasury.form</field>
+    <field name="model">mg.port.agent.advance</field>
+    <field name="priority">90</field>
+    <field name="arch" type="xml">
+      <form string="Agent advance treasury evidence" create="0" edit="0" delete="0" duplicate="0">
+        <sheet>
+          <div class="alert alert-info" role="status">Bank debit and application to supplier bills are separate. This view does not execute payments.</div>
+          <group><field name="pda_id"/><field name="payment_id"/><field name="amount"/><field name="currency_id"/></group>
+          <group groups="mg_port_agency.group_agency_finance">
+            <group string="Bank debit">
+              <field name="mg_bank_evidence_state" widget="badge"/>
+              <field name="mg_statement_ids" widget="many2many_tags"/>
+            </group>
+            <group string="Application to supplier bills">
+              <field name="mg_application_state" widget="badge"/>
+              <field name="mg_applied_amount" invisible="mg_application_state == 'review'"/>
+              <field name="mg_unapplied_amount" invisible="mg_application_state == 'review'"/>
+              <field name="mg_applied_bill_ids" widget="many2many_tags"/>
+            </group>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="voyage_treasury_button" model="ir.ui.view">
+    <field name="name">mg.voyage.form.agent.advance.treasury</field>
+    <field name="model">mg.voyage</field>
+    <field name="inherit_id" ref="mg_voyage_purchase_exposure.exposure_voyage_button"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='action_mg_purchase_exposure'][1]" position="after">
+        <button name="action_mg_treasury_advances" string="Agent advances and bank evidence"
+                type="object" class="btn btn-outline-primary" groups="mg_port_agency.group_agency_finance"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>
