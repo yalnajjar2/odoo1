@@ -1,0 +1,28 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_report_sync
+#. odoo-python
+#: code:addons/mg_voyage_report_sync/models/sync.py:0
+msgid "Send a version 1 envelope with 1 to 20 voyage reports."
+msgstr "أرسل دفعة إصدارها 1 وتحتوي على تقرير رحلة واحد إلى 20 تقريرًا."
+
+#. module: mg_voyage_report_sync
+#. odoo-python
+#: code:addons/mg_voyage_report_sync/models/sync.py:0
+msgid "Send a valid JSON batch."
+msgstr "أرسل دفعة بتنسيق JSON صالح."
+
+#. module: mg_voyage_report_sync
+#. odoo-python
+#: code:addons/mg_voyage_report_sync/models/sync.py:0
+msgid "The voyage report batch exceeds 64 KiB."
+msgstr "يتجاوز حجم دفعة تقارير الرحلة 64 كيلوبايت."
+
+#. module: mg_voyage_report_sync
+#. odoo-python
+#: code:addons/mg_voyage_report_sync/models/sync.py:0
+msgid "Each report must contain its UUID and report payload only."
+msgstr "يجب أن يتضمن كل تقرير معرّفه الفريد وبيانات التقرير فقط."
