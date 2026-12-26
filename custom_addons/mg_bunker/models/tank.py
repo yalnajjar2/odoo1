@@ -5,20 +5,20 @@ from odoo.exceptions import ValidationError, UserError
 
 class BunkerTank(models.Model):
     _name = 'mg.bunker.tank'
-    _description = 'سجل خزانات الوقود البحري'
+    _description = 'Marine Fuel Tank'
     _inherit = ['mail.thread', 'mail.activity.mixin']
     _check_company_auto = True
 
-    name = fields.Char(string='اسم الخزان', required=True, tracking=True)
-    code = fields.Char(string='رمز الخزان', required=True, copy=False, tracking=True)
+    name = fields.Char(string='Tank Name', required=True, tracking=True)
+    code = fields.Char(string='Tank Code', required=True, copy=False, tracking=True)
     active = fields.Boolean(default=True)
-    vessel_id = fields.Many2one('mg.vessel', string='السفينة', required=True, ondelete='restrict', check_company=True)
+    vessel_id = fields.Many2one('mg.vessel', string='Vessel', required=True, ondelete='restrict', check_company=True)
     company_id = fields.Many2one(related='vessel_id.company_id', store=True, index=True)
-    product_id = fields.Many2one('product.product', string='منتج الوقود', required=True, ondelete='restrict', check_company=True)
-    capacity = fields.Float(string='السعة الفنية المعتمدة', required=True, tracking=True)
-    uom_id = fields.Many2one('uom.uom', string='وحدة كتلة السعة', required=True, ondelete='restrict')
-    specification_reference = fields.Char(string='مرجع المواصفة الفنية', required=True, tracking=True)
-    _code_unique = models.Constraint('UNIQUE(vessel_id, code)', 'رمز الخزان مستخدم على السفينة نفسها.')
+    product_id = fields.Many2one('product.product', string='Fuel Product', required=True, ondelete='restrict', check_company=True)
+    capacity = fields.Float(string='Approved Technical Capacity', required=True, tracking=True)
+    uom_id = fields.Many2one('uom.uom', string='Capacity Mass Unit', required=True, ondelete='restrict')
+    specification_reference = fields.Char(string='Technical Specification Reference', required=True, tracking=True)
+    _code_unique = models.Constraint('UNIQUE(vessel_id, code)', 'This tank code is already used on the same vessel.')
 
     @api.constrains('vessel_id', 'product_id', 'capacity', 'uom_id', 'code', 'specification_reference')
     def _check_specification(self):
@@ -27,13 +27,13 @@ class BunkerTank(models.Model):
             tank.vessel_id.check_access('read')
             tank.product_id.check_access('read')
             if not math.isfinite(tank.capacity) or tank.capacity <= 0:
-                raise ValidationError(_('يجب أن تكون سعة الخزان قيمة موجبة محددة.'))
+                raise ValidationError(_('Tank capacity must be a finite positive value.'))
             if not tank.uom_id._has_common_reference(mass):
-                raise ValidationError(_('يجب استخدام وحدة كتلة؛ لا يجوز تحويل الحجم إلى كتلة دون بيانات كثافة معتمدة.'))
+                raise ValidationError(_('Use a mass unit; do not convert volume to mass without approved density data.'))
             if not tank.product_id.uom_id._has_common_reference(mass):
-                raise ValidationError(_('يجب أن يكون منتج الوقود مسجلًا بوحدة كتلة متوافقة.'))
+                raise ValidationError(_('The fuel product must use a compatible mass unit.'))
             if not tank.code.strip() or not tank.specification_reference.strip():
-                raise ValidationError(_('يجب تسجيل رمز الخزان ومرجع المواصفة الفنية.'))
+                raise ValidationError(_('Enter the tank code and technical specification reference.'))
 
     @api.model_create_multi
     def create(self, vals_list):
@@ -44,13 +44,13 @@ class BunkerTank(models.Model):
     def write(self, vals):
         vals = dict(vals)
         if 'vessel_id' in vals or 'product_id' in vals or 'uom_id' in vals:
-            raise UserError(_('هوية الخزان ثابتة؛ أرشف السجل وأنشئ سجلًا جديدًا لتغيير السفينة أو المنتج أو الوحدة.'))
+            raise UserError(_('The tank identity is fixed. Archive it and create a new record to change the vessel, product, or unit.'))
         if 'code' in vals:
             vals['code'] = vals['code'].strip().upper()
         return super().write(vals)
 
     def unlink(self):
-        raise UserError(_('أرشف سجل الخزان للمحافظة على التتبع الفني.'))
+        raise UserError(_('Archive the tank record to preserve technical traceability.'))
 
 
 class Attachment(models.Model):

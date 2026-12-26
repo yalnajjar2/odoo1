@@ -11,7 +11,7 @@ class Voyage(models.Model):
     def create(self, vals_list):
         if ('default_mg_bunker_capture_revision' in self.env.context
                 or any('mg_bunker_capture_revision' in vals for vals in vals_list)):
-            raise AccessError(_('مراجعة ربط الوقود يتحكم بها الخادم.'))
+            raise AccessError(_('Fuel link revision is controlled by the server.'))
         return super().create(vals_list)
 
     def _mg_bunker_capture_touch(self):
@@ -24,12 +24,12 @@ class Voyage(models.Model):
 
     def write(self, vals):
         if 'mg_bunker_capture_revision' in vals:
-            raise AccessError(_('مراجعة ربط الوقود يتحكم بها الخادم.'))
+            raise AccessError(_('Fuel link revision is controlled by the server.'))
         if 'vessel_id' in vals:
             self.check_access('write')
             for voyage in self:
                 # Existence only, after source authorization; hidden readings must
                 # also prevent rebinding a vessel. No hidden record is disclosed.
                 if voyage.vessel_id.id != vals['vessel_id'] and self.env['mg.bunker.reading'].sudo().search_count([('voyage_id', '=', voyage.id)], limit=1):
-                    raise UserError(_('لا يمكن تغيير سفينة رحلة مرتبطة بقراءات وقود محفوظة.'))
+                    raise UserError(_('You cannot change the vessel on a voyage linked to recorded fuel readings.'))
         return super().write(vals)
