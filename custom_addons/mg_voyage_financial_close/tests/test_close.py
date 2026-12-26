@@ -1,0 +1,115 @@
+from odoo import Command
+from odoo.exceptions import AccessError, UserError, ValidationError
+from odoo.tests import tagged
+from odoo.addons.mg_voyage_settlement_evidence.tests.test_settlement import TestVoyageSettlement
+
+MODULE = 'mg_voyage_financial_close'
+
+
+@tagged('post_install', '-at_install')
+class TestFinancialClose(TestVoyageSettlement):
+    def setUp(self):
+        super().setUp()
+        self.approver.group_ids += self.env.ref(MODULE + '.group_close_approver')
+        self.manager.group_ids += self.env.ref(MODULE + '.group_close_approver')
+
+    def _review(self, voyage, **more):
+        return self._as(self.env['mg.voyage.financial.close'], self.maker).create({
+            'voyage_id': voyage.id, 'policy_reference': 'SYNTH-FIN-01',
+            'review_note': 'Synthetic scoped and explicitly selected documents. Not company policy.',
+            'require_freight': True, 'require_port': True,
+            'require_fuel': True, 'require_crew': True, **more
+        })
+
+    def _seed_close(self):
+        voyage, fda = self._complete_same_voyage()
+        sale = self._bill(outgoing=True)
+        port = self._bill()
+        fuel = self._bill(amount=40)
+        crew = self._bill(amount=60)
+        port_ref = self._bill_reference(fda, port)
+        self._link(voyage, sale, 'freight')
+        self._link(voyage, port, 'port', port_ref)
+        self._link(voyage, fuel, 'fuel')
+        self._link(voyage, crew, 'crew')
+        first = self._bank_match(sale, 750)
+        second = self._bank_match(sale, 500)
+        port_cash = self._bank_match(port, -100)
+        fuel_cash = self._bank_match(fuel, -40)
+        crew_cash = self._bank_match(crew, -60)
+        st = self.env['account.bank.statement'].with_company(self.company).create({
+            'name': 'Synthetic financial close bank statement', 'balance_start': 0, 'balance_end_real': 1050,
+            'line_ids': [Command.set((first | second | port_cash | fuel_cash | crew_cash).ids)],
+        })
+        self.assertTrue(st.is_complete and st.is_valid)
+        return voyage, second
+
+    def _admin_close(self, voyage):
+        voyage.write({'financial_review_note': 'Synthetic original evidence reviewed administratively',
+                      'close_note': 'Synthetic administrative close only'})
+        voyage.action_financial_review()
+        self._as(voyage, self.manager).action_close()
+
+    def test_financial_scope_approves_separately_then_unmatch_invalidates(self):
+        voyage, transaction = self._seed_close()
+        record = self._review(voyage)
+        approve = self._as(record, self.approver)
+        with self.assertRaises(UserError), self.cr.savepoint():
+            approve.action_approve_close()
+        self._admin_close(voyage)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            record.action_approve_close()
+        self.maker.group_ids += self.env.ref(MODULE + '.group_close_approver')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            record.action_approve_close()
+        count = self.env['account.move'].search_count([('company_id', '=', self.company.id)])
+        self.assertTrue(approve.action_approve_close())
+        self.assertEqual(count, self.env['account.move'].search_count([('company_id', '=', self.company.id)]))
+        self.assertEqual(approve.approver_id, self.approver)
+        self.assertEqual(approve.review_status, 'current')
+        captured = approve.evidence_snapshot
+        self.assertEqual(captured['scope'], 'configured_document_review')
+        self.assertEqual(len(captured['documents']), 4)
+        self.assertEqual(len(captured['shipments']), 1)
+        with self.assertRaises(AccessError):
+            approve.write({'evidence_snapshot': {'forged': True}})
+        with self.assertRaises(AccessError):
+            approve.write({'policy_reference': 'replace policy after approval'})
+        transaction.move_id.line_ids.filtered(
+            lambda line: line.account_id == self.receivable).remove_move_reconcile()
+        approve.invalidate_recordset(['review_status', 'review_message'])
+        self.assertEqual(approve.review_status, 'blocked')
+        self.assertEqual(approve.evidence_snapshot, captured)
+        self.assertEqual(approve.record_state, 'approved')
+        self.assertEqual(voyage.state, 'closed')
+        sales = self.env['mg.voyage.settlement.document'].search([
+            ('voyage_id', '=', voyage.id), ('category', '=', 'freight')], limit=1)
+        (transaction.move_id | sales.invoice_id).line_ids.filtered(
+            lambda line: line.account_id == self.receivable and not line.reconciled).reconcile()
+        approve.invalidate_recordset(['review_status', 'review_message'])
+        self.assertEqual(self._state(sales), 'matched')
+        self.assertEqual(approve.review_status, 'blocked')
+        self.assertEqual(approve.evidence_snapshot, captured)
+
+    def test_missing_explicit_class_blocks_financial_close(self):
+        voyage, _transaction = self._seed_close()
+        self._admin_close(voyage)
+        review = self._review(voyage, require_insurance=True)
+        with self.assertRaisesRegex(UserError, 'Missing required accounting classes'), self.cr.savepoint():
+            self._as(review, self.approver).action_approve_close()
+        self.assertEqual(review.record_state, 'draft')
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self._review(voyage, record_state='approved')
+        with self.assertRaises(ValidationError), self.cr.savepoint():
+            self._as(review).create({
+                'voyage_id': voyage.id, 'policy_reference': 'SYNTH-02',
+                'review_note': 'No approval criteria selected.',
+            })
+
+    def test_bilingual_close_form(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_' + MODULE)._update_translations(filter_lang='ar_001')
+        model = self._as(self.env['mg.voyage.financial.close'], self.approver)
+        view = self.env.ref(MODULE + '.financial_close_form')
+        self.assertIn('مراجعة الإقفال المالي للرحلة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Voyage financial close review', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])

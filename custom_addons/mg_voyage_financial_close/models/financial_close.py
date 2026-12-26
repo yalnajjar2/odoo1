@@ -1,0 +1,196 @@
+from collections import defaultdict
+
+from odoo import _, api, fields, models
+from odoo.exceptions import AccessError, UserError, ValidationError
+
+MODULE = 'mg_voyage_financial_close'
+APPROVER = MODULE + '.group_close_approver'
+REVIEW = 'mg_voyage_settlement_evidence.group_voyage_settlement'
+CATEGORIES = ('freight', 'port', 'fuel', 'crew', 'insurance', 'other')
+SYSTEM = frozenset({'company_id', 'record_state', 'review_status', 'review_message', 'approver_id',
+                    'approved_at', 'evidence_snapshot', 'create_uid', 'create_date',
+                    'write_uid', 'write_date', 'id'})
+
+
+class Voyage(models.Model):
+    _inherit = 'mg.voyage'
+
+    def action_mg_financial_close_reviews(self):
+        self.ensure_one()
+        self.check_access('read')
+        self.vessel_id.check_access('read')
+        if not self.env.user.has_group(REVIEW):
+            raise AccessError(_('Voyage settlement access is required.'))
+        return {
+            'type': 'ir.actions.act_window', 'name': _('Voyage financial close reviews'),
+            'res_model': 'mg.voyage.financial.close', 'view_mode': 'list,form',
+            'domain': [('company_id', '=', self.company_id.id), ('voyage_id', '=', self.id)],
+            'context': {'default_voyage_id': self.id},
+        }
+
+
+class FinancialClose(models.Model):
+    _name = 'mg.voyage.financial.close'
+    _description = 'Voyage Financial Close Review'
+    _rec_name = 'voyage_id'
+    _check_company_auto = True
+    _order = 'id desc'
+
+    voyage_id = fields.Many2one('mg.voyage', required=True, check_company=True, ondelete='restrict', index=True)
+    company_id = fields.Many2one(related='voyage_id.company_id', store=True, index=True)
+    policy_reference = fields.Char(string='Approved accounting policy reference', required=True)
+    review_note = fields.Text(string='Sources and completeness review', required=True)
+    require_freight = fields.Boolean(string='Require freight revenue')
+    require_port = fields.Boolean(string='Require port and agent costs')
+    require_fuel = fields.Boolean(string='Require fuel costs')
+    require_crew = fields.Boolean(string='Require crew costs')
+    require_insurance = fields.Boolean(string='Require insurance costs')
+    require_other = fields.Boolean(string='Require other voyage costs')
+    record_state = fields.Selection([('draft', 'Draft'), ('approved', 'Approval recorded')],
+                                    default='draft', required=True, readonly=True, copy=False)
+    review_status = fields.Selection([('draft', 'Not approved'), ('current', 'Approval is current'),
+                                      ('blocked', 'Reapproval required')],
+                                     compute='_compute_review_status', compute_sudo=False)
+    review_message = fields.Text(compute='_compute_review_status', compute_sudo=False)
+    approver_id = fields.Many2one('res.users', string='Approved by', readonly=True, copy=False, ondelete='restrict')
+    approved_at = fields.Datetime(string='Approved at', readonly=True, copy=False)
+    evidence_snapshot = fields.Json(readonly=True, copy=False)
+
+    def _policy_selected(self):
+        self.ensure_one()
+        return [category for category in CATEGORIES if self['require_' + category]]
+
+    @api.constrains('policy_reference', 'review_note', *['require_' + category for category in CATEGORIES])
+    def _check_policy(self):
+        for record in self:
+            if not ((record.policy_reference or '').strip() and (record.review_note or '').strip() and record._policy_selected()):
+                raise ValidationError(_('Provide the approved policy reference, completeness note and at least one required cost or revenue class.'))
+
+    @api.model_create_multi
+    def create(self, vals_list):
+        if any(SYSTEM & vals.keys() for vals in vals_list) or any(
+                'default_' + field in self.env.context for field in SYSTEM):
+            raise AccessError(_('Financial close approval and source evidence are workflow-controlled.'))
+        rows = super().create(vals_list)
+        for row in rows:
+            row.voyage_id.check_access('read')
+            row.voyage_id.vessel_id.check_access('read')
+        return rows
+
+    def write(self, vals):
+        self.check_access('write')
+        self.lock_for_update()
+        self.invalidate_recordset(['record_state'])
+        if SYSTEM & vals.keys() or 'voyage_id' in vals or any(row.record_state != 'draft' for row in self):
+            raise AccessError(_('Keep the original financial close record; prepare a new review instead.'))
+        return super().write(vals)
+
+    def unlink(self):
+        raise AccessError(_('Financial close history cannot be deleted.'))
+
+    def _build_close_evidence(self):
+        self.ensure_one()
+        voyage = self.voyage_id
+        voyage.check_access('read')
+        voyage.vessel_id.check_access('read')
+        event = voyage.close_ids.sorted('id')[-1:]
+        if voyage.state != 'closed' or not event or event.kind != 'administrative_close':
+            raise UserError(_('Complete the administrative close before financial close review.'))
+
+        allocations = self.env['mg.voyage.cargo'].search([
+            ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)])
+        shipments = allocations.shipment_id.sorted('id')
+        shipments.check_access('read')
+        if not shipments:
+            raise UserError(_('There is no delivered cargo shipment to review in this pilot.'))
+        coverage = []
+        Evidence = self.env['mg.maritime.delivery.receipt']
+        for shipment in shipments:
+            if shipment.state != 'delivered' or not shipment.mg_customer_receipt_required:
+                raise UserError(_('Each linked shipment must be delivered using independently confirmed customer receipts.'))
+            receipts = Evidence.search([('shipment_id', '=', shipment.id), ('state', '=', 'confirmed')])
+            totals = defaultdict(float)
+            for receipt in receipts:
+                totals[receipt.line_id.id] += receipt.quantity
+            if not shipment.line_ids or any(line.uom_id.compare(totals[line.id], line.quantity) != 0
+                                            for line in shipment.line_ids):
+                raise UserError(_('Confirmed customer receipts do not fully cover a linked shipment.'))
+            coverage.append([shipment.id, fields.Datetime.to_string(shipment.delivered_at), sorted(receipts.ids)])
+
+        references = self.env['mg.voyage.settlement.document'].search([
+            ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)], order='id')
+        missing = set(self._policy_selected()) - set(references.mapped('category'))
+        if missing:
+            labels = dict(references._fields['category']._description_selection(self.env))
+            raise UserError(_('Missing required accounting classes: %s.', ', '.join(labels[key] for key in sorted(missing))))
+        evidence = []
+        for reference in references:
+            if not reference._source_is_current():
+                raise UserError(_('A linked accounting document is reversed, unposted or no longer assigned to the voyage.'))
+            invoice = reference.invoice_id
+            if not invoice.currency_id.is_zero(invoice.amount_residual):
+                raise UserError(_('A linked accounting document still has an open balance.'))
+            statements = reference._statement_sources()
+            if not statements:
+                raise UserError(_('A linked accounting document has no current bank reconciliation evidence.'))
+            # A recreated reconciliation with the same amounts is a new act.
+            # Capture original ORM reconciliation IDs for invoice and clearing edges.
+            journal_terms = invoice.line_ids.filtered(
+                lambda line: line.account_id.account_type in ('asset_receivable', 'liability_payable'))
+            direct_edges = journal_terms.matched_debit_ids | journal_terms.matched_credit_ids
+            neighbors = (direct_edges.debit_move_id | direct_edges.credit_move_id) - journal_terms
+            payments = neighbors.move_id.origin_payment_id
+            bank_edges = self.env['account.partial.reconcile']
+            for payment in payments:
+                clearing = payment._seek_for_lines()[0]
+                bank_edges |= clearing.matched_debit_ids | clearing.matched_credit_ids
+            evidence.append({
+                'reference': reference.id, 'category': reference.category, 'invoice': invoice.id,
+                'currency': invoice.currency_id.id, 'amount': invoice.amount_total,
+                'posting_date': fields.Date.to_string(invoice.date),
+                'reconciliation_ids': sorted((direct_edges | bank_edges).ids),
+                'bank_transactions': [
+                    [line.id, line.statement_id.id, line.amount, fields.Date.to_string(line.date)]
+                    for line in statements.sorted('id')
+                ],
+            })
+
+        return {'scope': 'configured_document_review', 'administrative_event_id': event.id,
+                'analytic_account_id': voyage.analytic_account_id.id, 'required_categories': self._policy_selected(),
+                'shipments': coverage, 'documents': evidence}
+
+    def _compute_review_status(self):
+        for row in self:
+            row.review_status = 'draft'
+            row.review_message = False
+            if row.record_state != 'approved':
+                continue
+            try:
+                current = row._build_close_evidence()
+            except AccessError:
+                row.review_status = 'blocked'
+                row.review_message = _('Source access is incomplete for this user.')
+            except UserError as problem:
+                row.review_status = 'blocked'
+                row.review_message = str(problem)
+            else:
+                row.review_status = 'current' if current == row.evidence_snapshot else 'blocked'
+                if row.review_status == 'blocked':
+                    row.review_message = _('The original evidence changed. Preserve this approval and prepare a new review.')
+
+    def action_approve_close(self):
+        self.ensure_one()
+        self.check_access('write')
+        if not self.env.user.has_group(APPROVER) or self.create_uid == self.env.user:
+            raise AccessError(_('A different authorized finance approver must review this close.'))
+        self.voyage_id.check_access('read')
+        self.voyage_id.lock_for_update()
+        self.lock_for_update()
+        self.invalidate_recordset(['record_state'])
+        if self.record_state != 'draft':
+            raise UserError(_('This approval is historic. Prepare a new review if evidence has changed.'))
+        payload = self._build_close_evidence()
+        return super().write({
+            'record_state': 'approved', 'approver_id': self.env.uid,
+            'approved_at': fields.Datetime.now(), 'evidence_snapshot': payload,
+        })

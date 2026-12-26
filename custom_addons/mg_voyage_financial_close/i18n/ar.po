@@ -1,0 +1,248 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_voyage_button
+msgid "Voyage financial close reviews"
+msgstr "مراجعات الإقفال المالي للرحلة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Voyage financial close review"
+msgstr "مراجعة الإقفال المالي للرحلة"
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Voyage settlement access is required."
+msgstr "يلزم تخويل مراجعة التسوية المالية للرحلة."
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__policy_reference
+msgid "Approved accounting policy reference"
+msgstr "مرجع السياسة المحاسبية المعتمدة"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__review_note
+msgid "Sources and completeness review"
+msgstr "مراجعة مصادر البيانات واكتمالها"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_freight
+msgid "Require freight revenue"
+msgstr "اشتراط إثبات إيراد الشحن"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_port
+msgid "Require port and agent costs"
+msgstr "اشتراط إثبات تكاليف الميناء والوكيل"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_fuel
+msgid "Require fuel costs"
+msgstr "اشتراط إثبات تكاليف الوقود"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_crew
+msgid "Require crew costs"
+msgstr "اشتراط إثبات تكاليف الطاقم"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_insurance
+msgid "Require insurance costs"
+msgstr "اشتراط إثبات تكاليف التأمين"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__require_other
+msgid "Require other voyage costs"
+msgstr "اشتراط إثبات التكاليف الأخرى للرحلة"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields.selection,name:mg_voyage_financial_close.selection__mg_voyage_financial_close__record_state__draft
+msgid "Draft"
+msgstr "مسودة"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields.selection,name:mg_voyage_financial_close.selection__mg_voyage_financial_close__record_state__approved
+msgid "Approval recorded"
+msgstr "اعتماد مسجّل"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields.selection,name:mg_voyage_financial_close.selection__mg_voyage_financial_close__review_status__draft
+msgid "Not approved"
+msgstr "لم يُعتمد"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields.selection,name:mg_voyage_financial_close.selection__mg_voyage_financial_close__review_status__current
+msgid "Approval is current"
+msgstr "الاعتماد سارٍ وفق الأدلة الحالية"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields.selection,name:mg_voyage_financial_close.selection__mg_voyage_financial_close__review_status__blocked
+msgid "Reapproval required"
+msgstr "يلزم إعادة الاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__approver_id
+msgid "Approved by"
+msgstr "المعتمِد"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__approved_at
+msgid "Approved at"
+msgstr "وقت الاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__voyage_id
+msgid "Voyage"
+msgstr "الرحلة البحرية"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__review_status
+msgid "Review Status"
+msgstr "حالة المراجعة"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__review_message
+msgid "Review Message"
+msgstr "سبب تعذّر الاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model:res.groups,name:mg_voyage_financial_close.group_close_approver
+msgid "Voyage Financial Close Approver"
+msgstr "معتمِد الإقفال المالي للرحلات"
+
+#. module: mg_voyage_financial_close
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_financial_close
+msgid "Majestic Voyage Financial Close Control"
+msgstr "ضوابط الإقفال المالي لرحلات ماجيستك"
+
+#. module: mg_voyage_financial_close
+#: model:ir.module.module,summary:base.module_mg_voyage_financial_close
+msgid "Optional independent close review with live source revalidation"
+msgstr "مراجعة إقفال مستقلة اختيارية تتحقق من الأدلة عند العرض"
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Provide the approved policy reference, completeness note and at least one required cost or revenue class."
+msgstr "أدخل مرجع السياسة المعتمدة وملاحظة اكتمال الأدلة، وحدد فئة مطلوبة واحدة على الأقل من الإيرادات أو التكاليف."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Financial close approval and source evidence are workflow-controlled."
+msgstr "لا يتغير اعتماد الإقفال والأدلة المصدرية إلا بإجراء المراجعة المخصص."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Keep the original financial close record; prepare a new review instead."
+msgstr "احتفظ بسجل الإقفال المالي الأصلي وأعدّ مراجعة جديدة بدلًا من تعديله."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Financial close history cannot be deleted."
+msgstr "لا يمكن حذف تاريخ الإقفال المالي."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Complete the administrative close before financial close review."
+msgstr "أكمل الإقفال الإداري قبل مراجعة الإقفال المالي."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "There is no delivered cargo shipment to review in this pilot."
+msgstr "لا توجد شحنة بضائع مسلّمة للمراجعة في هذه النسخة التجريبية."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Each linked shipment must be delivered using independently confirmed customer receipts."
+msgstr "يجب إتمام تسليم كل شحنة مرتبطة بناءً على محاضر استلام معتمدة بمراجعة مستقلة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Confirmed customer receipts do not fully cover a linked shipment."
+msgstr "محاضر الاستلام المعتمدة لا تغطي كامل إحدى الشحنات المرتبطة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Missing required accounting classes: %s."
+msgstr "فئات محاسبية مطلوبة لم تُستوفَ: %s."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A linked accounting document is reversed, unposted or no longer assigned to the voyage."
+msgstr "أحد المستندات المحاسبية المرتبطة أُلغي أثره أو لم يُرحّل أو لم يعد مخصصًا للرحلة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A linked accounting document still has an open balance."
+msgstr "لا يزال لأحد المستندات المحاسبية المرتبطة رصيد غير مسدّد."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A linked accounting document has no current bank reconciliation evidence."
+msgstr "لا يوجد إثبات مطابقة بنكية سارٍ لأحد المستندات المحاسبية المرتبطة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Source access is incomplete for this user."
+msgstr "لا يملك هذا المستخدم صلاحية الوصول إلى جميع مصادر الأدلة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "The original evidence changed. Preserve this approval and prepare a new review."
+msgstr "تغيّرت الأدلة الأصلية. احتفظ بهذا الاعتماد وأعِدّ مراجعة جديدة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A different authorized finance approver must review this close."
+msgstr "يجب أن يراجع الإقفال معتمِد مالي مخوّل غير منشئ الطلب."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "This approval is historic. Prepare a new review if evidence has changed."
+msgstr "هذا اعتماد محفوظ في السجل. أعِدّ مراجعة جديدة إذا تغيّرت الأدلة."
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Approve reviewed financial scope"
+msgstr "اعتماد النطاق المالي المُراجع"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Approval covers the configured scope only. It does not post accounting entries or lock an accounting period."
+msgstr "يشمل الاعتماد النطاق المحدد فقط. لا يرحّل قيودًا محاسبية ولا يقفل فترة مالية."
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Scope and policy"
+msgstr "النطاق والسياسة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Required accounting classes"
+msgstr "الفئات المحاسبية المطلوبة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Current approval status"
+msgstr "الحالة الحالية للاعتماد"
