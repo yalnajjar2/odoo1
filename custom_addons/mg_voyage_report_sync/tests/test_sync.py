@@ -52,3 +52,31 @@ class TestOfflineReports(TestVoyageDailyReports):
             allowed_company_ids=self.foreign_company.ids)
         with self.assertRaises(AccessError):
             foreign_context.sync_offline_batch(voyage.id, {'version': 1, 'reports': [entry]})
+
+    def test_lost_receipt_mixed_retry_keeps_original_after_filed_correction(self):
+        voyage = self._start(self._voyage())
+        noon = self._entry(voyage)
+        original = self._batch(voyage, [noon])['acknowledgements'][0]
+        reports = self._as(self.env['mg.voyage.noon.report'])
+        first = reports.browse(original['report_id'])
+        receipt = first.read(['received_at', 'source_uuid', 'remarks', 'state'])[0]
+
+        correction = reports.browse(first.action_create_correction(
+            'Correct the bridge log distance')['res_id'])
+        correction.write({'distance_nm': 11})
+        correction.action_file()
+
+        fuel = self._entry(voyage, report_type='bunker')
+        mixed = self._batch(voyage, [fuel, noon])
+        self.assertEqual(mixed['voyage_id'], voyage.id)
+        self.assertEqual(mixed['version'], 1)
+        new_ack, replay_ack = mixed['acknowledgements']
+        self.assertEqual(new_ack['message_uuid'], fuel['message_uuid'])
+        self.assertEqual(replay_ack, original)
+        self.assertNotEqual(replay_ack['report_id'], correction.id)
+        self.assertEqual(self._batch(voyage, [noon, fuel])['acknowledgements'], [replay_ack, new_ack])
+        self.assertEqual(first.read(['received_at', 'source_uuid', 'remarks', 'state'])[0], receipt)
+        self.assertEqual(correction.previous_report_id, first)
+        self.assertEqual(correction.state, 'filed')
+        self.assertEqual(set(reports.search([('voyage_id', '=', voyage.id)]).ids),
+                         {first.id, correction.id, new_ack['report_id']})
