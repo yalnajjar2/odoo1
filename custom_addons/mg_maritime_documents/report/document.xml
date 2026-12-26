@@ -23,17 +23,17 @@
       .meta {color:#334155; font-size:10pt; padding:6px 0;}
       .foot {border-top:1px solid #C6A36A; padding-top:10px; font-size:9pt;}
     </style></head><body><main>
-      <t t-foreach="docs" t-as="doc"><div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-dir="'rtl' if doc.issue_payload['document_language'] == 'ar_001' else 'ltr'">
+      <t t-foreach="docs" t-as="doc"><div class="article" t-att-data-oe-model="doc._name" t-att-data-oe-id="doc.id" t-att-lang="doc.issue_payload['document_language'].replace('_', '-')" t-att-dir="'rtl' if doc.issue_payload['document_language'] == 'ar_001' else 'ltr'">
         <t t-set="p" t-value="doc.issue_payload"/>
         <div class="brand" t-out="p['company_identity']['name']"/>
         <h1 t-out="p['title']"/>
-        <div class="meta"><span t-out="p['name']"/> · Revision <span t-out="p['revision']"/></div>
-        <div class="meta">Vessel: <span t-out="p['source_labels']['vessel']"/> · Voyage: <span t-out="p['source_labels']['voyage'] or '—'"/></div>
-        <div class="meta">Shipment: <span t-out="p['source_labels']['shipment'] or '—'"/></div>
+        <div class="meta"><bdi t-out="p['name']"/> · Revision <bdi t-out="p['revision']"/></div>
+        <div class="meta">Vessel: <bdi t-out="p['source_labels']['vessel']"/> · Voyage: <bdi t-out="p['source_labels']['voyage'] or '—'"/></div>
+        <div class="meta">Shipment: <bdi t-out="p['source_labels']['shipment'] or '—'"/></div>
         <div class="content" t-out="p['content']"/>
-        <div class="foot"><span t-out="p['authority']['name']"/> · Authority version <span t-out="p['authority']['version']"/><br/>
-          <span t-out="p['authority']['reference']"/><br/>
-          <span t-out="p['issue_actor_name']"/> · <span t-out="p['issue_time_utc']"/> UTC
+        <div class="foot"><span t-out="p['authority']['name']"/> · Authority version <bdi t-out="p['authority']['version']"/><br/>
+          <bdi t-out="p['authority']['reference']"/><br/>
+          <span t-out="p['issue_actor_name']"/> · <bdi t-out="p['issue_time_utc']"/> UTC
         </div>
       </div></t>
     </main></body></html>
