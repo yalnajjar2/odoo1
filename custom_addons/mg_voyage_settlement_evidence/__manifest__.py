@@ -1,6 +1,6 @@
 {
     'name': 'Majestic Voyage Settlement Evidence',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Live voyage checks against original posted documents and bank reconciliation',
     'license': 'LGPL-3',
     'author': 'Majestic Global',

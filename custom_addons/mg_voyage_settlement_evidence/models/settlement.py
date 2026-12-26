@@ -1,6 +1,6 @@
 """Live evidence derived from native ledger; no posting or financial approval."""
 from odoo import _, api, fields, models
-from odoo.exceptions import AccessError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 REVIEW = 'mg_voyage_settlement_evidence.group_voyage_settlement'
 TERMS = frozenset({'asset_receivable', 'liability_payable'})
@@ -40,6 +40,12 @@ class Voyage(models.Model):
             'domain': [('company_id', '=', self.company_id.id), ('voyage_id', '=', self.id)],
             'context': {'default_voyage_id': self.id},
         }
+
+    def action_mg_cost_evidence(self):
+        action = self.action_mg_settlement_documents()
+        return dict(action, name=_('Fuel and crew accounting sources'),
+                    domain=action['domain'] + [('category', 'in', ['fuel', 'crew'])],
+                    context={'create': False, 'edit': False, 'delete': False})
 
 
 class VoyageSettlementDocument(models.Model):
@@ -100,6 +106,23 @@ class VoyageSettlementDocument(models.Model):
             abs(sum(percentage for axes, percentage in (line.analytic_distribution or {}).items()
                     if key in axes.split(',')) - 100.0) < 1e-6 for line in invoice_lines
         )
+
+    def action_open_original_cost_bill(self):
+        self.ensure_one()
+        self.check_access('read')
+        if not self.env.user.has_group(REVIEW):
+            raise AccessError(_('Voyage settlement access is required.'))
+        if self.company_id not in self.env.companies:
+            raise AccessError(_('This voyage is not in an enabled company.'))
+        if self.category not in ('fuel', 'crew') or not self._source_is_current():
+            raise UserError(_('Review the fuel or crew accounting source before opening it.'))
+        return {
+            'type': 'ir.actions.act_window',
+            'name': _('Original posted vendor bill'),
+            'res_model': 'account.move', 'res_id': self.invoice_id.id,
+            'view_mode': 'form', 'views': [(False, 'form')],
+            'target': 'current', 'context': {'create': False, 'edit': False, 'delete': False},
+        }
 
     def _statement_sources(self):
         self.ensure_one()
