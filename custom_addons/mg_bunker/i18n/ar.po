@@ -195,3 +195,148 @@ msgstr "خطأ في تسليم الرسالة النصية"
 #: model:ir.model.fields,field_description:mg_bunker.field_mg_bunker_tank__website_message_ids
 msgid "Website Messages"
 msgstr "رسائل الموقع الإلكتروني"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.tank_form
+msgid "Capacity is a technical specification, not a fuel balance. This record creates neither stock moves nor accounting entries."
+msgstr "السعة مواصفة فنية وليست رصيد وقود. لا ينشئ هذا السجل حركة مخزون أو قيدًا محاسبيًا."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.tank_form
+msgid "Fuel Tank Record"
+msgstr "سجل خزان الوقود"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.action_tanks
+msgid "Marine Fuel Tanks"
+msgstr "خزانات الوقود البحري"
+
+#. module: mg_bunker
+#: model:ir.ui.menu,name:mg_bunker.menu_bunker
+msgid "Marine Fuel"
+msgstr "الوقود البحري"
+
+#. module: mg_bunker
+#: model:ir.ui.menu,name:mg_bunker.menu_tanks
+msgid "Tank Register"
+msgstr "سجل الخزانات"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.reading_form
+msgid "This is a captured field reading, not an inventory balance or accounting value. To record a correction, link a new reading to the original."
+msgstr "هذه قراءة ميدانية محفوظة، وليست رصيد المخزون أو قيمة محاسبية. استخدم قراءة جديدة مرتبطة بالأصل لتوثيق التصحيح."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.reading_form
+msgid "Field Fuel Reading"
+msgstr "قراءة وقود ميدانية"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.action_readings
+#: model:ir.ui.menu,name:mg_bunker.menu_readings
+msgid "Field Fuel Readings"
+msgstr "قراءات الوقود الميدانية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.comparison_form
+msgid "This compares a stock snapshot taken at comparison time. It is not the historical balance at observation time, a stock adjustment, or an accounting entry. Review timing differences and fuel ownership before acting."
+msgstr "هذه مقارنة بالكمية في لقطة معاملة المخزون وقت المقارنة، وليست رصيدًا تاريخيًا عند القياس أو تسوية مخزون أو قيدًا محاسبيًا. راجع فرق التوقيت وملكية الوقود قبل اتخاذ إجراء."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.comparison_wizard_form
+msgid "This operation reads standard inventory without changing it and requires both fleet supervision and inventory read access."
+msgstr "تقرأ العملية المخزون القياسي دون تعديله، وتتطلب صلاحية الإشراف على الأسطول وصلاحية قراءة المخزون الأصلية."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.comparison_wizard_form
+msgid "Compare Fuel with Inventory"
+msgstr "مقارنة الوقود بالمخزون"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.comparison_wizard_form
+msgid "Save Comparison"
+msgstr "حفظ المقارنة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.comparison_wizard_form
+msgid "Cancel"
+msgstr "إلغاء"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.action_stock_bindings
+#: model:ir.ui.menu,name:mg_bunker.menu_stock_bindings
+msgid "Tank Inventory Links"
+msgstr "ربط الخزانات بالمخزون"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.action_comparisons
+msgid "Fuel and Inventory Comparisons"
+msgstr "مقارنات الوقود والمخزون"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.action_comparison_wizard
+#: model:ir.ui.menu,name:mg_bunker.menu_comparison_wizard
+msgid "Prepare Inventory Comparison"
+msgstr "إعداد مقارنة مخزون"
+
+#. module: mg_bunker
+#: model:ir.ui.menu,name:mg_bunker.menu_comparisons
+msgid "Inventory Comparisons"
+msgstr "مقارنات المخزون"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "The report includes fuel under all ownerships and completed moves visible to you, after the start and through the end. It neither approves an inventory count nor posts fuel consumption."
+msgstr "يشمل التقرير الوقود بجميع ملكياته والحركات المنجزة المتاحة لك بعد البداية وحتى النهاية. لا يعتمد الجرد أو يثبت الاستهلاك محاسبيًا."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "View Original Moves"
+msgstr "عرض الحركات الأصلية"
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.rob_action
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "Fuel Balance Review"
+msgstr "مراجعة رصيد الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "Period and Readings"
+msgstr "الفترة والقياسات"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "Review Result"
+msgstr "نتيجة المراجعة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "Fuel Movements"
+msgstr "حركة الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.rob_form
+msgid "Close"
+msgstr "إغلاق"
+
+#. module: mg_bunker
+#: model:ir.ui.menu,name:mg_bunker.menu_rob
+msgid "Fuel Balance Between Readings"
+msgstr "رصيد الوقود بين قراءتين"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.consumption_form
+msgid "This version replaces the previous version from its effective time. Leave the destination blank to suspend classification. Selecting a past effective time applies the change retrospectively."
+msgstr "يحل الإصدار محل السابق من وقت النفاذ. اترك الوجهة فارغة لتعليق التصنيف. يسري التغيير بأثر رجعي عند اختيار تاريخ سابق."
+
+#. module: mg_bunker
+#: model:ir.actions.act_window,name:mg_bunker.consumption_action
+#: model:ir.ui.menu,name:mg_bunker.menu_consumption
+msgid "Consumption Classification Policies"
+msgstr "سياسات تصنيف الاستهلاك"
+
+#. module: mg_bunker
+#: model:ir.module.module,shortdesc:base.module_mg_bunker
+msgid "MG-MMS Marine Fuel Register"
+msgstr "MG-MMS سجل خزانات الوقود البحري"
