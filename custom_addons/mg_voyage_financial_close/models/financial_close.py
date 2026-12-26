@@ -8,7 +8,7 @@ APPROVER = MODULE + '.group_close_approver'
 REVIEW = 'mg_voyage_settlement_evidence.group_voyage_settlement'
 CATEGORIES = ('freight', 'port', 'fuel', 'crew', 'insurance', 'other')
 SYSTEM = frozenset({'company_id', 'record_state', 'review_status', 'review_message', 'approver_id',
-                    'approved_at', 'evidence_snapshot', 'create_uid', 'create_date',
+                    'approved_at', 'evidence_snapshot', 'document_exceptions', 'create_uid', 'create_date',
                     'write_uid', 'write_date', 'id'})
 
 
@@ -52,6 +52,8 @@ class FinancialClose(models.Model):
                                       ('blocked', 'Reapproval required')],
                                      compute='_compute_review_status', compute_sudo=False)
     review_message = fields.Text(compute='_compute_review_status', compute_sudo=False)
+    document_exceptions = fields.Text(string='Linked documents blocking approval',
+                                      compute='_compute_document_exceptions', compute_sudo=False, groups=REVIEW)
     approver_id = fields.Many2one('res.users', string='Approved by', readonly=True, copy=False, ondelete='restrict')
     approved_at = fields.Datetime(string='Approved at', readonly=True, copy=False)
     evidence_snapshot = fields.Json(readonly=True, copy=False)
@@ -88,6 +90,52 @@ class FinancialClose(models.Model):
     def unlink(self):
         raise AccessError(_('Financial close history cannot be deleted.'))
 
+    def _linked_close_documents(self):
+        self.ensure_one()
+        self.check_access('read')
+        if not self.env.user.has_group(REVIEW):
+            raise AccessError(_('Voyage settlement access is required.'))
+        voyage = self.voyage_id
+        voyage.check_access('read')
+        voyage.vessel_id.check_access('read')
+        return self.env['mg.voyage.settlement.document'].search([
+            ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)], order='id')
+
+    def _close_document_result(self, reference):
+        invoice = reference.invoice_id
+        if not reference._source_is_current():
+            reversals = invoice.reversal_move_ids
+            reversals.check_access('read')
+            if reversals.filtered(lambda item: item.state == 'posted'):
+                return _('A posted reversal exists.'), False
+            if invoice.state != 'posted':
+                return _('The original document is not posted.'), False
+            return _('The original document no longer meets voyage allocation or source requirements.'), False
+        if not invoice.currency_id.is_zero(invoice.amount_residual):
+            return _('A linked accounting document still has an open balance.'), False
+        statements = reference._statement_sources()
+        if not statements:
+            return _('A linked accounting document has no current bank reconciliation evidence.'), False
+        return False, statements
+
+    @api.depends('voyage_id')
+    @api.depends_context('uid', 'lang', 'company', 'allowed_company_ids')
+    def _compute_document_exceptions(self):
+        for row in self:
+            row.document_exceptions = False
+            if not row.id:
+                continue
+            try:
+                details = []
+                for reference in row._linked_close_documents():
+                    reason, _statements = row._close_document_result(reference)
+                    if reason:
+                        details.append('%s: %s' % (reference.invoice_id.display_name, reason))
+            except AccessError:
+                row.document_exceptions = _('Source access is incomplete for this user.')
+            else:
+                row.document_exceptions = '\n'.join(details) or False
+
     def _build_close_evidence(self):
         self.ensure_one()
         voyage = self.voyage_id
@@ -117,22 +165,17 @@ class FinancialClose(models.Model):
                 raise UserError(_('Confirmed customer receipts do not fully cover a linked shipment.'))
             coverage.append([shipment.id, fields.Datetime.to_string(shipment.delivered_at), sorted(receipts.ids)])
 
-        references = self.env['mg.voyage.settlement.document'].search([
-            ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)], order='id')
+        references = self._linked_close_documents()
         missing = set(self._policy_selected()) - set(references.mapped('category'))
         if missing:
             labels = dict(references._fields['category']._description_selection(self.env))
             raise UserError(_('Missing required accounting classes: %s.', ', '.join(labels[key] for key in sorted(missing))))
         evidence = []
         for reference in references:
-            if not reference._source_is_current():
-                raise UserError(_('A linked accounting document is reversed, unposted or no longer assigned to the voyage.'))
+            reason, statements = self._close_document_result(reference)
+            if reason:
+                raise UserError(reason)
             invoice = reference.invoice_id
-            if not invoice.currency_id.is_zero(invoice.amount_residual):
-                raise UserError(_('A linked accounting document still has an open balance.'))
-            statements = reference._statement_sources()
-            if not statements:
-                raise UserError(_('A linked accounting document has no current bank reconciliation evidence.'))
             # A recreated reconciliation with the same amounts is a new act.
             # Capture original ORM reconciliation IDs for invoice and clearing edges.
             journal_terms = invoice.line_ids.filtered(

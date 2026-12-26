@@ -1,6 +1,6 @@
 {
     'name': 'Majestic Voyage Financial Close Control',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.1.0',
     'summary': 'Optional independent close review with live source revalidation',
     'license': 'LGPL-3',
     'author': 'Majestic Global',

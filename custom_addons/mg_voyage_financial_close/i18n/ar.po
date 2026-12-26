@@ -246,3 +246,31 @@ msgstr "الفئات المحاسبية المطلوبة"
 #: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
 msgid "Current approval status"
 msgstr "الحالة الحالية للاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Linked document exceptions"
+msgstr "استثناءات المستندات المرتبطة"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__document_exceptions
+msgid "Linked documents blocking approval"
+msgstr "المستندات المرتبطة التي تمنع الاعتماد"
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A posted reversal exists."
+msgstr "يوجد قيد عكسي مرحّل."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "The original document is not posted."
+msgstr "المستند الأصلي غير مرحّل."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "The original document no longer meets voyage allocation or source requirements."
+msgstr "لم يعد الأصل يفي بشروط التخصيص للرحلة أو مطابقة المصدر."
