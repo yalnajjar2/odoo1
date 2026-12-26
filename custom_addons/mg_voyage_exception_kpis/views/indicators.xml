@@ -1,0 +1,39 @@
+<odoo>
+  <record id="voyage_exception_indicators" model="ir.ui.view">
+    <field name="name">mg.voyage.form.exception.indicators</field>
+    <field name="model">mg.voyage</field>
+    <field name="inherit_id" ref="mg_majestic_release.view_voyage_original_evidence_workspace"/>
+    <field name="arch" type="xml">
+      <xpath expr="//page[@name='mg_release_control_tower']//div[hasclass('o_mg_voyage_stages')]" position="before">
+        <div class="d-grid gap-2 mb-3" invisible="not id" groups="mg_logistics_core.group_logistics_user">
+          <section class="border rounded p-3">
+            <h4>Delivery exceptions</h4>
+            <div class="d-flex flex-wrap gap-2 align-items-center">
+              <span class="fw-bold"><field name="mg_kpi_delivery_open" nolabel="1"/></span>
+              <button name="action_mg_kpi_delivery_open" type="object" string="Shipments awaiting delivery" class="btn btn-outline-primary"/>
+            </div>
+            <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+              <span class="fw-bold"><field name="mg_kpi_delivery_uncontrolled" nolabel="1"/></span>
+              <button name="action_mg_kpi_delivery_uncontrolled" type="object" string="Shipments without receipt control" class="btn btn-outline-primary"/>
+            </div>
+          </section>
+          <section class="border rounded p-3" groups="mg_voyage_settlement_evidence.group_voyage_settlement">
+            <h4>Bank evidence exceptions</h4>
+            <field name="mg_kpi_finance_visible" invisible="1"/>
+            <p invisible="mg_kpi_finance_visible">Financial source access is incomplete.</p>
+            <div invisible="not mg_kpi_finance_visible">
+              <div class="d-flex flex-wrap gap-2 align-items-center">
+                <span class="fw-bold"><field name="mg_kpi_finance_total" nolabel="1"/></span>
+                <button name="action_mg_settlement_documents" type="object" string="Linked financial documents" class="btn btn-outline-primary"/>
+              </div>
+              <div class="d-flex flex-wrap gap-2 align-items-center mt-2">
+                <span class="fw-bold"><field name="mg_kpi_finance_open" nolabel="1"/></span>
+                <button name="action_mg_kpi_finance_open" type="object" string="Documents without matched bank evidence" class="btn btn-outline-primary"/>
+              </div>
+            </div>
+          </section>
+        </div>
+      </xpath>
+    </field>
+  </record>
+</odoo>
