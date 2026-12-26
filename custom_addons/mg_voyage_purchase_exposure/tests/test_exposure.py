@@ -102,9 +102,17 @@ class TestVoyagePurchaseExposure(TestVoyageSettlement):
         credit.invoice_line_ids.write({'purchase_line_id': False})
         credit.action_post()
         self.assertFalse(credit.invoice_line_ids.purchase_line_id)
-        scope.invalidate_recordset(['state', 'blocker'])
-        self.assertEqual(scope.state, 'blocked')
-        self.assertIn('original purchase line link', scope.blocker)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_mg_voyage_purchase_exposure')._update_translations(filter_lang='ar_001')
+        for lang, reason in (
+            ('en_US', 'original purchase line link'),
+            ('ar_001', 'غير مربوط ببند أمر الشراء الأصلي'),
+        ):
+            with self.subTest(lang=lang):
+                localized = scope.with_context(lang=lang)
+                localized.invalidate_recordset(['state', 'blocker'])
+                self.assertEqual(localized.state, 'blocked')
+                self.assertIn(reason, localized.blocker)
         with self.assertRaises(AccessError):
             scope.write({'budget_limit': 7000})
 
@@ -142,3 +150,26 @@ class TestVoyagePurchaseExposure(TestVoyageSettlement):
         self.assertEqual(net, posted_balance)
         self.assertEqual(commitment, expected_open)
         self.assertEqual(exposure, self.company.currency_id.round(posted_balance + expected_open))
+
+    def test_excess_billing_and_credit_restore_only_remaining_commitment(self):
+        scope = self._new_scope()
+        line = self._order_line(total=1000)
+        self._ref(scope, line)
+        self.assertEqual(self._totals(scope), (0, 1000, 1000, 500))
+
+        # A bill on an unscoped order is not actual exposure for this voyage.
+        unrelated = self._order_line(total=250)
+        self._linked_bill(unrelated, 250)
+        first = self._linked_bill(line, 700)
+        excess = self._linked_bill(line, 400, posted=False)
+        self.assertEqual(self._totals(scope), (700, 300, 1000, 500))
+        excess.action_post()
+        self.assertEqual(self._totals(scope), (1100, 0, 1100, 400))
+
+        credit = self._linked_bill(line, 150, posted=False, refund=True, reversal_of=excess)
+        self.assertEqual(self._totals(scope), (1100, 0, 1100, 400))
+        credit.action_post()
+        self.assertEqual(self._totals(scope), (950, 50, 1000, 500))
+        self.assertEqual(scope.approved_order_value, 1000)
+        self.assertEqual(first.state, 'posted')
+        self.assertEqual(credit.reversed_entry_id, excess)
