@@ -102,9 +102,17 @@ class TestVoyagePurchaseExposure(TestVoyageSettlement):
         credit.invoice_line_ids.write({'purchase_line_id': False})
         credit.action_post()
         self.assertFalse(credit.invoice_line_ids.purchase_line_id)
-        scope.invalidate_recordset(['state', 'blocker'])
-        self.assertEqual(scope.state, 'blocked')
-        self.assertIn('original purchase line link', scope.blocker)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_mg_voyage_purchase_exposure')._update_translations(filter_lang='ar_001')
+        for lang, reason in (
+            ('en_US', 'original purchase line link'),
+            ('ar_001', 'غير مربوط ببند أمر الشراء الأصلي'),
+        ):
+            with self.subTest(lang=lang):
+                localized = scope.with_context(lang=lang)
+                localized.invalidate_recordset(['state', 'blocker'])
+                self.assertEqual(localized.state, 'blocked')
+                self.assertIn(reason, localized.blocker)
         with self.assertRaises(AccessError):
             scope.write({'budget_limit': 7000})
 
