@@ -1,5 +1,8 @@
 """Real ORM workflows on retained voyage and native financial identities."""
+from ast import literal_eval
 from datetime import timedelta
+
+from lxml import etree
 from psycopg2 import IntegrityError
 
 from odoo import Command, fields
@@ -395,3 +398,43 @@ class TestAgency(VoyageFixture, TransactionCase):
             self._as(self.env['mg.voyage.event']).create({'name': 'Invalid towage clock',
                 'port_call_id': call.id, 'agency_event_kind': 'towage', 'agency_reference': 'Clock discrepancy',
                 'occurred_at': now, 'service_end_at': now - timedelta(hours=1)})
+
+    def test_recorded_port_fact_search_keeps_source_scope(self):
+        call = self._appointment().port_call_id
+        other_call = self._port_call(self._voyage(with_cargo=False, vessel_id=self.vessel_b.id))
+        Events = self._as(self.env['mg.voyage.event'])
+        common = {'name': 'Synthetic matched port fact', 'agency_reference': 'Shared ref'}
+        pilot = Events.create(dict(common, port_call_id=call.id, agency_event_kind='pilotage'))
+        notice = Events.create(dict(common, port_call_id=call.id, agency_event_kind='nor'))
+        foreign = Events.create(dict(common, port_call_id=other_call.id, agency_event_kind='pilotage'))
+        ordinary = Events.create({
+            'name': 'Not a filed port fact', 'voyage_id': call.voyage_id.id,
+            'port_call_id': call.id, 'event_type': 'other',
+        })
+        action = self._as(call, self.scoped).action_filed_port_facts()
+        search_view_id = self.env.ref('mg_port_agency.port_event_search').id
+        self.assertEqual(action['search_view_id'][0], search_view_id)
+        scoped_events = self._as(Events, self.scoped)
+        root = etree.fromstring(scoped_events.get_view(view_id=search_view_id, view_type='search')['arch'])
+        pilotage = literal_eval(root.xpath("//filter[@name='port_maneuvering_services']")[0].get('domain'))
+        self.assertEqual(root.xpath("//filter[@name='port_actual_date']")[0].get('date'), 'occurred_at')
+        self.assertEqual(set(scoped_events.search(action['domain']).ids), {pilot.id, notice.id})
+        self.assertEqual(scoped_events.search(action['domain'] + pilotage).ids, pilot.ids)
+        self.assertFalse(scoped_events.search([('id', '=', foreign.id)]))
+        self.assertNotIn(ordinary.id, scoped_events.search(action['domain']).ids)
+        with self.assertRaises(AccessError):
+            self._as(other_call, self.scoped).action_filed_port_facts()
+
+    def test_recorded_port_fact_search_translates(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_mg_port_agency')._update_translations(filter_lang='ar_001')
+        view_id = self.env.ref('mg_port_agency.port_event_search').id
+        events = self._as(self.env['mg.voyage.event'])
+        for lang, title, label in (
+            ('en_US', 'Search Recorded Port Facts', 'Actual Occurrence Date'),
+            ('ar_001', 'البحث في وقائع الميناء المسجّلة', 'تاريخ الواقعة الفعلي'),
+        ):
+            view = events.with_context(lang=lang).get_view(view_id=view_id, view_type='search')
+            root = etree.fromstring(view['arch'])
+            self.assertEqual(root.get('string'), title)
+            self.assertEqual(root.xpath("//filter[@name='port_actual_date']")[0].get('string'), label)

@@ -66,7 +66,9 @@ class PortCall(models.Model):
 
     def action_filed_port_facts(self):
         self.ensure_one(); self.check_access('read')
+        search_view_id = self.env.ref('mg_port_agency.port_event_search').id
         return {'type': 'ir.actions.act_window', 'name': _('Filed Port Facts and Services'),
+            'search_view_id': (search_view_id, _('Filed Port Facts and Services')),
             'res_model': 'mg.voyage.event', 'view_mode': 'list,form',
             'views': [(self.env.ref('mg_port_agency.port_event_list').id, 'list'),
                       (self.env.ref('mg_port_agency.port_event_form').id, 'form')],
