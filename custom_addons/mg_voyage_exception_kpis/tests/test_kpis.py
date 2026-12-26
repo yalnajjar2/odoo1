@@ -50,3 +50,31 @@ class TestExceptionIndicators(TestVoyageSettlement):
         model = self._as(self.env['mg.voyage'], self.manager)
         view = self.env.ref('mg_voyage.voyage_form')
         self.assertIn('استثناءات التسليم', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+
+    def test_exception_report_renders_in_both_languages(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_mg_voyage_exception_kpis')._update_translations(filter_lang='ar_001')
+        shipment = self._cargo_shipment()
+        voyage = self._cargo_voyage(shipment=shipment)
+        unrelated = self._cargo_shipment()
+        report_model = self._as(self.env['report.mg_voyage_exception_kpis.voyage_exception_report'], self.manager)
+        sections = report_model._get_report_values(voyage.ids)['sections']
+        self.assertEqual(sections[0]['open_shipments'].ids, shipment.ids)
+        self.assertNotIn(unrelated.id, sections[0]['uncontrolled'].ids)
+        report = self._as(self.env['ir.actions.report'], self.manager)
+        ref = 'mg_voyage_exception_kpis.action_exception_report'
+        for lang, direction, heading in (
+            ('en_US', 'ltr', 'Voyage delivery exception report'),
+            ('ar_001', 'rtl', 'تقرير استثناءات تسليم الرحلة'),
+        ):
+            html, kind = report.with_context(lang=lang)._render_qweb_html(ref, voyage.ids)
+            self.assertEqual(kind, 'html')
+            self.assertIn(f'dir="{direction}"', html.decode())
+            self.assertIn(heading, html.decode())
+            self.assertIn(shipment.display_name, html.decode())
+        foreign = report.with_user(self.env.ref('base.public_user'))
+        with self.assertRaises(AccessError):
+            foreign._render_qweb_html(ref, voyage.ids)
+        other_voyage = self._cargo_voyage(shipment=unrelated, vessel_id=self.vessel_b.id)
+        with self.assertRaises(AccessError):
+            self._as(report, self.scoped)._render_qweb_html(ref, other_voyage.ids)

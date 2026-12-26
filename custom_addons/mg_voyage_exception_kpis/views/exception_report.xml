@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_exception_report" model="ir.actions.report">
+        <field name="name">Voyage delivery exception report</field>
+        <field name="model">mg.voyage</field>
+        <field name="report_type">qweb-html</field>
+        <field name="report_name">mg_voyage_exception_kpis.voyage_exception_report</field>
+        <field name="binding_model_id" ref="mg_voyage.model_mg_voyage"/>
+        <field name="binding_type">report</field>
+    </record>
+    <template id="voyage_exception_report">
+        <t t-call="web.html_container">
+            <t t-set="title">Voyage delivery exception report</t>
+            <t t-foreach="sections" t-as="section">
+                <div class="page" t-att-dir="'rtl' if env.lang.startswith('ar') else 'ltr'">
+                    <h1>Voyage delivery exception report</h1>
+                    <p><strong>Voyage reference:</strong> <bdi t-out="section['voyage'].display_name"/></p>
+                    <p>Internal review only. These categories can overlap. This report does not certify delivery or financial closure.</p>
+                    <h2>Shipments awaiting delivery</h2>
+                    <ul t-if="section['open_shipments']">
+                        <li t-foreach="section['open_shipments']" t-as="shipment"><bdi t-out="shipment.display_name"/></li>
+                    </ul>
+                    <p t-else="">No records in the current access scope.</p>
+                    <h2>Shipments without receipt control</h2>
+                    <ul t-if="section['uncontrolled']">
+                        <li t-foreach="section['uncontrolled']" t-as="shipment"><bdi t-out="shipment.display_name"/></li>
+                    </ul>
+                    <p t-else="">No records in the current access scope.</p>
+                </div>
+            </t>
+        </t>
+    </template>
+</odoo>
