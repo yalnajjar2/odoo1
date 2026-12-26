@@ -1,0 +1,78 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+msgid "Delivery exceptions"
+msgstr "استثناءات التسليم"
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+msgid "Bank evidence exceptions"
+msgstr "استثناءات الإثبات البنكي"
+
+#. module: mg_voyage_exception_kpis
+#. odoo-python
+#: code:addons/mg_voyage_exception_kpis/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+#: model:ir.model.fields,field_description:mg_voyage_exception_kpis.field_mg_voyage__mg_kpi_delivery_open
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+msgid "Shipments awaiting delivery"
+msgstr "شحنات لم يُستكمل تسليمها"
+
+#. module: mg_voyage_exception_kpis
+#. odoo-python
+#: code:addons/mg_voyage_exception_kpis/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+#: model:ir.model.fields,field_description:mg_voyage_exception_kpis.field_mg_voyage__mg_kpi_delivery_uncontrolled
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+msgid "Shipments without receipt control"
+msgstr "شحنات دون ضابط استلام العميل"
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+msgid "Financial source access is incomplete."
+msgstr "صلاحيات الوصول إلى المصادر المالية غير مكتملة."
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+#: model:ir.model.fields,field_description:mg_voyage_exception_kpis.field_mg_voyage__mg_kpi_finance_total
+msgid "Linked financial documents"
+msgstr "المستندات المالية المرتبطة"
+
+#. module: mg_voyage_exception_kpis
+#. odoo-python
+#: code:addons/mg_voyage_exception_kpis/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_indicators
+#: model:ir.model.fields,field_description:mg_voyage_exception_kpis.field_mg_voyage__mg_kpi_finance_open
+msgid "Documents without matched bank evidence"
+msgstr "مستندات دون مطابقة بنكية مثبتة"
+
+#. module: mg_voyage_exception_kpis
+#. odoo-python
+#: code:addons/mg_voyage_exception_kpis/models/voyage.py:0
+msgid "Settlement reviewer access is required."
+msgstr "يلزم تخويل مراجعة التسوية."
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+#: model:ir.actions.report,name:mg_voyage_exception_kpis.action_exception_report
+msgid "Voyage delivery exception report"
+msgstr "تقرير استثناءات تسليم الرحلة"
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+msgid "Voyage reference:"
+msgstr "مرجع الرحلة:"
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+msgid "Internal review only. These categories can overlap. This report does not certify delivery or financial closure."
+msgstr "للمراجعة الداخلية فقط. قد تتداخل هذه الفئات. لا يثبت التقرير التسليم أو الإقفال المالي."
+
+#. module: mg_voyage_exception_kpis
+#: model_terms:ir.ui.view,arch_db:mg_voyage_exception_kpis.voyage_exception_report
+msgid "No records in the current access scope."
+msgstr "لا توجد سجلات ضمن نطاق الصلاحيات الحالية."
