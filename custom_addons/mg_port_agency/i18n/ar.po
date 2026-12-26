@@ -2048,3 +2048,43 @@ msgstr "الحساب التقديري"
 msgid "port_call_id"
 msgstr "زيارة الميناء"
 
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Search Recorded Port Facts"
+msgstr "البحث في وقائع الميناء المسجّلة"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Fact or Service"
+msgstr "الواقعة أو الخدمة"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Readiness Notices"
+msgstr "إشعارات الجاهزية"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Cargo Handling Records"
+msgstr "سجلات مناولة البضائع"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Pilotage and Towage"
+msgstr "الإرشاد والقطر البحريان"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Actual Occurrence Date"
+msgstr "تاريخ الواقعة الفعلي"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Group by Fact Type"
+msgstr "تجميع حسب نوع الواقعة"
+
+#. module: mg_port_agency
+#: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
+msgid "Group by Actual Day"
+msgstr "تجميع حسب اليوم الفعلي"

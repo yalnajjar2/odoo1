@@ -1,7 +1,7 @@
 {
     'name': 'MG-MMS Port and Agency Operations',
     'summary': 'Native port appointments, PDA/FDA approvals and accounting references',
-    'version': '19.0.7.0.0',
+    'version': '19.0.7.0.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'category': 'Operations/Maritime',
