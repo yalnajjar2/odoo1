@@ -1,0 +1,172 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Intercompany financial review access is required."
+msgstr "يلزم تخويل المراجعة المالية للمعاملات بين الشركات."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.voyage_intercompany_button
+msgid "Intercompany invoice checks"
+msgstr "مطابقة الفواتير بين الشركات"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Intercompany invoice check"
+msgstr "مطابقة الفواتير بين الشركات"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__seller_company_id
+msgid "Service provider company"
+msgstr "الشركة مقدّمة الخدمة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__buyer_company_id
+msgid "Service recipient company"
+msgstr "الشركة المستفيدة من الخدمة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__seller_invoice_id
+msgid "Provider customer invoice"
+msgstr "فاتورة البيع لدى مقدّم الخدمة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__buyer_bill_id
+msgid "Recipient supplier bill"
+msgstr "فاتورة المورد لدى الشركة المستفيدة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__review_note
+msgid "Source and policy reference"
+msgstr "مرجع المستند والسياسة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__total_difference
+msgid "Gross invoice difference"
+msgstr "الفرق بين إجمالي الفاتورتين"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__untaxed_difference
+msgid "Untaxed invoice difference"
+msgstr "الفرق بين الفاتورتين قبل الضريبة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__pending
+msgid "Documents not both posted"
+msgstr "لم تُرحّل الفاتورتان بعد"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__reversed
+msgid "Reversal requires review"
+msgstr "يوجد عكس يتطلب المراجعة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__reference
+msgid "Counterparty or reference differs"
+msgstr "اختلاف الطرف المقابل أو مرجع الفاتورة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__currency
+msgid "Currencies differ"
+msgstr "العملتان مختلفتان"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__amount
+msgid "Invoice amounts differ"
+msgstr "مبالغ الفاتورتين مختلفة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__matched
+msgid "Original documents agree"
+msgstr "المستندان الأصليان متطابقان"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields.selection,name:mg_voyage_intercompany_check.selection__mg_voyage_intercompany_invoice__status__restricted
+msgid "Source access is incomplete"
+msgstr "الوصول إلى المستندات غير مكتمل"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__status
+msgid "Document check"
+msgstr "حالة المطابقة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.constraint,message:mg_voyage_intercompany_check.constraint_mg_voyage_intercompany_invoice_unique_seller_invoice
+msgid "This provider invoice is already linked."
+msgstr "فاتورة البيع هذه مرتبطة بالفعل."
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.constraint,message:mg_voyage_intercompany_check.constraint_mg_voyage_intercompany_invoice_unique_buyer_bill
+msgid "This recipient bill is already linked."
+msgstr "فاتورة المورد هذه مرتبطة بالفعل."
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.constraint,message:mg_voyage_intercompany_check.constraint_mg_voyage_intercompany_invoice_different_companies
+msgid "Use two distinct legal companies."
+msgstr "استخدم كيانين قانونيين مختلفين."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Enable and obtain access to both companies before reviewing the pair."
+msgstr "يلزم تفعيل الشركتين وتخويل الوصول إليهما لمراجعة الفاتورتين."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Intercompany check results are calculated from native records."
+msgstr "تُحتسب نتيجة المطابقة من سجلات أودو الأصلية."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Use the customer invoice fully allocated to this voyage and the supplier bill from the other company."
+msgstr "اختر فاتورة البيع المخصصة بالكامل لهذه الرحلة وفاتورة المورد الأصلية لدى الشركة الأخرى."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Source links are retained for audit and cannot be reassigned."
+msgstr "تُحفظ روابط المصادر للمراجعة ولا يمكن إعادة إسنادها."
+
+#. module: mg_voyage_intercompany_check
+#. odoo-python
+#: code:addons/mg_voyage_intercompany_check/models/intercompany.py:0
+msgid "Intercompany review links cannot be deleted."
+msgstr "لا يمكن حذف روابط مراجعة المعاملات بين الشركات."
+
+#. module: mg_voyage_intercompany_check
+#: model:res.groups,name:mg_voyage_intercompany_check.group_intercompany_reviewer
+msgid "Voyage Intercompany Reviewer"
+msgstr "مراجع معاملات الرحلات بين الشركات"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Original document comparison only. This does not post invoices, settle balances or eliminate group transactions."
+msgstr "مقارنة للمستندات الأصلية فقط؛ لا تُرحّل الفواتير أو تُسوّي الأرصدة أو تُلغي أثر المعاملات عند توحيد الحسابات."
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__voyage_id
+msgid "Voyage"
+msgstr "الرحلة البحرية"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.model.fields,field_description:mg_voyage_intercompany_check.field_mg_voyage_intercompany_invoice__currency_id
+msgid "Currency"
+msgstr "العملة"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_intercompany_check
+msgid "Majestic Voyage Intercompany Check"
+msgstr "مطابقة معاملات رحلات ماجيستك بين الشركات"
+
+#. module: mg_voyage_intercompany_check
+#: model:ir.module.module,summary:base.module_mg_voyage_intercompany_check
+msgid "Compare original invoices between two authorized legal entities"
+msgstr "مقارنة الفواتير الأصلية لكيانين قانونيين مخوّل الوصول إليهما"
