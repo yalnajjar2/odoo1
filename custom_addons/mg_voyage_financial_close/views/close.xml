@@ -1,0 +1,59 @@
+<odoo>
+  <record id="financial_close_list" model="ir.ui.view">
+    <field name="name">mg.voyage.financial.close.list</field>
+    <field name="model">mg.voyage.financial.close</field>
+    <field name="arch" type="xml">
+      <list delete="0" duplicate="0">
+        <field name="voyage_id"/><field name="policy_reference"/><field name="approved_at"/>
+        <field name="approver_id"/><field name="review_status" widget="badge"
+          decoration-success="review_status == 'current'" decoration-warning="review_status == 'blocked'"/>
+      </list>
+    </field>
+  </record>
+  <record id="financial_close_form" model="ir.ui.view">
+    <field name="name">mg.voyage.financial.close.form</field>
+    <field name="model">mg.voyage.financial.close</field>
+    <field name="arch" type="xml">
+      <form string="Voyage financial close review" delete="0" duplicate="0">
+        <header>
+          <field name="record_state" invisible="1"/>
+          <button name="action_approve_close" string="Approve reviewed financial scope" type="object"
+             groups="mg_voyage_financial_close.group_close_approver" invisible="record_state != 'draft'" class="oe_highlight"/>
+        </header>
+        <sheet>
+          <div class="alert alert-info" role="status">Approval covers the configured scope only. It does not post accounting entries or lock an accounting period.</div>
+          <group>
+            <group string="Scope and policy">
+              <field name="voyage_id" readonly="id" options="{'no_create': True}"/>
+              <field name="policy_reference" readonly="record_state != 'draft'"/>
+              <field name="review_note" readonly="record_state != 'draft'"/>
+            </group>
+            <group string="Required accounting classes">
+              <field name="require_freight" readonly="record_state != 'draft'"/>
+              <field name="require_port" readonly="record_state != 'draft'"/>
+              <field name="require_fuel" readonly="record_state != 'draft'"/>
+              <field name="require_crew" readonly="record_state != 'draft'"/>
+              <field name="require_insurance" readonly="record_state != 'draft'"/>
+              <field name="require_other" readonly="record_state != 'draft'"/>
+            </group>
+          </group>
+          <group string="Current approval status">
+            <field name="review_status" widget="badge"/><field name="review_message" invisible="not review_message"/>
+            <field name="approved_at"/><field name="approver_id"/>
+          </group>
+        </sheet>
+      </form>
+    </field>
+  </record>
+  <record id="financial_close_voyage_button" model="ir.ui.view">
+    <field name="name">mg.voyage.form.financial.close.review</field>
+    <field name="model">mg.voyage</field>
+    <field name="inherit_id" ref="mg_voyage_settlement_evidence.voyage_settlement_button"/>
+    <field name="arch" type="xml">
+      <xpath expr="//button[@name='action_mg_settlement_documents'][1]" position="after">
+        <button name="action_mg_financial_close_reviews" string="Voyage financial close reviews" type="object"
+             class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
+      </xpath>
+    </field>
+  </record>
+</odoo>

@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mg_financial_close_review,mg.voyage.financial.close.review,model_mg_voyage_financial_close,mg_voyage_settlement_evidence.group_voyage_settlement,1,1,1,0
