@@ -1,5 +1,8 @@
 """Real native QWeb PDF issuance, immutable revisions and original-actor access."""
 from hashlib import sha256
+from unittest.mock import patch
+
+from lxml import html
 
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError
@@ -213,3 +216,40 @@ class TestControlledDocuments(VoyageFixture, TransactionCase):
             self._as(record, self.manager).action_issue()
         self.assertFalse(record.rendering)
         self.assertFalse(record.artifact_id)
+
+    def test_document_layout_ignores_issuer_locale_and_never_issues_html(self):
+        self.env.ref('base.module_mg_maritime_documents')._update_translations(filter_lang='ar_001')
+        for language, issuer_locale, direction, shipment_label, title in (
+            ('ar_001', 'en_US', 'rtl', 'الشحنة:', 'بيان حمولة بحري'),
+            ('en_US', 'ar_001', 'ltr', 'Shipment:', 'General cargo manifest'),
+        ):
+            with self.subTest(document_language=language):
+                self.manager.lang = issuer_locale
+                record = self._approved_document(shipment=True, document_language=language, title=title)
+                report_model = type(self.env['ir.actions.report'])
+                captured = []
+
+                def render_html_instead(report, report_ref, res_ids=None, data=None):
+                    captured.append(report.env.lang)
+                    content, kind = report._render_qweb_html(report_ref, res_ids, data=data)
+                    article = html.fromstring(content).xpath('//div[@class="article"]')[0]
+                    self.assertEqual(article.get('dir'), direction)
+                    self.assertEqual(article.get('lang'), language.replace('_', '-'))
+                    self.assertEqual(article.xpath('.//h1')[0].text_content().strip(), title)
+                    self.assertIn(shipment_label, article.text_content())
+                    for expected in (record.name, record.voyage_id.name, self.shipment.name):
+                        self.assertIn(expected, [node.text_content() for node in article.xpath('.//bdi')])
+                    return content, kind
+
+                with patch.object(report_model, '_render_qweb_pdf', render_html_instead):
+                    with self.assertRaisesRegex(UserError, 'renderer|محرّك|محرك'):
+                        self._as(record, self.manager).with_context(lang=issuer_locale).action_issue()
+                self.assertEqual(captured, [language])
+                record.invalidate_recordset()
+                self.assertEqual(record.state, 'approved')
+                self.assertFalse(record.rendering)
+                self.assertFalse(record.issue_payload)
+                self.assertFalse(record.artifact_id)
+                self.assertFalse(self._as(self.env['mg.shipment.document']).search_count([
+                    ('controlled_document_id', '=', record.id),
+                ]))
