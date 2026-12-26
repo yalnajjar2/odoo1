@@ -1,0 +1,267 @@
+from datetime import timedelta
+from odoo import Command, fields
+from odoo.exceptions import AccessError, ValidationError
+from odoo.tests import TransactionCase, tagged
+from odoo.addons.mg_general_cargo.tests.common import CargoFixture
+from odoo.addons.mg_port_agency.tests.test_agency import TestAgency
+from odoo.addons.mg_maritime_delivery_evidence.tests.test_delivery import TestMaritimeCustomerReceipt
+
+MODULE = 'mg_voyage_settlement_evidence'
+
+
+@tagged('post_install', '-at_install')
+class TestVoyageSettlement(CargoFixture, TransactionCase):
+    _agency_approve = TestAgency._agency_approve
+    _bill_reference = TestAgency._bill_reference
+    _doc = TestMaritimeCustomerReceipt._doc
+    _receipt = TestMaritimeCustomerReceipt._receipt
+
+    def setUp(self):
+        super().setUp()
+        groups = self.env.ref(MODULE + '.group_voyage_settlement') | self.env.ref('mg_port_agency.group_agency_manager')
+        for user in (self.maker, self.approver, self.manager):
+            user.write({'group_ids': [Command.link(g.id) for g in groups]})
+        self.approver.group_ids += self.env.ref('mg_maritime_delivery_evidence.group_delivery_reviewer')
+        env = self.env['account.account'].with_company(self.company)
+        def account(code, kind, reconcile=False):
+            return env.create({'name': 'Synthetic ' + code, 'code': code, 'account_type': kind,
+                               'reconcile': reconcile, 'company_ids': [Command.set(self.company.ids)]})
+        self.expense = account('MSFEXP', 'expense')
+        self.revenue = account('MSFREV', 'income')
+        self.receivable = account('MSFREC', 'asset_receivable', True)
+        self.payable = account('MSFPAY', 'liability_payable', True)
+        self.bank = account('MSFBANK', 'asset_cash')
+        self.clearing = account('MSFSUSP', 'asset_current', True)
+        self.agent = self.env['res.partner'].create({'name': 'Synthetic voyage agent', 'company_id': self.company.id})
+        for partner in (self.customer, self.agent):
+            partner.with_company(self.company).write({
+                'property_account_receivable_id': self.receivable.id,
+                'property_account_payable_id': self.payable.id,
+            })
+        journal = self.env['account.journal'].with_company(self.company)
+        self.sales = journal.create({'name': 'Synthetic freight sales', 'type': 'sale',
+                                     'code': 'MFS', 'default_account_id': self.revenue.id})
+        self.purchase = journal.create({'name': 'Synthetic port costs', 'type': 'purchase',
+                                        'code': 'MFP', 'default_account_id': self.expense.id})
+        self.bank_journal = journal.create({'name': 'Synthetic bank', 'type': 'bank', 'code': 'MBNK',
+                                            'default_account_id': self.bank.id,
+                                            'suspense_account_id': self.clearing.id})
+        plan = self.env['account.analytic.plan'].create({'name': 'Synthetic maritime plan'})
+        self.analytic = self.env['account.analytic.account'].create({
+            'name': 'Synthetic voyage only', 'plan_id': plan.id, 'company_id': self.company.id,
+        })
+        self.clearing_pay = account('MSFOUT', 'asset_current', True)
+
+    def _bill(self, outgoing=False, posted=True, allocation=100, amount=None):
+        doc = self.env['account.move'].with_company(self.company).create({
+            'move_type': 'out_invoice' if outgoing else 'in_invoice',
+            'partner_id': (self.customer if outgoing else self.agent).id,
+            'invoice_date': fields.Date.today(),
+            'journal_id': (self.sales if outgoing else self.purchase).id,
+            'invoice_line_ids': [Command.create({
+                'name': 'Synthetic voyage service',
+                'account_id': (self.revenue if outgoing else self.expense).id,
+                'quantity': 1, 'price_unit': amount or (1250 if outgoing else 100),
+                'analytic_distribution': {str(self.analytic.id): allocation},
+            })],
+        })
+        if posted:
+            doc.action_post()
+        return doc
+
+    def _link(self, voyage, invoice, category, reference=None):
+        return self._as(self.env['mg.voyage.settlement.document'], self.manager).create({
+            'voyage_id': voyage.id, 'invoice_id': invoice.id, 'category': category,
+            'port_reference_id': reference.id if reference else False,
+        })
+
+    def _state(self, link):
+        link.invalidate_recordset(['state', 'statement_line_ids'])
+        return link.state
+
+    def _bank_match(self, invoice, amount):
+        statement = self.env['account.bank.statement.line'].with_company(self.company).create({
+            'payment_ref': 'Synthetic original bank line ' + invoice.name,
+            'journal_id': self.bank_journal.id,
+            'partner_id': invoice.partner_id.id, 'amount': amount,
+        })
+        _, suspense, _ = statement._seek_for_lines()
+        terms = invoice.line_ids.filtered(lambda line: line.account_id.account_type in ('asset_receivable', 'liability_payable'))
+        suspense.account_id = terms.account_id
+        (suspense + terms).reconcile()
+        self.assertTrue(statement.is_reconciled)
+        return statement
+
+    def _complete_same_voyage(self):
+        shipment = self._cargo_shipment()
+        self._as(shipment, self.approver).write({'mg_customer_receipt_required': True})
+        leg = self._as(self.env['mg.shipment.leg']).create({
+            'shipment_id': shipment.id, 'origin_id': self.origin.id,
+            'destination_id': self.destination.id, 'name': 'Synthetic final sea leg', 'mode': 'sea',
+        })
+        shipment.action_plan()
+        v = self._cargo_voyage(shipment=shipment, analytic_account_id=self.analytic.id)
+        load = self._port_call(v, sequence=10, agent_id=self.agent.id)
+        unload = self._port_call(v, sequence=20, port_id=self.destination.id,
+                                 planned_start=v.planned_end - timedelta(hours=2),
+                                 planned_end=v.planned_end - timedelta(hours=1))
+        for model in ('mg.port.agency.appointment', 'mg.port.pda', 'mg.port.fda'):
+            self.env['mg.approval.policy'].create({
+                'name': 'Synthetic explicit authority ' + model,
+                'company_id': self.company.id, 'model_id': self.env['ir.model']._get_id(model),
+                'minimum_amount': 0, 'approver_ids': [Command.set(self.approver.ids)], 'quorum': 1})
+        appointment = self._as(self.env['mg.port.agency.appointment']).create({
+            'port_call_id': load.id, 'partner_id': self.agent.id,
+            'contract_reference': 'Synthetic same-voyage port appointment', 'effective_from': fields.Date.today(),
+        })
+        self._agency_approve(appointment)
+        self._as(appointment, self.manager).action_activate()
+        vals = {'contract_reference': 'Synthetic port fee', 'line_ids': [Command.create({
+            'description': 'Native port service', 'quantity': 1, 'unit_price': 100,
+        })]}
+        pda = self._agency_approve(self._as(self.env['mg.port.pda']).create(dict(vals, appointment_id=appointment.id)))
+        fda = self._agency_approve(self._as(self.env['mg.port.fda']).create(dict(vals, pda_id=pda.id)))
+        self._start(v)
+        shipment.action_start()
+        leg.actual_start = v.actual_start
+        load.action_arrive()
+        self._tally(v.cargo_ids, port_call_id=load.id, weight_tonnes=100, package_count=20).action_file()
+        load.action_depart()
+        v.leg_ids.action_start()
+        v.leg_ids.action_complete()
+        unload.action_arrive()
+        self._tally(v.cargo_ids, port_call_id=unload.id, event_type='discharging', weight_tonnes=100, package_count=20).action_file()
+        unload.action_depart()
+        v.action_complete()
+        leg.actual_end = v.actual_end
+        receipt = self._receipt(shipment, leg, self._doc(shipment, 'SIGNED-FINAL-01'), 20,
+                                received_at=fields.Datetime.now())
+        self._as(receipt, self.approver).action_confirm()
+        shipment.action_deliver()
+        self.assertEqual(shipment.state, 'delivered')
+        self.assertEqual(v.cargo_ids.shipment_id, shipment)
+        return v, fda
+
+    def test_same_voyage_delivery_and_two_installment_collection_and_port_payment(self):
+        voyage, fda = self._complete_same_voyage()
+        customer_invoice = self._bill(outgoing=True)
+        port_bill = self._bill()
+        port_reference = self._bill_reference(fda, port_bill)
+        fuel_bill = self._bill(amount=40)
+        crew_bill = self._bill(amount=60)
+        count = self.env['account.move'].search_count([('company_id', '=', self.company.id)])
+        sales = self._link(voyage, customer_invoice, 'freight')
+        port = self._link(voyage, port_bill, 'port', port_reference)
+        fuel = self._link(voyage, fuel_bill, 'fuel')
+        crew = self._link(voyage, crew_bill, 'crew')
+        self.assertEqual(count, self.env['account.move'].search_count([('company_id', '=', self.company.id)]))
+        self.assertEqual((self._state(sales), self._state(port)), ('open', 'open'))
+        first = self._bank_match(customer_invoice, 750)
+        self.assertEqual(self._state(sales), 'open')
+        self.assertEqual(customer_invoice.amount_residual, 500)
+        second = self._bank_match(customer_invoice, 500)
+        payment = self._bank_match(port_bill, -100)
+        fuel_cash = self._bank_match(fuel_bill, -40)
+        crew_cash = self._bank_match(crew_bill, -60)
+        self.assertEqual((self._state(sales), self._state(port)), ('unverified', 'unverified'))
+        bank_statement = self.env['account.bank.statement'].with_company(self.company).create({
+            'name': 'Synthetic checked bank statement', 'balance_start': 0, 'balance_end_real': 1050,
+            'line_ids': [Command.set((first | second | payment | fuel_cash | crew_cash).ids)],
+        })
+        self.assertTrue(bank_statement.is_complete and bank_statement.is_valid)
+        self.assertEqual((self._state(sales), self._state(port)), ('matched', 'matched'))
+        self.assertEqual(sales.statement_line_ids, first | second)
+        self.assertEqual(port.statement_line_ids, payment)
+        self.assertEqual(self._state(fuel), 'matched')
+        self.assertEqual(self._state(crew), 'matched')
+        self.assertEqual(fuel.statement_line_ids, fuel_cash)
+        self.assertEqual(crew.statement_line_ids, crew_cash)
+        self.assertEqual(voyage.state, 'completed')
+        voyage.write({'financial_review_note': 'Synthetic bank evidence, scoped documents only',
+                      'close_note': 'Administrative closure is not financial certification'})
+        voyage.action_financial_review()
+        self._as(voyage, self.manager).action_close()
+        admin_close = voyage.close_ids.filtered(lambda item: item.kind == 'administrative_close')
+        self.assertEqual(admin_close.snapshot['review_scope'], 'administrative_handover_only')
+        self.assertEqual(self._state(sales), 'matched')
+
+    def test_draft_bad_distribution_and_offset_are_not_bank_settlement(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        for inv in (self._bill(outgoing=True, posted=False), self._bill(outgoing=True, allocation=50)):
+            with self.assertRaises(ValidationError), self.cr.savepoint():
+                self._link(voyage, inv, 'freight')
+        inv = self._bill(outgoing=True)
+        evidence = self._link(voyage, inv, 'freight')
+        with self.assertRaises(AccessError):
+            self._as(evidence, self.maker).write({'state': 'matched'})
+        credit = inv._reverse_moves([{'invoice_date': fields.Date.today()}])
+        credit.action_post()
+        lines = (inv | credit).line_ids.filtered(lambda line: line.account_id == self.receivable)
+        if not all(lines.mapped("reconciled")):
+            lines.reconcile()
+        self.assertEqual(inv.amount_residual, 0)
+        self.assertEqual(self._state(evidence), 'source')
+        self.assertFalse(evidence.statement_line_ids)
+
+    def test_zero_residual_from_general_journal_is_not_bank_evidence(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        invoice = self._bill(outgoing=True)
+        evidence = self._link(voyage, invoice, 'freight')
+        journal = self.env['account.journal'].with_company(self.company).create({
+            'name': 'Synthetic adjustment', 'type': 'general', 'code': 'MGJ',
+        })
+        entry = self.env['account.move'].with_company(self.company).create({
+            'journal_id': journal.id, 'line_ids': [
+                Command.create({'account_id': self.receivable.id, 'credit': 1250, 'partner_id': self.customer.id}),
+                Command.create({'account_id': self.expense.id, 'debit': 1250, 'partner_id': self.customer.id}),
+            ],
+        })
+        entry.action_post()
+        (entry | invoice).line_ids.filtered(lambda line: line.account_id == self.receivable).reconcile()
+        self.assertEqual(invoice.amount_residual, 0)
+        self.assertEqual(self._state(evidence), 'unverified')
+        self.assertFalse(evidence.statement_line_ids)
+
+
+    def test_native_payment_registration_alone_is_not_enough(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        invoice = self._bill(outgoing=True, amount=100)
+        evidence = self._link(voyage, invoice, 'freight')
+        method = self.bank_journal.inbound_payment_method_line_ids[:1]
+        self.assertTrue(method)
+        method.payment_account_id = self.clearing_pay
+        payment = self.env['account.payment.register'].with_company(self.company).with_context(
+            active_model='account.move', active_ids=invoice.ids,
+        ).create({'journal_id': self.bank_journal.id, 'payment_method_line_id': method.id})._create_payments()
+        self.assertTrue(invoice.currency_id.is_zero(invoice.amount_residual))
+        self.assertEqual(self._state(evidence), 'unverified')
+        transaction = self.env['account.bank.statement.line'].with_company(self.company).create({
+            'payment_ref': 'Synthetic collected by bank', 'journal_id': self.bank_journal.id,
+            'partner_id': self.customer.id, 'amount': 100,
+        })
+        _, suspense, _ = transaction._seek_for_lines()
+        liquidity, _, _ = payment._seek_for_lines()
+        suspense.account_id = liquidity.account_id
+        (liquidity | suspense).reconcile()
+        self.env['account.bank.statement'].with_company(self.company).create({
+            'name': 'Synthetic bank statement', 'balance_start': 0, 'balance_end_real': 100,
+            'line_ids': [Command.set(transaction.ids)],
+        })
+        self.assertEqual(self._state(evidence), 'matched')
+        self.assertEqual(evidence.statement_line_ids, transaction)
+
+    def test_restricted_reviewer_cannot_see_another_vessel(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id, vessel_id=self.vessel_b.id)
+        record = self._link(voyage, self._bill(outgoing=True), 'freight')
+        self.scoped.group_ids += self.env.ref(MODULE + '.group_voyage_settlement')
+        self.assertFalse(self._as(record, self.scoped).search([('id', '=', record.id)]))
+        with self.assertRaises(AccessError):
+            self._as(voyage, self.scoped).action_mg_settlement_documents()
+
+    def test_arabic_and_english_review_views(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env.ref('base.module_' + MODULE)._update_translations(filter_lang='ar_001')
+        model = self._as(self.env['mg.voyage.settlement.document'], self.manager)
+        view = self.env.ref(MODULE + '.settlement_form')
+        self.assertIn('أدلة التسوية المالية للرحلة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Voyage settlement evidence', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
