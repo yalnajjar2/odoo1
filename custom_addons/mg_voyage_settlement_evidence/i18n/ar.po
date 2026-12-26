@@ -1,0 +1,152 @@
+msgid ""
+msgstr ""
+"Language: ar\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.voyage_settlement_button
+msgid "Voyage settlement evidence"
+msgstr "أدلة التسوية المالية للرحلة"
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Voyage settlement access is required."
+msgstr "يلزم تخويل مراجعة التسوية المالية للرحلة."
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__invoice_id
+msgid "Original accounting document"
+msgstr "المستند المحاسبي الأصلي"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__freight
+msgid "Freight revenue"
+msgstr "إيراد أجرة الشحن"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__port
+msgid "Port and agent cost"
+msgstr "تكلفة الميناء والوكيل"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__fuel
+msgid "Fuel cost"
+msgstr "تكلفة الوقود"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__crew
+msgid "Crew cost"
+msgstr "تكلفة الطاقم"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__insurance
+msgid "Insurance cost"
+msgstr "تكلفة التأمين"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__category__other
+msgid "Other voyage cost"
+msgstr "تكلفة أخرى للرحلة"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__port_reference_id
+msgid "Original port bill reference"
+msgstr "مرجع فاتورة الميناء الأصلية"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__state__source
+msgid "Source needs review"
+msgstr "المستند يحتاج إلى مراجعة"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__state__open
+msgid "Open balance"
+msgstr "رصيد غير مسدّد"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__state__unverified
+msgid "Bank evidence incomplete"
+msgstr "دليل المطابقة البنكية غير مكتمل"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields.selection,name:mg_voyage_settlement_evidence.selection__mg_voyage_settlement_document__state__matched
+msgid "Bank evidence matched"
+msgstr "المطابقة البنكية مثبتة"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__state
+msgid "Settlement evidence"
+msgstr "حالة إثبات التسوية"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__statement_line_ids
+msgid "Matched bank statement lines"
+msgstr "سطور كشف البنك المطابقة"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.constraint,message:mg_voyage_settlement_evidence.constraint_mg_voyage_settlement_document_invoice_once
+msgid "A whole accounting document can be linked to only one voyage."
+msgstr "يمكن ربط المستند المحاسبي بكامل قيمته برحلة واحدة فقط."
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Link a posted original document fully allocated to this voyage and its native port reference when required."
+msgstr "اربط مستندًا أصليًا مرحّلًا ومحمّلًا بالكامل على هذه الرحلة، مع مرجع فاتورة الميناء عند انطباقه."
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Original accounting links are permanent in this pilot. Correct the original records."
+msgstr "الربط المحاسبي في هذه النسخة التجريبية محفوظ. تُجرى التصحيحات على السجلات الأصلية."
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Original voyage accounting links cannot be deleted."
+msgstr "لا يمكن حذف روابط المستندات الأصلية للرحلة."
+
+#. module: mg_voyage_settlement_evidence
+#. odoo-python
+#: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
+msgid "Settlement evidence fields are derived from native accounting."
+msgstr "تُستمد حقول إثبات التسوية من محاسبة أودو الأصلية."
+
+#. module: mg_voyage_settlement_evidence
+#: model:res.groups,name:mg_voyage_settlement_evidence.group_voyage_settlement
+msgid "Voyage Settlement Reviewer"
+msgstr "مراجع التسوية المالية للرحلات"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "This view checks the linked documents only. It does not close the voyage or certify complete costs."
+msgstr "تتحقق هذه الشاشة من المستندات المرتبطة فقط. لا تُقفل الرحلة ولا تعتمد اكتمال تكاليفها."
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__voyage_id
+msgid "Voyage"
+msgstr "الرحلة البحرية"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__category
+msgid "Category"
+msgstr "تصنيف الإيراد أو التكلفة"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.model.fields,field_description:mg_voyage_settlement_evidence.field_mg_voyage_settlement_document__amount_residual
+msgid "Amount Residual"
+msgstr "الرصيد المتبقي"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_settlement_evidence
+msgid "Majestic Voyage Settlement Evidence"
+msgstr "أدلة التسوية المالية لرحلات ماجيستك"
+
+#. module: mg_voyage_settlement_evidence
+#: model:ir.module.module,summary:base.module_mg_voyage_settlement_evidence
+msgid "Live voyage checks against original posted documents and bank reconciliation"
+msgstr "تحقق مباشر من مستندات الرحلة المرحلة والمطابقة البنكية الأصلية"
