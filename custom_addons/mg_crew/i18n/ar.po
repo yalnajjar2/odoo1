@@ -267,3 +267,29 @@ msgstr "آخر تحديث بواسطة"
 #: model:ir.model.fields,field_description:mg_crew.field_mg_crew_qualification__write_date
 msgid "Last Updated on"
 msgstr "تاريخ آخر تحديث"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_list
+msgid "Evidence review status"
+msgstr "حالة مراجعة الإثبات"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_list
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Validity by date"
+msgstr "السريان بحسب التاريخ"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Professional qualification reference"
+msgstr "مرجع المؤهل المهني"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Qualification dates"
+msgstr "تواريخ سريان المؤهل"
+
+#. module: mg_crew
+#: model_terms:ir.ui.view,arch_db:mg_crew.crew_qualification_form
+msgid "Date validity is separate from evidence review. Enter a reference only; do not upload personal documents here."
+msgstr "السريان بحسب التاريخ منفصل عن مراجعة الإثبات. أدخل المرجع فقط، ولا ترفق مستندات شخصية هنا."

@@ -9,8 +9,8 @@
                 <field name="issuer"/>
                 <field name="valid_from"/>
                 <field name="valid_until"/>
-                <field name="state" widget="badge"/>
-                <field name="validity" widget="badge"/>
+                <field name="state" widget="badge" string="Evidence review status"/>
+                <field name="validity" widget="badge" string="Validity by date"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
             </list>
         </field>
@@ -30,7 +30,7 @@
                 <sheet>
                     <div class="text-muted">Record only a professional reference. This is not approval of a crew assignment or departure.</div>
                     <group>
-                        <group>
+                        <group string="Professional qualification reference">
                             <field name="company_id" readonly="id" options="{'no_create': True}"/>
                             <field name="employee_id" readonly="id" domain="[('company_id', '=', company_id)]"
                                    options="{'no_create': True, 'no_create_edit': True}"/>
@@ -38,13 +38,14 @@
                             <field name="issuer" readonly="state != 'draft'"/>
                             <field name="evidence_ref" readonly="state != 'draft'"/>
                         </group>
-                        <group>
+                        <group string="Qualification dates">
                             <field name="valid_from" readonly="state != 'draft'"/>
                             <field name="valid_until" readonly="state != 'draft'"/>
-                            <field name="validity"/>
+                            <field name="validity" string="Validity by date"/>
                             <field name="draft_editor_id" invisible="not id"/>
                         </group>
                     </group>
+                    <p>Date validity is separate from evidence review. Enter a reference only; do not upload personal documents here.</p>
                     <group string="Review history" invisible="state == 'draft'">
                         <field name="reviewer_id"/>
                         <field name="reviewed_at"/>
