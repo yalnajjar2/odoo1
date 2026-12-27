@@ -9,7 +9,7 @@
                     <div class="o_mg_commercial_card_heading"><strong><field name="name"/></strong><field name="state" widget="badge"/></div>
                     <div class="o_mg_commercial_card_customer"><field name="vessel_id"/></div>
                     <field name="fixture_id"/>
-                    <div class="o_mg_commercial_card_metric"><span>Voyage Contribution</span><field name="voyage_contribution" widget="monetary"/></div>
+                    <div class="o_mg_commercial_card_metric"><span>Estimated Voyage Contribution</span><field name="voyage_contribution" widget="monetary"/></div>
                     <div class="o_mg_commercial_card_details"><span>Total Voyage Days</span><field name="total_days"/></div>
                     <div class="o_mg_commercial_card_details"><span>Estimate Date</span><field name="estimate_date"/></div>
                     <footer><span>Version <field name="revision_number"/></span><field name="company_id" groups="base.group_multi_company"/></footer>
@@ -28,12 +28,12 @@
                 <field name="estimate_date"/>
                 <field name="fixture_id"/>
                 <field name="vessel_id"/>
-                <field name="total_days"/>
-                <field name="voyage_revenue"/>
-                <field name="total_expenses"/>
-                <field name="voyage_contribution"/>
+                <field name="total_days" string="Estimated Voyage Days"/>
+                <field name="voyage_revenue" string="Estimated Revenue"/>
+                <field name="total_expenses" string="Estimated Total Costs"/>
+                <field name="voyage_contribution" string="Estimated Voyage Contribution"/>
                 <field name="tce" optional="hide"/>
-                <field name="currency_id"/>
+                <field name="currency_id" string="Currency of This Estimate"/>
                 <field name="state" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
@@ -164,7 +164,7 @@
                                 </list>
                             </field>
                         </page>
-                        <page string="Commercial Result" name="commercial_result">
+                        <page string="Estimated Results and Unit Costs" name="commercial_result">
                             <field name="can_compute_tce" invisible="1"/><field name="can_compute_cost_per_tonne" invisible="1"/><field name="can_compute_cost_per_nm" invisible="1"/><field name="can_compute_break_even_freight" invisible="1"/><field name="can_compute_margin" invisible="1"/>
                             <group>
                                 <group string="Voyage Contribution"><field name="voyage_revenue" readonly="1"/><field name="bunker_cost" readonly="1"/><field name="voyage_expenses" readonly="1"/><field name="voyage_contribution" readonly="1"/></group>
@@ -176,13 +176,14 @@
                             </group>
                             <div class="o_mg_commercial_note">TCE follows the selected policy's cost categories and day basis. It is a commercial daily contribution measure; accounting results are shown separately.</div>
                         </page>
-                        <page string="Recognized Accounting Actuals" name="accounting_actuals">
-                            <group><field name="actual_state" readonly="1"/><field name="actual_currency_id" readonly="1"/></group>
+                        <page string="Posted Analytic Accounting Results" name="accounting_actuals">
+                            <group><field name="actual_state" readonly="1"/><field name="actual_currency_id" readonly="1" string="Company Accounting Currency"/></group>
+                            <div class="o_mg_commercial_note">These figures cover posted items accessible in the configured analytic scope, in the company currency. Several versions can show the same actuals; do not sum them or infer bank settlement.</div>
                             <div class="o_mg_commercial_note" invisible="actual_state != 'not_configured'">Select a native analytic account to identify the posted accounting source for this estimate.</div>
                             <div class="o_mg_commercial_note" invisible="actual_state != 'restricted'">Accounting actuals are restricted by your access rights.</div>
                             <div class="o_mg_commercial_note" invisible="actual_state != 'no_data'">No matching posted accounting lines are available for the selected analytic account.</div>
                             <group invisible="actual_state != 'available'">
-                                <group><field name="actual_revenue" readonly="1"/><field name="actual_cost" readonly="1"/><field name="actual_result" readonly="1"/></group>
+                                <group><field name="actual_revenue" readonly="1" string="Posted Revenue in Analytic Scope"/><field name="actual_cost" readonly="1" string="Posted Cost in Analytic Scope"/><field name="actual_result" readonly="1" string="Net Posted Analytic Result"/></group>
                                 <group><field name="actual_line_count" readonly="1"/><button name="action_actual_lines" type="object" string="Open Posted Accounting Lines" icon="fa-external-link"/></group>
                             </group>
                             <div class="o_mg_commercial_note">Actuals use posted native accounting lines in the company's currency and their analytic allocation. Estimates and forecasts do not create accounting entries.</div>
@@ -203,12 +204,92 @@
     <record id="voyage_estimate_graph" model="ir.ui.view">
         <field name="name">mg.voyage.estimate.graph</field>
         <field name="model">mg.voyage.estimate</field>
-        <field name="arch" type="xml"><graph string="Estimate Versions" type="bar"><field name="estimate_kind"/><field name="state"/></graph></field>
+        <field name="arch" type="xml"><graph string="Count of Estimate Versions by Kind and Stage" type="bar">
+                <field name="estimate_kind"/>
+                <field name="state"/>
+                <field name="actual_cost" type="measure" invisible="1"/>
+                <field name="actual_line_count" type="measure" invisible="1"/>
+                <field name="actual_result" type="measure" invisible="1"/>
+                <field name="actual_revenue" type="measure" invisible="1"/>
+                <field name="amount" type="measure" invisible="1"/>
+                <field name="approval_content_revision" type="measure" invisible="1"/>
+                <field name="approval_quorum" type="measure" invisible="1"/>
+                <field name="approval_revision" type="measure" invisible="1"/>
+                <field name="ballast_distance_nm" type="measure" invisible="1"/>
+                <field name="ballast_sea_days" type="measure" invisible="1"/>
+                <field name="ballast_speed_knots" type="measure" invisible="1"/>
+                <field name="break_even_freight_rate" type="measure" invisible="1"/>
+                <field name="bunker_cost" type="measure" invisible="1"/>
+                <field name="cargo_tonnes" type="measure" invisible="1"/>
+                <field name="cost_per_nm" type="measure" invisible="1"/>
+                <field name="cost_per_tonne" type="measure" invisible="1"/>
+                <field name="discharging_days" type="measure" invisible="1"/>
+                <field name="distance_nm" type="measure" invisible="1"/>
+                <field name="laden_distance_nm" type="measure" invisible="1"/>
+                <field name="laden_sea_days" type="measure" invisible="1"/>
+                <field name="laden_speed_knots" type="measure" invisible="1"/>
+                <field name="loading_days" type="measure" invisible="1"/>
+                <field name="operating_expenses" type="measure" invisible="1"/>
+                <field name="operating_result" type="measure" invisible="1"/>
+                <field name="other_port_days" type="measure" invisible="1"/>
+                <field name="port_days" type="measure" invisible="1"/>
+                <field name="profitability_margin" type="measure" invisible="1"/>
+                <field name="revision_number" type="measure" invisible="1"/>
+                <field name="sea_days" type="measure" invisible="1"/>
+                <field name="series_revision" type="measure" invisible="1"/>
+                <field name="tce" type="measure" invisible="1"/>
+                <field name="total_days" type="measure" invisible="1"/>
+                <field name="total_expenses" type="measure" invisible="1"/>
+                <field name="voyage_contribution" type="measure" invisible="1"/>
+                <field name="voyage_expenses" type="measure" invisible="1"/>
+                <field name="voyage_revenue" type="measure" invisible="1"/>
+                <field name="waiting_days" type="measure" invisible="1"/>
+            </graph></field>
     </record>
     <record id="voyage_estimate_pivot" model="ir.ui.view">
         <field name="name">mg.voyage.estimate.pivot</field>
         <field name="model">mg.voyage.estimate</field>
-        <field name="arch" type="xml"><pivot string="Estimate Version Counts"><field name="estimate_kind" type="row"/><field name="state" type="col"/></pivot></field>
+        <field name="arch" type="xml"><pivot string="Count of Estimate Versions by Kind and Stage" display_quantity="1">
+                <field name="estimate_kind" type="row"/>
+                <field name="state" type="col"/>
+                <field name="actual_cost" type="measure" invisible="1"/>
+                <field name="actual_line_count" type="measure" invisible="1"/>
+                <field name="actual_result" type="measure" invisible="1"/>
+                <field name="actual_revenue" type="measure" invisible="1"/>
+                <field name="amount" type="measure" invisible="1"/>
+                <field name="approval_content_revision" type="measure" invisible="1"/>
+                <field name="approval_quorum" type="measure" invisible="1"/>
+                <field name="approval_revision" type="measure" invisible="1"/>
+                <field name="ballast_distance_nm" type="measure" invisible="1"/>
+                <field name="ballast_sea_days" type="measure" invisible="1"/>
+                <field name="ballast_speed_knots" type="measure" invisible="1"/>
+                <field name="break_even_freight_rate" type="measure" invisible="1"/>
+                <field name="bunker_cost" type="measure" invisible="1"/>
+                <field name="cargo_tonnes" type="measure" invisible="1"/>
+                <field name="cost_per_nm" type="measure" invisible="1"/>
+                <field name="cost_per_tonne" type="measure" invisible="1"/>
+                <field name="discharging_days" type="measure" invisible="1"/>
+                <field name="distance_nm" type="measure" invisible="1"/>
+                <field name="laden_distance_nm" type="measure" invisible="1"/>
+                <field name="laden_sea_days" type="measure" invisible="1"/>
+                <field name="laden_speed_knots" type="measure" invisible="1"/>
+                <field name="loading_days" type="measure" invisible="1"/>
+                <field name="operating_expenses" type="measure" invisible="1"/>
+                <field name="operating_result" type="measure" invisible="1"/>
+                <field name="other_port_days" type="measure" invisible="1"/>
+                <field name="port_days" type="measure" invisible="1"/>
+                <field name="profitability_margin" type="measure" invisible="1"/>
+                <field name="revision_number" type="measure" invisible="1"/>
+                <field name="sea_days" type="measure" invisible="1"/>
+                <field name="series_revision" type="measure" invisible="1"/>
+                <field name="tce" type="measure" invisible="1"/>
+                <field name="total_days" type="measure" invisible="1"/>
+                <field name="total_expenses" type="measure" invisible="1"/>
+                <field name="voyage_contribution" type="measure" invisible="1"/>
+                <field name="voyage_expenses" type="measure" invisible="1"/>
+                <field name="voyage_revenue" type="measure" invisible="1"/>
+                <field name="waiting_days" type="measure" invisible="1"/>
+            </pivot></field>
     </record>
     <record id="action_voyage_estimates" model="ir.actions.act_window">
         <field name="name">Voyage Estimation Workspace</field>

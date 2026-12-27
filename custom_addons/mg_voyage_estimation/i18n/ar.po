@@ -1798,3 +1798,70 @@ msgstr "رسائل الموقع الإلكتروني"
 #: model:ir.model.fields,help:mg_voyage_estimation.field_mg_voyage_estimate__website_message_ids
 msgid "Website communication history"
 msgstr "سجل التواصل عبر الموقع الإلكتروني"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_list
+msgid "Estimated Revenue"
+msgstr "الإيراد التقديري"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_list
+msgid "Estimated Total Costs"
+msgstr "إجمالي التكلفة التقديرية"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_kanban
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_list
+msgid "Estimated Voyage Contribution"
+msgstr "المساهمة التقديرية للرحلة"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_list
+msgid "Currency of This Estimate"
+msgstr "عملة التقدير"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_list
+msgid "Estimated Voyage Days"
+msgstr "أيام الرحلة التقديرية"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Estimated Results and Unit Costs"
+msgstr "النتائج والتكاليف التقديرية للوحدة"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Posted Analytic Accounting Results"
+msgstr "النتائج المحاسبية التحليلية المرحّلة"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Posted Revenue in Analytic Scope"
+msgstr "الإيراد المرحّل في النطاق التحليلي"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Posted Cost in Analytic Scope"
+msgstr "التكلفة المرحّلة في النطاق التحليلي"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Net Posted Analytic Result"
+msgstr "صافي النتيجة التحليلية المرحّلة"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "Company Accounting Currency"
+msgstr "عملة محاسبة الشركة"
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_form
+msgid "These figures cover posted items accessible in the configured analytic scope, in the company currency. Several versions can show the same actuals; do not sum them or infer bank settlement."
+msgstr "تعرض هذه الأرقام البنود المرحّلة المتاحة لك في النطاق التحليلي المحدد، بعملة الشركة. قد تظهر القيم الفعلية نفسها في عدة إصدارات؛ لا تجمعها ولا تعتبرها إثباتًا للتسوية البنكية."
+
+#. module: mg_voyage_estimation
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_graph
+#: model_terms:ir.ui.view,arch_db:mg_voyage_estimation.voyage_estimate_pivot
+msgid "Count of Estimate Versions by Kind and Stage"
+msgstr "عدد إصدارات التقدير حسب النوع والمرحلة"
