@@ -1031,3 +1031,195 @@ msgstr "مراجعة ربط الوقود يتحكم بها الخادم."
 msgid ""
 "You cannot change the vessel on a voyage linked to recorded fuel readings."
 msgstr "لا يمكن تغيير سفينة رحلة مرتبطة بقراءات وقود محفوظة."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_wizard_form
+msgid "Capture Fuel Inventory Snapshot"
+msgstr "التقاط رصيد مخزون الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Closing Field Quantity"
+msgstr "الكمية الختامية المقاسة ميدانيًا"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Closing Reading Measured At"
+msgstr "وقت قياس القراءة الختامية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+msgid "Company-Owned Fuel at Snapshot"
+msgstr "وقود الشركة وقت التقاط الرصيد"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Completed Stock Movements"
+msgstr "حركات المخزون المنجزة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Difference: Measured − Expected"
+msgstr "الفرق: المقاس ناقص المتوقع"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+msgid "Difference: Reading − Snapshot Total"
+msgstr "الفرق: القراءة ناقص إجمالي الرصيد الملتقط"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Expected Closing Quantity from Stock Moves"
+msgstr "الكمية الختامية المتوقعة من حركات المخزون"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Field Measurements"
+msgstr "القياسات الميدانية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_consumption_form
+msgid "Fuel Consumption Classification Rule"
+msgstr "قاعدة تصنيف استهلاك الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_consumption_list
+msgid "Fuel Consumption Classification Rules"
+msgstr "قواعد تصنيف استهلاك الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+msgid "Fuel Reading Comparisons"
+msgstr "مقارنات قراءات الوقود"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+msgid "Fuel Reading vs. Inventory Snapshot"
+msgstr "مقارنة قراءة الوقود برصيد المخزون"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Fuel Remaining on Board (ROB) Review"
+msgstr "مراجعة الوقود المتبقي على متن السفينة (ROB)"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+msgid "Inventory Snapshot At"
+msgstr "وقت التقاط رصيد المخزون"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_tank_form
+msgid "Marine Fuel Tank Record"
+msgstr "بطاقة خزان الوقود البحري"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_tank_list
+msgid "Marine Fuel Tank Register"
+msgstr "سجل خزانات الوقود البحري"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_list
+msgid "Measured At"
+msgstr "وقت القياس الفعلي"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_list
+msgid "Measured Fuel Quantity"
+msgstr "كمية الوقود المقاسة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Movements Requiring Review"
+msgstr "حركات تستلزم المراجعة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+msgid "Onboard Fuel Reading"
+msgstr "قراءة الوقود على متن السفينة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_list
+msgid "Onboard Fuel Readings"
+msgstr "قراءات الوقود على متن السفينة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Open Source Stock Moves"
+msgstr "فتح حركات المخزون الأصلية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Opening Field Quantity"
+msgstr "الكمية الافتتاحية المقاسة ميدانيًا"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Opening Reading Measured At"
+msgstr "وقت قياس القراءة الافتتاحية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "Operational Comparison"
+msgstr "نتيجة المقارنة التشغيلية"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_tank_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_tank_list
+msgid "Rated Tank Capacity"
+msgstr "السعة الاسمية للخزان"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_list
+msgid "Received by Odoo At"
+msgstr "وقت استلام القراءة في أودو"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_wizard_form
+msgid "Save Snapshot Comparison"
+msgstr "حفظ مقارنة الرصيد الملتقط"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_consumption_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_consumption_list
+msgid "Stock Location Classified as Consumption"
+msgstr "موقع المخزون الذي يُصنَّف التحويل إليه استهلاكًا"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+msgid "Tank Capacity When Recorded"
+msgstr "سعة الخزان عند تسجيل القراءة"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_rob_form
+msgid "The expected closing quantity starts from the opening field reading and uses completed stock moves. The difference is not a posting or an approved adjustment."
+msgstr "تُحتسب الكمية الختامية المتوقعة من القراءة الافتتاحية وحركات المخزون المنجزة. ولا يُعد الفرق قيدًا محاسبيًا أو تسوية مخزون معتمدة."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_wizard_form
+msgid "The snapshot is taken when you save. It does not reconstruct inventory at the reading time."
+msgstr "يُلتقط الرصيد عند الحفظ؛ ولا يُعاد احتساب رصيد المخزون بتاريخ القراءة."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+msgid "The snapshot total includes company-owned and third-party fuel. A positive difference means the field reading is higher."
+msgstr "يشمل الرصيد الملتقط وقود الشركة ووقود الغير. ويعني الفرق الموجب أن القراءة الميدانية أعلى."
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_form
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_comparison_list
+msgid "Third-Party Fuel at Snapshot"
+msgstr "وقود الغير وقت التقاط الرصيد"
+
+#. module: mg_bunker
+#: model_terms:ir.ui.view,arch_db:mg_bunker.mg_ux_bunker_reading_form
+msgid "Use the actual measurement time, even if you submit the reading later."
+msgstr "أدخل وقت القياس الفعلي، حتى لو أرسلت القراءة في وقت لاحق."
