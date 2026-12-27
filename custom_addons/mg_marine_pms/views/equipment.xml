@@ -5,29 +5,31 @@
         <field name="inherit_id" ref="maintenance.hr_equipment_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//group[@name='service_info_group']" position="after">
-                <group string="معدات السفينة" groups="mg_logistics_core.group_logistics_user">
-                    <field name="mg_vessel_id" string="السفينة"/>
-                    <field name="mg_critical" string="معدة حرجة" invisible="not mg_vessel_id"/>
-                    <field name="mg_hours" invisible="not mg_vessel_id"/>
-                    <field name="mg_target_hours" invisible="not mg_vessel_id"/>
-                    <field name="mg_condition_ref" invisible="not mg_vessel_id"/>
-                    <button name="action_mg_evaluate" type="object" string="فحص استحقاق الصيانة" invisible="not mg_vessel_id" groups="maintenance.group_equipment_manager"/>
-                    <field name="mg_parent_equipment_id" invisible="not mg_vessel_id"
+                <group string="Shipboard equipment" groups="mg_logistics_core.group_logistics_user">
+                    <field name="mg_vessel_id" string="Vessel"/>
+                    <field name="mg_critical" string="Critical for shipboard operations" invisible="not mg_vessel_id"/>
+                    <separator string="Maintenance triggers" invisible="not mg_vessel_id"/>
+                    <field name="mg_hours" string="Cumulative operating hours" invisible="not mg_vessel_id"/>
+                    <field name="mg_target_hours" string="Maintenance threshold in operating hours" invisible="not mg_vessel_id"/>
+                    <field name="mg_condition_ref" string="Technical condition report reference" invisible="not mg_vessel_id"/>
+                    <button name="action_mg_evaluate" type="object" string="Open or create due maintenance requests" invisible="not mg_vessel_id" groups="maintenance.group_equipment_manager"/>
+                    <separator string="Equipment hierarchy" invisible="not mg_vessel_id"/>
+                    <field name="mg_parent_equipment_id" string="Parent equipment" invisible="not mg_vessel_id"
                            domain="[('mg_vessel_id','=',mg_vessel_id),('id','!=',id)]" options="{'no_create': True}"/>
-                    <field name="mg_component_ids" readonly="1" invisible="not mg_vessel_id">
-                        <list><field name="name"/><field name="serial_no"/><field name="mg_critical" string="حرجة"/></list>
+                    <field name="mg_component_ids" string="Linked components" readonly="1" invisible="not mg_vessel_id">
+                        <list><field name="name"/><field name="serial_no"/><field name="mg_critical" string="Critical component"/></list>
                     </field>
                 </group>
             </xpath>
         </field>
     </record>
     <record id="marine_equipment" model="ir.actions.act_window">
-        <field name="name">معدات السفن</field>
+        <field name="name">Shipboard Equipment</field>
         <field name="res_model">maintenance.equipment</field>
         <field name="domain">[('mg_vessel_id','!=',False)]</field>
         <field name="view_mode">list,form</field>
     </record>
-    <menuitem id="menu_equipment" name="معدات السفن" parent="mg_maritime_core.menu_maritime_root"
+    <menuitem id="menu_equipment" name="Shipboard Equipment" parent="mg_maritime_core.menu_maritime_root"
               action="marine_equipment" groups="mg_logistics_core.group_logistics_user"/>
     <record id="marine_request_form" model="ir.ui.view">
         <field name="name">maintenance.request.marine.recurrence</field>
@@ -36,19 +38,22 @@
         <field name="arch" type="xml">
             <xpath expr="//sheet" position="inside">
                 <field name="mg_ship_id" invisible="1"/>
-                <group string="توثيق الإنجاز البحري" invisible="not mg_ship_id">
-                    <field name="mg_work"/><field name="mg_inspection"/><field name="mg_materials"/>
-                    <field name="mg_no_parts"/>
-                    <field name="mg_issue_id" groups="stock.group_stock_user" invisible="mg_no_parts" domain="[('state', '=', 'done')]" options="{'no_create': True}"/>
+                <group string="Shipboard work completion evidence" invisible="not mg_ship_id">
+                    <p colspan="2">Completion approval covers this maintenance request only. It does not clear the vessel for departure.</p>
+                    <field name="mg_work" string="Work performed"/><field name="mg_inspection" string="Inspection result and reference"/><field name="mg_materials" string="Spare parts references or reason for no issue"/>
+                    <field name="mg_no_parts" string="No spare parts issued"/>
+                    <field name="mg_issue_id" string="Completed spare parts issue" groups="stock.group_stock_user" invisible="mg_no_parts" domain="[('state', '=', 'done')]" options="{'no_create': True}"/>
                     <field name="mg_material_balance" groups="stock.group_stock_user" invisible="not mg_issue_id" readonly="1"/>
-                    <field name="mg_prepared_by"/><field name="mg_approved_by"/><field name="mg_approved_at"/>
                 </group>
-                <group string="مصدر الاستحقاق" invisible="not mg_trigger_key">
-                    <field name="mg_trigger_key"/><field name="mg_trigger_hours"/>
+                <group string="Completion review trail" invisible="not mg_ship_id">
+                    <field name="mg_prepared_by" string="Evidence prepared by"/><field name="mg_approved_by" string="Completion approved by"/><field name="mg_approved_at" string="Completion approval time"/>
                 </group>
-                <group string="دورات الصيانة البحرية" invisible="not mg_previous_id and not mg_next_ids">
-                    <field name="mg_previous_id" invisible="not mg_previous_id"/>
-                    <field name="mg_next_ids" invisible="not mg_next_ids">
+                <group string="Recorded trigger of this request" invisible="not mg_trigger_key">
+                    <field name="mg_trigger_key" string="Recorded trigger reference"/><field name="mg_trigger_hours" string="Operating hours at request creation"/>
+                </group>
+                <group string="Linked maintenance cycles" invisible="not mg_previous_id and not mg_next_ids">
+                    <field name="mg_previous_id" string="Previous maintenance request" invisible="not mg_previous_id"/>
+                    <field name="mg_next_ids" string="Subsequent maintenance requests" invisible="not mg_next_ids">
                         <list><field name="name"/><field name="schedule_date"/><field name="stage_id"/></list>
                     </field>
                 </group>

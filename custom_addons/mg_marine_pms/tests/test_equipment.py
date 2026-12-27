@@ -242,14 +242,14 @@ class TestMarineEquipment(TransactionCase):
         issue = self._issue()
         request = self._scheduled()
         request.mg_issue_id = issue
-        self.assertIn('2.00 issued, 0.00 returned, 2.00 net', request.mg_material_balance)
+        self.assertIn('2.00 issued, 0.00 returned, 2.00 net', request.with_context(lang="en_US").mg_material_balance)
         pending = self._material_return(issue, 1, complete=False)
-        self.assertIn('2.00 issued, 0.00 returned', request.mg_material_balance)
+        self.assertIn('2.00 issued, 0.00 returned', request.with_context(lang="en_US").mg_material_balance)
         pending.action_cancel()
         first = self._material_return(issue, 1)
-        self.assertIn('2.00 issued, 1.00 returned, 1.00 net', request.mg_material_balance)
+        self.assertIn('2.00 issued, 1.00 returned, 1.00 net', request.with_context(lang="en_US").mg_material_balance)
         self._material_return(issue, 1)
-        self.assertIn('2.00 issued, 2.00 returned, 0.00 net', request.mg_material_balance)
+        self.assertIn('2.00 issued, 2.00 returned, 0.00 net', request.with_context(lang="en_US").mg_material_balance)
         self.assertEqual(issue.move_line_ids.quantity, 2)
         self.assertEqual(first.move_ids.origin_returned_move_id, issue.move_ids)
         self.assertFalse(request.done)
@@ -264,14 +264,14 @@ class TestMarineEquipment(TransactionCase):
         request.mg_issue_id = issue
         first = self._material_return(issue, 1)
         self._material_return(first, 1)
-        self.assertIn('No net quantity is shown', request.mg_material_balance)
+        self.assertIn('No net quantity is shown', request.with_context(lang="en_US").mg_material_balance)
 
     def test_over_return_has_no_net(self):
         issue = self._issue()
         next_request = self._scheduled()
         next_request.mg_issue_id = issue
         self._material_return(issue, 3)
-        self.assertIn('No net quantity is shown', next_request.mg_material_balance)
+        self.assertIn('No net quantity is shown', next_request.with_context(lang="en_US").mg_material_balance)
 
     def test_material_balance_not_partial_under_stock_rules(self):
         issue = self._issue()
@@ -286,7 +286,7 @@ class TestMarineEquipment(TransactionCase):
             'model_id': self.env['ir.model']._get_id('stock.move.line'),
             'domain_force': str([('id', 'not in', returned.move_line_ids.ids)]),
         })
-        info = request.with_user(reviewer).mg_material_balance
+        info = request.with_user(reviewer).with_context(lang="en_US").mg_material_balance
         self.assertIn('not available with these stock permissions', info)
         self.assertNotIn('Seal', info)
 
@@ -303,3 +303,22 @@ class TestMarineEquipment(TransactionCase):
         self.assertIn('المصروف', ar.mg_material_balance)
         self.assertIn('mg_material_balance', ar.get_view(
             self.env.ref('maintenance.hr_equipment_request_view_form').id, 'form')['arch'])
+
+    def test_bilingual_native_equipment_and_completion_forms(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([('name', '=', 'mg_marine_pms')])._update_translations(
+            filter_lang='ar_001',
+        )
+        viewer = self._reviewer("pms_bilingual_view")
+        for model, ref, en, ar in (
+            ('maintenance.equipment', 'maintenance.hr_equipment_view_form',
+             ('Maintenance triggers', 'Open or create due maintenance requests', 'Equipment hierarchy'),
+             ('أسباب استحقاق الصيانة', 'فتح أو إنشاء طلبات الصيانة المستحقة', 'تسلسل المعدات ومكوّناتها')),
+            ('maintenance.request', 'maintenance.hr_equipment_request_view_form',
+             ('Completion review trail', 'does not clear the vessel', 'Linked maintenance cycles'),
+             ('سجل مراجعة واعتماد الإنجاز', 'لا يُعد تصريحًا بمغادرة السفينة', 'دورات الصيانة المرتبطة')),
+        ):
+            for lang, terms in (('en_US', en), ('ar_001', ar)):
+                arch = self.env[model].with_user(viewer).with_context(lang=lang).get_view(self.env.ref(ref).id, 'form')['arch']
+                for term in terms:
+                    self.assertIn(term, arch)

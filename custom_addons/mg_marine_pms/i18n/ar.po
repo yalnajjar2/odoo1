@@ -55,3 +55,154 @@ msgstr ""
 #: model:ir.model.fields,field_description:mg_marine_pms.field_maintenance_request__mg_ship_id
 msgid "Mg Vessel"
 msgstr "السفينة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Shipboard equipment"
+msgstr "معدات السفينة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Vessel"
+msgstr "السفينة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Critical for shipboard operations"
+msgstr "معدة حرجة لتشغيل السفينة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Critical component"
+msgstr "مكوّن حرج"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Maintenance triggers"
+msgstr "أسباب استحقاق الصيانة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Open or create due maintenance requests"
+msgstr "فتح أو إنشاء طلبات الصيانة المستحقة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Equipment hierarchy"
+msgstr "تسلسل المعدات ومكوّناتها"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Cumulative operating hours"
+msgstr "ساعات التشغيل التراكمية"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Maintenance threshold in operating hours"
+msgstr "حد استحقاق الصيانة بساعات التشغيل"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Technical condition report reference"
+msgstr "مرجع بلاغ الحالة الفنية"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Parent equipment"
+msgstr "المعدة الرئيسية"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_equipment_form
+msgid "Linked components"
+msgstr "المكوّنات المرتبطة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Shipboard work completion evidence"
+msgstr "أدلة إنجاز الصيانة البحرية"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Completion approval covers this maintenance request only. It does not clear the vessel for departure."
+msgstr "اعتماد الإنجاز يخص طلب الصيانة هذا فقط، ولا يُعد تصريحًا بمغادرة السفينة."
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Completion review trail"
+msgstr "سجل مراجعة واعتماد الإنجاز"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Recorded trigger of this request"
+msgstr "سبب الاستحقاق المسجّل لهذا الطلب"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Linked maintenance cycles"
+msgstr "دورات الصيانة المرتبطة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Work performed"
+msgstr "الأعمال المنجزة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Inspection result and reference"
+msgstr "نتيجة الفحص ومرجعه"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Spare parts references or reason for no issue"
+msgstr "مراجع صرف القطع أو سبب عدم الصرف"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "No spare parts issued"
+msgstr "لم تُصرف قطع غيار"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Completed spare parts issue"
+msgstr "إذن صرف قطع الغيار المنفّذ"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Evidence prepared by"
+msgstr "مُعدّ الأدلة"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Completion approved by"
+msgstr "معتمد الإنجاز"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Completion approval time"
+msgstr "وقت اعتماد الإنجاز"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Recorded trigger reference"
+msgstr "مرجع سبب الاستحقاق"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Operating hours at request creation"
+msgstr "ساعات التشغيل عند إنشاء الطلب"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Previous maintenance request"
+msgstr "طلب الصيانة السابق"
+
+#. module: mg_marine_pms
+#: model_terms:ir.ui.view,arch_db:mg_marine_pms.marine_request_form
+msgid "Subsequent maintenance requests"
+msgstr "طلبات الصيانة اللاحقة"
+
+#. module: mg_marine_pms
+#: model:ir.actions.act_window,name:mg_marine_pms.marine_equipment
+#: model:ir.ui.menu,name:mg_marine_pms.menu_equipment
+msgid "Shipboard Equipment"
+msgstr "معدات السفن"
