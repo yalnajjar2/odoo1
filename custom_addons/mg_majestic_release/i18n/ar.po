@@ -1029,3 +1029,18 @@ msgstr "تجميع حسب الوجهة"
 #: model:ir.actions.act_window,name:mg_majestic_release.action_maritime_voyage_register
 msgid "Maritime Voyage Register"
 msgstr "سجل الرحلات البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_count_graph
+msgid "Maritime Voyage Counts by Type and Stage"
+msgstr "عدد الرحلات البحرية حسب النوع والمرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_count_pivot
+msgid "Maritime Voyage Counts by Vessel and Stage"
+msgstr "عدد الرحلات البحرية حسب السفينة والمرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_plan_calendar
+msgid "Planned Maritime Voyage Calendar"
+msgstr "تقويم الرحلات البحرية المخططة"
