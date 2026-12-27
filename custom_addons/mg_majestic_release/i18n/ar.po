@@ -369,6 +369,7 @@ msgstr "تعيين الوكيل الملاحي"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
 msgid "Port agent"
 msgstr "الوكيل الملاحي"
 
@@ -377,6 +378,7 @@ msgstr "الوكيل الملاحي"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
 msgid "Agency agreement reference"
 msgstr "مرجع اتفاقية الوكالة"
 
@@ -740,3 +742,226 @@ msgstr "وقت الانتهاء الفعلي"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
 msgid "Recorded duration (h:mm)"
 msgstr "المدة المسجّلة (س:د)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Port visit"
+msgstr "زيارة الميناء"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Visit and assigned location"
+msgstr "الزيارة والموقع"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Planned and actual times"
+msgstr "المواعيد المخططة والفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Call order"
+msgstr "ترتيب الزيارة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Terminal or berth"
+msgstr "المحطة أو الرصيف"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_calendar_labels_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Agent in the call plan"
+msgstr "الوكيل المدرج في خطة الزيارة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Planned arrival (ETA)"
+msgstr "الوصول المخطط (ETA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Planned departure (ETD)"
+msgstr "المغادرة المخططة (ETD)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Actual arrival (ATA)"
+msgstr "الوصول الفعلي (ATA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Actual departure (ATD)"
+msgstr "المغادرة الفعلية (ATD)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Record actual arrival"
+msgstr "تسجيل الوصول الفعلي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Record actual departure"
+msgstr "تسجيل المغادرة الفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Cancel this port visit"
+msgstr "إلغاء زيارة الميناء"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Berth limits, handling instructions, or operating notes…"
+msgstr "قيود الرصيف أو تعليمات المناولة أو ملاحظات التشغيل…"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_context_ux
+msgid "Use the planned times for scheduling. Actual times are recorded by the arrival and departure actions. The agent in the plan is not an approved appointment."
+msgstr "استخدم المواعيد المخططة للجدولة. تُسجَّل الأوقات الفعلية بإجراءَي الوصول والمغادرة. إدراج الوكيل في الخطة لا يعني اعتماد تعيينه."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_list_labels_ux
+msgid "Visit status"
+msgstr "حالة الزيارة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_search_labels_ux
+msgid "Arrived and not departed"
+msgstr "زيارات وصلت ولم تغادر"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_search_labels_ux
+msgid "Planned port visits"
+msgstr "زيارات الموانئ المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_search_labels_ux
+msgid "Group by visit status"
+msgstr "تجميع حسب حالة الزيارة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_call_calendar_labels_ux
+msgid "Planned port visit calendar"
+msgstr "تقويم زيارات الموانئ المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_agency_buttons_labels_ux
+msgid "Port agent appointments"
+msgstr "تعيينات الوكلاء الملاحيين"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_agency_buttons_labels_ux
+msgid "Recorded port facts and services"
+msgstr "وقائع الميناء وخدماته المسجّلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Port agent appointment"
+msgstr "تعيين الوكيل الملاحي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Related port visit and voyage"
+msgstr "زيارة الميناء والرحلة المرتبطة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Appointment scope and validity"
+msgstr "نطاق التعيين وفترة سريانه"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Appointment valid from"
+msgstr "بداية السريان"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Appointment valid until"
+msgstr "نهاية السريان"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_appointment_context_ux
+msgid "Check the approved appointment and its validity dates before relying on it. A draft or expired appointment is not active authority."
+msgstr "تحقّق من اعتماد التعيين وفترة سريانه قبل الاستناد إليه. لا يُعدّ التعيين المسوّدة أو منتهي السريان تفويضًا نافذًا."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+msgid "Recorded port fact"
+msgstr "واقعة مينائية مسجّلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+msgid "Actual occurrence time"
+msgstr "وقت وقوع الحدث فعليًا"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+msgid "Actual service end time"
+msgstr "وقت انتهاء الخدمة فعليًا"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Port fact or service type"
+msgstr "نوع الواقعة أو الخدمة المينائية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Agent or port document reference"
+msgstr "مرجع مستند الوكيل أو الميناء"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+msgid "Recorded in Odoo at"
+msgstr "وقت التسجيل في أودو"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+msgid "Recorded by"
+msgstr "مسجّل الواقعة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_list_context_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Fact or service description"
+msgstr "وصف الواقعة أو الخدمة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_form_context_ux
+msgid "Enter when the event took place, not when it was recorded. Recording a notice or fact does not establish contractual acceptance."
+msgstr "أدخل وقت وقوع الحدث، لا وقت إدخاله في النظام. تسجيل الإشعار أو الواقعة لا يثبت قبولها تعاقديًا."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Search port facts and services"
+msgstr "البحث في وقائع الميناء وخدماته"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Notices of readiness (NOR)"
+msgstr "إشعارات الجاهزية (NOR)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Pilotage and towage services"
+msgstr "خدمات الإرشاد البحري والقطر"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
+msgid "Date of actual occurrence"
+msgstr "تاريخ وقوع الحدث فعليًا"
