@@ -965,3 +965,67 @@ msgstr "خدمات الإرشاد البحري والقطر"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fact_search_context_ux
 msgid "Date of actual occurrence"
 msgstr "تاريخ وقوع الحدث فعليًا"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Voyage Origin"
+msgstr "نقطة انطلاق الرحلة البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Voyage Destination"
+msgstr "وجهة الرحلة البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Planned Voyage Start"
+msgstr "بداية الرحلة المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+msgid "Planned Voyage End"
+msgstr "نهاية الرحلة المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Actual Voyage Start"
+msgstr "بداية الرحلة الفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+msgid "Actual Voyage End"
+msgstr "نهاية الرحلة الفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_list
+msgid "Voyage Workflow Stage"
+msgstr "مرحلة الرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Suspended Voyages"
+msgstr "الرحلات المعلّقة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "In Financial Review"
+msgstr "قيد المراجعة المالية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Group by Voyage Origin"
+msgstr "تجميع حسب نقطة الانطلاق"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_register_search
+msgid "Group by Voyage Destination"
+msgstr "تجميع حسب الوجهة"
+
+#. module: mg_majestic_release
+#: model:ir.actions.act_window,name:mg_majestic_release.action_maritime_voyage_register
+msgid "Maritime Voyage Register"
+msgstr "سجل الرحلات البحرية"
