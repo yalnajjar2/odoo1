@@ -1,6 +1,6 @@
 {
     'name': 'MG-MMS 19 Maritime Foundation',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.2',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'summary': 'Company profiles, maritime references and General Cargo vessel masters',

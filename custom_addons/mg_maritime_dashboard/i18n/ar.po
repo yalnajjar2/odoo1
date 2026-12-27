@@ -442,3 +442,166 @@ msgstr "يجب أن تنتج فترة التنبيه للشهادات تاريخ
 #: code:addons/mg_maritime_dashboard/models/dashboard.py:0
 msgid "Only a settings administrator may configure maritime alert horizons."
 msgstr "لا يجوز ضبط فترات التنبيه البحري إلا لمسؤول الإعدادات."
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "Majestic Global"
+msgstr "ماجيستك جلوبال"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "Monitor fleet availability, upcoming departures and vessel certificates."
+msgstr "تابع جاهزية الأسطول والمغادرات المخططة وصلاحية شهادات السفن."
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Vessels operating"
+msgstr "السفن العاملة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Recorded as operating"
+msgstr "مسجلة بحالة التشغيل"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Vessels in maintenance"
+msgstr "السفن قيد الصيانة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Recorded in maintenance"
+msgstr "مسجلة بحالة الصيانة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Departures in the next 7 days"
+msgstr "المغادرات خلال 7 أيام"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Planned departure within 7 days"
+msgstr "موعد المغادرة المخطط خلال 7 أيام"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Overdue departures"
+msgstr "المغادرات المتأخرة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Planned time passed; no actual departure"
+msgstr "انقضى الموعد المخطط دون مغادرة فعلية"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Voyages marked ready"
+msgstr "الرحلات المسجلة كجاهزة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Ready status; not yet departed"
+msgstr "حالة الجاهزية مسجلة دون مغادرة فعلية"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Suspended voyages"
+msgstr "الرحلات المعلّقة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Subset of voyages in execution"
+msgstr "جزء من الرحلات قيد التنفيذ"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+msgid "Certificates beyond alert window"
+msgstr "الشهادات خارج مهلة التنبيه"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Recorded expiry after the company alert window"
+msgstr "تاريخ الانتهاء المسجّل بعد مهلة تنبيه الشركة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Overview"
+msgstr "نظرة عامة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Fleet"
+msgstr "الأسطول"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Voyages"
+msgstr "الرحلات"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.js:0
+msgid "Certificates"
+msgstr "الشهادات"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "Metric categories"
+msgstr "فئات المؤشرات"
+
+#. module: mg_maritime_dashboard
+#: code:addons/mg_maritime_dashboard/models/dashboard.py:0
+#, python-format
+msgid "Select a company enabled in the Odoo company switcher."
+msgstr "اختر شركة مفعّلة من قائمة الشركات في أودو."
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "Reporting company"
+msgstr "الشركة في التقرير"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "All enabled companies"
+msgstr "كل الشركات المفعّلة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "Requires follow-up"
+msgstr "يتطلب متابعة"
+
+#. module: mg_maritime_dashboard
+#. odoo-javascript
+#: code:addons/mg_maritime_dashboard/static/src/control_center.xml:0
+msgid "No records need attention in this category."
+msgstr "لا توجد سجلات تتطلب المتابعة في هذه الفئة."
