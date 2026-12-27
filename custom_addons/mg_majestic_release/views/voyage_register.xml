@@ -1,0 +1,74 @@
+<odoo>
+    <record id="view_maritime_voyage_register_list" model="ir.ui.view">
+        <field name="name">mg.voyage.majestic.register.list</field>
+        <field name="model">mg.voyage</field>
+        <field name="inherit_id" ref="mg_voyage.voyage_list"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="decoration-warning">state == 'suspended'</attribute>
+                <attribute name="decoration-muted">state in ['closed', 'cancelled']</attribute>
+            </xpath>
+            <field name="origin_id" position="attributes">
+                <attribute name="string">Voyage Origin</attribute>
+            </field>
+            <field name="destination_id" position="attributes">
+                <attribute name="string">Voyage Destination</attribute>
+            </field>
+            <field name="planned_start" position="attributes">
+                <attribute name="string">Planned Voyage Start</attribute>
+            </field>
+            <field name="planned_end" position="attributes">
+                <attribute name="string">Planned Voyage End</attribute>
+            </field>
+            <field name="planned_end" position="after">
+                <field name="actual_start" string="Actual Voyage Start" optional="show"/>
+                <field name="actual_end" string="Actual Voyage End" optional="hide"/>
+            </field>
+            <field name="amount" position="replace"/>
+            <field name="currency_id" position="replace"/>
+            <field name="state" position="attributes">
+                <attribute name="widget">badge</attribute>
+                <attribute name="string">Voyage Workflow Stage</attribute>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_maritime_voyage_register_search" model="ir.ui.view">
+        <field name="name">mg.voyage.majestic.register.search</field>
+        <field name="model">mg.voyage</field>
+        <field name="inherit_id" ref="mg_voyage.voyage_search"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="origin_id" string="Voyage Origin"/>
+                <field name="destination_id" string="Voyage Destination"/>
+            </field>
+            <filter name="awaiting_approval" position="after">
+                <filter name="suspended_voyages" string="Suspended Voyages" domain="[('state', '=', 'suspended')]"/>
+                <filter name="awaiting_finance" string="In Financial Review" domain="[('state', '=', 'financial_review')]"/>
+                <separator/>
+                <filter name="planned_voyage_start" string="Planned Voyage Start" date="planned_start"/>
+                <filter name="actual_voyage_start" string="Actual Voyage Start" date="actual_start"/>
+                <separator/>
+            </filter>
+            <filter name="by_state" position="after">
+                <filter name="by_voyage_origin" string="Group by Voyage Origin" context="{'group_by': 'origin_id'}"/>
+                <filter name="by_voyage_destination" string="Group by Voyage Destination" context="{'group_by': 'destination_id'}"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="action_maritime_voyage_register" model="ir.actions.act_window">
+        <field name="name">Maritime Voyage Register</field>
+        <field name="res_model">mg.voyage</field>
+        <field name="view_mode">list,kanban,calendar,pivot,graph,form</field>
+        <field name="view_id" ref="view_maritime_voyage_register_list"/>
+        <field name="search_view_id" ref="view_maritime_voyage_register_search"/>
+    </record>
+    <record id="mg_maritime_core.menu_voyages" model="ir.ui.menu">
+        <field name="action" ref="action_maritime_voyage_register"/>
+    </record>
+</odoo>
