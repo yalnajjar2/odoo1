@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-inherit="web.ControlPanel" t-inherit-mode="extension">
+        <xpath expr="//button[@t-att-data-tooltip='view.name'][@t-att-aria-label]" position="attributes">
+            <attribute name="t-att-aria-label">env.services.menu?.getCurrentApp()?.xmlid === 'mg_maritime_core.menu_maritime_root' ? view.name : view.name + ' View'</attribute>
+        </xpath>
+    </t>
+</templates>
