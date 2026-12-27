@@ -1,6 +1,6 @@
 {
     'name': 'MG-MMS Maritime Control Center',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.3.1',
     'author': 'Majestic Global',
     'summary': 'Live company-scoped maritime foundation workspace',
     'license': 'LGPL-3',
@@ -10,6 +10,7 @@
         'web.assets_backend': [
             'mg_maritime_dashboard/static/src/control_center.js',
             'mg_maritime_dashboard/static/src/control_center.xml',
+            'mg_maritime_dashboard/static/src/control_panel_labels.xml',
             'mg_maritime_dashboard/static/src/control_center.scss',
         ],
     },

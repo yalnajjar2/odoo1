@@ -90,3 +90,105 @@ class TestMaritimeDashboard(TransactionCase):
             self._dashboard().get_configuration_action()
         with self.assertRaises(ValidationError):
             self._dashboard().get_drilldown_action('account.move')
+
+    def test_expanded_kpis_follow_native_records_and_company_boundaries(self):
+        now = fields.Datetime.now()
+        company = self.company
+        self.vessel.operational_state = 'maintenance'
+        self.hidden_vessel.operational_state = 'operating'
+        country = self.env.ref('base.my')
+        locations = self.env['mg.location'].create([
+            {'name': 'KPI Departure', 'code': 'KPI-D', 'kind': 'port', 'company_id': company.id, 'country_id': country.id},
+            {'name': 'KPI Arrival', 'code': 'KPI-A', 'kind': 'port', 'company_id': company.id, 'country_id': country.id},
+        ])
+        voyages = []
+        for label, days, state, departed in (
+            ('late', -2, 'planned', False),
+            ('next', 2, 'planned', False),
+            ('ready', 3, 'ready', False),
+            ('bound', 7, 'planned', False),
+            ('paused', -4, 'suspended', True),
+            ('already sailed', -6, 'planned', True),
+        ):
+            departure = now + timedelta(days=days)
+            voyage = self.env['mg.voyage'].with_company(company).create({
+                'name': label, 'company_id': company.id, 'vessel_id': self.vessel.id,
+                'origin_id': locations[0].id, 'destination_id': locations[1].id,
+                'planned_start': departure, 'planned_end': departure + timedelta(hours=8),
+            })
+            # Arrange controlled synthetic historical states to test reporting, not state-transition logic.
+            voyage.flush_recordset()
+            self.env.cr.execute(
+                "UPDATE mg_voyage SET state=%s, actual_start=%s WHERE id=%s",
+                (state, departure if departed else None, voyage.id),
+            )
+            voyage.invalidate_recordset(['state', 'actual_start'])
+            voyages.append(voyage)
+        self.env['mg.vessel.certificate'].create([
+            {'vessel_id': self.vessel.id, 'certificate_type_id': self.cert_type.id,
+             'reference': 'MMS-EDGE', 'valid_from': self.today - timedelta(days=1),
+             'valid_until': self.today + timedelta(days=30), 'company_id': company.id},
+            {'vessel_id': self.vessel.id, 'certificate_type_id': self.cert_type.id,
+             'reference': 'MMS-BEYOND', 'valid_from': self.today - timedelta(days=1),
+             'valid_until': self.today + timedelta(days=31), 'company_id': company.id},
+        ])
+        dashboard = self._dashboard()
+        snapshot = dashboard.get_snapshot()['counts']
+        expected = {
+            'operating': 0, 'maintenance': 1, 'late_departures': 1, 'ready_departures': 1,
+            'suspended': 1, 'executing': 1, 'due': 2, 'cert_outside_alert': 1,
+        }
+        for metric, value in expected.items():
+            self.assertEqual(snapshot[metric], value, metric)
+            action = dashboard.get_drilldown_action(metric)
+            records = self.env[action['res_model']].with_user(self.operator).with_context(**action['context'])
+            self.assertEqual(records.search_count(action['domain']), value, metric)
+        model, domain = dashboard._dashboard_domains(now=now)['departures_week']
+        week = self.env[model].with_user(self.operator).with_context(allowed_company_ids=company.ids).search(domain)
+        self.assertEqual(set(week.ids), {voyages[1].id, voyages[2].id})
+        self.assertEqual(self._dashboard(self.multi, company | self.other).get_snapshot()['counts']['operating'], 1)
+        # Derived voyages and certificates must disappear when the source vessel is hidden by its record rule.
+        self.env['ir.rule'].create({
+            'name': 'Restrict KPI source vessel', 'model_id': self.env['ir.model']._get_id('mg.vessel'),
+            'domain_force': "[('id', '!=', %s)]" % self.vessel.id,
+        })
+        hidden = dashboard.get_snapshot()['counts']
+        for metric in ('late_departures', 'ready_departures', 'suspended', 'departures_week', 'cert_outside_alert'):
+            self.assertEqual(hidden[metric], 0, metric)
+
+    def test_company_filter_scopes_all_outputs_without_changing_odoo_context(self):
+        dashboard = self._dashboard(self.multi, self.company | self.other)
+        snapshot = dashboard.get_snapshot(self.other.id)
+        self.assertEqual(snapshot['counts']['fleet'], 1)
+        self.assertEqual(snapshot['counts']['expired'], 0)
+        self.assertEqual(snapshot['attention']['expired'], [])
+        self.assertEqual([company['id'] for company in snapshot['companies']], self.other.ids)
+        self.assertEqual({company['id'] for company in snapshot['company_options']},
+                         {self.company.id, self.other.id})
+        action = dashboard.get_drilldown_action('fleet', self.other.id)
+        records = self.env['mg.vessel'].with_user(self.multi).with_context(**action['context']).search(action['domain'])
+        self.assertEqual(records, self.hidden_vessel)
+        self.assertEqual(dashboard.get_snapshot()['counts']['fleet'], 2)
+        for invalid in (self.other.id, str(self.company.id), True, []):
+            with self.assertRaises(AccessError):
+                self._dashboard().get_snapshot(invalid)
+            with self.assertRaises(AccessError):
+                self._dashboard().get_drilldown_action('fleet', invalid)
+
+    def test_attention_rows_are_bounded_and_use_native_scope_and_order(self):
+        certificate = self.env['mg.vessel.certificate']
+        for day in range(3, 9):
+            certificate.create({
+                'vessel_id': self.vessel.id, 'certificate_type_id': self.cert_type.id,
+                'reference': 'QUEUE-%02d' % day, 'valid_from': self.today - timedelta(days=1),
+                'valid_until': self.today + timedelta(days=day), 'company_id': self.company.id,
+            })
+        dashboard = self._dashboard()
+        snapshot = dashboard.get_snapshot()
+        self.assertEqual(snapshot['counts']['due'], 7)
+        action = dashboard.get_drilldown_action('due')
+        allowed = certificate.with_user(self.operator).with_context(**action['context'])
+        expected = allowed.search(action['domain'], order='valid_until, id', limit=4)
+        self.assertEqual([row['id'] for row in snapshot['attention']['due']], expected.ids)
+        self.assertEqual(len(snapshot['attention']['expired']), 1)
+        self.assertEqual(snapshot['attention']['late_departures'], [])

@@ -11,6 +11,21 @@ from ..models.projection import project
 
 @tagged('post_install','-at_install')
 class TestMaritimeLoadProjection(TestVoyage, HttpCase):
+    def test_app_card_description_renders_for_both_languages(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        module = self.env.ref('base.module_mg_voyage_leg_load_plan')
+        module._update_translations(filter_lang='ar_001')
+        for lang, expected in (
+            ('en_US', 'Review the planned tonnage'),
+            ('ar_001', 'اعرض الوزن المخطط'),
+        ):
+            with self.subTest(lang=lang):
+                module.invalidate_recordset(['description_html'])
+                description = module.with_context(lang=lang).description_html
+                self.assertIn(expected, description)
+                self.assertNotIn('system-message', description)
+                self.assertNotIn('|---|', description)
+
     def test_many_buyers_and_multiple_discharge_ports(self):
         legs = [(1,2,0,1),(2,3,1,2),(3,4,2,3)]
         cargo = [([(1,3)],30,101), ([(2,4)],40,102), ([(3,4)],20,101)]

@@ -77,3 +77,18 @@ msgstr ""
 #: model:ir.model,name:mg_voyage_leg_load_plan.model_mg_voyage_leg
 msgid "Voyage Leg"
 msgstr "مرحلة الإبحار"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.module.module,shortdesc:base.module_mg_voyage_leg_load_plan
+msgid "MG Maritime Leg Load Planning"
+msgstr "تخطيط حمولة السفينة بحسب مقاطع الرحلة"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.module.module,summary:base.module_mg_voyage_leg_load_plan
+msgid "See planned cargo by voyage segment and identify unmatched allocations"
+msgstr "عرض الحمولة المخططة بحسب مقطع الرحلة وتحديد التخصيصات غير المرتبطة"
+
+#. module: mg_voyage_leg_load_plan
+#: model:ir.module.module,description:base.module_mg_voyage_leg_load_plan
+msgid "Review the planned tonnage, allocations and distinct customers on each segment of the voyage. The peak is the highest mapped load on one segment, not the sum of cargo carried over the entire voyage. Unmatched allocations are excluded and shown for review. This is not confirmation of actual onboard cargo or approval of vessel stability."
+msgstr "اعرض الوزن المخطط وعدد تخصيصات الحمولة والعملاء دون تكرار لكل مقطع من الرحلة. تمثّل الذروة أعلى حمولة مرتبطة بمقطع واحد، لا مجموع ما تحمله السفينة على امتداد الرحلة. يُستبعد ما تعذّر ربطه بالموانئ ويظهر للمراجعة. لا يثبت هذا العرض الحمولة الفعلية على متن السفينة ولا يُعدّ اعتمادًا لثباتها."
