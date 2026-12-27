@@ -16,12 +16,12 @@
             <form delete="0" duplicate="0">
                 <sheet>
                     <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
-                    <group>
+                    <group string="Planned responsibility and due date">
                         <field name="investigation_id" readonly="id" options="{'no_create': True}"/>
                         <field name="plan_ref" readonly="id"/><field name="responsibility" readonly="id"/>
                         <field name="due_on" readonly="id"/><field name="status" invisible="not id"/>
                     </group>
-                    <group invisible="not id">
+                    <group string="Link independently verified implementation" invisible="not id">
                         <field name="implementation_id" readonly="linked_at"
                                domain="[('investigation_id','=',investigation_id),('verified_at','!=',False)]"
                                options="{'no_create': True}"/>

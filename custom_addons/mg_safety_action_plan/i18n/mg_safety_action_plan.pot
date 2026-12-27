@@ -200,3 +200,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:mg_safety_action_plan.field_mg_safety_action_plan__vessel_id
 msgid "Vessel"
 msgstr ""
+
+#. module: mg_safety_action_plan
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_form
+msgid "Planned responsibility and due date"
+msgstr ""
+
+#. module: mg_safety_action_plan
+#: model_terms:ir.ui.view,arch_db:mg_safety_action_plan.plan_form
+msgid "Link independently verified implementation"
+msgstr ""

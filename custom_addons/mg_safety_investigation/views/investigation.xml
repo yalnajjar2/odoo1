@@ -16,7 +16,7 @@
             <form delete="0" duplicate="0">
                 <sheet>
                     <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
-                    <group>
+                    <group string="Investigation facts">
                         <field name="event_id" readonly="id" domain="[('state', '=', 'acknowledged')]"
                                options="{'no_create': True}"/>
                         <field name="vessel_id"/><field name="findings" readonly="id"/>
@@ -54,11 +54,13 @@
                 </header>
                 <sheet>
                     <div class="oe_title"><h1><field name="name" readonly="id"/></h1></div>
-                    <group>
+                    <group string="Evidence of implementation">
                         <field name="investigation_id" readonly="id" options="{'no_create': True}"/>
                         <field name="implemented_at" readonly="id"/>
                         <field name="evidence_ref" readonly="id"/>
                         <field name="implementation" readonly="id"/>
+                    </group>
+                    <group string="Independent verification of implementation" invisible="not verified_at">
                         <field name="verified_by_id" invisible="not verified_at"/><field name="verified_at"/>
                     </group>
                     <p>Verification records the review of implementation evidence only. It does not close the investigation.</p>

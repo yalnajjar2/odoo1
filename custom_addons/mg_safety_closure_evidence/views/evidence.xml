@@ -12,18 +12,23 @@
                     <field name="closure_plan_visible" invisible="1"/>
                     <field name="closure_review_visible" invisible="1"/>
                     <div colspan="2" invisible="closure_plan_visible">Action plans are not visible with your current permissions.</div>
+                    <separator name="closure_plan_heading" string="Action plans and current deadlines"
+                               invisible="not closure_plan_visible" colspan="2"/>
                     <field name="closure_plan_ids" readonly="1" invisible="not closure_plan_visible" colspan="2">
                         <list create="0" edit="0" delete="0" open_form_view="0">
                             <field name="plan_ref"/><field name="name"/><field name="effective_due_on"/><field name="status"/>
                             <field name="implementation_id"/>
                         </list>
                     </field>
+                    <separator name="closure_implementation_heading" string="Implementation and verification dates" colspan="2"/>
                     <field name="closure_implementation_ids" readonly="1" colspan="2">
                         <list create="0" edit="0" delete="0" open_form_view="0">
                             <field name="name"/><field name="evidence_ref"/><field name="implemented_at"/><field name="verified_at"/>
                         </list>
                     </field>
                     <div colspan="2" invisible="closure_review_visible">Effectiveness reviews are not visible with your current permissions.</div>
+                    <separator name="closure_review_heading" string="Observed effectiveness outcomes"
+                               invisible="not closure_review_visible" colspan="2"/>
                     <field name="closure_review_ids" readonly="1" invisible="not closure_review_visible" colspan="2">
                         <list create="0" edit="0" delete="0" open_form_view="0">
                             <field name="action_id"/><field name="evidence_ref"/><field name="observed_at"/><field name="outcome"/>

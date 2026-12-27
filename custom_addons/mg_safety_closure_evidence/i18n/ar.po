@@ -84,3 +84,18 @@ msgstr "مراجعات الفعالية المتاحة للعرض"
 #: model:ir.model.fields,field_description:mg_safety_closure_evidence.field_mg_safety_investigation__closure_implementation_ids
 msgid "Visible implementation evidence"
 msgstr "أدلة التنفيذ المتاحة للعرض"
+
+#. module: mg_safety_closure_evidence
+#: model_terms:ir.ui.view,arch_db:mg_safety_closure_evidence.investigation_closure_evidence_form
+msgid "Action plans and current deadlines"
+msgstr "خطط الإجراءات والمواعيد السارية"
+
+#. module: mg_safety_closure_evidence
+#: model_terms:ir.ui.view,arch_db:mg_safety_closure_evidence.investigation_closure_evidence_form
+msgid "Implementation and verification dates"
+msgstr "تواريخ التنفيذ والتحقق"
+
+#. module: mg_safety_closure_evidence
+#: model_terms:ir.ui.view,arch_db:mg_safety_closure_evidence.investigation_closure_evidence_form
+msgid "Observed effectiveness outcomes"
+msgstr "نتائج الفعالية المرصودة"
