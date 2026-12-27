@@ -1044,3 +1044,49 @@ msgstr "عدد الرحلات البحرية حسب السفينة والمرح�
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_voyage_plan_calendar
 msgid "Planned Maritime Voyage Calendar"
 msgstr "تقويم الرحلات البحرية المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_planned_port_calendar
+#: model:ir.actions.act_window,name:mg_majestic_release.action_maritime_planned_port_calendar
+#: model:ir.ui.menu,name:mg_majestic_release.menu_maritime_planned_port_calendar
+msgid "Planned Port Calls (ETA / ETD)"
+msgstr "تقويم زيارات الموانئ المخططة (ETA / ETD)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_register
+#: model:ir.actions.act_window,name:mg_majestic_release.action_maritime_actual_port_register
+#: model:ir.ui.menu,name:mg_majestic_release.menu_maritime_actual_port_register
+msgid "Recorded Port Arrivals and Departures"
+msgstr "سجل الوصول والمغادرة الفعلي في الموانئ"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_register
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_search
+msgid "Recorded Arrival (ATA)"
+msgstr "الوصول المسجّل (ATA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_register
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_search
+msgid "Recorded Departure (ATD)"
+msgstr "المغادرة المسجّلة (ATD)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_maritime_actual_port_search
+msgid "Departure Recorded"
+msgstr "سُجّلت المغادرة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.actions.act_window,help:mg_majestic_release.action_maritime_actual_port_register
+msgid "No port arrival has been recorded in the current selection."
+msgstr "لا يوجد وصول مسجّل إلى الميناء ضمن النتائج المحددة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.actions.act_window,help:mg_majestic_release.action_maritime_actual_port_register
+msgid "The planned calendar is separate. An empty actual departure means that no departure is recorded."
+msgstr "التقويم المخطط منفصل. إذا كان حقل المغادرة الفعلية فارغًا، فلم تُسجَّل المغادرة."
+
+#. module: mg_majestic_release
+#: model:ir.ui.menu,name:mg_majestic_release.menu_maritime_port_timing
+msgid "Maritime Port Timing"
+msgstr "مواعيد زيارات الموانئ"
