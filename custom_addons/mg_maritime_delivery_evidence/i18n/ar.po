@@ -283,3 +283,40 @@ msgstr "يجب ألا يكون ملف محضر الاستلام الموقّع �
 #: model:ir.model.constraint,message:mg_maritime_delivery_evidence.constraint_mg_maritime_delivery_receipt_file_once
 msgid "This receipt file was already recorded for this cargo line."
 msgstr "سُجّل ملف محضر الاستلام هذا مسبقًا لهذا البند."
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_list
+msgid "Receipt review status"
+msgstr "حالة مراجعة إثبات الاستلام"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Shipment and signed evidence"
+msgstr "الشحنة ومحضر الاستلام الموقّع"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Actual delivery details"
+msgstr "تفاصيل التسليم الفعلي"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.receipt_form
+msgid "Independent review record"
+msgstr "سجل المراجعة المستقلة"
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+msgid "Port discharge, customer delivery and financial closure are separate steps."
+msgstr "التفريغ في الميناء والتسليم للعميل والإقفال المالي مراحل منفصلة."
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+msgid "Partial receipts may be recorded. To mark this shipment as delivered, independently confirmed receipts must cover every cargo line."
+msgstr "يمكن تسجيل الاستلام الجزئي. لإثبات اكتمال تسليم الشحنة، يجب أن تغطّي محاضر الاستلام المؤكدة بمراجعة مستقلة كل بند من بنود البضاعة."
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+msgid "Link the signed receipt to the cargo line it covers, not to the port tally."
+msgstr "اربط محضر الاستلام الموقّع ببند البضاعة الذي يغطيه، لا بمحضر العدّ في الميناء."

@@ -6,7 +6,7 @@
             <list delete="0" duplicate="0">
                 <field name="shipment_id"/><field name="document_id"/><field name="line_id"/>
                 <field name="receiver_id"/><field name="received_at"/><field name="quantity"/>
-                <field name="uom_id"/><field name="state" widget="badge"
+                <field name="uom_id"/><field name="state" widget="badge" string="Receipt review status"
                      decoration-success="state == 'confirmed'" decoration-muted="state == 'void'"/>
             </list>
         </field>
@@ -26,16 +26,19 @@
                 <sheet>
                     <p class="text-muted">Record the signed customer receipt, not a port discharge or delivery order.</p>
                     <group>
-                        <group>
+                        <group string="Shipment and signed evidence">
                             <field name="shipment_id" force_save="1" options="{'no_create': True}"/>
                             <field name="line_id" domain="[('shipment_id', '=', shipment_id)]" options="{'no_create': True}"/>
                             <field name="leg_id" domain="[('shipment_id', '=', shipment_id)]" options="{'no_create': True}"/>
                             <field name="document_id" domain="[('shipment_id', '=', shipment_id), ('document_type', '=', 'pod')]" options="{'no_create': True}"/>
                         </group>
-                        <group>
+                        <group string="Actual delivery details">
                             <field name="receiver_id" options="{'no_create': True}"/><field name="received_at"/>
-                            <field name="quantity"/><field name="uom_id"/><field name="reviewer_id"/><field name="reviewed_at"/>
+                            <field name="quantity"/><field name="uom_id"/>
                         </group>
+                    </group>
+                    <group string="Independent review record" invisible="state == 'draft'">
+                        <field name="reviewer_id"/><field name="reviewed_at"/>
                     </group>
                 </sheet>
             </form>
@@ -49,6 +52,8 @@
             <xpath expr="//notebook" position="before"><field name="maritime_cargo" invisible="1"/></xpath>
             <xpath expr="//notebook" position="inside">
                 <page name="mg_customer_receipt" string="Customer receipt" invisible="not maritime_cargo and not mg_customer_receipt_required">
+                    <p>Port discharge, customer delivery and financial closure are separate steps.</p>
+                    <p invisible="not mg_customer_receipt_required">Partial receipts may be recorded. To mark this shipment as delivered, independently confirmed receipts must cover every cargo line.</p>
                     <group>
                         <field name="mg_customer_receipt_required" readonly="state != 'draft'" groups="mg_maritime_delivery_evidence.group_delivery_reviewer"/>
                         <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>
@@ -66,6 +71,9 @@
         <field name="arch" type="xml">
             <xpath expr="//notebook" position="inside">
                 <page name="mg_customer_receipt" string="Customer receipt" invisible="not maritime_cargo and not mg_customer_receipt_required">
+                    <p>Port discharge, customer delivery and financial closure are separate steps.</p>
+                    <p invisible="not mg_customer_receipt_required">Partial receipts may be recorded. To mark this shipment as delivered, independently confirmed receipts must cover every cargo line.</p>
+                    <p>Link the signed receipt to the cargo line it covers, not to the port tally.</p>
                     <group>
                         <field name="mg_customer_receipt_required" readonly="state != 'draft'" groups="mg_maritime_delivery_evidence.group_delivery_reviewer"/>
                         <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>

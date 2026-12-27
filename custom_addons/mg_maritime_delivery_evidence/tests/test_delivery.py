@@ -1,6 +1,7 @@
 import base64
 from datetime import timedelta
 
+from lxml import etree
 from psycopg2 import IntegrityError
 from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
@@ -130,6 +131,20 @@ class TestMaritimeCustomerReceipt(CargoFixture, TransactionCase):
             en = form.with_context(lang='en_US').get_view(self.env.ref(view).id, 'form')['arch']
             self.assertIn('إثبات استلام العميل', ar)
             self.assertIn('Customer receipt', en)
+            self.assertEqual(len(etree.fromstring(en).xpath("//page[@name='mg_customer_receipt']")), 1)
+            self.assertIn('التفريغ في الميناء والتسليم للعميل والإقفال المالي مراحل منفصلة', ar)
+            self.assertIn('يمكن تسجيل الاستلام الجزئي', ar)
+            self.assertIn('independently confirmed receipts must cover every cargo line', en)
+        ref = self.env.ref(MODULE + '.receipt_form')
+        for lang, proof, review in (
+            ('ar_001', 'الشحنة ومحضر الاستلام الموقّع', 'سجل المراجعة المستقلة'),
+            ('en_US', 'Shipment and signed evidence', 'Independent review record'),
+        ):
+            receipt = self._as(self.env['mg.maritime.delivery.receipt'], self.approver).with_context(lang=lang)
+            arch = receipt.get_view(ref.id, 'form')['arch']
+            self.assertIn(proof, arch)
+            self.assertIn(review, arch)
+            self.assertIn('name="action_confirm"', arch)
 
 
     def test_05_single_voyage_loading_discharge_and_consignee_delivery(self):
