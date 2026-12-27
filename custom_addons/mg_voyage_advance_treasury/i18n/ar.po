@@ -106,3 +106,18 @@ msgstr "خزينة سلف رحلات ماجيستك"
 #: model:ir.module.module,summary:base.module_mg_voyage_advance_treasury
 msgid "Separate bank debit evidence from application of agent advances to bills"
 msgstr "فصل إثبات الخصم البنكي عن تسوية سلفة الوكيل مع الفواتير"
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Registered advance and payment"
+msgstr "السلفة والدفعة المسجّلتان"
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "The proof of bank debit is the matched bank statement line, not merely the payment record."
+msgstr "دليل الخصم البنكي هو سطر كشف الحساب المطابق، لا مجرد تسجيل الدفعة."
+
+#. module: mg_voyage_advance_treasury
+#: model_terms:ir.ui.view,arch_db:mg_voyage_advance_treasury.advance_treasury_form
+msgid "Bill application uses the posted supplier bills linked to the advance. Amounts are hidden when the application needs review."
+msgstr "تُعرض تسوية السلفة مع فواتير المورد المرحّلة والمرتبطة بها. تُخفى مبالغ التسوية عندما تستلزم المراجعة."

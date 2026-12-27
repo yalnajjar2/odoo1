@@ -100,3 +100,5 @@ class TestAdvanceTreasury(TestAgency):
         view = self.env.ref(MODULE + '.advance_treasury_form')
         self.assertIn('أدلة خزينة سلفة الوكيل', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
         self.assertIn('Agent advance treasury evidence', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+        self.assertIn('دليل الخصم البنكي هو سطر كشف الحساب المطابق', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Bill application uses the posted supplier bills', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
