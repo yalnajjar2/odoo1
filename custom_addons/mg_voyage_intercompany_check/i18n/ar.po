@@ -170,3 +170,28 @@ msgstr "مطابقة معاملات رحلات ماجيستك بين الشرك�
 #: model:ir.module.module,summary:base.module_mg_voyage_intercompany_check
 msgid "Compare original invoices between two authorized legal entities"
 msgstr "مقارنة الفواتير الأصلية لكيانين قانونيين مخوّل الوصول إليهما"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Service provider original"
+msgstr "مستند الشركة مقدّمة الخدمة"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Service recipient original"
+msgstr "مستند الشركة متلقّية الخدمة"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Difference in document currency"
+msgstr "الفرق بعملة المستندين"
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Difference is recipient bill minus provider invoice."
+msgstr "يُحسب الفرق بطرح مبلغ فاتورة مقدّم الخدمة من مبلغ فاتورة المورد لدى المتلقّي."
+
+#. module: mg_voyage_intercompany_check
+#: model_terms:ir.ui.view,arch_db:mg_voyage_intercompany_check.intercompany_form
+msgid "Source review notes"
+msgstr "ملاحظات مراجعة المستندات"

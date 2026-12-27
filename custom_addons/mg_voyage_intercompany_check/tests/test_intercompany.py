@@ -127,3 +127,5 @@ class TestIntercompanyCheck(VoyageFixture, TransactionCase):
         view = self.env.ref(MODULE + '.intercompany_form')
         self.assertIn('مطابقة الفواتير بين الشركات', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
         self.assertIn('Intercompany invoice check', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+        self.assertIn('مستند الشركة مقدّمة الخدمة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
+        self.assertIn('Difference is recipient bill minus provider invoice', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])

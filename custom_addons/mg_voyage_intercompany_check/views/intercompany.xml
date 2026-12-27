@@ -17,21 +17,22 @@
         <sheet>
           <div class="alert alert-info" role="status">Original document comparison only. This does not post invoices, settle balances or eliminate group transactions.</div>
           <group>
-            <group><field name="voyage_id" readonly="id" options="{'no_create':True}"/>
+            <group string="Service provider original"><field name="voyage_id" readonly="id" options="{'no_create':True}"/>
               <field name="seller_company_id" readonly="id" options="{'no_create':True}"/>
               <field name="seller_invoice_id" readonly="id" domain="[('company_id','=',seller_company_id),('move_type','=','out_invoice')]" options="{'no_create':True}"/>
             </group>
-            <group>
+            <group string="Service recipient original">
               <field name="buyer_company_id" readonly="id" options="{'no_create':True}"/>
               <field name="buyer_bill_id" readonly="id" domain="[('company_id','=',buyer_company_id),('move_type','=','in_invoice')]" options="{'no_create':True}"/>
               <field name="status" widget="badge"/>
             </group>
           </group>
-          <group invisible="not show_amounts">
+          <group string="Difference in document currency" invisible="not show_amounts">
+            <p colspan="2">Difference is recipient bill minus provider invoice.</p>
             <field name="currency_id"/><field name="untaxed_difference"/><field name="total_difference"/>
           </group>
           <field name="show_amounts" invisible="1"/>
-          <group><field name="review_note"/></group>
+          <group string="Source review notes"><field name="review_note"/></group>
         </sheet>
       </form>
     </field>

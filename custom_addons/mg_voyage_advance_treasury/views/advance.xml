@@ -19,13 +19,15 @@
       <form string="Agent advance treasury evidence" create="0" edit="0" delete="0" duplicate="0">
         <sheet>
           <div class="alert alert-info" role="status">Bank debit and application to supplier bills are separate. This view does not execute payments.</div>
-          <group><field name="pda_id"/><field name="payment_id"/><field name="amount"/><field name="currency_id"/></group>
+          <group string="Registered advance and payment"><field name="pda_id"/><field name="payment_id"/><field name="amount"/><field name="currency_id"/></group>
           <group groups="mg_port_agency.group_agency_finance">
             <group string="Bank debit">
+              <p colspan="2">The proof of bank debit is the matched bank statement line, not merely the payment record.</p>
               <field name="mg_bank_evidence_state" widget="badge"/>
               <field name="mg_statement_ids" widget="many2many_tags"/>
             </group>
             <group string="Application to supplier bills">
+              <p colspan="2">Bill application uses the posted supplier bills linked to the advance. Amounts are hidden when the application needs review.</p>
               <field name="mg_application_state" widget="badge"/>
               <field name="mg_applied_amount" invisible="mg_application_state == 'review'"/>
               <field name="mg_unapplied_amount" invisible="mg_application_state == 'review'"/>
