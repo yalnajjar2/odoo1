@@ -1,0 +1,80 @@
+<odoo>
+    <record id="view_maritime_planned_port_calendar" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.majestic.planned.calendar</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_calendar"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//calendar" position="attributes">
+                <attribute name="string">Planned Port Calls (ETA / ETD)</attribute>
+                <attribute name="create">0</attribute>
+                <attribute name="edit">0</attribute>
+                <attribute name="delete">0</attribute>
+                <attribute name="quick_create">0</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_maritime_actual_port_register" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.majestic.actual.list</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_list"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="string">Recorded Port Arrivals and Departures</attribute>
+                <attribute name="default_order">actual_arrival desc,id desc</attribute>
+                <attribute name="create">0</attribute>
+                <attribute name="edit">0</attribute>
+                <attribute name="delete">0</attribute>
+            </xpath>
+            <field name="planned_start" position="replace"/>
+            <field name="planned_end" position="replace"/>
+            <field name="actual_arrival" position="attributes">
+                <attribute name="string">Recorded Arrival (ATA)</attribute>
+            </field>
+            <field name="actual_departure" position="attributes">
+                <attribute name="string">Recorded Departure (ATD)</attribute>
+            </field>
+        </field>
+    </record>
+    <record id="view_maritime_actual_port_search" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.majestic.actual.search</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_search"/>
+        <field name="mode">primary</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <filter name="planned" position="replace">
+                <filter name="departed_calls" string="Departure Recorded" domain="[('actual_departure', '!=', False)]"/>
+                <separator/>
+                <filter name="actual_port_arrival" string="Recorded Arrival (ATA)" date="actual_arrival"/>
+                <filter name="actual_port_departure" string="Recorded Departure (ATD)" date="actual_departure"/>
+                <separator/>
+            </filter>
+        </field>
+    </record>
+    <record id="action_maritime_planned_port_calendar" model="ir.actions.act_window">
+        <field name="name">Planned Port Calls (ETA / ETD)</field>
+        <field name="res_model">mg.voyage.port.call</field>
+        <field name="view_mode">calendar,list,form</field>
+        <field name="view_id" ref="view_maritime_planned_port_calendar"/>
+        <field name="search_view_id" ref="mg_voyage_control.port_call_search"/>
+        <field name="domain">[('state', '!=', 'cancelled')]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+    </record>
+    <record id="action_maritime_actual_port_register" model="ir.actions.act_window">
+        <field name="name">Recorded Port Arrivals and Departures</field>
+        <field name="res_model">mg.voyage.port.call</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="view_maritime_actual_port_register"/>
+        <field name="search_view_id" ref="view_maritime_actual_port_search"/>
+        <field name="domain">[('actual_arrival', '!=', False)]</field>
+        <field name="context">{'create': False, 'edit': False, 'delete': False}</field>
+        <field name="help" type="html"><p>No port arrival has been recorded in the current selection.</p><p>The planned calendar is separate. An empty actual departure means that no departure is recorded.</p></field>
+    </record>
+    <menuitem id="menu_maritime_port_timing" name="Maritime Port Timing" parent="mg_maritime_core.menu_maritime_root" sequence="24" groups="mg_logistics_core.group_logistics_user"/>
+    <menuitem id="menu_maritime_planned_port_calendar" name="Planned Port Calls (ETA / ETD)" parent="menu_maritime_port_timing" action="action_maritime_planned_port_calendar" sequence="10"/>
+    <menuitem id="menu_maritime_actual_port_register" name="Recorded Port Arrivals and Departures" parent="menu_maritime_port_timing" action="action_maritime_actual_port_register" sequence="20"/>
+</odoo>
