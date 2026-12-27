@@ -218,3 +218,33 @@ msgstr ""
 #: code:addons/mg_marine_safety/models/safety.py:0
 msgid "You cannot acknowledge your own safety report."
 msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_list
+msgid "Report receipt"
+msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid "Receipt acknowledgement"
+msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid "Operational facts"
+msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Awaiting receipt acknowledgement"
+msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Receipt acknowledged"
+msgstr ""
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Occurrence date"
+msgstr ""

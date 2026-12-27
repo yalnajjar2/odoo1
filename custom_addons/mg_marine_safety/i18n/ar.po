@@ -222,3 +222,33 @@ msgstr "السفينة"
 #: code:addons/mg_marine_safety/models/safety.py:0
 msgid "You cannot acknowledge your own safety report."
 msgstr "لا يجوز لك تأكيد استلام بلاغ السلامة الذي سجلته بنفسك."
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_list
+msgid "Report receipt"
+msgstr "استلام البلاغ"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid "Receipt acknowledgement"
+msgstr "تأكيد استلام البلاغ"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_form
+msgid "Operational facts"
+msgstr "الوقائع التشغيلية"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Awaiting receipt acknowledgement"
+msgstr "بانتظار تأكيد الاستلام"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Receipt acknowledged"
+msgstr "تم تأكيد الاستلام"
+
+#. module: mg_marine_safety
+#: model_terms:ir.ui.view,arch_db:mg_marine_safety.safety_event_search
+msgid "Occurrence date"
+msgstr "تاريخ وقوع الحادثة"

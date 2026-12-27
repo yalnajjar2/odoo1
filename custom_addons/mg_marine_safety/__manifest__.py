@@ -1,7 +1,7 @@
 {
     'name': 'Maritime Safety Event Register',
     'summary': 'Internal reporting and independent acknowledgement of maritime safety events',
-    'version': '19.0.13.0.0',
+    'version': '19.0.13.0.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_maritime_security'],
