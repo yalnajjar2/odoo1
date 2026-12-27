@@ -108,3 +108,15 @@ class TestMarineComplianceDrafts(TransactionCase):
         self.env['ir.module.module'].search([('name','=','mg_marine_compliance_register')])._update_translations(filter_lang='ar_001')
         view=row.with_context(lang='ar_001').get_view(self.env.ref('mg_marine_compliance_register.proposal_form').id,'form')
         self.assertIn('لا تحدد المراجعة الداخلية الانطباق القانوني',view['arch'])
+
+    def test_bilingual_register_labels_separate_facts_from_review_status(self):
+        row = self._file()
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([
+            ('name', '=', 'mg_marine_compliance_register'),
+        ])._update_translations(filter_lang='ar_001')
+        for view_xmlid, view_type, source, translation in [('proposal_form', 'form', 'Draft applicability assessment', 'تقييم الانطباق الأولي'), ('proposal_form', 'form', 'Internal review record', 'سجل المراجعة الداخلية'), ('proposal_list', 'list', 'Internal review status', 'حالة المراجعة الداخلية')]:
+            view = self.env.ref('mg_marine_compliance_register.' + view_xmlid)
+            for lang, expected in (('en_US', source), ('ar_001', translation)):
+                arch = row.with_user(self.editor).with_context(lang=lang).get_view(view.id, view_type)['arch']
+                self.assertIn(expected, arch)

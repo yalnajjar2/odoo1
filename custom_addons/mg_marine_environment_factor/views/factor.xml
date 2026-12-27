@@ -6,7 +6,7 @@
             <list delete="0" duplicate="0">
                 <field name="code"/><field name="edition"/><field name="indicator"/>
                 <field name="coefficient"/><field name="result_uom_id"/><field name="basis_uom_id"/>
-                <field name="state" widget="badge"/><field name="company_id" groups="base.group_multi_company"/>
+                <field name="state" string="Factor source review" widget="badge"/><field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
     </record>
@@ -23,15 +23,19 @@
                 <sheet>
                     <div class="oe_title"><h1><field name="code" readonly="id"/></h1></div>
                     <p>Source review does not approve an emissions factor for reporting or change any fuel record.</p>
-                    <group>
+                    <group string="Recorded source and observation period">
                         <field name="company_id" readonly="id"/>
                         <field name="edition" readonly="id"/><field name="indicator" readonly="id"/>
                         <field name="source_reference" readonly="id"/><field name="scope_notes" readonly="id"/>
                         <field name="observed_from" readonly="id"/><field name="observed_to" readonly="id"/>
+                    </group>
+                    <group string="Recorded coefficient and units">
                         <field name="product_id" readonly="id" options="{'no_create':True}"/>
                         <field name="coefficient" readonly="id"/>
                         <field name="result_uom_id" readonly="id" options="{'no_create':True}"/>
                         <field name="basis_uom_id" readonly="id" options="{'no_create':True}"/>
+                    </group>
+                    <group string="Source review record" invisible="state != 'reviewed'">
                         <field name="reviewed_by_id" invisible="state != 'reviewed'"/>
                         <field name="reviewed_at" invisible="state != 'reviewed'"/>
                     </group>

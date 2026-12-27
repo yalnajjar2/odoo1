@@ -259,3 +259,23 @@ msgstr "لا يقبل سجل العوامل البيئية هذا مرفقات."
 #: model:ir.model.constraint,message:mg_marine_environment_factor.constraint_mg_marine_environment_factor_edition_unique
 msgid "This factor edition already exists for the company."
 msgstr "إصدار العامل البيئي مسجّل مسبقًا لهذه الشركة."
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_list
+msgid "Factor source review"
+msgstr "مراجعة مصدر المعامل"
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Recorded source and observation period"
+msgstr "المصدر الموثّق وفترة الرصد"
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Recorded coefficient and units"
+msgstr "المعامل الموثّق ووحدات القياس"
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Source review record"
+msgstr "سجل مراجعة المصدر"

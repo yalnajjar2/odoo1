@@ -1,6 +1,6 @@
 {
     'name': 'Maritime Environmental Factor Register',
-    'version': '19.0.14.1.0',
+    'version': '19.0.14.1.1',
     'summary': 'Company factor editions with explicit numerator and denominator units',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
