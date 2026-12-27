@@ -1,10 +1,10 @@
 <odoo>
 <record id="claim_list" model="ir.ui.view">
 <field name="name">mg.maritime.claim.list</field><field name="model">mg.maritime.claim</field>
-<field name="arch" type="xml"><list>
+<field name="arch" type="xml"><list decoration-warning="stage == 'disputed'" decoration-muted="stage == 'closed'">
 <field name="name"/><field name="voyage_id"/><field name="claim_kind"/><field name="partner_id"/>
-<field name="direction"/><field name="currency_id"/><field name="amount"/><field name="agreed_amount"/>
-<field name="time_bar_at"/><field name="stage" widget="badge"/>
+<field name="direction"/><field name="currency_id"/><field name="amount" string="Estimated Claim Amount"/><field name="agreed_amount" string="Approved Agreement Amount" optional="show"/>
+<field name="time_bar_at" string="Contractual Claim Deadline" optional="show"/><field name="stage" widget="badge"/>
 </list></field></record>
 <record id="claim_form" model="ir.ui.view">
 <field name="name">mg.maritime.claim.form</field><field name="model">mg.maritime.claim</field>
@@ -29,38 +29,38 @@
 </header>
 <sheet>
 <div class="oe_button_box" name="button_box"><button type="object" name="action_evidence_documents" string="Supporting Documents" class="oe_stat_button" icon="fa-file-pdf-o" groups="mg_maritime_documents.group_document_user"/></div>
-<div class="o_mg_cargo_heading"><span class="o_mg_cargo_eyebrow">MAJESTIC GLOBAL · COMMERCIAL CLAIMS</span><h1><field name="name" readonly="1" required="0"/></h1></div>
+<div class="o_mg_cargo_heading" dir="auto"><span class="o_mg_cargo_eyebrow">Commercial claims · Majestic Global</span><h1><field name="name" readonly="1" required="0"/></h1></div>
 <field name="sealed" invisible="1"/><field name="invoice_id" invisible="1"/>
-<group><group>
+<group><group string="Claim and counterparty">
 <field name="voyage_id" readonly="id"/><field name="laytime_case_id" readonly="id"/>
 <field name="claim_kind" readonly="id"/><field name="direction" readonly="id"/>
 <field name="company_id" readonly="1" required="0"/><field name="partner_id" readonly="id"/>
-<field name="currency_id" readonly="id"/><field name="amount" readonly="id"/>
-</group><group>
-<field name="state" readonly="1"/><field name="agreed_amount"/><field name="agreement_id"/>
-<field name="time_bar_at" readonly="sealed"/><field name="time_bar_reference" readonly="sealed"/>
+<field name="currency_id" readonly="id"/><field name="amount" readonly="id" string="Estimated Claim Amount"/>
+</group><group string="Agreement and submission deadline">
+<field name="state" readonly="1"/><field name="agreed_amount" string="Approved Agreement Amount"/><field name="agreement_id"/>
+<field name="time_bar_at" readonly="sealed" string="Contractual Claim Deadline"/><field name="time_bar_reference" readonly="sealed" string="Deadline Source Reference"/>
 <field name="time_bar_responsible_id" readonly="sealed"/><field name="time_bar_alert_days" readonly="sealed"/>
-<field name="time_bar_notified_at"/><field name="time_bar_overdue"/>
+<field name="time_bar_notified_at" string="Reminder Recorded At"/><field name="time_bar_overdue" string="Deadline Exceeded"/>
 </group></group>
 <notebook>
-<page string="Contract and Facts">
+<page string="Contract and Claim Facts">
 <field name="contract_reference" readonly="sealed"/><field name="basis" readonly="sealed"/>
 <field name="action_reference"/>
 <group><field name="approval_department_id" readonly="sealed"/><field name="approval_risk_level" readonly="sealed"/><field name="approval_budget_reference" readonly="sealed"/></group>
 </page>
-<page string="Independent Agreements">
+<page string="Agreement Versions and Approval">
 <field name="agreement_proposal"/>
 <field name="agreement_ids" readonly="1"><list create="0" delete="0"><field name="name"/><field name="version"/><field name="settlement_amount"/><field name="amount"/><field name="state"/></list></field>
 </page>
-<page string="Native Accounting" groups="mg_laytime_claims.group_claim_finance">
-<group><field name="invoice_candidate_id"/><field name="invoice_id"/><field name="review_id"/><field name="current_residual"/><field name="financial_current"/><field name="bank_execution_certified"/></group>
+<page string="Accounting Evidence and Reconciliation" groups="mg_laytime_claims.group_claim_finance">
+<group><field name="invoice_candidate_id"/><field name="invoice_id"/><field name="review_id"/><field name="current_residual" string="Open Accounting Balance"/><field name="financial_current"/><field name="bank_execution_certified" string="Bank Execution Evidence"/></group>
 </page>
-<page string="Immutable History">
+<page string="Protected Claim History">
 <field name="event_ids" readonly="1"><list create="0" delete="0"><field name="recorded_at"/><field name="actor_id"/><field name="stage"/><field name="note"/></list></field>
 <field name="captured_vessel_ids" widget="many2many_tags"/><field name="approval_request_id"/><field name="approval_snapshot" widget="json"/>
 </page>
 </notebook>
-<div class="alert alert-info" role="status">Submission and agreement do not post accounting. Accounting settlement means native reconciliation; it does not certify bank execution.</div>
+<div class="alert alert-info" role="status">Recording submission or agreement does not post a journal entry. Accounting reconciliation and evidence of bank execution are separate.</div>
 </sheet><chatter/></form></field></record>
 <record id="agreement_list" model="ir.ui.view"><field name="name">mg.maritime.claim.agreement.list</field><field name="model">mg.maritime.claim.agreement</field><field name="arch" type="xml"><list><field name="name"/><field name="claim_id"/><field name="version"/><field name="settlement_amount"/><field name="amount"/><field name="state"/></list></field></record>
 <record id="agreement_form" model="ir.ui.view"><field name="name">mg.maritime.claim.agreement.form</field><field name="model">mg.maritime.claim.agreement</field><field name="arch" type="xml"><form>
@@ -78,6 +78,6 @@
 </group><field name="approval_snapshot" widget="json"/></sheet></form></field></record>
 <record id="review_form" model="ir.ui.view"><field name="name">mg.maritime.claim.review.form</field><field name="model">mg.maritime.claim.review</field><field name="arch" type="xml"><form create="0" edit="0" delete="0"><sheet><group><field name="claim_id"/><field name="invoice_id"/><field name="recorded_at"/><field name="actor_id"/><field name="reference"/><field name="snapshot_hash"/></group><field name="snapshot" widget="json"/></sheet></form></field></record>
 <record id="action_claim_agreements" model="ir.actions.act_window"><field name="name">Claim Agreement Versions</field><field name="res_model">mg.maritime.claim.agreement</field><field name="view_mode">list,form</field></record>
-<record id="action_claims" model="ir.actions.act_window"><field name="name">Maritime Commercial Claims</field><field name="res_model">mg.maritime.claim</field><field name="view_mode">list,form</field></record>
+<record id="claim_search" model="ir.ui.view"><field name="name">mg.maritime.claim.search</field><field name="model">mg.maritime.claim</field><field name="arch" type="xml"><search><field name="name"/><field name="voyage_id"/><field name="partner_id"/><field name="claim_kind"/><filter name="disputed" string="Disputed Claims" domain="[('stage','=','disputed')]"/><filter name="receivable" string="Claims Receivable" domain="[('direction','=','receivable')]"/><filter name="payable" string="Claims Payable" domain="[('direction','=','payable')]"/><filter name="with_deadline" string="Has Contractual Deadline" domain="[('time_bar_at','!=',False)]"/><filter name="by_deadline" string="Contractual Claim Deadline" date="time_bar_at"/><group><filter name="group_voyage_id" string="By Voyage" context="{'group_by':'voyage_id'}"/><filter name="group_stage" string="By Claim Stage" context="{'group_by':'stage'}"/></group></search></field></record><record id="action_claims" model="ir.actions.act_window"><field name="name">Maritime Commercial Claims</field><field name="res_model">mg.maritime.claim</field><field name="view_mode">list,form</field><field name="search_view_id" ref="claim_search"/></record>
 <menuitem id="menu_claims" name="Commercial Claim Cases" parent="mg_maritime_core.menu_maritime_root" action="action_claims" sequence="39" groups="mg_laytime_claims.group_laytime_user"/>
 </odoo>

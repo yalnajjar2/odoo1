@@ -1,7 +1,7 @@
 {
     'name': 'MG-MMS General Cargo Operations',
     'summary': 'General cargo, stowage allocations and immutable tally evidence',
-    'version': '19.0.6.0.1',
+    'version': '19.0.6.0.2',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'category': 'Operations/Maritime',

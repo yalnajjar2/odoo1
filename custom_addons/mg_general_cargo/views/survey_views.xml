@@ -11,8 +11,8 @@
                     <field name="voyage_state" invisible="1"/>
                 </header>
                 <sheet>
-                    <div class="o_mg_cargo_heading">
-                        <span class="o_mg_cargo_eyebrow">MAJESTIC GLOBAL · SURVEY AND CARGO SECURING</span>
+                    <div class="o_mg_cargo_heading" dir="auto">
+                        <span class="o_mg_cargo_eyebrow">Cargo survey and securing · Majestic Global</span>
                         <h1>
                             <field name="name" readonly="1" required="0"/>
                         </h1>
@@ -34,12 +34,12 @@
                             <field name="survey_type" readonly="state != 'draft' or previous_id"/>
                             <field name="reference" readonly="state != 'draft'"/>
                             <field name="surveyor_id" readonly="state != 'draft'"/>
-                            <field name="occurred_at" readonly="state != 'draft' or previous_id"/>
+                            <field name="occurred_at" readonly="state != 'draft' or previous_id" string="Observed At"/>
                             <field name="weight_tonnes" readonly="state != 'draft'" string="Surveyed weight (t)"/>
                             <field name="package_count" readonly="state != 'draft'" string="Surveyed package count"/>
                         </group>
                     </group>
-                    <div class="o_mg_cargo_note">Record cargo condition, damage, shortage or securing observations with their source reference. This record preserves evidence and does not certify ship stability, structural strength or a legal claim.</div>
+                    <div class="o_mg_cargo_note">Record the observed condition, shortage, damage or securing issue separately from any claim. Filing preserves evidence; it does not certify vessel stability or establish liability.</div>
                     <notebook>
                         <page string="Survey Findings">
                             <field name="description" readonly="state != 'draft'" nolabel="1"/>
@@ -70,11 +70,11 @@
                                 <group>
                                     <field name="previous_id" readonly="1"/>
                                     <field name="correction_reason" readonly="1" invisible="not previous_id"/>
-                                    <field name="recorded_at" readonly="1"/>
+                                    <field name="recorded_at" readonly="1" string="Entered In Odoo At"/>
                                     <field name="received_at" readonly="1" required="0"/>
                                 </group>
                                 <group>
-                                    <field name="filed_at" readonly="1"/>
+                                    <field name="filed_at" readonly="1" string="Officially Filed At"/>
                                     <field name="filed_by_id" readonly="1"/>
                                     <field name="snapshot_hash" readonly="1"/>
                                 </group>
@@ -97,7 +97,7 @@
                 <field name="cargo_id"/>
                 <field name="survey_type"/>
                 <field name="reference"/>
-                <field name="occurred_at"/>
+                <field name="occurred_at" string="Observed At"/>
                 <field name="revision_number"/>
                 <field name="state" widget="badge"/>
                 <field name="surveyor_id" optional="show"/>
@@ -122,7 +122,7 @@
                 <field name="surveyor_id"/>
                 <filter name="draft" string="Draft Survey Records" domain="[('state','=','draft')]"/>
                 <filter name="filed" string="Filed Survey Records" domain="[('state','=','filed')]"/>
-                <filter name="event_date" string="Event Time" date="occurred_at"/>
+                <filter name="event_date" string="Observation Date" date="occurred_at"/>
                 <group>
                     <filter name="by_voyage" string="Voyage" context="{'group_by':'voyage_id'}"/>
                     <filter name="by_cargo" string="Cargo Allocation" context="{'group_by':'cargo_id'}"/>

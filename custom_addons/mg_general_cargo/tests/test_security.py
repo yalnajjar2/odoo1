@@ -233,10 +233,10 @@ class TestGeneralCargoSecurity(CargoFixture, TransactionCase):
         voyage = self._cargo_voyage(shipment=shipment)
         voyage.action_plan()
         with self.assertRaisesRegex(UserError, 'Fix provided cargo'), self.cr.savepoint():
-            voyage.action_submit()
+            voyage.with_context(lang='en_US').action_submit()
         self._as(fixture, self.manager).action_cancel()
         with self.assertRaisesRegex(UserError, 'Fix provided cargo'), self.cr.savepoint():
-            voyage.action_submit()
+            voyage.with_context(lang='en_US').action_submit()
         # Explicitly uncontracted/internal cargo remains possible. No fixture
         # is invented and no default financial policy is seeded by the addon.
         shipment.write({'fixture_id': False})

@@ -173,7 +173,8 @@ class TestGeneralCargoPlanning(CargoFixture, TransactionCase):
         cargo.write({'shipment_line_id': shipment.line_ids.id, 'hold_id': self.hold.id,
             'stowage_reference': 'SP06 authorized plan reference'})
         self._as(self.hold, self.manager).write({'maximum_weight_t': 0, 'volume_m3': 0})
-        self.assertTrue(any('weight' in text for text in cargo._mg_cargo_readiness_errors()))
+        self.assertIn('Configure the technical hold weight limit before readiness.',
+            cargo.with_context(lang='en_US')._mg_cargo_readiness_errors())
         self._as(self.hold, self.manager).write({'maximum_weight_t': 1000, 'volume_m3': 2000})
         self.assertEqual(cargo._mg_cargo_readiness_errors(), [])
         self._ready(voyage)
@@ -257,7 +258,8 @@ class TestGeneralCargoPlanning(CargoFixture, TransactionCase):
         voyage = self._cargo_voyage()
         line = voyage.cargo_ids.shipment_line_id
         line.write({'hazardous': True})
-        self.assertTrue(any('Dangerous' in text for text in voyage.cargo_ids._mg_cargo_readiness_errors()))
+        self.assertIn('Dangerous cargo requires explicit UN identification and class.',
+            voyage.cargo_ids.with_context(lang='en_US')._mg_cargo_readiness_errors())
         line.write({'un_number': '1234', 'dg_class': '3'})
         self.assertEqual(voyage.cargo_ids._mg_cargo_readiness_errors(), [])
 
