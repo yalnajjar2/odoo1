@@ -1157,8 +1157,8 @@ msgstr "القيمة المقدّمة للاعتماد"
 
 #. module: mg_vessel_management
 #: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
-msgid "Vessel agreements · Majestic Global"
-msgstr "اتفاقيات السفن · ماجيستك جلوبل"
+msgid "<span class=\"o_mg_maritime_eyebrow\">Vessel agreements · Majestic Global</span>"
+msgstr "<span class=\"o_mg_maritime_eyebrow\">اتفاقيات السفن · ماجيستك جلوبل</span>"
 
 #. module: mg_vessel_management
 #: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form

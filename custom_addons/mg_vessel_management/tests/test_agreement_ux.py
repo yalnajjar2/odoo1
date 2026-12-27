@@ -20,6 +20,8 @@ class TestAgreementUX(TransactionCase):
 
     def test_approval_activation_and_contractual_dates_are_distinct(self):
         form = self._view('agreement_form', 'form')
+        self.assertIn('اتفاقيات السفن · ماجيستك جلوبل',
+                      form.xpath('//span[@class="o_mg_maritime_eyebrow"]/text()'))
         self.assertEqual(form.xpath('//button[@name="action_approve"]/@string'), ['اعتماد شروط الاتفاقية'])
         self.assertEqual(form.xpath('//button[@name="action_activate"]/@string'), ['تفعيل الإصدار المعتمد للاتفاقية'])
         self.assertEqual(form.xpath('//button[@name="action_activate"]/@invisible'), ["state != 'approved'"])
