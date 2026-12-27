@@ -33,6 +33,9 @@ class TestCharteringUX(TransactionCase):
                                  ["state != 'approved'"])
                 self.assertEqual(arch.xpath('//button[@name="action_open_sale_order"]/@string'), [linked])
                 self.assertFalse(arch.xpath('//button[contains(@name, "invoice")]'))
+        ar_heading = self._view('form', 'ar_001')
+        self.assertIn('مراجعة التأجير البحري · ماجيستك جلوبل',
+                      ar_heading.xpath('//span[@class="o_mg_maritime_eyebrow"]/text()'))
         operator_form = self._view('form', 'ar_001', self.operator)
         self.assertFalse(operator_form.xpath('//button[@name="action_fix"]'))
         search = self._view('search', 'ar_001')

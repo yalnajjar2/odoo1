@@ -1244,8 +1244,8 @@ msgstr "الموعد النهائي ضمن نافذة الجهوزية (Laycan)"
 
 #. module: mg_chartering
 #: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
-msgid "Chartering review · Majestic Global"
-msgstr "مراجعة التأجير البحري · ماجيستك جلوبل"
+msgid "<span class=\"o_mg_maritime_eyebrow\">Chartering review · Majestic Global</span>"
+msgstr "<span class=\"o_mg_maritime_eyebrow\">مراجعة التأجير البحري · ماجيستك جلوبل</span>"
 
 #. module: mg_chartering
 #: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
