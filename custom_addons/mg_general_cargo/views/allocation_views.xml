@@ -88,12 +88,13 @@
                 <field name="description"/>
                 <field name="hold_id"/>
                 <field name="hatch_id" optional="hide"/>
-                <field name="weight_tonnes" string="Planned Weight (t)"/>
+                <field name="weight_tonnes" string="Planned Allocation Weight (t)"/>
                 <field name="volume_m3"/>
                 <field name="planned_package_count"/>
-                <field name="loaded_weight_tonnes" optional="show" string="Recorded loaded weight (t)"/>
-                <field name="discharged_weight_tonnes" optional="show" string="Recorded discharged weight (t)"/>
-                <field name="onboard_weight_tonnes" optional="show" string="Recorded weight on board (t)"/>
+                <field name="has_filed_tally" column_invisible="1"/>
+                <field name="loaded_weight_tonnes" invisible="not has_filed_tally" optional="show" string="Loaded per Filed Tally (t)"/>
+                <field name="discharged_weight_tonnes" invisible="not has_filed_tally" optional="show" string="Discharged per Filed Tally (t)"/>
+                <field name="onboard_weight_tonnes" invisible="not has_filed_tally" optional="show" string="On Board per Filed Tally (t)"/>
                 <field name="stowage_reference" optional="hide"/>
                 <field name="voyage_state" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>
@@ -128,13 +129,13 @@
         <field name="name">mg.voyage.cargo.general.pivot</field>
         <field name="model">mg.voyage.cargo</field>
         <field name="arch" type="xml">
-            <pivot string="Planned Stowage Quantities">
+            <pivot string="Planned Cargo Allocation by Voyage and Hold">
                 <field name="vessel_id" type="row"/>
                 <field name="hold_id" type="row"/>
                 <field name="voyage_id" type="col"/>
-                <field name="weight_tonnes" type="measure" string="Planned Weight (t)"/>
-                <field name="volume_m3" type="measure"/>
-                <field name="planned_package_count" type="measure"/>
+                <field name="weight_tonnes" type="measure" string="Planned Allocation Weight (t)"/>
+                <field name="volume_m3" type="measure" string="Planned Allocation Volume (m³)"/>
+                <field name="planned_package_count" type="measure" string="Planned Allocation Packages"/>
             </pivot>
         </field>
     </record>
@@ -142,9 +143,9 @@
         <field name="name">mg.voyage.cargo.general.graph</field>
         <field name="model">mg.voyage.cargo</field>
         <field name="arch" type="xml">
-            <graph string="Planned Cargo Weight by Hold" type="bar">
+            <graph string="Planned Allocation Weight by Hold" type="bar">
                 <field name="hold_id"/>
-                <field name="weight_tonnes" type="measure" string="Planned Weight (t)"/>
+                <field name="weight_tonnes" type="measure" string="Planned Allocation Weight (t)"/>
             </graph>
         </field>
     </record>

@@ -253,11 +253,11 @@
         <field name="name">mg.shipment.general.cargo.pivot</field>
         <field name="model">mg.shipment</field>
         <field name="arch" type="xml">
-            <pivot string="Cargo Planning Quantities">
+            <pivot string="Gross Weight and Volume from Shipment Lines">
                 <field name="partner_id" type="row"/>
                 <field name="state" type="col"/>
-                <field name="total_weight" type="measure" string="Gross Weight (kg)"/>
-                <field name="total_volume" type="measure" string="Volume (m³)"/>
+                <field name="total_weight" type="measure" string="Shipment Line Gross Weight (kg)"/>
+                <field name="total_volume" type="measure" string="Shipment Line Volume (m³)"/>
             </pivot>
         </field>
     </record>
@@ -265,9 +265,9 @@
         <field name="name">mg.shipment.general.cargo.graph</field>
         <field name="model">mg.shipment</field>
         <field name="arch" type="xml">
-            <graph string="Cargo Planning Weight" type="bar">
+            <graph string="Gross Weight from Shipment Lines by Status" type="bar">
                 <field name="state"/>
-                <field name="total_weight" type="measure" string="Gross Weight (kg)"/>
+                <field name="total_weight" type="measure" string="Shipment Line Gross Weight (kg)"/>
             </graph>
         </field>
     </record>
