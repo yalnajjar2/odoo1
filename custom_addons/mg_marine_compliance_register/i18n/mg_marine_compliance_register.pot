@@ -296,3 +296,23 @@ msgstr ""
 #: model:ir.model,name:mg_marine_compliance_register.model_mg_marine_compliance_proposal
 msgid "Vessel Applicability Proposal"
 msgstr ""
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.reference_form
+msgid "Recorded source edition"
+msgstr ""
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid "Draft applicability assessment"
+msgstr ""
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid "Internal review record"
+msgstr ""
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_list
+msgid "Internal review status"
+msgstr ""

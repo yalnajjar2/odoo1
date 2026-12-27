@@ -118,3 +118,15 @@ class TestMarineInsuranceEditions(TransactionCase):
         view = row.with_context(lang='ar_001').get_view(
             self.env.ref('mg_marine_insurance_register.edition_form').id, 'form')
         self.assertIn('لا يثبت قيد المرجع أو مراجعته وجود تغطية تأمينية', view['arch'])
+
+    def test_bilingual_register_labels_separate_facts_from_review_status(self):
+        row = self._file()
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([
+            ('name', '=', 'mg_marine_insurance_register'),
+        ])._update_translations(filter_lang='ar_001')
+        for view_xmlid, view_type, source, translation in [('edition_list', 'list', 'Document reference review', 'مراجعة مرجع الوثيقة'), ('edition_form', 'form', 'Document identity and source', 'بيانات الوثيقة ومصدرها'), ('edition_form', 'form', 'Issued date and stated policy period', 'تاريخ الإصدار ومدة التأمين الواردة في الوثيقة'), ('edition_form', 'form', 'Reference review record', 'سجل مراجعة المرجع')]:
+            view = self.env.ref('mg_marine_insurance_register.' + view_xmlid)
+            for lang, expected in (('en_US', source), ('ar_001', translation)):
+                arch = row.with_user(self.editor).with_context(lang=lang).get_view(view.id, view_type)['arch']
+                self.assertIn(expected, arch)

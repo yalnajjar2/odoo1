@@ -259,3 +259,23 @@ msgstr ""
 #: model:ir.model.constraint,message:mg_marine_environment_factor.constraint_mg_marine_environment_factor_edition_unique
 msgid "This factor edition already exists for the company."
 msgstr ""
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_list
+msgid "Factor source review"
+msgstr ""
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Recorded source and observation period"
+msgstr ""
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Recorded coefficient and units"
+msgstr ""
+
+#. module: mg_marine_environment_factor
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_factor.factor_form
+msgid "Source review record"
+msgstr ""

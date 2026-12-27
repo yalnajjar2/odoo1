@@ -298,3 +298,23 @@ msgstr "مسودات انطباق المراجع على السفن"
 #: model:ir.model,name:mg_marine_compliance_register.model_mg_marine_compliance_proposal
 msgid "Vessel Applicability Proposal"
 msgstr "اقتراح انطباق مرجع على سفينة"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.reference_form
+msgid "Recorded source edition"
+msgstr "إصدار المرجع الموثّق"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid "Draft applicability assessment"
+msgstr "تقييم الانطباق الأولي"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_form
+msgid "Internal review record"
+msgstr "سجل المراجعة الداخلية"
+
+#. module: mg_marine_compliance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_compliance_register.proposal_list
+msgid "Internal review status"
+msgstr "حالة المراجعة الداخلية"

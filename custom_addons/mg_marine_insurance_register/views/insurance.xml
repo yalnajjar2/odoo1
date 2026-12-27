@@ -5,7 +5,9 @@
         <field name="arch" type="xml">
             <list delete="0" duplicate="0">
                 <field name="document_ref"/><field name="edition"/><field name="vessel_id"/>
-                <field name="issuer_label"/><field name="issued_on"/><field name="state" widget="badge"/>
+                <field name="issuer_label"/><field name="issued_on"/>
+                <field name="stated_start" optional="show"/><field name="stated_end" optional="show"/>
+                <field name="state" string="Document reference review" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
         </field>
@@ -23,14 +25,18 @@
                 <sheet>
                     <div class="oe_title"><h1><field name="document_ref" readonly="id"/></h1></div>
                     <p>Filing or reviewing a reference does not prove coverage, renew a policy or authorize a voyage.</p>
-                    <group>
+                    <group string="Document identity and source">
                         <field name="company_id" readonly="id"/>
                         <field name="vessel_id" readonly="id" domain="[('company_id','=',company_id)]" options="{'no_create':True}"/>
                         <field name="issuer_id" readonly="id" options="{'no_create':True}"/>
                         <field name="issuer_label" invisible="not id"/>
                         <field name="edition" readonly="id"/><field name="source_reference" readonly="id"/>
+                    </group>
+                    <group string="Issued date and stated policy period">
                         <field name="issued_on" readonly="id"/><field name="stated_start" readonly="id"/>
                         <field name="stated_end" readonly="id"/><field name="scope_note" readonly="id"/>
+                    </group>
+                    <group string="Reference review record" invisible="state != 'reviewed'">
                         <field name="reviewed_by_id" invisible="state != 'reviewed'"/>
                         <field name="reviewed_at" invisible="state != 'reviewed'"/>
                     </group>

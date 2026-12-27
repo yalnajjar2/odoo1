@@ -1,7 +1,7 @@
 {
     'name': 'Maritime Compliance Draft Register',
     'summary': 'Reference editions and vessel applicability proposals without operational enforcement',
-    'version': '19.0.13.6.0',
+    'version': '19.0.13.6.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_maritime_security'],

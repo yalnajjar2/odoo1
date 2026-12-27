@@ -116,3 +116,15 @@ class TestMarineEnvironmentalFactors(TransactionCase):
         view = row.with_context(lang='ar_001').get_view(
             self.env.ref('mg_marine_environment_factor.factor_form').id, 'form')
         self.assertIn('لا تعتمد مراجعة المصدر عامل انبعاثات لأغراض التقارير', view['arch'])
+
+    def test_bilingual_register_labels_separate_facts_from_review_status(self):
+        row = self._file()
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([
+            ('name', '=', 'mg_marine_environment_factor'),
+        ])._update_translations(filter_lang='ar_001')
+        for view_xmlid, view_type, source, translation in [('factor_list', 'list', 'Factor source review', 'مراجعة مصدر المعامل'), ('factor_form', 'form', 'Recorded source and observation period', 'المصدر الموثّق وفترة الرصد'), ('factor_form', 'form', 'Recorded coefficient and units', 'المعامل الموثّق ووحدات القياس'), ('factor_form', 'form', 'Source review record', 'سجل مراجعة المصدر')]:
+            view = self.env.ref('mg_marine_environment_factor.' + view_xmlid)
+            for lang, expected in (('en_US', source), ('ar_001', translation)):
+                arch = row.with_user(self.editor).with_context(lang=lang).get_view(view.id, view_type)['arch']
+                self.assertIn(expected, arch)

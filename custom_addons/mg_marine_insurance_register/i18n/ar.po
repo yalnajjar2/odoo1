@@ -258,3 +258,23 @@ msgstr "لا يقبل سجل مراجع التأمين هذا مرفقات."
 #: model:ir.model.fields,field_description:mg_marine_insurance_register.field_mg_marine_insurance_edition__vessel_id
 msgid "Vessel"
 msgstr "السفينة"
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_list
+msgid "Document reference review"
+msgstr "مراجعة مرجع الوثيقة"
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_form
+msgid "Document identity and source"
+msgstr "بيانات الوثيقة ومصدرها"
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_form
+msgid "Issued date and stated policy period"
+msgstr "تاريخ الإصدار ومدة التأمين الواردة في الوثيقة"
+
+#. module: mg_marine_insurance_register
+#: model_terms:ir.ui.view,arch_db:mg_marine_insurance_register.edition_form
+msgid "Reference review record"
+msgstr "سجل مراجعة المرجع"
