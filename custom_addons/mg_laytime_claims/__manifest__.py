@@ -1,6 +1,6 @@
 {
     'name': 'MG-MMS Laytime and Commercial Claims',
-    'version': '19.0.8.1.1',
+    'version': '19.0.8.1.2',
     'license': 'LGPL-3',
     'author': 'Majestic Global',
     'category': 'Operations/Maritime',

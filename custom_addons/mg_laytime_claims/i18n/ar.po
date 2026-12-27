@@ -2068,3 +2068,154 @@ msgstr "أنشطة المهل التعاقدية للمطالبات البحري
 #: model:ir.model.fields,field_description:mg_laytime_claims.field_account_move__mg_claim_revision
 msgid "Mg Claim Revision"
 msgstr "مراجعة المطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Commercial claims · Majestic Global"
+msgstr "المطالبات التجارية · ماجيستك جلوبل"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Claim and counterparty"
+msgstr "المطالبة والطرف المقابل"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Agreement and submission deadline"
+msgstr "الاتفاق والمهلة التعاقدية لتقديم المطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_list
+msgid "Estimated Claim Amount"
+msgstr "مبلغ المطالبة التقديري"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_list
+msgid "Approved Agreement Amount"
+msgstr "مبلغ الاتفاق المعتمد"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_list
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "Contractual Claim Deadline"
+msgstr "الموعد النهائي التعاقدي لتقديم المطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Deadline Source Reference"
+msgstr "مرجع المهلة التعاقدية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Deadline Exceeded"
+msgstr "تجاوز المهلة التعاقدية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Reminder Recorded At"
+msgstr "وقت تسجيل التنبيه"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Open Accounting Balance"
+msgstr "الرصيد المحاسبي غير المسوّى"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Bank Execution Evidence"
+msgstr "إثبات التنفيذ البنكي"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Contract and Claim Facts"
+msgstr "العقد ووقائع المطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Agreement Versions and Approval"
+msgstr "إصدارات الاتفاق واعتمادها"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Accounting Evidence and Reconciliation"
+msgstr "الأدلة المحاسبية والمطابقة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Protected Claim History"
+msgstr "السجل المحمي للمطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
+msgid "Recording submission or agreement does not post a journal entry. Accounting reconciliation and evidence of bank execution are separate."
+msgstr "تسجيل تقديم المطالبة أو اعتماد الاتفاق لا يرحّل قيدًا. المطابقة المحاسبية وإثبات التنفيذ البنكي إجراءان مستقلان."
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "Disputed Claims"
+msgstr "المطالبات محل النزاع"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "Claims Receivable"
+msgstr "مطالبات مستحقة لنا"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "Claims Payable"
+msgstr "مطالبات مستحقة علينا"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "Has Contractual Deadline"
+msgstr "لها مهلة تعاقدية محددة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "By Voyage"
+msgstr "حسب الرحلة البحرية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_search
+msgid "By Claim Stage"
+msgstr "حسب مرحلة المطالبة"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+msgid "Contractual laytime · Majestic Global"
+msgstr "مدة السماح التعاقدية · ماجيستك جلوبل"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_list
+msgid "Estimated Demurrage"
+msgstr "غرامة التأخير التقديرية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_list
+msgid "Estimated Despatch"
+msgstr "مكافأة سرعة الإنجاز التقديرية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+msgid "Laytime Counting Rules"
+msgstr "قواعد احتساب مدة السماح"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+msgid "Port Operations and Source Events"
+msgstr "عمليات الميناء والوقائع المرجعية"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+msgid "Protected Calculation History"
+msgstr "السجل المحمي للاحتساب"
+
+#. module: mg_laytime_claims
+#: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
+msgid "Laytime calculations estimate contractual charges or credits. They do not create an invoice, post an entry, or confirm settlement."
+msgstr "يقدّر احتساب مدة السماح المبالغ التعاقدية المستحقة لنا أو علينا. لا ينشئ فاتورة، ولا يرحّل قيدًا، ولا يثبت التسوية."

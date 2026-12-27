@@ -2043,3 +2043,34 @@ msgstr "تاريخ ووقت حركة البضائع"
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_form
 msgid "Recorded loading or discharge"
 msgstr "بيانات التحميل أو التفريغ المسجّلة"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Cargo survey and securing · Majestic Global"
+msgstr "معاينة الحمولة وتثبيتها · ماجيستك جلوبل"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_list
+msgid "Observed At"
+msgstr "وقت المعاينة الفعلية"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Entered In Odoo At"
+msgstr "وقت الإدخال في أودو"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Officially Filed At"
+msgstr "وقت إيداع المحضر"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_search
+msgid "Observation Date"
+msgstr "تاريخ المعاينة"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Record the observed condition, shortage, damage or securing issue separately from any claim. Filing preserves evidence; it does not certify vessel stability or establish liability."
+msgstr "سجّل حالة الحمولة أو النقص أو التلف أو ملاحظات التثبيت كما شوهدت، بمعزل عن أي مطالبة. إيداع المحضر يحفظ الدليل ولا يشهد على اتزان السفينة أو يثبت المسؤولية."
