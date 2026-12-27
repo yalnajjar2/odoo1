@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo>
+  <record id="mg_ux_bunker_reading_list" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.reading.list</field>
+    <field name="model">mg.bunker.reading</field>
+    <field name="inherit_id" ref="mg_bunker.reading_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="attributes">
+        <attribute name="string">Onboard Fuel Readings</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;observed_at&quot;]" position="attributes">
+        <attribute name="string">Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;quantity&quot;]" position="attributes">
+        <attribute name="string">Measured Fuel Quantity</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;received_at&quot;]" position="attributes">
+        <attribute name="string">Received by Odoo At</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_reading_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.reading.form</field>
+    <field name="model">mg.bunker.reading</field>
+    <field name="inherit_id" ref="mg_bunker.reading_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Onboard Fuel Reading</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;observed_at&quot;]" position="attributes">
+        <attribute name="string">Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;quantity&quot;]" position="attributes">
+        <attribute name="string">Measured Fuel Quantity</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;received_at&quot;]" position="attributes">
+        <attribute name="string">Received by Odoo At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;capacity_at_capture&quot;]" position="attributes">
+        <attribute name="string">Tank Capacity When Recorded</attribute>
+      </xpath>
+      <xpath expr="/form/sheet/group[1]" position="before">
+        <p class="text-muted small">Use the actual measurement time, even if you submit the reading later.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_tank_list" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.tank.list</field>
+    <field name="model">mg.bunker.tank</field>
+    <field name="inherit_id" ref="mg_bunker.tank_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="attributes">
+        <attribute name="string">Marine Fuel Tank Register</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;capacity&quot;]" position="attributes">
+        <attribute name="string">Rated Tank Capacity</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_tank_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.tank.form</field>
+    <field name="model">mg.bunker.tank</field>
+    <field name="inherit_id" ref="mg_bunker.tank_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Marine Fuel Tank Record</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;capacity&quot;]" position="attributes">
+        <attribute name="string">Rated Tank Capacity</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_comparison_list" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.comparison.list</field>
+    <field name="model">mg.bunker.stock.comparison</field>
+    <field name="inherit_id" ref="mg_bunker.comparison_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="attributes">
+        <attribute name="string">Fuel Reading Comparisons</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;observed_at&quot;]" position="attributes">
+        <attribute name="string">Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;compared_at&quot;]" position="attributes">
+        <attribute name="string">Inventory Snapshot At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;owned_quantity&quot;]" position="attributes">
+        <attribute name="string">Company-Owned Fuel at Snapshot</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;consigned_quantity&quot;]" position="attributes">
+        <attribute name="string">Third-Party Fuel at Snapshot</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;variance&quot;]" position="attributes">
+        <attribute name="string">Difference: Reading − Snapshot Total</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_comparison_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.comparison.form</field>
+    <field name="model">mg.bunker.stock.comparison</field>
+    <field name="inherit_id" ref="mg_bunker.comparison_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Fuel Reading vs. Inventory Snapshot</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;observed_at&quot;]" position="attributes">
+        <attribute name="string">Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;compared_at&quot;]" position="attributes">
+        <attribute name="string">Inventory Snapshot At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;owned_quantity&quot;]" position="attributes">
+        <attribute name="string">Company-Owned Fuel at Snapshot</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;consigned_quantity&quot;]" position="attributes">
+        <attribute name="string">Third-Party Fuel at Snapshot</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;variance&quot;]" position="attributes">
+        <attribute name="string">Difference: Reading − Snapshot Total</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;observed_quantity&quot;]" position="attributes">
+        <attribute name="string">Measured Fuel Quantity</attribute>
+      </xpath>
+      <xpath expr="/form/sheet/group[1]" position="before">
+        <p class="text-muted small">The snapshot total includes company-owned and third-party fuel. A positive difference means the field reading is higher.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_comparison_wizard_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.comparison.wizard.form</field>
+    <field name="model">mg.bunker.comparison.wizard</field>
+    <field name="inherit_id" ref="mg_bunker.comparison_wizard_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Capture Fuel Inventory Snapshot</attribute>
+      </xpath>
+      <xpath expr="//button[@name=&quot;action_capture&quot;]" position="attributes">
+        <attribute name="string">Save Snapshot Comparison</attribute>
+      </xpath>
+      <xpath expr="/form/group[1]" position="before">
+        <p class="text-muted small">The snapshot is taken when you save. It does not reconstruct inventory at the reading time.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_rob_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.rob.form</field>
+    <field name="model">mg.bunker.rob.wizard</field>
+    <field name="inherit_id" ref="mg_bunker.rob_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Fuel Remaining on Board (ROB) Review</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;opening_at&quot;]" position="attributes">
+        <attribute name="string">Opening Reading Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;closing_at&quot;]" position="attributes">
+        <attribute name="string">Closing Reading Measured At</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;opening&quot;]" position="attributes">
+        <attribute name="string">Opening Field Quantity</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;closing&quot;]" position="attributes">
+        <attribute name="string">Closing Field Quantity</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;expected&quot;]" position="attributes">
+        <attribute name="string">Expected Closing Quantity from Stock Moves</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;variance&quot;]" position="attributes">
+        <attribute name="string">Difference: Measured − Expected</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;review_count&quot;]" position="attributes">
+        <attribute name="string">Movements Requiring Review</attribute>
+      </xpath>
+      <xpath expr="//group[./field[@name=&quot;opening_at&quot;]]" position="attributes">
+        <attribute name="string">Field Measurements</attribute>
+      </xpath>
+      <xpath expr="//group[./field[@name=&quot;receipts&quot;]]" position="attributes">
+        <attribute name="string">Completed Stock Movements</attribute>
+      </xpath>
+      <xpath expr="//group[./field[@name=&quot;expected&quot;]]" position="attributes">
+        <attribute name="string">Operational Comparison</attribute>
+      </xpath>
+      <xpath expr="//button[@name=&quot;action_lines&quot;]" position="attributes">
+        <attribute name="string">Open Source Stock Moves</attribute>
+      </xpath>
+      <xpath expr="/form/group[1]" position="before">
+        <p class="text-muted small">The expected closing quantity starts from the opening field reading and uses completed stock moves. The difference is not a posting or an approved adjustment.</p>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_consumption_form" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.consumption.form</field>
+    <field name="model">mg.bunker.consumption.rule</field>
+    <field name="inherit_id" ref="mg_bunker.consumption_form"/>
+    <field name="arch" type="xml">
+      <xpath expr="/form" position="attributes">
+        <attribute name="string">Fuel Consumption Classification Rule</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;destination_id&quot;]" position="attributes">
+        <attribute name="string">Stock Location Classified as Consumption</attribute>
+      </xpath>
+    </field>
+  </record>
+  <record id="mg_ux_bunker_consumption_list" model="ir.ui.view">
+    <field name="name">mg.ux.bunker.consumption.list</field>
+    <field name="model">mg.bunker.consumption.rule</field>
+    <field name="inherit_id" ref="mg_bunker.consumption_list"/>
+    <field name="arch" type="xml">
+      <xpath expr="/list" position="attributes">
+        <attribute name="string">Fuel Consumption Classification Rules</attribute>
+      </xpath>
+      <xpath expr="//field[@name=&quot;destination_id&quot;]" position="attributes">
+        <attribute name="string">Stock Location Classified as Consumption</attribute>
+      </xpath>
+    </field>
+  </record>
+</odoo>

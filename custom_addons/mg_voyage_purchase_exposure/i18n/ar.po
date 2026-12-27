@@ -160,16 +160,6 @@ msgid "Voyage Purchase Exposure Reviewer"
 msgstr "مراجع التعرّض المالي لمشتريات الرحلات"
 
 #. module: mg_voyage_purchase_exposure
-#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
-msgid "This view reports linked purchase lines only. It does not reserve budgets or authorize purchasing and payment."
-msgstr "يعرض هذا التقرير بنود المشتريات المرتبطة فقط، ولا يحجز موازنة أو يعتمد شراءً أو دفعًا."
-
-#. module: mg_voyage_purchase_exposure
-#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
-msgid "Purchase exposure in company currency"
-msgstr "التعرّض المالي للمشتريات بعملة الشركة"
-
-#. module: mg_voyage_purchase_exposure
 #: model:ir.model.fields,field_description:mg_voyage_purchase_exposure.field_mg_voyage_purchase_exposure__voyage_id
 msgid "Voyage"
 msgstr "الرحلة البحرية"
@@ -203,3 +193,83 @@ msgstr "التعرّض المالي لمشتريات رحلات ماجيستك"
 #: model:ir.module.module,summary:base.module_mg_voyage_purchase_exposure
 msgid "Purchase commitments and posted supplier bills without double counting"
 msgstr "التزامات الشراء وفواتير الموردين المرحلة دون احتساب مزدوج"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Review linked purchase order lines only. This is not a budget reservation, a purchase approval, or authorization to pay."
+msgstr "هذه مراجعة لبنود أوامر الشراء المرتبطة فقط، ولا يترتب عليها حجز من الموازنة أو اعتماد شراء أو إذن بالدفع."
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Voyage and reference budget"
+msgstr "الرحلة والموازنة المرجعية"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Why amounts are unavailable"
+msgstr "سبب عدم إتاحة المبالغ"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Commitments and posted amounts in company currency"
+msgstr "الالتزامات والمبالغ المرحّلة بعملة الشركة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Confirmed purchase order value, before tax"
+msgstr "قيمة أوامر الشراء المؤكدة قبل الضريبة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Net posted supplier invoices, before tax"
+msgstr "صافي فواتير الموردين المرحّلة قبل الضريبة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Unbilled purchase commitment"
+msgstr "التزام الشراء غير المفوتر"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Total exposure: invoices and unbilled commitments"
+msgstr "إجمالي التعرّض المالي: الفواتير والالتزامات غير المفوترة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Balance against the reference budget ceiling"
+msgstr "الرصيد المتبقي من سقف الموازنة المرجعي"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Reference budget ceiling exceeded"
+msgstr "تم تجاوز سقف الموازنة المرجعي"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Posted supplier invoices are net of posted credit notes, not payments. Excess billing against an individual purchase order line does not create a negative commitment. Exceeding the budget ceiling is a separate check."
+msgstr "يعكس صافي فواتير الموردين الإشعارات الدائنة المرحّلة، ولا يعكس المدفوعات. تجاوز صافي الفوترة لقيمة بند شراء لا ينشئ التزامًا سالبًا. أما تجاوز سقف الموازنة فيُتحقق منه بصورة مستقلة."
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Linked source purchase order lines"
+msgstr "بنود أوامر الشراء الأصلية المرتبطة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_form
+msgid "Original purchase order line"
+msgstr "بند أمر الشراء الأصلي"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_list
+msgid "Voyage purchase exposure register"
+msgstr "سجل التعرّض المالي لمشتريات الرحلات"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_list
+msgid "Reference budget ceiling (company currency)"
+msgstr "سقف الموازنة المرجعي بعملة الشركة"
+
+#. module: mg_voyage_purchase_exposure
+#: model_terms:ir.ui.view,arch_db:mg_voyage_purchase_exposure.exposure_list
+msgid "Source review status"
+msgstr "حالة مراجعة المستندات المصدرية"
