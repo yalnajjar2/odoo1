@@ -215,3 +215,33 @@ msgstr "مرجع الخطة مسجّل مسبقًا للسفينة والشرك�
 #: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__vessel_id
 msgid "Vessel"
 msgstr "السفينة"
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Planning details"
+msgstr "بيانات التخطيط"
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "References to existing tank readings"
+msgstr "مراجع قراءات الخزانات المسجّلة"
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Linking an existing reading does not record a new measurement or imply approval of the measurement method, calculation of emissions, or submission of a regulatory report."
+msgstr "ربط قراءة مسجّلة لا ينشئ قياسًا جديدًا، ولا يعني اعتماد منهجية القياس أو احتساب الانبعاثات أو تقديم تقرير إلى جهة رقابية."
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Reference linked on"
+msgstr "تاريخ ووقت ربط المرجع"
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.observation_link_form
+msgid "Select an existing tank reading for the same vessel. The source reading is not modified."
+msgstr "اختر قراءة خزان مسجّلة للسفينة نفسها. تبقى القراءة الأصلية دون تعديل."
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.observation_link_form
+msgid "Original reading reference"
+msgstr "مرجع القراءة الأصلية"
