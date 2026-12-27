@@ -9,7 +9,7 @@
                     <div class="o_mg_commercial_card_heading"><strong><field name="name"/></strong><field name="state" widget="badge"/></div>
                     <div class="o_mg_commercial_card_customer"><field name="partner_id"/></div>
                     <field name="vessel_ids" widget="many2many_tags"/>
-                    <div class="o_mg_commercial_card_metric"><field name="amount" widget="monetary"/></div>
+                    <div class="o_mg_commercial_card_metric"><span>Gross Value of Linked Sales Document</span><field name="amount" widget="monetary"/></div>
                     <div class="o_mg_commercial_card_details"><span>Laycan</span><span><field name="laycan_from"/> — <field name="laycan_to"/></span></div>
                     <div class="o_mg_commercial_card_details"><span>Cargo (tonnes)</span><field name="cargo_tonnes"/></div>
                     <footer><field name="sale_order_id"/><field name="company_id" groups="base.group_multi_company"/></footer>
@@ -26,11 +26,11 @@
                 <field name="sale_order_id"/>
                 <field name="partner_id"/>
                 <field name="vessel_ids" widget="many2many_tags"/>
-                <field name="laycan_from"/>
-                <field name="laycan_to"/>
+                <field name="laycan_from" string="Laycan Opening Date"/>
+                <field name="laycan_to" string="Laycan Cancelling Date"/>
                 <field name="cargo_tonnes"/>
-                <field name="amount"/>
-                <field name="currency_id"/>
+                <field name="amount" string="Gross Value of Linked Sales Document"/>
+                <field name="currency_id" string="Sales Document Currency"/>
                 <field name="state" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
@@ -49,10 +49,10 @@
                 <field name="vessel_ids"/>
                 <filter name="draft" string="In Preparation" domain="[('state', 'in', ['draft', 'rejected'])]"/>
                 <filter name="pending" string="Awaiting Approval" domain="[('state', '=', 'pending')]"/>
-                <filter name="approved" string="Approved to Fix" domain="[('state', '=', 'approved')]"/>
-                <filter name="fixed" string="Fixed" domain="[('state', '=', 'fixed')]"/>
+                <filter name="approved" string="Commercial Terms Approved, Not Fixed" domain="[('state', '=', 'approved')]"/>
+                <filter name="fixed" string="Fixed and Sales Confirmed" domain="[('state', '=', 'fixed')]"/>
                 <separator/>
-                <filter name="laycan" string="Laycan" date="laycan_from"/>
+                <filter name="laycan" string="Laycan Opening Date" date="laycan_from"/>
                 <group>
                     <filter name="by_state" string="Status" context="{'group_by': 'state'}"/>
                     <filter name="by_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
@@ -68,20 +68,20 @@
         <field name="arch" type="xml">
             <form class="o_mg_chartering_workspace">
                 <header>
-                    <button name="action_submit" type="object" string="Submit for Approval" class="oe_highlight" invisible="state not in ['draft', 'rejected']"/>
-                    <button name="action_approve" type="object" string="Approve" invisible="state != 'pending'"/>
+                    <button name="action_submit" type="object" string="Send for Independent Commercial Review" class="oe_highlight" invisible="state not in ['draft', 'rejected']"/>
+                    <button name="action_approve" type="object" string="Approve Commercial Terms" invisible="state != 'pending'"/>
                     <button name="action_reject" type="object" string="Reject" invisible="state != 'pending'"/>
-                    <button name="action_fix" type="object" string="Fix and Confirm Quotation" class="oe_highlight" invisible="state != 'approved'" groups="mg_chartering.group_chartering_manager" confirm="Confirm this fixture and its linked sales quotation?"/>
+                    <button name="action_fix" type="object" string="Fix Charter and Confirm Sales" class="oe_highlight" invisible="state != 'approved'" groups="mg_chartering.group_chartering_manager" confirm="Confirm this fixture and its linked sales quotation?"/>
                     <button name="action_reset_approval" type="object" string="Return to Preparation" invisible="state not in ['pending', 'approved', 'rejected']"/>
                     <button name="action_cancel" type="object" string="Cancel" invisible="state == 'cancelled'" groups="mg_chartering.group_chartering_manager" confirm="Cancel this fixture and its Sales order? Posted invoices remain in Accounting."/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,fixed"/>
                 </header>
                 <sheet>
                     <div class="oe_button_box" name="button_box">
-                        <button name="action_open_sale_order" type="object" string="Sales Quotation" class="oe_stat_button" icon="fa-file-text-o" invisible="not sale_order_id"/>
+                        <button name="action_open_sale_order" type="object" string="Open Linked Sales Document" class="oe_stat_button" icon="fa-file-text-o" invisible="not sale_order_id"/>
                     </div>
-                    <div class="o_mg_commercial_heading">
-                        <span class="o_mg_maritime_eyebrow">MAJESTIC GLOBAL · CHARTERING DESK</span>
+                    <div class="o_mg_commercial_heading" dir="auto">
+                        <span class="o_mg_maritime_eyebrow">Chartering review · Majestic Global</span>
                         <div class="oe_title"><h1><field name="name" readonly="1"/></h1></div>
                     </div>
                     <group>
@@ -89,15 +89,15 @@
                             <field name="company_id" readonly="id"/>
                             <field name="sale_order_id" readonly="id" domain="[('company_id', '=', company_id), ('state', 'in', ['draft', 'sent'])]" options="{'no_create': True}"/>
                             <field name="partner_id" readonly="1"/>
-                            <field name="amount" readonly="1"/>
-                            <field name="currency_id" readonly="1"/>
+                            <field name="amount" readonly="1" string="Gross Value of Linked Sales Document"/>
+                            <field name="currency_id" readonly="1" string="Sales Document Currency"/>
                             <field name="lead_id" readonly="state not in ['draft', 'rejected']" options="{'no_create': True}"/>
                         </group>
                         <group string="Fixture Planning">
                             <field name="agreement_id" readonly="state not in ['draft', 'rejected']" options="{'no_create': True}"/>
                             <field name="vessel_ids" widget="many2many_tags" readonly="state not in ['draft', 'rejected']" options="{'no_create': True}"/>
-                            <field name="laycan_from" readonly="state not in ['draft', 'rejected']"/>
-                            <field name="laycan_to" readonly="state not in ['draft', 'rejected']"/>
+                            <field name="laycan_from" readonly="state not in ['draft', 'rejected']" string="Laycan Opening Date"/>
+                            <field name="laycan_to" readonly="state not in ['draft', 'rejected']" string="Laycan Cancelling Date"/>
                             <field name="cargo_tonnes" readonly="state not in ['draft', 'rejected']"/>
                         </group>
                     </group>
@@ -105,8 +105,9 @@
                         <page string="Cargo and Terms" name="cargo_terms">
                             <group><field name="cargo_description" readonly="state not in ['draft', 'rejected']"/><field name="commercial_notes" readonly="state not in ['draft', 'rejected']"/></group>
                             <div class="o_mg_commercial_note">Maintain prices, quotation lines, taxes and invoicing in the linked Sales quotation. Changes to material quotation terms require fresh fixture approval.</div>
+                        <div class="o_mg_commercial_note">Approval of terms does not confirm the sale. Fixing confirms the linked Sales quotation without issuing an invoice. Billing remains in Sales.</div>
                         </page>
-                        <page string="Approval Evidence" name="approval_evidence">
+                        <page string="Commercial Approval Records" name="approval_evidence">
                             <group>
                                 <group><field name="approval_department_id" readonly="state not in ['draft', 'rejected']"/><field name="approval_risk_level" readonly="state not in ['draft', 'rejected']"/><field name="approval_budget_reference" readonly="state not in ['draft', 'rejected']"/></group>
                                 <group><field name="approval_request_id" readonly="1"/><field name="approval_valid" readonly="1"/><field name="approval_deadline" readonly="1"/><field name="approval_snapshot_hash" readonly="1"/></group>
@@ -122,12 +123,28 @@
     <record id="charter_fixture_graph" model="ir.ui.view">
         <field name="name">mg.charter.fixture.graph</field>
         <field name="model">mg.charter.fixture</field>
-        <field name="arch" type="xml"><graph string="Fixtures by Status" type="bar"><field name="state"/><field name="currency_id"/></graph></field>
+        <field name="arch" type="xml"><graph string="Chartering Record Count by Stage and Currency" type="bar">
+                <field name="state"/>
+                <field name="currency_id"/>
+                <field name="amount" type="measure" invisible="1"/>
+                <field name="cargo_tonnes" type="measure" invisible="1"/>
+                <field name="approval_revision" type="measure" invisible="1"/>
+                <field name="approval_content_revision" type="measure" invisible="1"/>
+                <field name="approval_quorum" type="measure" invisible="1"/>
+            </graph></field>
     </record>
     <record id="charter_fixture_pivot" model="ir.ui.view">
         <field name="name">mg.charter.fixture.pivot</field>
         <field name="model">mg.charter.fixture</field>
-        <field name="arch" type="xml"><pivot string="Fixture Counts" disable_linking="0"><field name="state" type="row"/><field name="currency_id" type="col"/></pivot></field>
+        <field name="arch" type="xml"><pivot string="Chartering Record Count by Stage and Currency" disable_linking="0" display_quantity="1">
+                <field name="state" type="row"/>
+                <field name="currency_id" type="col"/>
+                <field name="amount" type="measure" invisible="1"/>
+                <field name="cargo_tonnes" type="measure" invisible="1"/>
+                <field name="approval_revision" type="measure" invisible="1"/>
+                <field name="approval_content_revision" type="measure" invisible="1"/>
+                <field name="approval_quorum" type="measure" invisible="1"/>
+            </pivot></field>
     </record>
     <record id="action_charter_fixtures" model="ir.actions.act_window">
         <field name="name">Chartering Desk</field>
