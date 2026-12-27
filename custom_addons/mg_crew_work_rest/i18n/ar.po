@@ -190,3 +190,24 @@ msgstr "تُحفظ قيود العمل والراحة ولا يسمح بحذفه
 #: model:ir.model.fields,field_description:mg_crew_work_rest.field_mg_crew_work_rest__currency_id
 msgid "Currency"
 msgstr "العملة"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_list
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Recorded interval duration"
+msgstr "مدة الفترة المسجّلة"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Seafarer and period type"
+msgstr "البحّار ونوع الفترة"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "Actual recorded interval"
+msgstr "الفترة الفعلية المسجّلة"
+
+#. module: mg_crew_work_rest
+#: model_terms:ir.ui.view,arch_db:mg_crew_work_rest.work_rest_form
+msgid "The voided interval remains in the log. Enter any replacement as a separate interval."
+msgstr "تبقى الفترة المُبطلة في السجل. سجّل أي فترة بديلة كسجل مستقل."

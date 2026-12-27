@@ -1,7 +1,7 @@
 {
     'name': 'Maritime Crew Work and Rest Log',
     'summary': 'Private interval recording and overlap prevention for seafarers',
-    'version': '19.0.12.2.0',
+    'version': '19.0.12.2.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_maritime_security', 'hr'],

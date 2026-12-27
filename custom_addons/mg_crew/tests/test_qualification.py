@@ -159,3 +159,14 @@ class TestCrewQualification(TransactionCase):
         self.assertEqual(ar.fields_get(['state'])['state']['string'], 'الحالة')
         view = ar.get_view(self.env.ref('mg_crew.crew_qualification_form').id, 'form')['arch']
         self.assertIn('توثيق مراجعة الإثبات', view)
+
+        self.assertIn('السريان بحسب التاريخ منفصل عن مراجعة الإثبات', view)
+        self.assertIn('مرجع المؤهل المهني', view)
+        list_id = self.env.ref('mg_crew.crew_qualification_list').id
+        for lang, review, validity in (
+            ('ar_001', 'حالة مراجعة الإثبات', 'السريان بحسب التاريخ'),
+            ('en_US', 'Evidence review status', 'Validity by date'),
+        ):
+            result = self._as(row, self.registrar).with_context(lang=lang).get_view(list_id, 'list')['arch']
+            self.assertIn(review, result)
+            self.assertIn(validity, result)

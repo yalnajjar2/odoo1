@@ -118,3 +118,13 @@ class TestCrewWorkRest(TransactionCase):
         self.assertEqual(ar.fields_get(['duration_hours'])['duration_hours']['string'], 'الساعات المسجلة')
         arch = ar.get_view(self.env.ref('mg_crew_work_rest.work_rest_form').id, 'form')['arch']
         self.assertIn('إبطال للتصحيح', arch)
+
+        for lang, interval, retained in (
+            ('ar_001', 'الفترة الفعلية المسجّلة', 'تبقى الفترة المُبطلة في السجل'),
+            ('en_US', 'Actual recorded interval', 'The voided interval remains in the log'),
+        ):
+            form_id = self.env.ref('mg_crew_work_rest.work_rest_form').id
+            view = self._as(work, self.registrar).with_context(lang=lang).get_view(form_id, 'form')['arch']
+            self.assertIn(interval, view)
+            self.assertIn(retained, view)
+            self.assertNotIn('name="action_void_for_correction"', view)
