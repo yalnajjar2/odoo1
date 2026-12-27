@@ -1,8 +1,11 @@
 from datetime import timedelta
 
+from lxml import etree
+
 from odoo import Command, fields
 from odoo.exceptions import AccessError, ValidationError
 from odoo.tests import TransactionCase, new_test_user, tagged
+from odoo.tools.safe_eval import safe_eval
 
 
 @tagged('post_install', '-at_install')
@@ -112,3 +115,23 @@ class TestSafetyRegister(TransactionCase):
         model = self.model.with_user(self.reviewer).with_context(lang='ar_001')
         arch = model.get_view(self.env.ref('mg_marine_safety.safety_event_form').id, 'form')['arch']
         self.assertIn('تأكيد استلام البلاغ', arch)
+
+    def test_bilingual_safety_receipt_search_is_not_an_investigation(self):
+        first = self._file()
+        received = self._file()
+        received.with_user(self.reviewer).action_acknowledge()
+        hidden = self._file(vessel_id=self.hidden.id)
+        action = self.env.ref('mg_marine_safety.action_safety_events')
+        search = self.env.ref('mg_marine_safety.safety_event_search')
+        self.assertEqual(action.search_view_id, search)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([('name', '=', 'mg_marine_safety')])._update_translations(filter_lang='ar_001')
+        for lang, title in [('ar_001', 'بانتظار تأكيد الاستلام'), ('en_US', 'Awaiting receipt acknowledgement')]:
+            scope = self.model.with_user(self.restricted).with_context(lang=lang)
+            filters = etree.fromstring(scope.get_view(search.id, 'search')['arch'])
+            awaiting = filters.xpath("//filter[@name='awaiting_acknowledgement']")[0]
+            self.assertEqual(awaiting.get('string'), title)
+            hit = scope.search(safe_eval(awaiting.get('domain')) + [('id', 'in', (first | received | hidden).ids)])
+            self.assertEqual(hit.ids, first.ids)
+            form = scope.get_view(self.env.ref('mg_marine_safety.safety_event_form').id, 'form')['arch']
+            self.assertIn('ولا يُغلق التحقيق' if lang == 'ar_001' else 'does not close an investigation', form)
