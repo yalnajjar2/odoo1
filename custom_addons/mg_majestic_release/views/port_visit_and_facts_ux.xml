@@ -1,0 +1,248 @@
+<odoo>
+    <record id="view_port_call_context_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.ux.view_port_call_context_ux</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Port visit</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='terminal_name']]" position="attributes">
+                <attribute name="string">Visit and assigned location</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='actual_arrival']]" position="attributes">
+                <attribute name="string">Planned and actual times</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='sequence']" position="attributes">
+                <attribute name="string">Call order</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='terminal_name']" position="attributes">
+                <attribute name="string">Terminal or berth</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='agent_id']" position="attributes">
+                <attribute name="string">Agent in the call plan</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='planned_start']" position="attributes">
+                <attribute name="string">Planned arrival (ETA)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='planned_end']" position="attributes">
+                <attribute name="string">Planned departure (ETD)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='actual_arrival']" position="attributes">
+                <attribute name="string">Actual arrival (ATA)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='actual_departure']" position="attributes">
+                <attribute name="string">Actual departure (ATD)</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_arrive']" position="attributes">
+                <attribute name="string">Record actual arrival</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_depart']" position="attributes">
+                <attribute name="string">Record actual departure</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_cancel']" position="attributes">
+                <attribute name="string">Cancel this port visit</attribute>
+            </xpath>
+            <xpath expr="//sheet/field[@name='notes']" position="attributes">
+                <attribute name="placeholder">Berth limits, handling instructions, or operating notes…</attribute>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <p class="o_mg_port_facts_help" dir="auto">Use the planned times for scheduling. Actual times are recorded by the arrival and departure actions. The agent in the plan is not an approved appointment.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_call_list_labels_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.ux.view_port_call_list_labels_ux</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='sequence']" position="attributes">
+                <attribute name="string">Call order</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='terminal_name']" position="attributes">
+                <attribute name="string">Terminal or berth</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='agent_id']" position="attributes">
+                <attribute name="string">Agent in the call plan</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='planned_start']" position="attributes">
+                <attribute name="string">Planned arrival (ETA)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='planned_end']" position="attributes">
+                <attribute name="string">Planned departure (ETD)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='actual_arrival']" position="attributes">
+                <attribute name="string">Actual arrival (ATA)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='actual_departure']" position="attributes">
+                <attribute name="string">Actual departure (ATD)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='state']" position="attributes">
+                <attribute name="string">Visit status</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_call_search_labels_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.ux.view_port_call_search_labels_ux</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='arrived']" position="attributes">
+                <attribute name="string">Arrived and not departed</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='planned']" position="attributes">
+                <attribute name="string">Planned port visits</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='by_state']" position="attributes">
+                <attribute name="string">Group by visit status</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_call_calendar_labels_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.ux.view_port_call_calendar_labels_ux</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_voyage_control.port_call_calendar"/>
+        <field name="arch" type="xml">
+            <xpath expr="//calendar" position="attributes">
+                <attribute name="string">Planned port visit calendar</attribute>
+            </xpath>
+            <xpath expr="//calendar/field[@name='agent_id']" position="attributes">
+                <attribute name="string">Agent in the call plan</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_agency_buttons_labels_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.port.call.ux.view_port_agency_buttons_labels_ux</field>
+        <field name="model">mg.voyage.port.call</field>
+        <field name="inherit_id" ref="mg_port_agency.port_call_agency_buttons"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_agency_appointments']" position="attributes">
+                <attribute name="string">Port agent appointments</attribute>
+            </xpath>
+            <xpath expr="//header/button[@name='action_filed_port_facts']" position="attributes">
+                <attribute name="string">Recorded port facts and services</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_appointment_context_ux" model="ir.ui.view">
+        <field name="name">mg.port.agency.appointment.ux.view_port_appointment_context_ux</field>
+        <field name="model">mg.port.agency.appointment</field>
+        <field name="inherit_id" ref="mg_port_agency.appointment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Port agent appointment</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='port_call_id']]" position="attributes">
+                <attribute name="string">Related port visit and voyage</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='contract_reference']]" position="attributes">
+                <attribute name="string">Appointment scope and validity</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                <attribute name="string">Port agent</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='contract_reference']" position="attributes">
+                <attribute name="string">Agency agreement reference</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='effective_from']" position="attributes">
+                <attribute name="string">Appointment valid from</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='effective_until']" position="attributes">
+                <attribute name="string">Appointment valid until</attribute>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <p class="o_mg_port_facts_help" dir="auto">Check the approved appointment and its validity dates before relying on it. A draft or expired appointment is not active authority.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_fact_form_context_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.event.ux.view_port_fact_form_context_ux</field>
+        <field name="model">mg.voyage.event</field>
+        <field name="inherit_id" ref="mg_port_agency.port_event_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Recorded port fact</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='occurred_at']" position="attributes">
+                <attribute name="string">Actual occurrence time</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='service_end_at']" position="attributes">
+                <attribute name="string">Actual service end time</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='agency_event_kind']" position="attributes">
+                <attribute name="string">Port fact or service type</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='agency_reference']" position="attributes">
+                <attribute name="string">Agent or port document reference</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='create_date']" position="attributes">
+                <attribute name="string">Recorded in Odoo at</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='create_uid']" position="attributes">
+                <attribute name="string">Recorded by</attribute>
+            </xpath>
+            <xpath expr="//h1/field[@name='name']" position="attributes">
+                <attribute name="string">Fact or service description</attribute>
+            </xpath>
+            <xpath expr="//sheet/group" position="before">
+                <p class="o_mg_port_facts_help" dir="auto">Enter when the event took place, not when it was recorded. Recording a notice or fact does not establish contractual acceptance.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_fact_list_context_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.event.ux.view_port_fact_list_context_ux</field>
+        <field name="model">mg.voyage.event</field>
+        <field name="inherit_id" ref="mg_port_agency.port_event_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='name']" position="attributes">
+                <attribute name="string">Fact or service description</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='occurred_at']" position="attributes">
+                <attribute name="string">Actual occurrence time</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='service_end_at']" position="attributes">
+                <attribute name="string">Actual service end time</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='agency_event_kind']" position="attributes">
+                <attribute name="string">Port fact or service type</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='agency_reference']" position="attributes">
+                <attribute name="string">Agent or port document reference</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='create_date']" position="attributes">
+                <attribute name="string">Recorded in Odoo at</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='create_uid']" position="attributes">
+                <attribute name="string">Recorded by</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_fact_search_context_ux" model="ir.ui.view">
+        <field name="name">mg.voyage.event.ux.view_port_fact_search_context_ux</field>
+        <field name="model">mg.voyage.event</field>
+        <field name="inherit_id" ref="mg_port_agency.port_event_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="attributes">
+                <attribute name="string">Search port facts and services</attribute>
+            </xpath>
+            <xpath expr="//search/field[@name='name']" position="attributes">
+                <attribute name="string">Fact or service description</attribute>
+            </xpath>
+            <xpath expr="//search/field[@name='agency_event_kind']" position="attributes">
+                <attribute name="string">Port fact or service type</attribute>
+            </xpath>
+            <xpath expr="//search/field[@name='agency_reference']" position="attributes">
+                <attribute name="string">Agent or port document reference</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='port_readiness_notice']" position="attributes">
+                <attribute name="string">Notices of readiness (NOR)</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='port_maneuvering_services']" position="attributes">
+                <attribute name="string">Pilotage and towage services</attribute>
+            </xpath>
+            <xpath expr="//filter[@name='port_actual_date']" position="attributes">
+                <attribute name="string">Date of actual occurrence</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>
