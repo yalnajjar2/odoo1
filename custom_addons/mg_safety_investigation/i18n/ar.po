@@ -246,3 +246,18 @@ msgstr "التحقق من التنفيذ"
 #: model:ir.model.fields,field_description:mg_safety_investigation.field_mg_safety_corrective_action__vessel_id
 msgid "Vessel"
 msgstr "السفينة"
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.investigation_form
+msgid "Investigation facts"
+msgstr "وقائع التحقيق"
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.corrective_action_form
+msgid "Evidence of implementation"
+msgstr "أدلة التنفيذ"
+
+#. module: mg_safety_investigation
+#: model_terms:ir.ui.view,arch_db:mg_safety_investigation.corrective_action_form
+msgid "Independent verification of implementation"
+msgstr "التحقق المستقل من التنفيذ"

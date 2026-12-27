@@ -1,7 +1,7 @@
 {
     'name': 'Maritime Corrective Action Effectiveness',
     'summary': 'Independent, retained observation of implemented corrective actions',
-    'version': '19.0.13.2.0',
+    'version': '19.0.13.2.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_safety_investigation'],

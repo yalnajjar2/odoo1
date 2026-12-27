@@ -175,3 +175,8 @@ msgstr "الإجراء التصحيحي المتحقق من تنفيذه"
 #: model:ir.model.fields,field_description:mg_safety_effectiveness.field_mg_safety_effectiveness_review__vessel_id
 msgid "Vessel"
 msgstr "السفينة"
+
+#. module: mg_safety_effectiveness
+#: model_terms:ir.ui.view,arch_db:mg_safety_effectiveness.review_form
+msgid "Observed effectiveness after implementation"
+msgstr "الفعالية المرصودة بعد التنفيذ"

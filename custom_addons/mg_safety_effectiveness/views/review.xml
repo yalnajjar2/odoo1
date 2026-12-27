@@ -5,7 +5,8 @@
         <field name="arch" type="xml">
             <list delete="0" duplicate="0">
                 <field name="evidence_ref"/><field name="action_id"/><field name="vessel_id"/>
-                <field name="observed_at"/><field name="outcome" widget="badge"/><field name="create_uid"/>
+                <field name="observed_at"/><field name="outcome" widget="badge" decoration-success="outcome == 'effective'"
+                       decoration-danger="outcome == 'ineffective'" decoration-warning="outcome == 'inconclusive'"/><field name="create_uid"/>
             </list>
         </field>
     </record>
@@ -16,7 +17,7 @@
             <form delete="0" duplicate="0">
                 <sheet>
                     <div class="oe_title"><h1><field name="evidence_ref" readonly="id"/></h1></div>
-                    <group>
+                    <group string="Observed effectiveness after implementation">
                         <field name="action_id" readonly="id" domain="[('verified_at','!=',False)]"
                                options="{'no_create': True}"/>
                         <field name="observed_at" readonly="id"/><field name="outcome" readonly="id"/>

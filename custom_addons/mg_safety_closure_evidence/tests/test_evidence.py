@@ -109,3 +109,33 @@ class TestClosureEvidence(TransactionCase):
             self.env.ref('mg_safety_investigation.investigation_form').id,'form')
         self.assertIn('لا تُجيز هذه الشاشة الإقفال',form['arch'])
         self.assertIn('closure_evidence',form['arch'])
+
+    def test_bilingual_evidence_sections_distinguish_plan_execution_and_outcome(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([('name', 'in', [
+            'mg_safety_investigation', 'mg_safety_action_plan', 'mg_safety_effectiveness',
+            'mg_safety_closure_evidence',
+        ])])._update_translations(filter_lang='ar_001')
+        investigator_form = self.env.ref('mg_safety_investigation.investigation_form').id
+        action_form = self.env.ref('mg_safety_investigation.corrective_action_form').id
+        plan_form = self.env.ref('mg_safety_action_plan.plan_form').id
+        review_form = self.env.ref('mg_safety_effectiveness.review_form').id
+        phrases = {
+            'ar_001': ('خطط الإجراءات والمواعيد السارية', 'تواريخ التنفيذ والتحقق', 'نتائج الفعالية المرصودة',
+                       'التحقق المستقل من التنفيذ', 'ربط التنفيذ المتحقق منه استقلاليًا', 'الفعالية المرصودة بعد التنفيذ'),
+            'en_US': ('Action plans and current deadlines', 'Implementation and verification dates',
+                      'Observed effectiveness outcomes', 'Independent verification of implementation',
+                      'Link independently verified implementation', 'Observed effectiveness after implementation'),
+        }
+        for lang, expected in phrases.items():
+            case = self.case.with_user(self.viewer).with_context(lang=lang)
+            arch = case.get_view(investigator_form, 'form')['arch']
+            for text in expected[:3]:
+                self.assertIn(text, arch)
+            for row, form, text in zip((self.native, self.original, self.first),
+                                       (action_form, plan_form, review_form), expected[3:]):
+                self.assertIn(text, row.with_user(self.viewer).with_context(lang=lang).get_view(form, 'form')['arch'])
+        self.assertFalse(self.unverified.verified_at)
+        self.assertEqual(self.first.outcome, 'ineffective')
+        self.assertEqual(self.second.outcome, 'effective')
+        self.assertFalse(self.case.with_user(self.investigator).closure_review_visible)
