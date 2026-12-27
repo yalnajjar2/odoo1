@@ -2074,3 +2074,66 @@ msgstr "تاريخ المعاينة"
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
 msgid "Record the observed condition, shortage, damage or securing issue separately from any claim. Filing preserves evidence; it does not certify vessel stability or establish liability."
 msgstr "سجّل حالة الحمولة أو النقص أو التلف أو ملاحظات التثبيت كما شوهدت، بمعزل عن أي مطالبة. إيداع المحضر يحفظ الدليل ولا يشهد على اتزان السفينة أو يثبت المسؤولية."
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_pivot
+msgid "Gross Weight and Volume from Shipment Lines"
+msgstr "الوزن الإجمالي والحجم من بنود الشحنة"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_graph
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_pivot
+msgid "Shipment Line Gross Weight (kg)"
+msgstr "الوزن الإجمالي لبنود الشحنة (كغ)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_pivot
+msgid "Shipment Line Volume (m³)"
+msgstr "حجم بنود الشحنة (م³)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_graph
+msgid "Gross Weight from Shipment Lines by Status"
+msgstr "الوزن الإجمالي من بنود الشحنة حسب الحالة"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_pivot
+msgid "Planned Cargo Allocation by Voyage and Hold"
+msgstr "الحمولة المخططة حسب الرحلة والعنبر"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_graph
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_pivot
+msgid "Planned Allocation Weight (t)"
+msgstr "الوزن المخطط للتخصيص (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_pivot
+msgid "Planned Allocation Volume (m³)"
+msgstr "الحجم المخطط للتخصيص (م³)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_pivot
+msgid "Planned Allocation Packages"
+msgstr "عدد الطرود المخطط للتخصيص"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_graph
+msgid "Planned Allocation Weight by Hold"
+msgstr "الوزن المخصّص مخططيًا حسب العنبر"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+msgid "Loaded per Filed Tally (t)"
+msgstr "الوزن المحمّل وفق محاضر العدّ المودعة (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+msgid "Discharged per Filed Tally (t)"
+msgstr "الوزن المفرّغ وفق محاضر العدّ المودعة (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+msgid "On Board per Filed Tally (t)"
+msgstr "الوزن على متن السفينة وفق محاضر العدّ المودعة (طن)"
