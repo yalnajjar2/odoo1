@@ -1,6 +1,6 @@
 {
     'name': 'Maritime Environmental Measurement Plan',
-    'version': '19.0.14.2.0',
+    'version': '19.0.14.2.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'depends': ['mg_marine_environment_factor', 'mg_bunker'],

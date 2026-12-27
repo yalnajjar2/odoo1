@@ -5,6 +5,7 @@
         <field name="arch" type="xml">
             <list delete="0" duplicate="0"><field name="code"/><field name="vessel_id"/>
                 <field name="planned_on"/><field name="company_id" groups="base.group_multi_company"/>
+                <field name="purpose" optional="hide"/>
             </list>
         </field>
     </record>
@@ -17,13 +18,15 @@
                                 invisible="not id" class="oe_highlight"/></header>
                 <sheet><div class="oe_title"><h1><field name="code" readonly="id"/></h1></div>
                     <p>A tank observation records a measured balance. It is not evidence of fuel consumption.</p>
-                    <group>
+                    <group name="plan_details" string="Planning details">
                         <field name="vessel_id" readonly="id" options="{'no_create':True}"/>
                         <field name="company_id"/><field name="planned_on" readonly="id"/>
                         <field name="purpose" readonly="id"/>
                     </group>
+                    <separator string="References to existing tank readings"/>
+                    <p>Linking an existing reading does not record a new measurement or imply approval of the measurement method, calculation of emissions, or submission of a regulatory report.</p>
                     <field name="observation_ids" readonly="1"><list create="0" delete="0">
-                        <field name="reading_id"/><field name="create_date"/>
+                        <field name="reading_id"/><field name="create_date" string="Reference linked on"/>
                     </list></field>
                 </sheet>
             </form>
@@ -36,7 +39,9 @@
             <form delete="0" duplicate="0">
                 <header><button name="action_open_observation" type="object" string="Open original observation"
                                 invisible="not id" class="oe_highlight"/></header>
-                <sheet><group>
+                <sheet>
+                    <p>Select an existing tank reading for the same vessel. The source reading is not modified.</p>
+                    <group name="source_reference" string="Original reading reference">
                     <field name="vessel_id" invisible="1"/>
                     <field name="plan_id" readonly="id" options="{'no_create':True}"/>
                     <field name="reading_id" readonly="id" domain="[('vessel_id','=',vessel_id)]"

@@ -214,3 +214,33 @@ msgstr ""
 #: model:ir.model.fields,field_description:mg_marine_environment_plan.field_mg_marine_environment_plan__vessel_id
 msgid "Vessel"
 msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Planning details"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "References to existing tank readings"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Linking an existing reading does not record a new measurement or imply approval of the measurement method, calculation of emissions, or submission of a regulatory report."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.plan_form
+msgid "Reference linked on"
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.observation_link_form
+msgid "Select an existing tank reading for the same vessel. The source reading is not modified."
+msgstr ""
+
+#. module: mg_marine_environment_plan
+#: model_terms:ir.ui.view,arch_db:mg_marine_environment_plan.observation_link_form
+msgid "Original reading reference"
+msgstr ""

@@ -131,3 +131,24 @@ class TestEnvironmentalMeasurementPlan(TransactionCase):
         result = plan.with_context(lang='ar_001').get_view(
             self.env.ref('mg_marine_environment_plan.plan_form').id, 'form')
         self.assertIn('قراءة الخزان تسجّل رصيدًا مقاسًا، ولا تثبت استهلاك الوقود', result['arch'])
+
+    def test_bilingual_plan_and_reference_architecture(self):
+        plan = self._plan()
+        link = self._link(plan)
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([
+            ('name', '=', 'mg_marine_environment_plan'),
+        ])._update_translations(filter_lang='ar_001')
+        for record, xmlid, en_terms, ar_terms in (
+            (plan, 'plan_form',
+             ('Planning details', 'Reference linked on', 'calculation of emissions'),
+             ('بيانات التخطيط', 'تاريخ ووقت ربط المرجع', 'احتساب الانبعاثات')),
+            (link, 'observation_link_form',
+             ('Original reading reference', 'The source reading is not modified.'),
+             ('مرجع القراءة الأصلية', 'تبقى القراءة الأصلية دون تعديل.')),
+        ):
+            view_id = self.env.ref('mg_marine_environment_plan.' + xmlid).id
+            for lang, terms in (('en_US', en_terms), ('ar_001', ar_terms)):
+                arch = record.with_user(self.editor).with_context(lang=lang).get_view(view_id, 'form')['arch']
+                for term in terms:
+                    self.assertIn(term, arch)
