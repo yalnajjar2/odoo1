@@ -50,3 +50,29 @@ class TestVessel(TransactionCase):
         self.assertTrue(self.vessel._readiness_errors('2026-01-01 00:00:00', '2026-01-10 00:00:00'))
         self.vessel.certificate_ids.write({'valid_until': '2026-01-10'})
         self.assertFalse(self.vessel._readiness_errors('2026-01-01 00:00:00', '2026-01-10 00:00:00'))
+
+    def test_view_distinguishes_operational_status_and_voyage_readiness(self):
+        self.env['res.lang']._activate_lang('ar_001')
+        self.env['ir.module.module'].search([('name', '=', 'mg_vessel')])._update_translations(
+            filter_lang='ar_001',
+        )
+        views = (
+            ('mg.vessel', 'vessel_form',
+             ('Vessel identity and status', 'Gross tonnage (GT)', 'of tracked fields', 'full voyage period'),
+             ('هوية السفينة وحالتها التشغيلية', 'الحمولة الإجمالية (GT)', 'للحقول الخاضعة للتتبّع', 'طوال مدة الرحلة')),
+            ('mg.vessel.certificate', 'certificate_form',
+             ('Certificate identity', 'Validity and supporting evidence'), ('بيانات تعريف الشهادة', 'مدة السريان')),
+            ('mg.vessel.type', 'vessel_type_form',
+             ('Configured readiness checks', 'not a safe manning certificate'), ('ضوابط الجاهزية المهيّأة', 'إذن الإبحار')),
+        )
+        for model, xmlid, en, ar in views:
+            for lang, terms in (('en_US', en), ('ar_001', ar)):
+                arch = self.env[model].with_context(lang=lang).get_view(
+                    self.env.ref('mg_vessel.' + xmlid).id, 'form',
+                )['arch']
+                for term in terms:
+                    self.assertIn(term, arch)
+        if self.env.ref('mg_maritime_core.vessel_maritime_form', raise_if_not_found=False):
+            arch = self.vessel.get_view(self.env.ref('mg_vessel.vessel_form').id, 'form')['arch']
+            self.assertIn('name="beneficial_owner_id"', arch)
+            self.assertIn('name="action_holds"', arch)

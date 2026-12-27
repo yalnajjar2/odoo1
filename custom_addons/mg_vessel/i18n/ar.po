@@ -406,3 +406,68 @@ msgstr "للبحّار تعيين آخر يتداخل مع الفترة المط
 #: model:ir.model,name:mg_vessel.model_maintenance_equipment
 msgid "Maintenance Equipment"
 msgstr "معدات الصيانة"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Operational status is not a voyage readiness clearance."
+msgstr "الحالة التشغيلية لا تعني اجتياز فحص جاهزية الرحلة."
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Vessel identity and status"
+msgstr "هوية السفينة وحالتها التشغيلية"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Registration and classification"
+msgstr "التسجيل والتصنيف"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "GT and NT are tonnage measures, not cargo weight in tonnes."
+msgstr "الحمولة الإجمالية (GT) والحمولة الصافية (NT) مؤشران مشتقّان من قياسات حجمية، ولا يمثّلان وزن البضائع بالأطنان."
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Deadweight and tonnage"
+msgstr "الحمولة الوزنية ومقاييس الحمولة الحجمية"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Gross tonnage (GT)"
+msgstr "الحمولة الإجمالية (GT)"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "Net tonnage (NT)"
+msgstr "الحمولة الصافية (NT)"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "History shows the previous values of tracked fields."
+msgstr "يعرض السجل القيم السابقة للحقول الخاضعة للتتبّع."
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_form
+msgid "For voyage readiness, each required certificate must cover the full voyage period."
+msgstr "لاجتياز فحص الجاهزية، يجب أن تكون كل شهادة مطلوبة سارية طوال مدة الرحلة."
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.certificate_form
+msgid "Certificate identity"
+msgstr "بيانات تعريف الشهادة"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.certificate_form
+msgid "Validity and supporting evidence"
+msgstr "مدة السريان والأدلة المؤيدة"
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_type_form
+msgid "These are configured checks for voyage readiness, not a safe manning certificate or permission to sail."
+msgstr "هذه ضوابط مهيّأة لفحص جاهزية الرحلة، ولا تُغني عن وثيقة الحد الأدنى الآمن للتطقيم أو إذن الإبحار."
+
+#. module: mg_vessel
+#: model_terms:ir.ui.view,arch_db:mg_vessel.vessel_type_form
+msgid "Configured readiness checks"
+msgstr "ضوابط الجاهزية المهيّأة"
