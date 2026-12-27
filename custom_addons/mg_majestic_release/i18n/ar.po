@@ -48,13 +48,6 @@ msgid "Crew assignments overlapping the voyage"
 msgstr "تعيينات الطاقم الموافقة لفترة الرحلة"
 
 #. module: mg_majestic_release
-#. odoo-python
-#: code:addons/mg_majestic_release/models/voyage.py:0
-#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
-msgid "Voyage documents"
-msgstr "مستندات الرحلة"
-
-#. module: mg_majestic_release
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
 msgid "Port cost evidence"
 msgstr "أدلة مصروفات الميناء"
@@ -103,13 +96,6 @@ msgstr "راجع خط السير وزيارات الموانئ وتعيين ال
 
 #. module: mg_majestic_release
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
-#. odoo-python
-#: code:addons/mg_majestic_release/models/voyage.py:0
-msgid "Loading and discharge tallies"
-msgstr "سجلات العد والوزن للتحميل والتفريغ"
-
-#. module: mg_majestic_release
-#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
 msgid "Load and sail"
 msgstr "التحميل والإبحار"
 
@@ -117,13 +103,6 @@ msgstr "التحميل والإبحار"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
 msgid "Use the original cargo tallies and separate fuel and crew records."
 msgstr "راجع سجلات العد والوزن الأصلية، وسجلات الوقود والطاقم كلًّا على حدة."
-
-#. module: mg_majestic_release
-#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
-#. odoo-python
-#: code:addons/mg_majestic_release/models/voyage.py:0
-msgid "Linked shipments"
-msgstr "الشحنات المرتبطة"
 
 #. module: mg_majestic_release
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
@@ -152,11 +131,6 @@ msgstr "مركز الرحلة البحرية"
 
 #. module: mg_majestic_release
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
-msgid "Majestic Global Maritime"
-msgstr "ماجيستك جلوبل البحرية"
-
-#. module: mg_majestic_release
-#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
 msgid "One voyage, from planning to closure"
 msgstr "الرحلة البحرية من التخطيط إلى الإقفال"
 
@@ -164,3 +138,605 @@ msgstr "الرحلة البحرية من التخطيط إلى الإقفال"
 #: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
 msgid "Open source records directly. This overview does not approve or certify any stage."
 msgstr "افتح السجلات الأصلية مباشرةً. لا تُعتمد أي مرحلة من هذه الشاشة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage overview"
+msgstr "نظرة عامة على الرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Majestic Global Maritime"
+msgstr "ماجيستك جلوبال للشحن البحري"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Maritime voyage workspace"
+msgstr "مساحة عمل الرحلة البحرية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Review the itinerary, schedule and source records in one place."
+msgstr "راجع خط السير والمواعيد والسجلات الأصلية في مكان واحد."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Vessel"
+msgstr "السفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage status"
+msgstr "حالة الرحلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Departure location"
+msgstr "موقع المغادرة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Arrival location"
+msgstr "موقع الوصول"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Planned voyage start"
+msgstr "بداية الرحلة المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Planned voyage end"
+msgstr "نهاية الرحلة المخططة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Actual voyage start"
+msgstr "بداية الرحلة الفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Not recorded"
+msgstr "لم يُسجّل بعد"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Actual voyage end"
+msgstr "نهاية الرحلة الفعلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Planning and readiness"
+msgstr "التخطيط والجاهزية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Check the port calls and appointed port agents before departure."
+msgstr "راجع زيارات الموانئ والوكلاء الملاحيين المعيّنين قبل المغادرة."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Loading and sailing"
+msgstr "التحميل والإبحار"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Review cargo tallies, recorded fuel quantities and crew on assignment."
+msgstr "راجع محاضر عدّ البضائع وكميات الوقود المسجّلة وتعيينات الطاقم."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Discharge and delivery"
+msgstr "التفريغ والتسليم"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Check the linked shipments and documents. Port discharge is not proof of customer delivery."
+msgstr "راجع الشحنات والمستندات المرتبطة. التفريغ في الميناء لا يثبت التسليم للعميل."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port costs and review"
+msgstr "مصروفات الميناء والمراجعة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Compare estimated and final port accounts with posted supplier bills. These links do not prove bank settlement."
+msgstr "قارن كشوف مصروفات الميناء التقديرية والنهائية بفواتير الموردين المرحّلة. لا تُثبت هذه الروابط التسوية البنكية."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Opening a record does not approve the voyage, certify delivery or close its accounts."
+msgstr "فتح سجل لا يعتمد الرحلة، ولا يثبت التسليم، ولا يقفل حساباتها."
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port calls"
+msgstr "زيارات الموانئ"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Appointed port agents"
+msgstr "الوكلاء الملاحيون المعيّنون"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Loading and discharge tallies"
+msgstr "محاضر عدّ البضائع عند التحميل والتفريغ"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage bunker readings"
+msgstr "قراءات وقود السفينة للرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Crew assignments during the voyage"
+msgstr "تعيينات الطاقم خلال الرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Voyage documents"
+msgstr "مستندات الرحلة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Linked shipments"
+msgstr "الشحنات المرتبطة"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Pro forma disbursement accounts (PDA)"
+msgstr "كشوف مصروفات الميناء التقديرية (PDA)"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Final disbursement accounts (FDA)"
+msgstr "كشوف مصروفات الميناء النهائية (FDA)"
+
+#. module: mg_majestic_release
+#. odoo-python
+#: code:addons/mg_majestic_release/models/voyage.py:0
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "References to posted supplier bills"
+msgstr "مراجع فواتير الموردين المرحّلة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Source records"
+msgstr "السجلات الأصلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Pro forma disbursement account (PDA)"
+msgstr "كشف مصروفات الميناء التقديري (PDA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Estimated gross amount"
+msgstr "إجمالي المبلغ التقديري"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Voyage and source record"
+msgstr "الرحلة والسجل المرجعي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Agent and financial details"
+msgstr "الوكيل والبيانات المالية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Agency appointment"
+msgstr "تعيين الوكيل الملاحي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Port agent"
+msgstr "الوكيل الملاحي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Agency agreement reference"
+msgstr "مرجع اتفاقية الوكالة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Document currency"
+msgstr "عملة المستند"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Estimate of port charges. An approved estimate is not a supplier bill or proof of payment."
+msgstr "تقدير لمصروفات الميناء. اعتماد التقدير لا يُنشئ فاتورة مورد ولا يثبت الدفع."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Final disbursement account (FDA)"
+msgstr "كشف مصروفات الميناء النهائي (FDA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Gross amount claimed"
+msgstr "إجمالي المبلغ المطالب به"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Original estimate (PDA)"
+msgstr "الكشف التقديري المرجعي (PDA)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Variance against estimate"
+msgstr "الفرق عن الكشف التقديري"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Reason for the variance"
+msgstr "سبب الفرق"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_pda_list_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_form_ux
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_port_fda_list_ux
+msgid "Agent statement of final charges. The claimed amount and variance do not confirm payment or bank settlement."
+msgstr "كشف الوكيل بالمصروفات النهائية. مبلغ المطالبة والفرق عن التقدير لا يثبتان الدفع أو التسوية البنكية."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_voyage_original_evidence_workspace
+msgid "Port cost records are available to authorized port agency and finance roles."
+msgstr "سجلات مصروفات الميناء متاحة للمخوّلين من الوكالة الملاحية والمالية."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Vessel identity"
+msgstr "هوية السفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Registration and classification"
+msgstr "التسجيل والتصنيف"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_fleet_register
+msgid "Internal vessel code"
+msgstr "الرمز الداخلي للسفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_fleet_register
+msgid "IMO number"
+msgstr "رقم المنظمة البحرية الدولية (IMO)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Maritime mobile service identity (MMSI)"
+msgstr "هوية الخدمة المتنقلة البحرية (MMSI)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Radio call sign"
+msgstr "إشارة النداء اللاسلكي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_fleet_register
+msgid "Operational status"
+msgstr "الحالة التشغيلية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Port of registry"
+msgstr "ميناء التسجيل"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Flag state"
+msgstr "دولة العلم"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Classification society"
+msgstr "هيئة التصنيف البحري"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Tonnage and dimensions"
+msgstr "الحمولة والأبعاد"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Deadweight (t)"
+msgstr "الحمولة الساكنة (طن)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Gross tonnage (GT)"
+msgstr "الحمولة الإجمالية (GT)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Net tonnage (NT)"
+msgstr "الحمولة الصافية (NT)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Beam (m)"
+msgstr "عرض السفينة (م)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Draught (m)"
+msgstr "غاطس السفينة (م)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Service speed (kn)"
+msgstr "سرعة الخدمة (عقدة)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Crew assignments"
+msgstr "تعيينات الطاقم"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_detail
+msgid "Operating history"
+msgstr "السجل التشغيلي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_profile
+msgid "Vessel profile"
+msgstr "ملف السفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_profile
+msgid "Review vessel records, contractual responsibilities and related operations."
+msgstr "راجع سجل السفينة والمسؤوليات التعاقدية والعمليات المرتبطة بها."
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_profile
+msgid "Maintenance requests"
+msgstr "طلبات الصيانة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_profile
+msgid "Crew currently assigned"
+msgstr "الطاقم المعيّن حاليًا"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_vessel_profile
+msgid "Stores locations"
+msgstr "مواقع مخازن السفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Vessel equipment"
+msgstr "معدات السفينة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Assigned vessel"
+msgstr "السفينة المرتبطة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Critical equipment"
+msgstr "معدة حرجة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Accumulated running hours (h)"
+msgstr "ساعات التشغيل التراكمية (س)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Maintenance due at running hours (h)"
+msgstr "عتبة استحقاق الصيانة (س تشغيل)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Technical condition report reference"
+msgstr "مرجع بلاغ الحالة الفنية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Parent equipment"
+msgstr "المعدة الرئيسية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Equipment components"
+msgstr "مكوّنات المعدة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Check maintenance due"
+msgstr "تحقّق من استحقاق الصيانة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_equipment
+msgid "Critical component"
+msgstr "مكوّن حرج"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Work completion evidence"
+msgstr "إثبات إنجاز أعمال الصيانة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Maintenance trigger"
+msgstr "سبب استحقاق الصيانة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Maintenance request sequence"
+msgstr "تسلسل طلبات الصيانة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Trigger identifier"
+msgstr "معرّف الاستحقاق"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Running hours at request creation (h)"
+msgstr "ساعات التشغيل عند إنشاء الطلب (س)"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Previous maintenance request"
+msgstr "طلب الصيانة السابق"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_marine_maintenance_request
+msgid "Successor maintenance requests"
+msgstr "طلبات الصيانة اللاحقة"
+
+#. module: mg_majestic_release
+#: model:ir.actions.act_window,name:mg_marine_pms.marine_equipment
+#: model:ir.ui.menu,name:mg_marine_pms.menu_equipment
+msgid "Vessel equipment register"
+msgstr "معدات السفن"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
+msgid "Seafarer"
+msgstr "البحّار"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Qualification title"
+msgstr "اسم المؤهل المهني"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Issuing authority"
+msgstr "الجهة المصدرة"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Valid from"
+msgstr "تاريخ بدء الصلاحية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Valid until"
+msgstr "تاريخ انتهاء الصلاحية"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Date-based validity"
+msgstr "الصلاحية حسب التاريخ"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_list
+msgid "Evidence review status"
+msgstr "حالة مراجعة الإثبات"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+msgid "Evidence review history"
+msgstr "سجل مراجعة الإثبات"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_qualifications_form
+msgid "Supporting evidence reference"
+msgstr "مرجع الإثبات المهني"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
+msgid "Recorded activity"
+msgstr "النشاط المسجّل"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
+msgid "Actual start time"
+msgstr "وقت البدء الفعلي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
+msgid "Actual end time"
+msgstr "وقت الانتهاء الفعلي"
+
+#. module: mg_majestic_release
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_form
+#: model_terms:ir.ui.view,arch_db:mg_majestic_release.view_ux_crew_work_rest_list
+msgid "Recorded duration (h:mm)"
+msgstr "المدة المسجّلة (س:د)"

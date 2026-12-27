@@ -274,3 +274,67 @@ msgstr "المستند الأصلي غير مرحّل."
 #: code:addons/mg_voyage_financial_close/models/financial_close.py:0
 msgid "The original document no longer meets voyage allocation or source requirements."
 msgstr "لم يعد الأصل يفي بشروط التخصيص للرحلة أو مطابقة المصدر."
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_list
+msgid "Accounting policy reference"
+msgstr "مرجع السياسة المحاسبية"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_list
+msgid "Approval date and time"
+msgstr "تاريخ الاعتماد ووقته"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Approval record and validity"
+msgstr "سجل الاعتماد وسريانه"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_list
+msgid "Approval validity"
+msgstr "سريان الاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Approve this financial review"
+msgstr "اعتماد هذه المراجعة المالية"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_list
+msgid "Approving reviewer"
+msgstr "المراجع المعتمِد"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Documents blocking approval"
+msgstr "المستندات التي تمنع الاعتماد"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Evidence and scope reviewed"
+msgstr "الأدلة والنطاق محل المراجعة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Required revenue and cost classes"
+msgstr "فئات الإيرادات والتكاليف المطلوبة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Review findings"
+msgstr "نتائج المراجعة"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "Scope and accounting policy"
+msgstr "نطاق المراجعة والسياسة المحاسبية"
+
+#. module: mg_voyage_financial_close
+#: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
+msgid "This approval records the reviewed voyage scope. It neither posts journal entries nor locks the accounting period."
+msgstr "يوثّق الاعتماد نطاق الرحلة الذي تمت مراجعته. ولا يرحّل قيودًا محاسبية ولا يقفل الفترة المحاسبية."

@@ -1,0 +1,104 @@
+<odoo>
+    <record id="view_port_pda_form_ux" model="ir.ui.view">
+        <field name="name">mg.port.pda.form.majestic.ux</field>
+        <field name="model">mg.port.pda</field>
+        <field name="inherit_id" ref="mg_port_agency.pda_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Pro forma disbursement account (PDA)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='appointment_id']]" position="attributes">
+                <attribute name="string">Voyage and source record</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='contract_reference']]" position="attributes">
+                <attribute name="string">Agent and financial details</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='appointment_id']" position="attributes">
+                <attribute name="string">Agency appointment</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                <attribute name="string">Port agent</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='contract_reference']" position="attributes">
+                <attribute name="string">Agency agreement reference</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='currency_id']" position="attributes">
+                <attribute name="string">Document currency</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='amount']" position="attributes">
+                <attribute name="string">Estimated gross amount</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('o_mg_cargo_heading')]" position="after">
+                <p class="o_mg_port_ux_note">Estimate of port charges. An approved estimate is not a supplier bill or proof of payment.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_pda_list_ux" model="ir.ui.view">
+        <field name="name">mg.port.pda.list.majestic.ux</field>
+        <field name="model">mg.port.pda</field>
+        <field name="inherit_id" ref="mg_port_agency.pda_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="string">Pro forma disbursement account (PDA)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='amount']" position="attributes">
+                <attribute name="string">Estimated gross amount</attribute>
+                <attribute name="sum"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_fda_form_ux" model="ir.ui.view">
+        <field name="name">mg.port.fda.form.majestic.ux</field>
+        <field name="model">mg.port.fda</field>
+        <field name="inherit_id" ref="mg_port_agency.fda_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Final disbursement account (FDA)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='pda_id']]" position="attributes">
+                <attribute name="string">Voyage and source record</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='contract_reference']]" position="attributes">
+                <attribute name="string">Agent and financial details</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='pda_id']" position="attributes">
+                <attribute name="string">Original estimate (PDA)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='partner_id']" position="attributes">
+                <attribute name="string">Port agent</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='contract_reference']" position="attributes">
+                <attribute name="string">Agency agreement reference</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='currency_id']" position="attributes">
+                <attribute name="string">Document currency</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='amount']" position="attributes">
+                <attribute name="string">Gross amount claimed</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='variance']" position="attributes">
+                <attribute name="string">Variance against estimate</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='variance_reason']" position="attributes">
+                <attribute name="string">Reason for the variance</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[hasclass('o_mg_cargo_heading')]" position="after">
+                <p class="o_mg_port_ux_note">Agent statement of final charges. The claimed amount and variance do not confirm payment or bank settlement.</p>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_port_fda_list_ux" model="ir.ui.view">
+        <field name="name">mg.port.fda.list.majestic.ux</field>
+        <field name="model">mg.port.fda</field>
+        <field name="inherit_id" ref="mg_port_agency.fda_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list" position="attributes">
+                <attribute name="string">Final disbursement account (FDA)</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='amount']" position="attributes">
+                <attribute name="string">Gross amount claimed</attribute>
+                <attribute name="sum"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

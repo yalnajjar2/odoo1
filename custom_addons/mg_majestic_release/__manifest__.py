@@ -1,6 +1,6 @@
 {
     'name': 'Majestic Global Maritime',
-    'version': '19.0.1.1.0',
+    'version': '19.0.1.1.1',
     'summary': 'Owned fleet, voyage planning and original voyage evidence',
     'license': 'LGPL-3',
     'author': 'Majestic Global',
@@ -13,7 +13,7 @@
         'mg_safety_closure_evidence', 'mg_marine_compliance_register',
         'mg_marine_insurance_register', 'mg_marine_environment_plan',
     ],
-    'data': ['views/voyage.xml'],
+    'data': ['views/voyage.xml', 'views/port_disbursement_ux.xml', 'views/fleet_crew_ux.xml'],
     'assets': {'web.assets_backend': ['mg_majestic_release/static/src/scss/voyage_workspace.scss']},
     'application': True,
     'auto_install': False,

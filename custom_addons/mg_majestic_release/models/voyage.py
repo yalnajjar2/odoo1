@@ -23,40 +23,40 @@ class Voyage(models.Model):
 
     def action_mg_release_port_calls(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.voyage.port.call', _('Voyage port calls'),
+        return self._mg_package_open_evidence('mg.voyage.port.call', _('Port calls'),
                                               [('voyage_id', '=', self.id)])
 
     def action_mg_release_agency(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.port.agency.appointment', _('Appointed agents'),
+        return self._mg_package_open_evidence('mg.port.agency.appointment', _('Appointed port agents'),
                                               [('voyage_id', '=', self.id)])
 
     def action_mg_release_estimated_port_cost(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.port.pda', _('Estimated port accounts'),
+        return self._mg_package_open_evidence('mg.port.pda', _('Pro forma disbursement accounts (PDA)'),
                                               [('port_call_id.voyage_id', '=', self.id)])
 
     def action_mg_release_final_port_cost(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.port.fda', _('Final port claims'),
+        return self._mg_package_open_evidence('mg.port.fda', _('Final disbursement accounts (FDA)'),
                                               [('port_call_id.voyage_id', '=', self.id)])
 
     def action_mg_release_posted_port_references(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.port.invoice.reference', _('Port supplier bill references'),
+        return self._mg_package_open_evidence('mg.port.invoice.reference', _('References to posted supplier bills'),
                                               [('fda_id.port_call_id.voyage_id', '=', self.id),
                                                ('invoice_id.state', '=', 'posted')])
 
     def action_mg_release_bunker(self):
         self.ensure_one()
-        return self._mg_package_open_evidence('mg.bunker.reading', _('Voyage fuel readings'),
+        return self._mg_package_open_evidence('mg.bunker.reading', _('Voyage bunker readings'),
                                               [('voyage_id', '=', self.id)])
 
     def action_mg_release_crew_assignments(self):
         self.ensure_one()
         self.check_access('read')
         return self._mg_package_open_evidence(
-            'mg.vessel.crew.assignment', _('Crew assignments overlapping the voyage'),
+            'mg.vessel.crew.assignment', _('Crew assignments during the voyage'),
             [('vessel_id', '=', self.vessel_id.id),
              ('date_start', '<=', fields.Date.to_date(self.actual_end or self.planned_end)),
              '|', ('date_end', '=', False),

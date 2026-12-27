@@ -97,9 +97,9 @@
                                     <field name="weight_tonnes" string="Planned Weight (t)"/>
                                     <field name="volume_m3"/>
                                     <field name="planned_package_count"/>
-                                    <field name="loaded_weight_tonnes"/>
-                                    <field name="discharged_weight_tonnes"/>
-                                    <field name="onboard_weight_tonnes"/>
+                                    <field name="loaded_weight_tonnes" string="Recorded loaded weight (t)"/>
+                                    <field name="discharged_weight_tonnes" string="Recorded discharged weight (t)"/>
+                                    <field name="onboard_weight_tonnes" string="Recorded weight on board (t)"/>
                                     <field name="stowage_reference" optional="hide"/>
                                 </list>
                             </field>
