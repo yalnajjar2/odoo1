@@ -48,15 +48,15 @@
                     <div class="o_mg_cargo_summary">
                         <div>
                             <span>Loaded Weight (t)</span>
-                            <field name="loaded_weight_tonnes" readonly="1"/>
+                            <field name="loaded_weight_tonnes" readonly="1" string="Recorded loaded weight (t)"/>
                         </div>
                         <div>
                             <span>Discharged Weight (t)</span>
-                            <field name="discharged_weight_tonnes" readonly="1"/>
+                            <field name="discharged_weight_tonnes" readonly="1" string="Recorded discharged weight (t)"/>
                         </div>
                         <div>
                             <span>On Board Weight (t)</span>
-                            <field name="onboard_weight_tonnes" readonly="1"/>
+                            <field name="onboard_weight_tonnes" readonly="1" string="Recorded weight on board (t)"/>
                         </div>
                         <div>
                             <span>Loaded Packages</span>
@@ -91,9 +91,9 @@
                 <field name="weight_tonnes" string="Planned Weight (t)"/>
                 <field name="volume_m3"/>
                 <field name="planned_package_count"/>
-                <field name="loaded_weight_tonnes" optional="show"/>
-                <field name="discharged_weight_tonnes" optional="show"/>
-                <field name="onboard_weight_tonnes" optional="show"/>
+                <field name="loaded_weight_tonnes" optional="show" string="Recorded loaded weight (t)"/>
+                <field name="discharged_weight_tonnes" optional="show" string="Recorded discharged weight (t)"/>
+                <field name="onboard_weight_tonnes" optional="show" string="Recorded weight on board (t)"/>
                 <field name="stowage_reference" optional="hide"/>
                 <field name="voyage_state" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>

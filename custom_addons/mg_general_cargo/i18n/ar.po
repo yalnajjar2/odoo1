@@ -1991,3 +1991,55 @@ msgstr "مصدر الرصّ الفني"
 msgid "voyage"
 msgstr "الرحلة"
 
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_form
+msgid "Recorded loaded weight (t)"
+msgstr "وزن البضائع المحمّلة المسجّل (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_form
+msgid "Recorded discharged weight (t)"
+msgstr "وزن البضائع المفرَّغة المسجّل (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_list
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_shipment_form
+msgid "Recorded weight on board (t)"
+msgstr "وزن البضائع المتبقّية على متن السفينة (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Surveyed weight (t)"
+msgstr "الوزن المسجّل في المعاينة (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
+msgid "Surveyed package count"
+msgstr "عدد الطرود المشمولة بالمعاينة"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_list
+msgid "Tallied weight (t)"
+msgstr "الوزن المسجّل في العدّ (طن)"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_form
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_list
+msgid "Tallied package count"
+msgstr "عدد الطرود المسجّل في العدّ"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_form
+msgid "Cargo movement date and time"
+msgstr "تاريخ ووقت حركة البضائع"
+
+#. module: mg_general_cargo
+#: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_form
+msgid "Recorded loading or discharge"
+msgstr "بيانات التحميل أو التفريغ المسجّلة"

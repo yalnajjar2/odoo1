@@ -4,9 +4,9 @@
     <field name="model">mg.voyage.settlement.document</field>
     <field name="arch" type="xml">
       <list delete="0" duplicate="0">
-        <field name="voyage_id"/><field name="invoice_id"/><field name="category"/>
-        <field name="amount_residual"/><field name="currency_id" column_invisible="True"/>
-        <field name="state" widget="badge" decoration-success="state == 'matched'" decoration-warning="state in ['source','unverified']"/>
+        <field name="voyage_id"/><field name="invoice_id" string="Document under review"/><field name="category" string="Revenue or cost class"/>
+        <field name="amount_residual" string="Outstanding document balance"/><field name="currency_id" column_invisible="True"/>
+        <field name="state" widget="badge" decoration-success="state == 'matched'" decoration-warning="state in ['source','unverified']" string="Bank reconciliation status"/>
       </list>
     </field>
   </record>
@@ -16,22 +16,20 @@
     <field name="arch" type="xml">
       <form string="Voyage settlement evidence" delete="0" duplicate="0">
         <header>
-          <button name="action_open_original_cost_bill" string="Original posted vendor bill" type="object"
-                  groups="mg_voyage_settlement_evidence.group_voyage_settlement"
-                  invisible="category not in ['fuel', 'crew'] or state == 'source'"/>
+          <button name="action_open_original_cost_bill" string="Original posted vendor bill" type="object" groups="mg_voyage_settlement_evidence.group_voyage_settlement" invisible="category not in ['fuel', 'crew'] or state == 'source'"/>
         </header>
         <sheet>
-          <div class="alert alert-info" role="status">This view checks the linked documents only. It does not close the voyage or certify complete costs.</div>
+          <div class="alert alert-info" role="status">Matching applies to this document only. It does not confirm all voyage costs or close the voyage.</div>
           <group>
-            <group>
+            <group string="Source and classification">
               <field name="voyage_id" options="{'no_create': True}"/>
-              <field name="invoice_id" options="{'no_create': True}"/>
-              <field name="category"/>
-              <field name="port_reference_id" invisible="category != 'port'" required="category == 'port'" options="{'no_create': True}"/>
+              <field name="invoice_id" options="{'no_create': True}" string="Document under review"/>
+              <field name="category" string="Revenue or cost class"/>
+              <field name="port_reference_id" invisible="category != 'port'" required="category == 'port'" options="{'no_create': True}" string="Reference to the port supplier bill"/>
             </group>
-            <group>
-              <field name="state"/><field name="amount_residual"/><field name="currency_id" invisible="1"/>
-              <field name="statement_line_ids" widget="many2many_tags"/>
+            <group string="Balance and bank matching">
+              <field name="state" string="Bank reconciliation status"/><field name="amount_residual" string="Outstanding document balance"/><field name="currency_id" invisible="1"/>
+              <field name="statement_line_ids" widget="many2many_tags" string="Linked bank statement lines"/>
             </group>
           </group>
         </sheet>
@@ -44,10 +42,8 @@
     <field name="inherit_id" ref="mg_majestic_release.view_voyage_original_evidence_workspace"/>
     <field name="arch" type="xml">
       <xpath expr="//button[@name='action_mg_release_posted_port_references'][1]" position="after">
-        <button name="action_mg_settlement_documents" string="Voyage settlement evidence" type="object"
-             class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
-        <button name="action_mg_cost_evidence" string="Fuel and crew accounting sources" type="object"
-             class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
+        <button name="action_mg_settlement_documents" string="Voyage settlement evidence" type="object" class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
+        <button name="action_mg_cost_evidence" string="Fuel and crew accounting sources" type="object" class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
       </xpath>
     </field>
   </record>

@@ -1,8 +1,8 @@
 <odoo>
   <record id="view_container_list" model="ir.ui.view">
     <field name="name">mg.container.list</field><field name="model">mg.container</field>
-    <field name="arch" type="xml"><list><field name="name"/><field name="type_id"/><field name="owner_id"/>
-      <field name="load_state"/><field name="condition"/><field name="location_id"/><field name="shipment_id"/>
+    <field name="arch" type="xml"><list><field name="name" string="Container identifier"/><field name="type_id"/><field name="owner_id"/>
+      <field name="load_state" string="Container load status"/><field name="condition" string="Container physical condition"/><field name="location_id"/><field name="shipment_id"/>
       <field name="last_movement_at"/><field name="company_id" groups="base.group_multi_company"/>
     </list></field>
   </record>
@@ -10,14 +10,14 @@
     <field name="name">mg.container.form</field><field name="model">mg.container</field>
     <field name="arch" type="xml"><form><sheet>
       <widget name="web_ribbon" text="Archived" bg_color="text-bg-danger" invisible="active"/>
-      <div class="oe_title"><label for="name"/><h1><field name="name" placeholder="e.g. CSQU3054383"/></h1></div>
-      <group><group><field name="active" invisible="1"/><field name="company_id" groups="base.group_multi_company"/>
+      <div class="oe_title"><label for="name" string="Container identifier"/><h1><field name="name" placeholder="e.g. CSQU3054383" string="Container identifier"/></h1></div>
+      <p class="o_mg_cargo_ux_hint text-muted mb-3">Verified gross mass applies to a packed container. A gross weight entry alone does not establish VGM.</p><group><group><field name="active" invisible="1"/><field name="company_id" groups="base.group_multi_company"/>
         <field name="type_id"/><field name="iso_validation"/><field name="owner_id"/><field name="leasing_company_id"/>
-        <field name="seal_number"/><field name="condition"/><field name="load_state"/>
-      </group><group><field name="gross_weight"/><field name="vgm"/><field name="vgm_verified_at"/>
-        <field name="vgm_verified_by_id"/><field name="location_id"/><field name="shipment_id"/><field name="last_movement_at"/>
+        <field name="seal_number"/><field name="condition" string="Container physical condition"/><field name="load_state" string="Container load status"/>
+      </group><group><field name="gross_weight"/><field name="vgm" string="Verified gross mass (VGM, kg)"/><field name="vgm_verified_at" string="VGM verification date and time"/>
+        <field name="vgm_verified_by_id" string="VGM verified by"/><field name="location_id"/><field name="shipment_id"/><field name="last_movement_at"/>
       </group></group>
-      <notebook><page string="Movement Timeline"><field name="movement_ids">
+      <notebook><page string="Container movement history"><field name="movement_ids">
         <list editable="bottom" delete="0"><field name="kind"/><field name="occurred_at"/><field name="from_location_id"/>
           <field name="location_id"/><field name="responsible_id"/><field name="shipment_id"/>
           <field name="external_reference"/><field name="notes"/>
@@ -26,14 +26,14 @@
     </sheet><chatter/></form></field>
   </record>
   <record id="view_container_movement_list" model="ir.ui.view"><field name="name">mg.container.movement.list</field><field name="model">mg.container.movement</field>
-    <field name="arch" type="xml"><list edit="0" delete="0"><field name="container_id"/><field name="kind"/><field name="occurred_at"/>
-      <field name="from_location_id"/><field name="location_id"/><field name="responsible_id"/><field name="shipment_id"/>
+    <field name="arch" type="xml"><list edit="0" delete="0"><field name="container_id"/><field name="kind"/><field name="occurred_at" string="Movement date and time"/>
+      <field name="from_location_id" string="Movement origin"/><field name="location_id" string="Movement destination"/><field name="responsible_id"/><field name="shipment_id"/>
       <field name="external_reference"/><field name="company_id" groups="base.group_multi_company"/>
     </list></field>
   </record>
   <record id="view_container_movement_form" model="ir.ui.view"><field name="name">mg.container.movement.form</field><field name="model">mg.container.movement</field>
     <field name="arch" type="xml"><form edit="0" delete="0"><sheet><group><field name="container_id"/><field name="kind"/>
-      <field name="occurred_at"/><field name="from_location_id"/><field name="location_id"/><field name="responsible_id"/>
+      <field name="occurred_at" string="Movement date and time"/><field name="from_location_id" string="Movement origin"/><field name="location_id" string="Movement destination"/><field name="responsible_id"/>
       <field name="shipment_id"/><field name="external_reference"/><field name="company_id" groups="base.group_multi_company"/>
       <field name="notes"/>
     </group></sheet></form></field>

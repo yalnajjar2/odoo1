@@ -1,106 +1,166 @@
 .o_mg_voyage_workspace {
     --mg-ink: #172e49;
-    --mg-muted: #45617a;
-    --mg-teal: #116767;
-    margin-block: 1rem;
+    --mg-muted: #405972;
+    --mg-teal: #146969;
+    --mg-rule: #c9d9e4;
+    --mg-panel: #fff;
+    --mg-canvas: #eef5f8;
+
     container-type: inline-size;
+    margin-block: .85rem 1.25rem;
+    scroll-margin-block-start: 3.5rem;
+    color: var(--mg-ink);
+    text-align: start;
+    min-inline-size: 0;
 
     .o_mg_voyage_hero {
-        padding: clamp(1rem, 4cqi, 2.5rem);
-        margin-block-end: 1rem;
+        background: radial-gradient(ellipse at 75% 0%, #195f6e, transparent 67%), #162e48;
         color: #fff;
-        border-radius: 1rem;
-        background: radial-gradient(ellipse at 80% 10%, #185c69, transparent 64%), #132c46;
+        border-radius: .875rem;
+        padding: clamp(1rem, 3.3cqi, 2rem);
+        margin-block-end: .875rem;
 
         h3 {
-            margin-block: .6rem;
-            font-size: clamp(1.35rem, 3.5cqi, 2.05rem);
-            font-weight: 700;
-            line-height: 1.25;
-            color: #fff;
+            margin: .35rem 0 .45rem;
+            font-size: clamp(1.35rem, 3.25cqi, 2rem);
+            line-height: 1.26;
+            color: inherit;
+            font-weight: 750;
         }
 
-        p {
-            margin: 0;
-            max-inline-size: 47rem;
-            color: #e7f1f9;
-            line-height: 1.5;
-        }
+        p { margin: 0; color: #e5f2fa; max-inline-size: 53ch; line-height: 1.55; }
     }
 
     .o_mg_voyage_brand {
+        font-size: .83rem;
         font-weight: 700;
-        color: #f2dca8;
+        color: #fae4ae;
     }
+
+    .o_mg_voyage_summary {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1px;
+        overflow: hidden;
+        border: 1px solid var(--mg-rule);
+        background: var(--mg-rule);
+        border-radius: .875rem;
+        margin-block-end: 1rem;
+    }
+
+    .o_mg_voyage_overview_fact {
+        display: grid;
+        align-content: start;
+        min-inline-size: 0;
+        gap: .25rem;
+        padding: .68rem .82rem;
+        background: var(--mg-panel);
+        overflow-wrap: anywhere;
+
+        label { color: var(--mg-muted); font-size: .80rem; font-weight: 650; }
+        .o_field_widget { min-inline-size: 0; inline-size: 100%; font-weight: 650; margin: 0; }
+        .o_field_many2one a, .o_field_many2one .text-truncate {
+            overflow: visible;
+            text-overflow: clip;
+            white-space: normal;
+            overflow-wrap: anywhere;
+            unicode-bidi: plaintext;
+        }
+    }
+
+    .o_mg_voyage_empty { color: var(--mg-muted); font-style: italic; }
 
     .o_mg_voyage_stages {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem;
+        gap: .85rem;
     }
 
     .o_mg_voyage_stage {
         display: flex;
         flex-direction: column;
         min-inline-size: 0;
-        padding: clamp(1rem, 2.5cqi, 1.4rem);
-        border: 1px solid #d6e2ec;
-        border-radius: .9rem;
-        background: #f7fafd;
-        color: var(--mg-ink);
+        padding: clamp(.9rem, 2.5cqi, 1.3rem);
+        border: 1px solid var(--mg-rule);
+        border-block-start: 3px solid var(--mg-teal);
+        border-radius: .875rem;
+        background: var(--mg-panel);
 
-        h4 {
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: var(--mg-ink);
-            margin-block: .75rem .4rem;
-        }
-
-        p {
-            color: var(--mg-muted);
-            line-height: 1.5;
-        }
+        &:nth-child(2) { border-block-start-color: #315d8b; }
+        &:nth-child(3) { border-block-start-color: #775127; }
+        &:nth-child(4) { border-block-start-color: #5a477a; }
+        h4 { color: var(--mg-ink); margin: .55rem 0 .3rem; font-size: 1.12rem; font-weight: 740; }
+        p { color: var(--mg-muted); line-height: 1.55; margin-block-end: .8rem; }
     }
 
     .o_mg_voyage_stage_number {
         display: flex;
+        direction: inherit;
         align-items: center;
         justify-content: space-between;
-        color: var(--mg-teal);
-        font-weight: 700;
-        font-variant-numeric: tabular-nums;
-        .fa { font-size: 1.25rem; }
+        color: #165557;
+
+        span {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-variant-numeric: tabular-nums;
+            font-weight: 750;
+            padding: .2rem .48rem;
+            background: #e5f2f1;
+            border-radius: .38rem;
+        }
     }
 
     .o_mg_voyage_stage_actions {
         display: flex;
         flex-wrap: wrap;
-        gap: .45rem;
+        align-items: stretch;
+        gap: .4rem;
         margin-block-start: auto;
 
         .btn {
-            min-block-size: 2.75rem;
-            max-inline-size: 100%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-block-size: 44px;
             white-space: normal;
+            text-align: center;
+            max-inline-size: 100%;
             overflow-wrap: anywhere;
-            text-align: start;
-            border-color: #427678;
-            color: #11595d;
-            background: #fff;
+            border-color: #6c929b;
+            color: #144f58;
+            background: #f5fbfc;
+            font-weight: 650;
         }
 
-        .btn:hover {
-            color: #fff;
-            background: #11595d;
-        }
-
-        .btn:focus-visible {
-            outline: 3px solid #165c86;
-            outline-offset: 2px;
-        }
+        .btn:hover { background: #dfedef; color: #102d38; }
+        .btn:focus-visible { outline: 3px solid #165a8c; outline-offset: 2px; }
     }
 
-    @container (max-width: 620px) {
+    .o_mg_voyage_scope {
+        margin: .85rem 0 0;
+        padding: .68rem .9rem;
+        border-inline-start: 3px solid #769bab;
+        background: var(--mg-canvas);
+        color: var(--mg-muted);
+    }
+
+    @container (max-width: 770px) {
+        .o_mg_voyage_summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @container (max-width: 570px) {
         .o_mg_voyage_stages { grid-template-columns: minmax(0, 1fr); }
+        .o_mg_voyage_stage_actions .btn { inline-size: 100%; justify-content: flex-start; text-align: start; }
     }
+}
+
+.o_mg_port_ux_note {
+    margin: .55rem 0 1rem;
+    padding: .7rem .9rem;
+    border-inline-start: 3px solid #64869e;
+    border-radius: .45rem;
+    background: #eef5f8;
+    color: #29455d;
+    line-height: 1.55;
 }

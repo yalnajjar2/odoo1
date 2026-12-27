@@ -170,3 +170,52 @@ msgstr "فاتورة المورد الأصلية المرحّلة"
 #: code:addons/mg_voyage_settlement_evidence/models/settlement.py:0
 msgid "Review the fuel or crew accounting source before opening it."
 msgstr "راجع المستند المحاسبي لتكلفة الوقود أو الطاقم قبل فتحه."
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Balance and bank matching"
+msgstr "الرصيد والمطابقة البنكية"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_list
+msgid "Bank reconciliation status"
+msgstr "حالة المطابقة البنكية"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_list
+msgid "Document under review"
+msgstr "المستند قيد المراجعة"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Linked bank statement lines"
+msgstr "سطور كشف البنك المطابَقة"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Matching applies to this document only. It does not confirm all voyage costs or close the voyage."
+msgstr "تخص المطابقة هذا المستند وحده. ولا تُثبت اكتمال تكاليف الرحلة أو إقفالها."
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_list
+msgid "Outstanding document balance"
+msgstr "الرصيد المتبقي في المستند"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Reference to the port supplier bill"
+msgstr "مرجع فاتورة مورد خدمات الميناء"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_list
+msgid "Revenue or cost class"
+msgstr "فئة الإيراد أو التكلفة"
+
+#. module: mg_voyage_settlement_evidence
+#: model_terms:ir.ui.view,arch_db:mg_voyage_settlement_evidence.settlement_form
+msgid "Source and classification"
+msgstr "المصدر والتصنيف"

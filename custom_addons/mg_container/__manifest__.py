@@ -1,6 +1,6 @@
 {
     'name': 'MG Container Management',
-    'version': '19.0.1.0.0',
+    'version': '19.0.1.0.1',
     'summary': 'ISO 6346 container register and immutable movement timeline',
     'category': 'Operations/Logistics',
     'author': 'MG Logistics',

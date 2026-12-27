@@ -35,8 +35,8 @@
                             <field name="reference" readonly="state != 'draft'"/>
                             <field name="surveyor_id" readonly="state != 'draft'"/>
                             <field name="occurred_at" readonly="state != 'draft' or previous_id"/>
-                            <field name="weight_tonnes" readonly="state != 'draft'"/>
-                            <field name="package_count" readonly="state != 'draft'"/>
+                            <field name="weight_tonnes" readonly="state != 'draft'" string="Surveyed weight (t)"/>
+                            <field name="package_count" readonly="state != 'draft'" string="Surveyed package count"/>
                         </group>
                     </group>
                     <div class="o_mg_cargo_note">Record cargo condition, damage, shortage or securing observations with their source reference. This record preserves evidence and does not certify ship stability, structural strength or a legal claim.</div>

@@ -30,11 +30,11 @@
                             <field name="shipment_id" readonly="1"/>
                             <field name="company_id" readonly="1"/>
                         </group>
-                        <group string="Observed Cargo Movement">
+                        <group string="Recorded loading or discharge">
                             <field name="event_type" readonly="state != 'draft' or previous_id"/>
-                            <field name="occurred_at" readonly="state != 'draft' or previous_id"/>
-                            <field name="weight_tonnes" readonly="state != 'draft'"/>
-                            <field name="package_count" readonly="state != 'draft'"/>
+                            <field name="occurred_at" readonly="state != 'draft' or previous_id" string="Cargo movement date and time"/>
+                            <field name="weight_tonnes" readonly="state != 'draft'" string="Tallied weight (t)"/>
+                            <field name="package_count" readonly="state != 'draft'" string="Tallied package count"/>
                         </group>
                     </group>
                     <div class="o_mg_cargo_note">Record loading or discharging quantities against this voyage allocation. Filed corrections replace the effective quantities while retaining the original report and its evidence.</div>
@@ -95,8 +95,8 @@
                 <field name="cargo_id"/>
                 <field name="event_type"/>
                 <field name="occurred_at"/>
-                <field name="weight_tonnes"/>
-                <field name="package_count"/>
+                <field name="weight_tonnes" string="Tallied weight (t)"/>
+                <field name="package_count" string="Tallied package count"/>
                 <field name="revision_number"/>
                 <field name="previous_id" optional="hide"/>
                 <field name="state" widget="badge"/>

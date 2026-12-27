@@ -420,3 +420,64 @@ msgstr "خطأ في تسليم الرسالة النصية"
 #: model:ir.model.fields,field_description:mg_container.field_mg_container__website_message_ids
 msgid "Website Messages"
 msgstr "رسائل الموقع الإلكتروني"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_list
+msgid "Container identifier"
+msgstr "معرّف الحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_list
+msgid "Container load status"
+msgstr "حالة تحميل الحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_list
+msgid "Container physical condition"
+msgstr "الحالة المادية للحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+msgid "Verified gross mass (VGM, kg)"
+msgstr "الكتلة الإجمالية المتحقّق منها (VGM، كغ)"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+msgid "VGM verification date and time"
+msgstr "تاريخ ووقت التحقق من الكتلة الإجمالية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+msgid "VGM verified by"
+msgstr "مسؤول التحقق من الكتلة الإجمالية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+msgid "Container movement history"
+msgstr "سجل حركة الحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_form
+msgid "Verified gross mass applies to a packed container. A gross weight entry alone does not establish VGM."
+msgstr "تخصّ الكتلة الإجمالية المتحقّق منها الحاوية المحمّلة؛ تسجيل الوزن الإجمالي وحده لا يثبت التحقّق."
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_list
+msgid "Movement date and time"
+msgstr "تاريخ ووقت حركة الحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_list
+msgid "Movement origin"
+msgstr "الموقع السابق للحاوية"
+
+#. module: mg_container
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_form
+#: model_terms:ir.ui.view,arch_db:mg_container.view_container_movement_list
+msgid "Movement destination"
+msgstr "الموقع التالي للحاوية"

@@ -1,0 +1,281 @@
+<odoo>
+    <record id="view_ux_vessel_detail" model="ir.ui.view">
+        <field name="name">mg.vessel.majestic.view_ux_vessel_detail</field>
+        <field name="model">mg.vessel</field>
+        <field name="inherit_id" ref="mg_vessel.vessel_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group[field[@name='imo_number']]" position="attributes">
+                <attribute name="string">Vessel identity</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group[field[@name='registry_port_id']]" position="attributes">
+                <attribute name="string">Registration and classification</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='code']" position="attributes">
+                <attribute name="string">Internal vessel code</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='imo_number']" position="attributes">
+                <attribute name="string">IMO number</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='mmsi']" position="attributes">
+                <attribute name="string">Maritime mobile service identity (MMSI)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='call_sign']" position="attributes">
+                <attribute name="string">Radio call sign</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='operational_state']" position="attributes">
+                <attribute name="string">Operational status</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='registry_port_id']" position="attributes">
+                <attribute name="string">Port of registry</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='flag_id']" position="attributes">
+                <attribute name="string">Flag state</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='classification_society_id']" position="attributes">
+                <attribute name="string">Classification society</attribute>
+            </xpath>
+            <xpath expr="//page[.//field[@name='dwt']]" position="attributes">
+                <attribute name="string">Tonnage and dimensions</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='dwt']" position="attributes">
+                <attribute name="string">Deadweight (t)</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='gross_tonnage']" position="attributes">
+                <attribute name="string">Gross tonnage (GT)</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='net_tonnage']" position="attributes">
+                <attribute name="string">Net tonnage (NT)</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='beam_m']" position="attributes">
+                <attribute name="string">Beam (m)</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='draft_m']" position="attributes">
+                <attribute name="string">Draught (m)</attribute>
+            </xpath>
+            <xpath expr="//page//group/group/field[@name='service_speed_knots']" position="attributes">
+                <attribute name="string">Service speed (kn)</attribute>
+            </xpath>
+            <xpath expr="//page[field[@name='crew_assignment_ids']]" position="attributes">
+                <attribute name="string">Crew assignments</attribute>
+            </xpath>
+            <xpath expr="//page[field[@name='history_ids']]" position="attributes">
+                <attribute name="string">Operating history</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_fleet_register" model="ir.ui.view">
+        <field name="name">mg.vessel.majestic.view_ux_fleet_register</field>
+        <field name="model">mg.vessel</field>
+        <field name="inherit_id" ref="mg_vessel.vessel_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='code']" position="attributes">
+                <attribute name="string">Internal vessel code</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='imo_number']" position="attributes">
+                <attribute name="string">IMO number</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='operational_state']" position="attributes">
+                <attribute name="string">Operational status</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_vessel_profile" model="ir.ui.view">
+        <field name="name">mg.vessel.majestic.view_ux_vessel_profile</field>
+        <field name="model">mg.vessel</field>
+        <field name="inherit_id" ref="mg_vessel_management.vessel_360_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_mg_vessel_360_heading')]/h2" position="replace">
+                <h2>Vessel profile</h2>
+            </xpath>
+            <xpath expr="//div[hasclass('o_mg_vessel_360_heading')]/p" position="replace">
+                <p>Review vessel records, contractual responsibilities and related operations.</p>
+            </xpath>
+            <xpath expr="//div[@name='button_box']//field[@name='maintenance_request_count']" position="attributes">
+                <attribute name="string">Maintenance requests</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']//field[@name='current_crew_count']" position="attributes">
+                <attribute name="string">Crew currently assigned</attribute>
+            </xpath>
+            <xpath expr="//div[@name='button_box']//field[@name='stock_location_count']" position="attributes">
+                <attribute name="string">Stores locations</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_marine_equipment" model="ir.ui.view">
+        <field name="name">maintenance.equipment.majestic.view_ux_marine_equipment</field>
+        <field name="model">maintenance.equipment</field>
+        <field name="inherit_id" ref="mg_marine_pms.marine_equipment_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[field[@name='mg_vessel_id']]" position="attributes">
+                <attribute name="string">Vessel equipment</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_vessel_id']" position="attributes">
+                <attribute name="string">Assigned vessel</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_critical']" position="attributes">
+                <attribute name="string">Critical equipment</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_hours']" position="attributes">
+                <attribute name="string">Accumulated running hours (h)</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_target_hours']" position="attributes">
+                <attribute name="string">Maintenance due at running hours (h)</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_condition_ref']" position="attributes">
+                <attribute name="string">Technical condition report reference</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_parent_equipment_id']" position="attributes">
+                <attribute name="string">Parent equipment</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_component_ids']" position="attributes">
+                <attribute name="string">Equipment components</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_mg_evaluate']" position="attributes">
+                <attribute name="string">Check maintenance due</attribute>
+            </xpath>
+            <xpath expr="//field[@name='mg_component_ids']/list/field[@name='mg_critical']" position="attributes">
+                <attribute name="string">Critical component</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_marine_maintenance_request" model="ir.ui.view">
+        <field name="name">maintenance.request.majestic.view_ux_marine_maintenance_request</field>
+        <field name="model">maintenance.request</field>
+        <field name="inherit_id" ref="mg_marine_pms.marine_request_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[field[@name='mg_work']]" position="attributes">
+                <attribute name="string">Work completion evidence</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_trigger_key']]" position="attributes">
+                <attribute name="string">Maintenance trigger</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='mg_previous_id']]" position="attributes">
+                <attribute name="string">Maintenance request sequence</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='mg_trigger_key']" position="attributes">
+                <attribute name="string">Trigger identifier</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='mg_trigger_hours']" position="attributes">
+                <attribute name="string">Running hours at request creation (h)</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='mg_previous_id']" position="attributes">
+                <attribute name="string">Previous maintenance request</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='mg_next_ids']" position="attributes">
+                <attribute name="string">Successor maintenance requests</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="mg_marine_pms.marine_equipment" model="ir.actions.act_window" forcecreate="0">
+        <field name="name">Vessel equipment register</field>
+    </record>
+    <record id="mg_marine_pms.menu_equipment" model="ir.ui.menu" forcecreate="0">
+        <field name="name">Vessel equipment register</field>
+    </record>
+    <record id="view_ux_crew_qualifications_form" model="ir.ui.view">
+        <field name="name">mg.crew.qualification.majestic.view_ux_crew_qualifications_form</field>
+        <field name="model">mg.crew.qualification</field>
+        <field name="inherit_id" ref="mg_crew.crew_qualification_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/group/field[@name='employee_id']" position="attributes">
+                <attribute name="string">Seafarer</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='name']" position="attributes">
+                <attribute name="string">Qualification title</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='issuer']" position="attributes">
+                <attribute name="string">Issuing authority</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='valid_from']" position="attributes">
+                <attribute name="string">Valid from</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='valid_until']" position="attributes">
+                <attribute name="string">Valid until</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='validity']" position="attributes">
+                <attribute name="string">Date-based validity</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="string">Evidence review status</attribute>
+            </xpath>
+            <xpath expr="//sheet/group[field[@name='reviewer_id']]" position="attributes">
+                <attribute name="string">Evidence review history</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/group/field[@name='evidence_ref']" position="attributes">
+                <attribute name="string">Supporting evidence reference</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_crew_qualifications_list" model="ir.ui.view">
+        <field name="name">mg.crew.qualification.majestic.view_ux_crew_qualifications_list</field>
+        <field name="model">mg.crew.qualification</field>
+        <field name="inherit_id" ref="mg_crew.crew_qualification_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='employee_id']" position="attributes">
+                <attribute name="string">Seafarer</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='name']" position="attributes">
+                <attribute name="string">Qualification title</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='issuer']" position="attributes">
+                <attribute name="string">Issuing authority</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='valid_from']" position="attributes">
+                <attribute name="string">Valid from</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='valid_until']" position="attributes">
+                <attribute name="string">Valid until</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='validity']" position="attributes">
+                <attribute name="string">Date-based validity</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='state']" position="attributes">
+                <attribute name="string">Evidence review status</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_crew_work_rest_form" model="ir.ui.view">
+        <field name="name">mg.crew.work.rest.majestic.view_ux_crew_work_rest_form</field>
+        <field name="model">mg.crew.work.rest</field>
+        <field name="inherit_id" ref="mg_crew_work_rest.work_rest_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group/field[@name='employee_id']" position="attributes">
+                <attribute name="string">Seafarer</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='kind']" position="attributes">
+                <attribute name="string">Recorded activity</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='start_at']" position="attributes">
+                <attribute name="string">Actual start time</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='end_at']" position="attributes">
+                <attribute name="string">Actual end time</attribute>
+            </xpath>
+            <xpath expr="//sheet/group/field[@name='duration_hours']" position="attributes">
+                <attribute name="string">Recorded duration (h:mm)</attribute>
+            </xpath>
+        </field>
+    </record>
+    <record id="view_ux_crew_work_rest_list" model="ir.ui.view">
+        <field name="name">mg.crew.work.rest.majestic.view_ux_crew_work_rest_list</field>
+        <field name="model">mg.crew.work.rest</field>
+        <field name="inherit_id" ref="mg_crew_work_rest.work_rest_list"/>
+        <field name="arch" type="xml">
+            <xpath expr="//list/field[@name='employee_id']" position="attributes">
+                <attribute name="string">Seafarer</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='kind']" position="attributes">
+                <attribute name="string">Recorded activity</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='start_at']" position="attributes">
+                <attribute name="string">Actual start time</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='end_at']" position="attributes">
+                <attribute name="string">Actual end time</attribute>
+            </xpath>
+            <xpath expr="//list/field[@name='duration_hours']" position="attributes">
+                <attribute name="string">Recorded duration (h:mm)</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -4,9 +4,8 @@
     <field name="model">mg.voyage.financial.close</field>
     <field name="arch" type="xml">
       <list delete="0" duplicate="0">
-        <field name="voyage_id"/><field name="policy_reference"/><field name="approved_at"/>
-        <field name="approver_id"/><field name="review_status" widget="badge"
-          decoration-success="review_status == 'current'" decoration-warning="review_status == 'blocked'"/>
+        <field name="voyage_id"/><field name="policy_reference" string="Accounting policy reference"/><field name="approved_at" string="Approval date and time"/>
+        <field name="approver_id" string="Approving reviewer"/><field name="review_status" widget="badge" decoration-success="review_status == 'current'" decoration-warning="review_status == 'blocked'" string="Approval validity"/>
       </list>
     </field>
   </record>
@@ -17,18 +16,17 @@
       <form string="Voyage financial close review" delete="0" duplicate="0">
         <header>
           <field name="record_state" invisible="1"/>
-          <button name="action_approve_close" string="Approve reviewed financial scope" type="object"
-             groups="mg_voyage_financial_close.group_close_approver" invisible="record_state != 'draft'" class="oe_highlight"/>
+          <button name="action_approve_close" string="Approve this financial review" type="object" groups="mg_voyage_financial_close.group_close_approver" invisible="record_state != 'draft'" class="oe_highlight"/>
         </header>
         <sheet>
-          <div class="alert alert-info" role="status">Approval covers the configured scope only. It does not post accounting entries or lock an accounting period.</div>
+          <div class="alert alert-info" role="status">This approval records the reviewed voyage scope. It neither posts journal entries nor locks the accounting period.</div>
           <group>
-            <group string="Scope and policy">
+            <group string="Scope and accounting policy">
               <field name="voyage_id" readonly="id" options="{'no_create': True}"/>
-              <field name="policy_reference" readonly="record_state != 'draft'"/>
-              <field name="review_note" readonly="record_state != 'draft'"/>
+              <field name="policy_reference" readonly="record_state != 'draft'" string="Accounting policy reference"/>
+              <field name="review_note" readonly="record_state != 'draft'" string="Evidence and scope reviewed"/>
             </group>
-            <group string="Required accounting classes">
+            <group string="Required revenue and cost classes">
               <field name="require_freight" readonly="record_state != 'draft'"/>
               <field name="require_port" readonly="record_state != 'draft'"/>
               <field name="require_fuel" readonly="record_state != 'draft'"/>
@@ -37,13 +35,12 @@
               <field name="require_other" readonly="record_state != 'draft'"/>
             </group>
           </group>
-          <group string="Linked document exceptions" groups="mg_voyage_settlement_evidence.group_voyage_settlement"
-                 invisible="not document_exceptions">
+          <group string="Documents blocking approval" groups="mg_voyage_settlement_evidence.group_voyage_settlement" invisible="not document_exceptions">
             <field name="document_exceptions" nolabel="1" readonly="1"/>
           </group>
-          <group string="Current approval status">
-            <field name="review_status" widget="badge"/><field name="review_message" invisible="not review_message"/>
-            <field name="approved_at"/><field name="approver_id"/>
+          <group string="Approval record and validity">
+            <field name="review_status" widget="badge" string="Approval validity"/><field name="review_message" invisible="not review_message" string="Review findings"/>
+            <field name="approved_at" string="Approval date and time"/><field name="approver_id" string="Approving reviewer"/>
           </group>
         </sheet>
       </form>
@@ -55,8 +52,7 @@
     <field name="inherit_id" ref="mg_voyage_settlement_evidence.voyage_settlement_button"/>
     <field name="arch" type="xml">
       <xpath expr="//button[@name='action_mg_settlement_documents'][1]" position="after">
-        <button name="action_mg_financial_close_reviews" string="Voyage financial close reviews" type="object"
-             class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
+        <button name="action_mg_financial_close_reviews" string="Voyage financial close reviews" type="object" class="btn btn-outline-primary" groups="mg_voyage_settlement_evidence.group_voyage_settlement"/>
       </xpath>
     </field>
   </record>
