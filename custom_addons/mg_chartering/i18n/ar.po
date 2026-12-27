@@ -1215,3 +1215,80 @@ msgstr "رسائل الموقع الإلكتروني"
 #: model:ir.model.fields,help:mg_chartering.field_mg_charter_fixture__website_message_ids
 msgid "Website communication history"
 msgstr "سجل التواصل عبر الموقع الإلكتروني"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_kanban
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_list
+msgid "Gross Value of Linked Sales Document"
+msgstr "القيمة الإجمالية لمستند البيع المرتبط"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_list
+msgid "Sales Document Currency"
+msgstr "عملة مستند البيع"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_list
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_search
+msgid "Laycan Opening Date"
+msgstr "بداية نافذة جهوزية السفينة (Laycan)"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_list
+msgid "Laycan Cancelling Date"
+msgstr "الموعد النهائي ضمن نافذة الجهوزية (Laycan)"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "<span class=\"o_mg_maritime_eyebrow\">Chartering review · Majestic Global</span>"
+msgstr "<span class=\"o_mg_maritime_eyebrow\">مراجعة التأجير البحري · ماجيستك جلوبل</span>"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Send for Independent Commercial Review"
+msgstr "إرسال للمراجعة التجارية المستقلة"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Approve Commercial Terms"
+msgstr "اعتماد الشروط التجارية"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Fix Charter and Confirm Sales"
+msgstr "تثبيت التأجير وتأكيد البيع"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Open Linked Sales Document"
+msgstr "فتح مستند البيع المرتبط"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Commercial Approval Records"
+msgstr "سجل الاعتماد التجاري"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_form
+msgid "Approval of terms does not confirm the sale. Fixing confirms the linked Sales quotation without issuing an invoice. Billing remains in Sales."
+msgstr "اعتماد الشروط لا يؤكد البيع. تثبيت التأجير يؤكد عرض البيع المرتبط دون إصدار فاتورة. تبقى الفوترة في تطبيق المبيعات."
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_search
+msgid "Commercial Terms Approved, Not Fixed"
+msgstr "شروط معتمدة بانتظار التثبيت"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_search
+msgid "Fixed and Sales Confirmed"
+msgstr "تأجير مثبت وبيع مؤكّد"
+
+#. module: mg_chartering
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_graph
+#: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_pivot
+msgid "Chartering Record Count by Stage and Currency"
+msgstr "عدد سجلات التأجير حسب المرحلة والعملة"

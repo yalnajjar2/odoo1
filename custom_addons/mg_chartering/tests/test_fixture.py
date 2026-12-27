@@ -380,7 +380,7 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
         invoice = quote._create_invoices()
         self.assertEqual(invoice.invoice_line_ids.quantity, 1)
         quote.order_line.write({'qty_delivered': 0})
-        with self.assertRaisesRegex(UserError, 'credit-note'):
+        with self.assertRaisesRegex(UserError, r'credit-note|مسار الإشعار الدائن المصرّح به'):
             quote._create_invoices(final=True)
         quote.order_line.write({'qty_delivered': -1})
         with self.assertRaises(UserError):
@@ -396,7 +396,7 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
         quote.action_draft()
         self.assertEqual(quote.state, 'draft')
         self.assertTrue(quote.order_line.invoice_lines)
-        with self.assertRaisesRegex(UserError, 'without existing invoice history'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, r'without existing invoice history|لا يرتبط بسجل فواتير سابق'), self.cr.savepoint():
             self._fixture(quote=quote, user=self.manager, agreement=False)
         self.assertEqual(quote.order_line.invoice_lines.move_id, invoice)
 
@@ -414,7 +414,7 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
             'price_unit': -50, 'tax_ids': [Command.clear()]})]})
         fixture = self._fix_fixture(self._fixture(quote=quote))
         self.manager.write({'group_ids': [Command.link(self.env.ref('account.group_account_invoice').id)]})
-        with self.assertRaisesRegex(UserError, 'credit-note'):
+        with self.assertRaisesRegex(UserError, r'credit-note|مسار الإشعار الدائن المصرّح به'):
             self._as(quote, self.manager)._create_invoices(final=True)
         self.assertFalse(quote.invoice_ids)
         self.assertFalse(quote.order_line.invoice_lines)
@@ -442,7 +442,7 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
                 ('company_id', 'in', [False, self.company.id])])
             self.assertIn(default_sequence, sequences)
             sequences.write({'active': False})
-            with self.assertRaisesRegex(UserError, 'Configure an available charter fixture sequence'):
+            with self.assertRaisesRegex(UserError, r'Configure an available charter fixture sequence|تسلسل ترقيم متاحًا لتثبيتات التأجير'):
                 self._fixture(quote=quote, agreement=False)
             self.assertFalse(quote.mg_charter_fixture_id)
             self.assertFalse(self._as(self.env['mg.charter.fixture']).search([
