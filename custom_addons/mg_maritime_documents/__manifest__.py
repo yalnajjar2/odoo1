@@ -1,6 +1,6 @@
 {
     'name': 'MG-MMS Controlled Maritime Documents',
-    'version': '19.0.7.0.2',
+    'version': '19.0.7.0.3',
     'license': 'LGPL-3',
     'author': 'Majestic Global',
     'category': 'Operations/Maritime',

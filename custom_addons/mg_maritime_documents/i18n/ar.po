@@ -1161,3 +1161,23 @@ msgstr "سجل الإصدار والمراجعات"
 #: model_terms:ir.ui.view,arch_db:mg_maritime_documents.document_form
 msgid "The document language controls the issued PDF, independently of the operator’s display language."
 msgstr "تحدّد لغة المستند لغة ملف PDF الصادر، بصرف النظر عن لغة واجهة المستخدم."
+
+#. module: mg_maritime_documents
+#: model_terms:ir.ui.view,arch_db:mg_maritime_documents.document_pdf
+msgid "Document reference:"
+msgstr "مرجع المستند:"
+
+#. module: mg_maritime_documents
+#: model_terms:ir.ui.view,arch_db:mg_maritime_documents.document_pdf
+msgid "Voyage:"
+msgstr "الرحلة:"
+
+#. module: mg_maritime_documents
+#: model_terms:ir.ui.view,arch_db:mg_maritime_documents.document_pdf
+msgid "Issued by:"
+msgstr "أصدره:"
+
+#. module: mg_maritime_documents
+#: model_terms:ir.ui.view,arch_db:mg_maritime_documents.document_pdf
+msgid "Issue time (UTC):"
+msgstr "وقت الإصدار بالتوقيت العالمي المنسّق:"
