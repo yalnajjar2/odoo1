@@ -1106,3 +1106,96 @@ msgstr "مشغّل السفينة"
 #: model:ir.model.fields,field_description:mg_vessel_management.field_mg_vessel_history__owner_id
 msgid "Owner"
 msgstr "مالك السفينة"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_list
+msgid "Contractual Effective Start"
+msgstr "بداية السريان التعاقدي"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_list
+msgid "Contractual End Date (Inclusive)"
+msgstr "آخر يوم في السريان التعاقدي"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_list
+msgid "Agreement Version Number"
+msgstr "رقم إصدار الاتفاقية"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Replacement Effective Date"
+msgstr "تاريخ بدء سريان الإصدار البديل"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Previous Agreement Version"
+msgstr "الإصدار السابق للاتفاقية"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Approve Agreement Terms"
+msgstr "اعتماد شروط الاتفاقية"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Activate Approved Agreement Version"
+msgstr "تفعيل الإصدار المعتمد للاتفاقية"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Prepare an Amendment Draft"
+msgstr "إعداد مسودة تعديل"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Value Submitted for Approval"
+msgstr "القيمة المقدّمة للاعتماد"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "<span class=\"o_mg_maritime_eyebrow\">Vessel agreements · Majestic Global</span>"
+msgstr "<span class=\"o_mg_maritime_eyebrow\">اتفاقيات السفن · ماجيستك جلوبل</span>"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_form
+msgid "Approval and activation are separate. A replacement version takes effect from its own contractual start date; it does not rewrite the approved terms of the previous version."
+msgstr "اعتماد الشروط لا يفعّل الإصدار. يبدأ سريان الإصدار البديل من تاريخه التعاقدي، وتبقى الشروط المعتمدة في الإصدار السابق محفوظة."
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_search
+msgid "Approved Versions Awaiting Activation"
+msgstr "إصدارات معتمدة بانتظار التفعيل"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.agreement_search
+msgid "Versions with Activated Status"
+msgstr "إصدارات بحالة مفعّل"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.amendment_form
+msgid "Prepare an Agreement Amendment Draft"
+msgstr "إعداد مسودة تعديل للاتفاقية"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.amendment_form
+msgid "Proposed Effective Start"
+msgstr "بداية السريان المقترحة"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.amendment_form
+msgid "Proposed Last Effective Day"
+msgstr "آخر يوم سريان مقترح"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.amendment_form
+msgid "Create Draft Without Activating"
+msgstr "إنشاء المسودة دون تفعيل"
+
+#. module: mg_vessel_management
+#: model_terms:ir.ui.view,arch_db:mg_vessel_management.amendment_form
+msgid "This creates a draft only. The current version remains in force according to its dates until a separately approved replacement takes effect."
+msgstr "ينشئ هذا الإجراء مسودة فقط. يبقى العمل بالإصدار الحالي وفق تواريخه إلى أن يبدأ سريان بديل معتمد على نحو مستقل."

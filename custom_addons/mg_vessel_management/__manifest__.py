@@ -1,7 +1,7 @@
 {
     'name': 'MG-MMS Vessel 360 and Management Agreements',
     'summary': 'Versioned vessel responsibilities and native operational drilldowns',
-    'version': '19.0.3.0.0',
+    'version': '19.0.3.0.1',
     'author': 'Majestic Global',
     'license': 'LGPL-3',
     'category': 'Operations/Maritime',

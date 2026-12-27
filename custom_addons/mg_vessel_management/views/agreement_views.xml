@@ -5,12 +5,12 @@
         <field name="arch" type="xml">
             <list decoration-muted="state in ['cancelled', 'superseded']" decoration-info="state == 'pending'" decoration-success="state == 'active'">
                 <field name="reference"/>
-                <field name="version_number"/>
+                <field name="version_number" string="Agreement Version Number"/>
                 <field name="agreement_type"/>
                 <field name="vessel_ids" widget="many2many_tags"/>
                 <field name="partner_id"/>
-                <field name="effective_from"/>
-                <field name="effective_until"/>
+                <field name="effective_from" string="Contractual Effective Start"/>
+                <field name="effective_until" string="Contractual End Date (Inclusive)"/>
                 <field name="state" widget="badge"/>
                 <field name="company_id" groups="base.group_multi_company"/>
             </list>
@@ -27,7 +27,7 @@
                 <field name="partner_id"/>
                 <field name="agreement_type"/>
                 <filter name="pending" string="Awaiting Approval" domain="[('state', '=', 'pending')]"/>
-                <filter name="active" string="Activated Versions" domain="[('state', '=', 'active')]"/>
+                <filter name="approved_not_active" string="Approved Versions Awaiting Activation" domain="[('state', '=', 'approved')]"/><filter name="active" string="Versions with Activated Status" domain="[('state', '=', 'active')]"/>
                 <filter name="superseded" string="Superseded Versions" domain="[('state', '=', 'superseded')]"/>
                 <group>
                     <filter name="by_reference" string="Contract" context="{'group_by': 'reference'}"/>
@@ -46,22 +46,23 @@
             <form class="o_mg_vessel_agreement">
                 <header>
                     <button name="action_submit" type="object" string="Submit for Approval" class="oe_highlight" invisible="state not in ['draft', 'rejected']"/>
-                    <button name="action_approve" type="object" string="Approve" invisible="state != 'pending'"/>
+                    <button name="action_approve" type="object" string="Approve Agreement Terms" invisible="state != 'pending'"/>
                     <button name="action_reject" type="object" string="Reject" invisible="state != 'pending'"/>
-                    <button name="action_activate" type="object" string="Activate Version" class="oe_highlight" groups="mg_vessel_management.group_agreement_manager" invisible="state != 'approved'"/>
+                    <button name="action_activate" type="object" string="Activate Approved Agreement Version" class="oe_highlight" groups="mg_vessel_management.group_agreement_manager" invisible="state != 'approved'"/>
                     <button name="action_revise_draft" type="object" string="Return to Draft" invisible="state not in ['pending', 'approved', 'rejected']"/>
-                    <button name="action_new_version" type="object" string="Prepare Amendment" invisible="state != 'active'"/>
+                    <button name="action_new_version" type="object" string="Prepare an Amendment Draft" invisible="state != 'active'"/>
                     <button name="action_cancel" type="object" string="Cancel" invisible="state not in ['draft', 'pending', 'approved', 'rejected']"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,active,superseded"/>
                 </header>
                 <sheet>
-                    <div class="o_mg_agreement_heading">
-                        <span class="o_mg_maritime_eyebrow">MAJESTIC GLOBAL · VESSEL MANAGEMENT</span>
+                    <div class="o_mg_agreement_heading" dir="auto">
+                        <span class="o_mg_maritime_eyebrow">Vessel agreements · Majestic Global</span>
                         <div class="oe_title">
                             <h1><field name="reference" placeholder="Contract reference" readonly="id"/></h1>
                         </div>
-                        <div class="o_mg_agreement_revision"><span>Version</span><field name="version_number" readonly="1" class="oe_inline"/></div>
+                        <div class="o_mg_agreement_revision"><span>Version</span><field name="version_number" readonly="1" class="oe_inline" string="Agreement Version Number"/></div>
                     </div>
+                    <div class="o_mg_agreement_note">Approval and activation are separate. A replacement version takes effect from its own contractual start date; it does not rewrite the approved terms of the previous version.</div>
                     <group>
                         <group>
                             <field name="name" readonly="1"/>
@@ -71,10 +72,10 @@
                             <field name="vessel_ids" widget="many2many_tags" readonly="state not in ['draft', 'rejected']" options="{'no_create': True}"/>
                         </group>
                         <group>
-                            <field name="effective_from" readonly="state not in ['draft', 'rejected']"/>
-                            <field name="effective_until" readonly="state not in ['draft', 'rejected']"/>
-                            <field name="previous_version_id" readonly="1"/>
-                            <field name="superseded_on" readonly="1"/>
+                            <field name="effective_from" readonly="state not in ['draft', 'rejected']" string="Contractual Effective Start"/>
+                            <field name="effective_until" readonly="state not in ['draft', 'rejected']" string="Contractual End Date (Inclusive)"/>
+                            <field name="previous_version_id" readonly="1" string="Previous Agreement Version"/>
+                            <field name="superseded_on" readonly="1" string="Replacement Effective Date"/>
                             <field name="amendment_reason" readonly="state not in ['draft', 'rejected']"/>
                         </group>
                     </group>
@@ -107,7 +108,7 @@
                         </page>
                         <page string="Approval Evidence" name="approval_evidence">
                             <group>
-                                <group><field name="amount" readonly="state not in ['draft', 'rejected']"/><field name="currency_id" readonly="state not in ['draft', 'rejected']"/><field name="approval_department_id" readonly="state not in ['draft', 'rejected']"/><field name="approval_risk_level" readonly="state not in ['draft', 'rejected']"/><field name="approval_budget_reference" readonly="state not in ['draft', 'rejected']"/></group>
+                                <group><field name="amount" readonly="state not in ['draft', 'rejected']" string="Value Submitted for Approval"/><field name="currency_id" readonly="state not in ['draft', 'rejected']"/><field name="approval_department_id" readonly="state not in ['draft', 'rejected']"/><field name="approval_risk_level" readonly="state not in ['draft', 'rejected']"/><field name="approval_budget_reference" readonly="state not in ['draft', 'rejected']"/></group>
                                 <group><field name="approval_request_id" readonly="1"/><field name="approval_valid" readonly="1"/><field name="approval_deadline" readonly="1"/><field name="approval_snapshot_hash" readonly="1"/><field name="activated_by_id" readonly="1"/><field name="activated_at" readonly="1"/></group>
                             </group>
                             <field name="approval_snapshot" widget="json" readonly="1"/>

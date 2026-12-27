@@ -3,9 +3,10 @@
         <field name="name">mg.vessel.agreement.amendment.form</field>
         <field name="model">mg.vessel.agreement.amendment</field>
         <field name="arch" type="xml">
-            <form string="Prepare Contract Amendment">
-                <group><field name="agreement_id" readonly="1"/><field name="effective_from"/><field name="effective_until"/><field name="reason"/></group>
-                <footer><button name="action_create" string="Create Draft Version" type="object" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
+            <form string="Prepare an Agreement Amendment Draft">
+                <div class="alert alert-info">This creates a draft only. The current version remains in force according to its dates until a separately approved replacement takes effect.</div>
+                <group><field name="agreement_id" readonly="1"/><field name="effective_from" string="Proposed Effective Start"/><field name="effective_until" string="Proposed Last Effective Day"/><field name="reason"/></group>
+                <footer><button name="action_create" string="Create Draft Without Activating" type="object" class="btn-primary"/><button string="Cancel" special="cancel" class="btn-secondary"/></footer>
             </form>
         </field>
     </record>
