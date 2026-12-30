@@ -40,6 +40,9 @@ class FinancialClose(models.Model):
     company_id = fields.Many2one(related='voyage_id.company_id', store=True, index=True)
     policy_reference = fields.Char(string='Approved accounting policy reference', required=True)
     review_note = fields.Text(string='Sources and completeness review', required=True)
+    use_contractual_delivery = fields.Boolean(string='Review this voyage’s contractual delivery only', copy=False)
+    contractual_scope_reference = fields.Char(string='Split delivery authorization reference', copy=False)
+    contractual_scope_until = fields.Date(string='Split delivery authorization expires on', copy=False)
     require_freight = fields.Boolean(string='Require freight revenue')
     require_port = fields.Boolean(string='Require port and agent costs')
     require_fuel = fields.Boolean(string='Require fuel costs')
@@ -136,6 +139,61 @@ class FinancialClose(models.Model):
             else:
                 row.document_exceptions = '\n'.join(details) or False
 
+    def _complete_contractual_source(self, model_name, domain):
+        source = self.env[model_name]
+        rows = source.search(domain, order='id')
+        # Only compare counts within this voyage and legal entity. Never use
+        # privileged source data or disclose restricted scope to the caller.
+        if len(rows) != source.sudo().search_count(domain):
+            raise AccessError(_('Source access is incomplete for this user.'))
+        return rows
+
+    def _contractual_allocations(self):
+        return self._complete_contractual_source('mg.voyage.cargo', [
+            ('voyage_id', '=', self.voyage_id.id), ('company_id', '=', self.company_id.id)])
+
+    def _contractual_coverage(self):
+        scope_reference = (self.contractual_scope_reference or '').strip()
+        scope_until = self.contractual_scope_until
+        if not scope_reference or not scope_until or scope_until < fields.Date.today():
+            raise UserError(_('A current, documented authorization is required for the split delivery review.'))
+        allocations = self._contractual_allocations()
+        if not allocations:
+            raise UserError(_('There is no voyage cargo allocation to review.'))
+        quotas = self._complete_contractual_source('mg.maritime.delivery.quota', [
+            ('cargo_id', 'in', allocations.ids), ('company_id', '=', self.company_id.id),
+            ('state', '=', 'approved')])
+        by_cargo = {q.cargo_id.id: q for q in quotas}
+        if len(quotas) != len(allocations) or set(by_cargo) != set(allocations.ids):
+            raise UserError(_('Every current cargo allocation requires an approved delivery quota.'))
+        attributions = self._complete_contractual_source('mg.maritime.delivery.attribution', [
+            ('quota_id', 'in', quotas.ids), ('company_id', '=', self.company_id.id),
+            ('state', '=', 'approved')])
+        coverage = []
+        for cargo in allocations:
+            quota = by_cargo[cargo.id]
+            if (not cargo.has_filed_tally or not (cargo.loaded_weight_tonnes or cargo.loaded_package_count)
+                    or quota.uom_id.compare(quota.quantity, 0) <= 0
+                    or abs(cargo.onboard_weight_tonnes) > 1e-6 or cargo.onboard_package_count):
+                raise UserError(_('Each cargo allocation must have actual loading and full discharge evidence.'))
+            rows = attributions.filtered(lambda entry: entry.quota_id == quota)
+            if not rows or quota.uom_id.compare(sum(rows.mapped('quantity')), quota.quantity) != 0:
+                raise UserError(_('Confirmed customer receipts do not fully cover each approved voyage quota.'))
+            for row in rows:
+                row._check_sources()
+                if not row.snapshot:
+                    raise UserError(_('A receipt allocation has no independent approval snapshot.'))
+            # Preserve the exact evidence, not just quantities. Replacement,
+            # correction or void changes the approved review's live identity.
+            tallies = cargo._effective_tallies(cargo)
+            coverage.append({'cargo_id': cargo.id, 'quota_id': quota.id,
+                             'quota_quantity': quota.quantity, 'uom_id': quota.uom_id.id,
+                             'tally_ids': sorted(tallies.ids),
+                             'attributions': [[row.id, row.snapshot] for row in rows]})
+        return {'authorization_reference': scope_reference,
+                'authorization_until': fields.Date.to_string(scope_until),
+                'allocations': coverage}
+
     def _build_close_evidence(self):
         self.ensure_one()
         voyage = self.voyage_id
@@ -145,25 +203,28 @@ class FinancialClose(models.Model):
         if voyage.state != 'closed' or not event or event.kind != 'administrative_close':
             raise UserError(_('Complete the administrative close before financial close review.'))
 
-        allocations = self.env['mg.voyage.cargo'].search([
-            ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)])
-        shipments = allocations.shipment_id.sorted('id')
-        shipments.check_access('read')
-        if not shipments:
-            raise UserError(_('There is no delivered cargo shipment to review in this pilot.'))
-        coverage = []
-        Evidence = self.env['mg.maritime.delivery.receipt']
-        for shipment in shipments:
-            if shipment.state != 'delivered' or not shipment.mg_customer_receipt_required:
-                raise UserError(_('Each linked shipment must be delivered using independently confirmed customer receipts.'))
-            receipts = Evidence.search([('shipment_id', '=', shipment.id), ('state', '=', 'confirmed')])
-            totals = defaultdict(float)
-            for receipt in receipts:
-                totals[receipt.line_id.id] += receipt.quantity
-            if not shipment.line_ids or any(line.uom_id.compare(totals[line.id], line.quantity) != 0
-                                            for line in shipment.line_ids):
-                raise UserError(_('Confirmed customer receipts do not fully cover a linked shipment.'))
-            coverage.append([shipment.id, fields.Datetime.to_string(shipment.delivered_at), sorted(receipts.ids)])
+        if self.use_contractual_delivery:
+            coverage = self._contractual_coverage()
+        else:
+            allocations = self.env['mg.voyage.cargo'].search([
+                ('voyage_id', '=', voyage.id), ('company_id', '=', voyage.company_id.id)])
+            shipments = allocations.shipment_id.sorted('id')
+            shipments.check_access('read')
+            if not shipments:
+                raise UserError(_('There is no delivered cargo shipment to review in this pilot.'))
+            coverage = []
+            Evidence = self.env['mg.maritime.delivery.receipt']
+            for shipment in shipments:
+                if shipment.state != 'delivered' or not shipment.mg_customer_receipt_required:
+                    raise UserError(_('Each linked shipment must be delivered using independently confirmed customer receipts.'))
+                receipts = Evidence.search([('shipment_id', '=', shipment.id), ('state', '=', 'confirmed')])
+                totals = defaultdict(float)
+                for receipt in receipts:
+                    totals[receipt.line_id.id] += receipt.quantity
+                if not shipment.line_ids or any(line.uom_id.compare(totals[line.id], line.quantity) != 0
+                                                for line in shipment.line_ids):
+                    raise UserError(_('Confirmed customer receipts do not fully cover a linked shipment.'))
+                coverage.append([shipment.id, fields.Datetime.to_string(shipment.delivered_at), sorted(receipts.ids)])
 
         references = self._linked_close_documents()
         missing = set(self._policy_selected()) - set(references.mapped('category'))
@@ -205,7 +266,8 @@ class FinancialClose(models.Model):
                 ],
             })
 
-        return {'scope': 'configured_document_review', 'administrative_event_id': event.id,
+        return {'scope': ('configured_contractual_delivery_review' if self.use_contractual_delivery
+                          else 'configured_document_review'), 'administrative_event_id': event.id,
                 'analytic_account_id': voyage.analytic_account_id.id, 'required_categories': self._policy_selected(),
                 'shipments': coverage, 'documents': evidence}
 
@@ -239,6 +301,12 @@ class FinancialClose(models.Model):
         self.invalidate_recordset(['record_state'])
         if self.record_state != 'draft':
             raise UserError(_('This approval is historic. Prepare a new review if evidence has changed.'))
+        if self.use_contractual_delivery:
+            shipments = self._contractual_allocations().shipment_id.sorted('id')
+            shipments.check_access('read')
+            # Attribution approval and void lock voyage then shipment. The
+            # isolated finance approval must not race a shared receipt change.
+            shipments.lock_for_update()
         payload = self._build_close_evidence()
         return super().write({
             'record_state': 'approved', 'approver_id': self.env.uid,
