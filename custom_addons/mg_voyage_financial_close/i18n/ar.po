@@ -338,3 +338,54 @@ msgstr "نطاق المراجعة والسياسة المحاسبية"
 #: model_terms:ir.ui.view,arch_db:mg_voyage_financial_close.financial_close_form
 msgid "This approval records the reviewed voyage scope. It neither posts journal entries nor locks the accounting period."
 msgstr "يوثّق الاعتماد نطاق الرحلة الذي تمت مراجعته. ولا يرحّل قيودًا محاسبية ولا يقفل الفترة المحاسبية."
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__use_contractual_delivery
+msgid "Review this voyage’s contractual delivery only"
+msgstr "مراجعة التسليم التعاقدي لهذه الرحلة فقط"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__contractual_scope_reference
+msgid "Split delivery authorization reference"
+msgstr "مرجع اعتماد التسليم المجزأ"
+
+#. module: mg_voyage_financial_close
+#: model:ir.model.fields,field_description:mg_voyage_financial_close.field_mg_voyage_financial_close__contractual_scope_until
+msgid "Split delivery authorization expires on"
+msgstr "تاريخ انتهاء اعتماد التسليم المجزأ"
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A current, documented authorization is required for the split delivery review."
+msgstr "يلزم اعتماد ساري المفعول وموثّق لمراجعة التسليم المجزأ."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "There is no voyage cargo allocation to review."
+msgstr "لا يوجد تخصيص حمولة مرتبط بالرحلة لمراجعته."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Every current cargo allocation requires an approved delivery quota."
+msgstr "يلزم اعتماد حصة تسليم لكل تخصيص حمولة حالي."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Each cargo allocation must have actual loading and full discharge evidence."
+msgstr "يلزم دليل على التحميل الفعلي والتفريغ الكامل لكل تخصيص حمولة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "Confirmed customer receipts do not fully cover each approved voyage quota."
+msgstr "لا تغطي إثباتات استلام العميل المؤكدة كامل حصص الرحلة المعتمدة."
+
+#. module: mg_voyage_financial_close
+#. odoo-python
+#: code:addons/mg_voyage_financial_close/models/financial_close.py:0
+msgid "A receipt allocation has no independent approval snapshot."
+msgstr "لا توجد لقطة اعتماد مستقل لتخصيص إثبات الاستلام."

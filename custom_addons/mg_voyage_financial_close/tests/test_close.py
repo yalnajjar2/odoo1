@@ -1,6 +1,8 @@
+from datetime import timedelta
+
 from lxml import etree
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
 from odoo.addons.mg_voyage_settlement_evidence.tests.test_settlement import TestVoyageSettlement
@@ -23,8 +25,8 @@ class TestFinancialClose(TestVoyageSettlement):
             'require_fuel': True, 'require_crew': True, **more
         })
 
-    def _seed_close(self):
-        voyage, fda = self._complete_same_voyage()
+    def _seed_close(self, split=False):
+        voyage, fda = self._complete_same_voyage(split=split)
         sale = self._bill(outgoing=True)
         port = self._bill()
         fuel = self._bill(amount=40)
@@ -199,3 +201,54 @@ class TestFinancialClose(TestVoyageSettlement):
         self.assertFalse(switched.search(scope))
         with self.assertRaises(AccessError), self.cr.savepoint():
             switched.browse(own.id).read(["policy_reference"])
+
+    def test_contractual_split_review_does_not_close_shipment_and_void_invalidates(self):
+        self.manager.group_ids += self.env.ref('mg_maritime_delivery_evidence.group_delivery_reviewer')
+        voyage, _transaction = self._seed_close(split=True)
+        shipment = voyage.cargo_ids.shipment_id
+        other_allocation = shipment.cargo_allocation_ids - voyage.cargo_ids
+        receipt = self.env['mg.maritime.delivery.receipt'].search([('shipment_id', '=', shipment.id)])
+        self.assertEqual((receipt.quantity, shipment.state), (12, 'in_transit'))
+        self._admin_close(voyage)
+        opt_in = {'use_contractual_delivery': True, 'contractual_scope_reference': 'SYNTH-12-8',
+                  'contractual_scope_until': fields.Date.today() + timedelta(days=1)}
+        with self.assertRaisesRegex(UserError, 'Each linked shipment'), self.cr.savepoint():
+            self._as(self._review(voyage), self.approver).action_approve_close()
+        expired = self._review(voyage, **dict(opt_in, contractual_scope_until=fields.Date.today() - timedelta(days=1)))
+        with self.assertRaisesRegex(UserError, 'current, documented authorization'), self.cr.savepoint():
+            self._as(expired, self.approver).action_approve_close()
+        review = self._as(self._review(voyage, **opt_in), self.approver)
+        with self.assertRaisesRegex(UserError, 'Every current cargo allocation'), self.cr.savepoint():
+            review.action_approve_close()
+
+        def quota(allocation, quantity):
+            row = self._as(self.env['mg.maritime.delivery.quota']).create({
+                'cargo_id': allocation.id, 'shipment_id': shipment.id, 'line_id': receipt.line_id.id,
+                'uom_id': receipt.uom_id.id, 'quantity': quantity,
+                'contract_reference': 'SYNTH-CUSTODY-001', 'responsibility_clause': 'Final delivery clause 4',
+            })
+            self._as(row, self.approver).action_approve()
+            return row
+
+        a_quota = quota(voyage.cargo_ids, 12)
+        b_quota = quota(other_allocation, 8)
+        with self.assertRaisesRegex(UserError, 'do not fully cover'), self.cr.savepoint():
+            review.action_approve_close()
+        attribution = self._as(self.env['mg.maritime.delivery.attribution']).create({
+            'quota_id': a_quota.id, 'receipt_id': receipt.id, 'quantity': 12,
+        })
+        self._as(attribution, self.manager).action_approve()
+        move_count = self.env['account.move'].search_count([('company_id', '=', self.company.id)])
+        self.assertTrue(review.action_approve_close())
+        snapshot = review.evidence_snapshot
+        self.assertEqual(snapshot['scope'], 'configured_contractual_delivery_review')
+        self.assertEqual([row['quota_id'] for row in snapshot['shipments']['allocations']], a_quota.ids)
+        self.assertFalse(self.env[attribution._name].search([('quota_id', '=', b_quota.id)]))
+        self.assertEqual(review.review_status, 'current')
+        self.assertEqual(shipment.state, 'in_transit')
+        self.assertEqual(self.env['account.move'].search_count([('company_id', '=', self.company.id)]), move_count)
+        self._as(attribution, self.approver).action_void('Synthetic supporting attribution withdrawn')
+        review.invalidate_recordset(['review_status', 'review_message'])
+        self.assertEqual(review.review_status, 'blocked')
+        self.assertEqual(review.evidence_snapshot, snapshot)
+        self.assertEqual(shipment.state, 'in_transit')
