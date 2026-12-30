@@ -347,3 +347,22 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         self._voyage(analytic_account_id=self.analytic.id)
         with self.assertRaises(UserError):
             self._as(voyage, self.manager).observe_shared_bill_line(line.id, plan_id)
+
+    def test_shared_bill_observation_keeps_foreign_and_company_amounts_separate(self):
+        voyage, _, bill, line = self._shared_bill_fixture()
+        local = self.company.currency_id
+        foreign = self.env.ref('base.EUR') if local != self.env.ref('base.EUR') else self.env.ref('base.USD')
+        foreign.active = True
+        bill.currency_id = foreign
+        # The native rate is quoted in document units per company-currency unit.
+        bill.invoice_currency_rate = 2.0
+        bill.action_post()
+        self.assertEqual(bill.invoice_currency_rate, 2.0)
+        self.assertEqual((line.amount_currency, line.balance), (100.0, 50.0))
+        result = self._as(voyage, self.manager).observe_shared_bill_line(
+            line.id, self.analytic.root_plan_id.id)
+        self.assertEqual(result['line_currency_id'], foreign.id)
+        self.assertEqual(result['company_currency_id'], local.id)
+        self.assertEqual(result['signed_original_line_currency_amount'], 100.0)
+        self.assertEqual(result['signed_original_company_balance'], 50.0)
+        self.assertEqual(float(result['observed_percentage']), 60.0)
