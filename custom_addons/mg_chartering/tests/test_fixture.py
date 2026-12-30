@@ -27,6 +27,35 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
         self.assertTrue(fixture.approval_request_id.decision_ids)
         self.assertFalse(quote.invoice_ids, 'Fixing a fixture must not create a second invoice path.')
 
+    def test_optional_native_credit_gate_blocks_both_confirmation_entry_points(self):
+        fixture = self._fixture()
+        quote = fixture.sale_order_id
+        company = quote.company_id.sudo()  # Configure the synthetic company as its administrator.
+        company.write({'account_use_credit_limit': True,
+                       'mg_block_charter_native_credit_warning': True})
+        partner = quote.partner_id.commercial_partner_id.sudo().with_company(company)
+        partner.credit_limit = 100
+        fixture.action_submit()
+        self._as(fixture, self.approver).action_approve()
+        order = self._as(quote, self.manager).with_context(lang='en_US')
+        self.assertTrue(order.with_company(company).partner_credit_warning)
+        for confirm in (
+            self._as(fixture, self.manager).with_context(lang='en_US').action_fix,
+            order.action_confirm,
+        ):
+            with self.assertRaisesRegex(UserError, 'configured Odoo customer credit limit'), self.cr.savepoint():
+                confirm()
+        self.assertEqual(quote.state, 'draft')
+        self.assertEqual(fixture.state, 'approved')
+        self.assertFalse(quote.invoice_ids)
+        company.account_use_credit_limit = False
+        with self.assertRaisesRegex(UserError, 'Enable the native Odoo credit limit'), self.cr.savepoint():
+            order.action_confirm()
+        company.account_use_credit_limit = True
+        partner.credit_limit = 500
+        order.action_confirm()
+        self.assertEqual(quote.state, 'sale')
+
     def test_submit_and_fix_require_explicit_independent_authority(self):
         fixture = self._fixture()
         fixture.action_submit()

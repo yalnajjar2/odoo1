@@ -252,6 +252,14 @@ class CharterFixture(models.Model):
             if order.state not in ('draft', 'sent'):
                 raise UserError(_('Confirm the fixture only from an unconfirmed Sales quotation.'))
             record._require_approved()
+            company = order.company_id
+            if company.sudo().mg_block_charter_native_credit_warning:
+                if not company.account_use_credit_limit:
+                    raise UserError(_('Enable the native Odoo credit limit before enforcing it for maritime confirmations.'))
+                # Use the native company-specific warning before the quotation transitions.
+                order.invalidate_recordset(['partner_credit_warning'])
+                if order.with_company(company).partner_credit_warning:
+                    raise UserError(_('Maritime confirmation is blocked by the configured Odoo customer credit limit.'))
             if not record.vessel_ids:
                 raise UserError(_('Select at least one fixture vessel.'))
             record._check_related_terms_access()

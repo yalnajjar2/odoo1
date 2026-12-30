@@ -57,6 +57,36 @@ class TestVoyageControl(VoyageFixture, TransactionCase):
         self.assertEqual(first.actual_start, departed)
         self.assertTrue(second.actual_start)
 
+    def test_enforced_itinerary_blocks_out_of_order_execution_and_incomplete_close(self):
+        voyage = self._voyage(enforce_itinerary_completion=True).with_context(lang='en_US')
+        first = voyage.leg_ids
+        first.planned_end = voyage.planned_start + timedelta(days=1)
+        call = self._port_call(voyage, port_id=first.destination_id.id,
+            planned_start=first.planned_end, planned_end=first.planned_end + timedelta(hours=1))
+        second = self.env['mg.voyage.leg'].with_context(lang='en_US').create({
+            'voyage_id': voyage.id, 'sequence': 20,
+            'origin_id': first.destination_id.id, 'destination_id': first.origin_id.id,
+            'planned_start': call.planned_end, 'planned_end': voyage.planned_end,
+        })
+        self._start(voyage)
+        for attempt in (second.action_start, call.action_arrive, voyage.action_complete):
+            with self.assertRaisesRegex(UserError, 'Resolve'), self.cr.savepoint():
+                attempt()
+        self.assertFalse(second.actual_start)
+        self.assertFalse(call.actual_arrival)
+        first.action_start()
+        first.action_complete()
+        with self.assertRaisesRegex(UserError, 'Resolve'), self.cr.savepoint():
+            second.action_start()
+        call.action_cancel()
+        self.assertFalse(call.actual_arrival)
+        self.assertFalse(call.actual_departure)
+        second.action_start()
+        second.action_complete()
+        voyage.action_complete()
+        self.assertEqual(voyage.state, 'completed')
+        self.assertEqual(call.state, 'cancelled')
+
     def test_started_identity_cannot_be_reset_and_reassigned_through_planning(self):
         voyage = self._start(self._voyage())
         start, identity, vessel = voyage.actual_start, voyage.name, voyage.vessel_id

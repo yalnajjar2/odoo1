@@ -2063,3 +2063,24 @@ msgstr "يتطلب دليل الرحلة رحلة موجودة."
 msgid "Weather"
 msgstr "الطقس"
 
+#. module: mg_voyage_control
+#: model:ir.model.fields,field_description:mg_voyage_control.field_mg_voyage__enforce_itinerary_completion
+msgid "Enforce Planned Itinerary"
+msgstr "إلزام تنفيذ خط السير المخطط"
+
+#. module: mg_voyage_control
+#: model:ir.model.fields,help:mg_voyage_control.field_mg_voyage__enforce_itinerary_completion
+msgid "Resolve every planned sailing leg and port call before completing this voyage. Operations must follow planned timing; explicitly cancelled operations remain in the audit trail."
+msgstr "يجب إنهاء مراحل الإبحار وزيارات الموانئ المخططة قبل إكمال الرحلة. تُنفّذ العمليات حسب ترتيبها الزمني، وتبقى العمليات الملغاة صراحةً في سجل التدقيق."
+
+#. module: mg_voyage_control
+#. odoo-python
+#: code:addons/mg_voyage_control/models/voyage.py:1
+msgid "Resolve earlier planned sailing legs and port calls before continuing."
+msgstr "أنهِ مراحل الإبحار وزيارات الموانئ المخططة السابقة قبل المتابعة."
+
+#. module: mg_voyage_control
+#. odoo-python
+#: code:addons/mg_voyage_control/models/voyage.py:1
+msgid "Resolve all planned sailing legs and port calls before completing the voyage."
+msgstr "أنهِ جميع مراحل الإبحار وزيارات الموانئ المخططة قبل إكمال الرحلة."

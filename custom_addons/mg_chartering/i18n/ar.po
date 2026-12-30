@@ -1292,3 +1292,25 @@ msgstr "تأجير مثبت وبيع مؤكّد"
 #: model_terms:ir.ui.view,arch_db:mg_chartering.charter_fixture_pivot
 msgid "Chartering Record Count by Stage and Currency"
 msgstr "عدد سجلات التأجير حسب المرحلة والعملة"
+
+#. module: mg_chartering
+#. odoo-python
+#: code:addons/mg_chartering/models/fixture.py:1
+msgid "Enable the native Odoo credit limit before enforcing it for maritime confirmations."
+msgstr "فعّل الحد الائتماني القياسي في أودو قبل فرضه على التأكيدات البحرية."
+
+#. module: mg_chartering
+#. odoo-python
+#: code:addons/mg_chartering/models/fixture.py:1
+msgid "Maritime confirmation is blocked by the configured Odoo customer credit limit."
+msgstr "تعذّر التأكيد البحري بسبب تجاوز حد ائتمان العميل في أودو."
+
+#. module: mg_chartering
+#: model:ir.model.fields,field_description:mg_chartering.field_res_company__mg_block_charter_native_credit_warning
+msgid "Enforce Customer Credit Limit for Maritime Confirmations"
+msgstr "فرض حد ائتمان العميل على التأكيدات البحرية"
+
+#. module: mg_chartering
+#: model:ir.model.fields,help:mg_chartering.field_res_company__mg_block_charter_native_credit_warning
+msgid "Block maritime quotation confirmation when Odoo raises its native customer credit warning."
+msgstr "يمنع تأكيد العرض البحري عند ظهور تنبيه حد ائتمان العميل القياسي في أودو."
