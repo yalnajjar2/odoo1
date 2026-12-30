@@ -2088,3 +2088,9 @@ msgstr "تجميع حسب نوع الواقعة"
 #: model_terms:ir.ui.view,arch_db:mg_port_agency.port_event_search
 msgid "Group by Actual Day"
 msgstr "تجميع حسب اليوم الفعلي"
+
+#. module: mg_port_agency
+#. odoo-python
+#: code:addons/mg_port_agency/models/accounts.py:37
+msgid "A posted native reversal invalidates this supplier bill as final claim evidence."
+msgstr "يُبطل القيد العكسي المرحّل صلاحية فاتورة المورد هذه لإثبات المطالبة النهائية."

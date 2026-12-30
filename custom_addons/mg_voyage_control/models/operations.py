@@ -138,6 +138,7 @@ class VoyageLeg(models.Model):
                     ('company_id', '=', leg.company_id.id), ('state', '=', 'sailing'),
                 ], limit=1):
                     raise UserError(_('Complete the current sailing leg before starting another.'))
+                leg.voyage_id._mg_require_prior_itinerary(leg)
                 values = {'state': target, 'actual_start': now}
             elif target == 'completed':
                 if leg.state != 'sailing' or leg.voyage_id.state not in ('in_progress', 'suspended'):
@@ -256,6 +257,7 @@ class VoyagePortCall(models.Model):
                     ('company_id', '=', call.company_id.id), ('state', '=', 'arrived'),
                 ], limit=1):
                     raise UserError(_('Record departure from the current port before arriving at another.'))
+                call.voyage_id._mg_require_prior_itinerary(call)
                 values = {'state': target, 'actual_arrival': now}
             elif target == 'departed':
                 if call.state != 'arrived' or call.voyage_id.state not in ('in_progress', 'suspended'):

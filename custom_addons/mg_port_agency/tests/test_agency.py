@@ -286,6 +286,30 @@ class TestAgency(VoyageFixture, TransactionCase):
             reviewer.action_close()
         self.assertEqual(fda.state, 'financial_review')
 
+    def test_posted_unreconciled_native_reversal_invalidates_fda_review(self):
+        fda = self._fda(approve=True)
+        bill = self._native_bill()
+        self._bill_reference(fda, bill)
+        reviewer = self._as(fda, self.manager).with_context(lang='en_US')
+        reversal = bill._reverse_moves([{
+            'date': fields.Date.today(), 'invoice_date': fields.Date.today(),
+        }], cancel=False)
+        self.assertEqual(reversal.state, 'draft')
+        reviewer.action_record_accounting_review('Verified before native reversal was posted')
+        reviews = fda.review_ids
+        original_payment_state = bill.payment_state
+
+        reversal.action_post()
+        self.assertEqual(reversal.state, 'posted')
+        self.assertEqual(bill.state, 'posted')
+        self.assertEqual(bill.payment_state, original_payment_state)
+        with self.assertRaisesRegex(ValidationError, 'posted native reversal'), self.cr.savepoint():
+            reviewer.action_record_accounting_review('Re-review after native reversal')
+        with self.assertRaisesRegex(ValidationError, 'posted native reversal'), self.cr.savepoint():
+            reviewer.action_close()
+        self.assertEqual(fda.state, 'financial_review')
+        self.assertEqual(fda.review_ids, reviews)
+
     def test_charge_rejects_nonfinite_and_boolean(self):
         pda = self._pda()
         for value in (True, float('nan'), float('inf')):

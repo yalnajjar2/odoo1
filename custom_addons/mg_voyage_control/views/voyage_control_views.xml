@@ -20,7 +20,7 @@
             <xpath expr="//header/button[@name='action_close']" position="attributes"><attribute name="string">Record Administrative Close</attribute></xpath>
             <xpath expr="//header/button[@name='action_reopen']" position="attributes"><attribute name="string">Reopen Administrative Review</attribute></xpath>
             <xpath expr="//sheet/group//field[@name='vessel_id' or @name='partner_id' or @name='origin_id' or @name='destination_id' or @name='planned_start' or @name='planned_end' or @name='distance_nm']" position="attributes"><attribute name="readonly">state not in ['draft','planned','rejected']</attribute></xpath>
-            <xpath expr="//field[@name='vessel_id']" position="before"><field name="voyage_type" readonly="state not in ['draft','planned','rejected']"/></xpath>
+            <xpath expr="//field[@name='vessel_id']" position="before"><field name="voyage_type" readonly="state not in ['draft','planned','rejected']"/><field name="enforce_itinerary_completion" readonly="state not in ['draft','planned','rejected']"/></xpath>
             <xpath expr="//field[@name='partner_id']" position="after">
                 <field name="fixture_id" options="{'no_create': True}" readonly="state not in ['draft','planned','rejected']"/>
                 <field name="estimate_id" options="{'no_create': True}" readonly="state not in ['draft','planned','rejected']"/>

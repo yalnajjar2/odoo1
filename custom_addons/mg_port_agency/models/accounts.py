@@ -27,6 +27,13 @@ def invoice_payload(invoice, source):
             or invoice.move_type != 'in_invoice' or invoice.state != 'posted'
             or not isfinite(invoice.amount_total) or invoice.amount_total <= 0):
         raise ValidationError(source.env._('Use a posted positive supplier bill for this company, agent and currency.'))
+    # Check existence for the already-authorized bill even if the reviewer cannot read the reversal.
+    if invoice.env['account.move'].sudo().search_count([
+        ('company_id', '=', source.company_id.id),
+        ('reversed_entry_id', '=', invoice.id),
+        ('state', '=', 'posted'),
+    ], limit=1):
+        raise ValidationError(source.env._('A posted native reversal invalidates this supplier bill as final claim evidence.'))
     return {'id': invoice.id, 'company_id': invoice.company_id.id,
         'partner_id': invoice.partner_id.id, 'currency_id': invoice.currency_id.id,
         'state': invoice.state, 'amount_total': invoice.amount_total,

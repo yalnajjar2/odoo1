@@ -16,6 +16,11 @@ class Voyage(models.Model):
     fixture_id = fields.Many2one('mg.charter.fixture',check_company=True,ondelete='restrict',tracking=True)
     estimate_id = fields.Many2one('mg.voyage.estimate',check_company=True,ondelete='restrict',tracking=True)
     mg_operations_revision = fields.Integer(readonly=True,copy=False,default=0)
+    enforce_itinerary_completion = fields.Boolean(
+        string='Enforce Planned Itinerary', tracking=True,
+        help='Resolve every planned sailing leg and port call before completing this voyage. '
+             'Operations must follow planned timing; explicitly cancelled operations remain in the audit trail.',
+    )
     port_call_ids = fields.One2many('mg.voyage.port.call','voyage_id')
     readiness_ids = fields.One2many('mg.voyage.readiness','voyage_id',readonly=True)
     close_ids = fields.One2many('mg.voyage.close','voyage_id',readonly=True)
@@ -23,7 +28,7 @@ class Voyage(models.Model):
     forecast_ids = fields.One2many('mg.voyage.forecast','voyage_id',readonly=True)
 
     def _approval_material_fields(self):
-        return super()._approval_material_fields() | {'voyage_type','fixture_id','estimate_id','port_call_ids'}
+        return super()._approval_material_fields() | {'voyage_type','fixture_id','estimate_id','port_call_ids','enforce_itinerary_completion'}
 
     def _approval_material_payload(self):
         payload = super()._approval_material_payload()
@@ -34,6 +39,8 @@ class Voyage(models.Model):
         if not any(payload.get(name) for name in optional):
             for name in optional:
                 payload.pop(name, None)
+        if not self.enforce_itinerary_completion:
+            payload.pop('enforce_itinerary_completion', None)
         return payload
 
     def _approval_child_fields(self, name):
@@ -242,10 +249,31 @@ class Voyage(models.Model):
         for v in self:self.env['mg.voyage.readiness']._record(v,'resume',v._mg_readiness_payload())
         return result
 
+    def _mg_has_pending_itinerary(self, planned_before=None):
+        self.ensure_one()
+        if not self.enforce_itinerary_completion:
+            return False
+        # Ask only for existence within the authorized, locked parent voyage.
+        domain = [('voyage_id', '=', self.id), ('company_id', '=', self.company_id.id)]
+        if planned_before is not None:
+            domain.append(('planned_end', '<=', planned_before))
+        return any(self.env[model].sudo().search_count(
+            domain + [('state', 'not in', terminal)], limit=1)
+            for model, terminal in (
+                ('mg.voyage.leg', ('completed', 'cancelled')),
+                ('mg.voyage.port.call', ('departed', 'cancelled')),
+            ))
+
+    def _mg_require_prior_itinerary(self, operation):
+        if self._mg_has_pending_itinerary(planned_before=operation.planned_start):
+            raise UserError(_('Resolve earlier planned sailing legs and port calls before continuing.'))
+
     def action_complete(self):
         self._mg_touch_operations()
         if any(v.leg_ids.filtered(lambda l:l.state=='sailing') or v.port_call_ids.filtered(lambda p:p.state=='arrived') for v in self):
             raise UserError(_('Complete active sea legs and port calls before operational completion.'))
+        if any(voyage._mg_has_pending_itinerary() for voyage in self):
+            raise UserError(_('Resolve all planned sailing legs and port calls before completing the voyage.'))
         return super().action_complete()
 
     def action_close(self):
