@@ -1,9 +1,9 @@
-from unittest import TestCase
+from odoo.tests.common import BaseCase
 
 from ..models.shared_bill import _voyage_axis_ratios
 
 
-class TestSharedBillAxis(TestCase):
+class TestSharedBillAxis(BaseCase):
     def test_native_composite_distribution(self):
         self.assertEqual(_voyage_axis_ratios(
             {'1,3': 20, '1,4': 40, '2,4': 40}, {1: 8, 2: 8, 3: 9, 4: 9}, 8),
