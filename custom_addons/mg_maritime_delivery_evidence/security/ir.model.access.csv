@@ -3,3 +3,5 @@ access_receipt_ops,maritime.delivery.receipt.operations,model_mg_maritime_delive
 access_receipt_review,maritime.delivery.receipt.review,model_mg_maritime_delivery_receipt,group_delivery_reviewer,1,1,0,0
 access_quota_ops,maritime.delivery.quota.operations,model_mg_maritime_delivery_quota,mg_logistics_core.group_logistics_user,1,0,1,0
 access_quota_review,maritime.delivery.quota.review,model_mg_maritime_delivery_quota,group_delivery_reviewer,1,1,0,0
+access_attribution_ops,maritime.delivery.attribution.operations,model_mg_maritime_delivery_attribution,mg_logistics_core.group_logistics_user,1,0,1,0
+access_attribution_review,maritime.delivery.attribution.review,model_mg_maritime_delivery_attribution,group_delivery_reviewer,1,1,0,0

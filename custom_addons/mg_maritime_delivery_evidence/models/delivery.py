@@ -158,7 +158,7 @@ class MaritimeDeliveryReceipt(models.Model):
     def unlink(self):
         raise AccessError(_('Delivery receipt history cannot be deleted.'))
 
-    def _validate_source(self, final_leg):
+    def _validate_source(self, final_leg, *, allow_delivered=False):
         self.ensure_one()
         shipment = self.shipment_id
         shipment.check_access('read')
@@ -168,7 +168,7 @@ class MaritimeDeliveryReceipt(models.Model):
         attachment = self.document_id.attachment_id
         attachment.check_access('read')
         if (not shipment.mg_customer_receipt_required or not shipment.maritime_cargo
-                or shipment.state != 'in_transit'):
+                or shipment.state not in (('in_transit', 'delivered') if allow_delivered else ('in_transit',))):
             raise UserError(_('Receipts apply only to enabled maritime shipments in transit.'))
         if (self.line_id.shipment_id != shipment or not final_leg or self.leg_id != final_leg
                 or final_leg.destination_id != shipment.destination_id or not final_leg.actual_end):
