@@ -25,6 +25,9 @@
               <field name="voyage_id" readonly="id" options="{'no_create': True}"/>
               <field name="policy_reference" readonly="record_state != 'draft'" string="Accounting policy reference"/>
               <field name="review_note" readonly="record_state != 'draft'" string="Evidence and scope reviewed"/>
+              <field name="use_contractual_delivery" readonly="record_state != 'draft'"/>
+              <field name="contractual_scope_reference" invisible="not use_contractual_delivery" required="use_contractual_delivery" readonly="record_state != 'draft'"/>
+              <field name="contractual_scope_until" invisible="not use_contractual_delivery" required="use_contractual_delivery" readonly="record_state != 'draft'"/>
             </group>
             <group string="Required revenue and cost classes">
               <field name="require_freight" readonly="record_state != 'draft'"/>
