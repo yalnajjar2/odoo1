@@ -1,6 +1,6 @@
 {
     'name': 'Majestic Global Maritime',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.5.1',
     'summary': 'Owned fleet, voyage planning and original voyage evidence',
     'license': 'LGPL-3',
     'author': 'Majestic Global',

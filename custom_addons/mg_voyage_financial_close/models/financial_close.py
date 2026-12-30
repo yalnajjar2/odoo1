@@ -168,8 +168,15 @@ class FinancialClose(models.Model):
         references = self._linked_close_documents()
         missing = set(self._policy_selected()) - set(references.mapped('category'))
         if missing:
-            labels = dict(references._fields['category']._description_selection(self.env))
-            raise UserError(_('Missing required accounting classes: %s.', ', '.join(labels[key] for key in sorted(missing))))
+            # Server-side callers may omit lang. Resolve the same locale for
+            # both the message and the displayed accounting categories.
+            locale = self.env.lang or self.env.user.lang or 'en_US'
+            ui_env = self.with_context(lang=locale).env
+            labels = dict(references._fields['category']._description_selection(ui_env))
+            raise UserError(ui_env._(
+                'Missing required accounting classes: %s.',
+                ', '.join(labels[key] for key in sorted(missing)),
+            ))
         evidence = []
         for reference in references:
             reason, statements = self._close_document_result(reference)

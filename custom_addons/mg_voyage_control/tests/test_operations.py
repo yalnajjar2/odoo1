@@ -206,7 +206,7 @@ class TestVoyageControl(VoyageFixture, TransactionCase):
         self.manager.write({'company_ids': [Command.link(self.foreign_company.id)]})
         source = voyage.with_user(self.manager).with_context(
             allowed_company_ids=(self.company | self.foreign_company).ids)
-        with self.assertRaisesRegex(UserError, 'legal entity is permanent'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, r'legal entity is permanent|الكيان القانوني للرحلة ثابت'), self.cr.savepoint():
             source.write({'company_id': self.foreign_company.id,
                 'vessel_id': foreign_vessel.id, 'origin_id': ports[0].id,
                 'destination_id': ports[1].id, 'partner_id': False})

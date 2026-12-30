@@ -9,11 +9,12 @@ class TestFleetUX(TransactionCase):
             "mg_logistics_core.group_logistics_user", "mg_crew_work_rest.group_work_rest_supervisor",
         )]})
         self.env["res.lang"]._activate_lang("ar_001")
-        self.env.ref("base.module_mg_majestic_release")._update_translations(filter_lang="ar_001")
+        for module in ("mg_majestic_release", "mg_crew"):
+            self.env.ref("base.module_" + module)._update_translations(filter_lang="ar_001")
         cases=[
           ("mg_vessel.vessel_form","mg.vessel","form","//field[@name='dwt']","الحمولة الساكنة (طن)","Deadweight (t)"),
           ("maintenance.hr_equipment_view_form","maintenance.equipment","form","//field[@name='mg_target_hours']","عتبة استحقاق الصيانة (س تشغيل)","Maintenance due at running hours (h)"),
-          ("mg_crew.crew_qualification_list","mg.crew.qualification","list","//field[@name='validity']","الصلاحية حسب التاريخ","Date-based validity"),
+          ("mg_crew.crew_qualification_list","mg.crew.qualification","list","//field[@name='validity']","السريان بحسب التاريخ","Validity by date"),
           ("mg_crew_work_rest.work_rest_form","mg.crew.work.rest","form","//field[@name='duration_hours']","المدة المسجّلة (س:د)","Recorded duration (h:mm)"),
         ]
         for view, model, kind, field_xpath, ar,en in cases:
