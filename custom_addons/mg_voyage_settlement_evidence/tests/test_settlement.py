@@ -92,7 +92,7 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         self.assertTrue(statement.is_reconciled)
         return statement
 
-    def _complete_same_voyage(self):
+    def _complete_same_voyage(self, split=False):
         shipment = self._cargo_shipment()
         self._as(shipment, self.approver).write({'mg_customer_receipt_required': True})
         leg = self._as(self.env['mg.shipment.leg']).create({
@@ -100,7 +100,15 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
             'destination_id': self.destination.id, 'name': 'Synthetic final sea leg', 'mode': 'sea',
         })
         shipment.action_plan()
-        v = self._cargo_voyage(shipment=shipment, analytic_account_id=self.analytic.id)
+        if split:
+            v = self._voyage(with_cargo=False, analytic_account_id=self.analytic.id)
+            other = self._voyage(with_cargo=False, vessel_id=self.vessel_b.id)
+            self._allocation(v, shipment=shipment, weight_tonnes=60, volume_m3=72, planned_package_count=12)
+            self._allocation(other, shipment=shipment, weight_tonnes=40, volume_m3=48, planned_package_count=8)
+            other.action_plan()
+        else:
+            v = self._cargo_voyage(shipment=shipment, analytic_account_id=self.analytic.id)
+        tonnes, units = (60, 12) if split else (100, 20)
         load = self._port_call(v, sequence=10, agent_id=self.agent.id)
         unload = self._port_call(v, sequence=20, port_id=self.destination.id,
                                  planned_start=v.planned_end - timedelta(hours=2),
@@ -125,20 +133,23 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         shipment.action_start()
         leg.actual_start = v.actual_start
         load.action_arrive()
-        self._tally(v.cargo_ids, port_call_id=load.id, weight_tonnes=100, package_count=20).action_file()
+        self._tally(v.cargo_ids, port_call_id=load.id, weight_tonnes=tonnes, package_count=units).action_file()
         load.action_depart()
         v.leg_ids.action_start()
         v.leg_ids.action_complete()
         unload.action_arrive()
-        self._tally(v.cargo_ids, port_call_id=unload.id, event_type='discharging', weight_tonnes=100, package_count=20).action_file()
+        self._tally(v.cargo_ids, port_call_id=unload.id, event_type='discharging', weight_tonnes=tonnes, package_count=units).action_file()
         unload.action_depart()
         v.action_complete()
         leg.actual_end = v.actual_end
-        receipt = self._receipt(shipment, leg, self._doc(shipment, 'SIGNED-FINAL-01'), 20,
+        receipt = self._receipt(shipment, leg, self._doc(shipment, 'SIGNED-FINAL-01'), units,
                                 received_at=fields.Datetime.now())
         self._as(receipt, self.approver).action_confirm()
-        shipment.action_deliver()
-        self.assertEqual(shipment.state, 'delivered')
+        if split:
+            self.assertEqual(shipment.state, 'in_transit')
+        else:
+            shipment.action_deliver()
+            self.assertEqual(shipment.state, 'delivered')
         self.assertEqual(v.cargo_ids.shipment_id, shipment)
         return v, fda
 

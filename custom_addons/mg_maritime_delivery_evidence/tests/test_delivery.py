@@ -188,7 +188,7 @@ class TestMaritimeCustomerReceipt(CargoFixture, TransactionCase):
         self.assertEqual(voyage.state, 'completed')
 
     def test_06_contractual_delivery_quotas_are_independent_and_bounded(self):
-        shipment, _leg = self._transit()
+        shipment, final_leg = self._transit()
         line = shipment.line_ids
         first = self._voyage(with_cargo=False)
         second = self._voyage(with_cargo=False, vessel_id=self.vessel_b.id)
@@ -229,6 +229,50 @@ class TestMaritimeCustomerReceipt(CargoFixture, TransactionCase):
         self.assertEqual(shipment.state, 'in_transit')
         self.assertFalse(self.env['mg.maritime.delivery.receipt'].search_count([
             ('shipment_id', '=', shipment.id)]))
+        moves = self.env['account.move'].search_count([])
+        pod_a = self._receipt(shipment, final_leg, self._doc(shipment, 'ATTR-FIRST'), 14)
+        pod_b = self._receipt(shipment, final_leg, self._doc(shipment, 'ATTR-SECOND'), 6)
+        for receipt in pod_a | pod_b:
+            self._as(receipt, self.approver).action_confirm()
+
+        def attribution(quota, receipt, quantity):
+            return self._as(self.env['mg.maritime.delivery.attribution']).create({
+                'quota_id': quota.id, 'receipt_id': receipt.id, 'quantity': quantity,
+            })
+
+        other, other_leg = self._transit()
+        wrong = self._receipt(other, other_leg, self._doc(other, 'ATTR-OTHER'), 2)
+        with self.assertRaisesRegex(ValidationError, 'share the shipment'), self.cr.savepoint():
+            attribution(first_quota, wrong, 2)
+        separation = attribution(first_quota, pod_a, 12)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self._as(separation, self.approver).action_approve()
+        approved_a = self._as(separation, self.manager)
+        self.assertTrue(approved_a.action_approve())
+        self.assertTrue(approved_a.action_approve())
+        self.assertEqual(approved_a.snapshot['voyage_id'], first.id)
+        self.assertEqual(approved_a.snapshot['receipt_leg_id'], final_leg.id)
+        self.assertEqual(approved_a.snapshot['quantity'], 12)
+        with self.assertRaisesRegex(ValidationError, 'already has an active'), self.cr.savepoint():
+            self._as(attribution(first_quota, pod_a, 1), self.manager).action_approve()
+        with self.assertRaisesRegex(ValidationError, 'exceeds'), self.cr.savepoint():
+            self._as(attribution(second_quota, pod_a, 3), self.manager).action_approve()
+        with self.assertRaisesRegex(ValidationError, 'exceeds'), self.cr.savepoint():
+            self._as(attribution(first_quota, pod_b, 1), self.manager).action_approve()
+        self.assertTrue(self._as(attribution(second_quota, pod_a, 2), self.manager).action_approve())
+        self.assertTrue(shipment.action_deliver())
+        b_part = self._as(attribution(second_quota, pod_b, 6), self.manager)
+        self.assertTrue(b_part.action_approve())
+        snapshot = b_part.snapshot
+        with self.assertRaises(UserError), self.cr.savepoint():
+            b_part.action_void('Correction must be independent')
+        self.assertTrue(self._as(b_part, self.approver).action_void('Duplicate allocation reconciliation'))
+        self.assertEqual(b_part.state, 'void')
+        self.assertEqual(b_part.snapshot, snapshot)
+        self.assertEqual(pod_b.state, 'confirmed')
+        self.assertTrue(self._as(attribution(second_quota, pod_b, 6), self.manager).action_approve())
+        self.assertEqual(shipment.state, 'delivered')
+        self.assertEqual(self.env['account.move'].search_count([]), moves)
         self.approver.write({
             'group_ids': [Command.link(self.env.ref('mg_maritime_security.group_vessel_restricted').id)],
             'mg_allowed_vessel_ids': [Command.set(self.vessel.ids)],
