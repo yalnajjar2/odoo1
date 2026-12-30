@@ -7,7 +7,7 @@ from odoo.exceptions import AccessError, UserError
 from .settlement import REVIEW
 
 
-def _voyage_axis_ratios(distribution, account_roots, root_plan_id):
+def _voyage_axis_ratios(distribution, account_roots, root_plan_id, *, require_shared=True):
     """Each native composite key may contain at most one account per root."""
     ratios = {}
     if not isinstance(distribution, dict) or not distribution:
@@ -32,7 +32,7 @@ def _voyage_axis_ratios(distribution, account_roots, root_plan_id):
             raise ValueError
         account_id = ids[roots.index(root_plan_id)]
         ratios[account_id] = ratios.get(account_id, Decimal(0)) + ratio
-    if sum(ratios.values()) != 100 or len(ratios) < 2:
+    if sum(ratios.values()) != 100 or (require_shared and len(ratios) < 2):
         raise ValueError
     return ratios
 
@@ -46,6 +46,10 @@ class Voyage(models.Model):
         The plan is explicitly nominated by the reviewer, not a company policy.
         The result has no linkage to settlement evidence, posting or financial close.
         """
+        observation, _ratios = self._contractual_bill_source(line_id, root_plan_id, require_shared=True)
+        return observation
+
+    def _contractual_bill_source(self, line_id, root_plan_id, *, require_shared=False):
         self.ensure_one()
         self.check_access('read')
         self.vessel_id.check_access('read')
@@ -100,19 +104,21 @@ class Voyage(models.Model):
             raise UserError(bad)
         roots = {account.id: account.root_plan_id.id for account in accounts}
         try:
-            ratios = _voyage_axis_ratios(distribution, roots, plan.id)
+            ratios = _voyage_axis_ratios(distribution, roots, plan.id, require_shared=require_shared)
         except ValueError:
             raise UserError(bad) from None
         if analytic.id not in ratios:
             raise UserError(bad)
         # Include hidden and archived voyages; only disclose that the nominated source is ineligible.
         voyage_model = self.with_context(active_test=False)
+        voyages = {}
         for account_id in ratios:
             domain = [('company_id', '=', self.company_id.id), ('analytic_account_id', '=', account_id)]
             accessible = voyage_model.search(domain, limit=2)
             if len(accessible) != 1 or voyage_model.sudo().search_count(domain, limit=2) != 1:
                 raise UserError(bad)
             accessible.vessel_id.check_access('read')
+            voyages[accessible.id] = ratios[account_id]
         return {
             'kind': 'observed_native_analytic_percentage',
             'root_plan_id': plan.id,
@@ -122,4 +128,4 @@ class Voyage(models.Model):
             'company_currency_id': line.company_currency_id.id,
             'signed_original_line_currency_amount': line.amount_currency,
             'line_currency_id': line.currency_id.id,
-        }
+        }, voyages

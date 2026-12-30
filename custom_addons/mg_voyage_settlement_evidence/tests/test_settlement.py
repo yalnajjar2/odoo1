@@ -380,3 +380,61 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         self.assertEqual(result['signed_original_line_currency_amount'], 100.0)
         self.assertEqual(result['signed_original_company_balance'], 50.0)
         self.assertEqual(float(result['observed_percentage']), 60.0)
+
+    def test_contractual_bill_direct_and_independent_review(self):
+        voyage, _, bill, line = self._shared_bill_fixture()
+        line.analytic_distribution = {str(self.analytic.id): 100}
+        bill.action_post()
+        plan = self.analytic.root_plan_id.id
+        maker = self._as(voyage, self.manager)
+        with self.assertRaises(UserError):
+            maker.request_contractual_bill_evidence(line.id, plan, '', 'Acceptance-1')
+        snapshot = (bill.write_date, line.write_date, bill.amount_residual)
+        self.assertTrue(maker.request_contractual_bill_evidence(line.id, plan, 'Contract-1', 'Acceptance-1'))
+        with self.assertRaises(AccessError):
+            maker.review_contractual_bill_evidence(line.id, True)
+        self.maker.group_ids |= self.manager.group_ids
+        reviewer = self._as(voyage, self.maker)
+        proof = reviewer.inspect_contractual_bill_evidence(line.id, plan)
+        self.assertEqual(proof['acceptance_reference'], 'Acceptance-1')
+        reviewed = reviewer.review_contractual_bill_evidence(line.id, True)
+        self.assertEqual(reviewed['reviewed_by_id'], self.maker.id)
+        self.assertEqual(float(reviewed['invoice_amounts'][str(voyage.id)]), line.amount_currency)
+        self.assertEqual(snapshot, (bill.write_date, line.write_date, bill.amount_residual))
+
+    def test_contractual_bill_shared_rounding_and_reversal(self):
+        voyage, other, bill, line = self._shared_bill_fixture()
+        line.price_unit = 100.01
+        line.analytic_distribution = {key: 50 for key in line.analytic_distribution}
+        bill.action_post()
+        plan = self.analytic.root_plan_id.id
+        maker = self._as(voyage, self.manager)
+        self.assertTrue(maker.request_contractual_bill_evidence(line.id, plan, 'Contract-2', 'Acceptance-2'))
+        amounts = maker.inspect_contractual_bill_evidence(line.id, plan)['invoice_amounts']
+        self.assertEqual(float(amounts[str(min(voyage.id, other.id))]), 50.01)
+        self.assertEqual(float(amounts[str(max(voyage.id, other.id))]), 50)
+        reversal = bill._reverse_moves([{'invoice_date': fields.Date.today()}])
+        reversal.action_post()
+        with self.assertRaises(UserError):
+            maker.inspect_contractual_bill_evidence(line.id, plan)
+
+    def test_contractual_bill_source_drift_and_audited_withdrawal(self):
+        voyage, _, bill, line = self._shared_bill_fixture()
+        bill.action_post()
+        plan = self.analytic.root_plan_id.id
+        maker = self._as(voyage, self.manager)
+        maker.request_contractual_bill_evidence(line.id, plan, 'Contract-3', 'Acceptance-3')
+        proof = maker.inspect_contractual_bill_evidence(line.id, plan)
+        self.assertEqual(proof['kind'], 'manual_contract_service_attestation')
+        self.assertEqual(proof['account_id'], line.account_id.id)
+        self.assertEqual(proof['quantity'], str(line.quantity))
+        line.analytic_distribution = {str(self.analytic.id): 100}
+        with self.assertRaises(UserError):
+            maker.inspect_contractual_bill_evidence(line.id, plan)
+        self.maker.group_ids |= self.manager.group_ids
+        reviewer = self._as(voyage, self.maker)
+        self.assertTrue(reviewer.withdraw_contractual_bill_attestation(line.id, 'Source changed'))
+        audit = self.env['mg.voyage.contractual.bill.evidence'].sudo().search([('line_id', '=', line.id)])
+        self.assertEqual(audit.void_reason, 'Source changed')
+        self.assertEqual(audit.voided_by_id, self.maker)
+        self.assertEqual(audit.source_snapshot['distribution'], proof['distribution'])
