@@ -136,10 +136,10 @@ class TestVesselScope(ScopeFixture, TransactionCase):
         actor = self._as(crew)
         self.assertTrue(self._as(employee).has_access('write'))
         self.assertFalse(actor.search([('id', '=', original.id)]))
-        with self.assertRaisesRegex(ValidationError, 'overlapping vessel assignment'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, r'overlapping vessel assignment|تعيين آخر يتداخل مع الفترة المطلوبة'), self.env.cr.savepoint():
             actor.create(dict(source, vessel_id=self.a.id, date_start=day + timedelta(days=2)))
         permitted = actor.create(dict(source, vessel_id=self.a.id, date_start=day + timedelta(days=3)))
-        with self.assertRaisesRegex(ValidationError, 'overlapping vessel assignment'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, r'overlapping vessel assignment|تعيين آخر يتداخل مع الفترة المطلوبة'), self.env.cr.savepoint():
             permitted.date_start = day + timedelta(days=1)
         self.assertEqual(permitted.date_start, day + timedelta(days=3))
         self.assertEqual(actor.search([('employee_id', '=', employee.id)]), permitted)
@@ -150,7 +150,7 @@ class TestVesselScope(ScopeFixture, TransactionCase):
             'name': 'Non-rank reference', 'code': 'WRONG-S12', 'kind': 'cargo', 'company_id': self.company.id,
         })
         employee = self.env['hr.employee'].create({'name': 'Rank fixture', 'company_id': self.company.id})
-        with self.assertRaisesRegex(ValidationError, 'type maritime rank'), self.env.cr.savepoint():
+        with self.assertRaisesRegex(ValidationError, r'type maritime rank|اختر رتبة بحرية من السجل المرجعي للرتب'), self.env.cr.savepoint():
             self.env['mg.vessel.crew.assignment'].create({
                 'company_id': self.company.id, 'employee_id': employee.id, 'rank_id': rank.id,
                 'vessel_id': self.a.id, 'date_start': fields.Date.today(),

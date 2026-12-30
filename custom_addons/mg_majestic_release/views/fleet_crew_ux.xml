@@ -4,12 +4,6 @@
         <field name="model">mg.vessel</field>
         <field name="inherit_id" ref="mg_vessel.vessel_form"/>
         <field name="arch" type="xml">
-            <xpath expr="//sheet/group/group[field[@name='imo_number']]" position="attributes">
-                <attribute name="string">Vessel identity</attribute>
-            </xpath>
-            <xpath expr="//sheet/group/group[field[@name='registry_port_id']]" position="attributes">
-                <attribute name="string">Registration and classification</attribute>
-            </xpath>
             <xpath expr="//sheet/group/group/field[@name='code']" position="attributes">
                 <attribute name="string">Internal vessel code</attribute>
             </xpath>
@@ -39,12 +33,6 @@
             </xpath>
             <xpath expr="//page//group/group/field[@name='dwt']" position="attributes">
                 <attribute name="string">Deadweight (t)</attribute>
-            </xpath>
-            <xpath expr="//page//group/group/field[@name='gross_tonnage']" position="attributes">
-                <attribute name="string">Gross tonnage (GT)</attribute>
-            </xpath>
-            <xpath expr="//page//group/group/field[@name='net_tonnage']" position="attributes">
-                <attribute name="string">Net tonnage (NT)</attribute>
             </xpath>
             <xpath expr="//page//group/group/field[@name='beam_m']" position="attributes">
                 <attribute name="string">Beam (m)</attribute>
@@ -130,9 +118,6 @@
             <xpath expr="//group[field[@name='mg_vessel_id']]/field[@name='mg_component_ids']" position="attributes">
                 <attribute name="string">Equipment components</attribute>
             </xpath>
-            <xpath expr="//button[@name='action_mg_evaluate']" position="attributes">
-                <attribute name="string">Check maintenance due</attribute>
-            </xpath>
             <xpath expr="//field[@name='mg_component_ids']/list/field[@name='mg_critical']" position="attributes">
                 <attribute name="string">Critical component</attribute>
             </xpath>
@@ -148,9 +133,6 @@
             </xpath>
             <xpath expr="//group[field[@name='mg_trigger_key']]" position="attributes">
                 <attribute name="string">Maintenance trigger</attribute>
-            </xpath>
-            <xpath expr="//group[field[@name='mg_previous_id']]" position="attributes">
-                <attribute name="string">Maintenance request sequence</attribute>
             </xpath>
             <xpath expr="//sheet/group/field[@name='mg_trigger_key']" position="attributes">
                 <attribute name="string">Trigger identifier</attribute>
@@ -192,9 +174,6 @@
             <xpath expr="//sheet/group/group/field[@name='valid_until']" position="attributes">
                 <attribute name="string">Valid until</attribute>
             </xpath>
-            <xpath expr="//sheet/group/group/field[@name='validity']" position="attributes">
-                <attribute name="string">Date-based validity</attribute>
-            </xpath>
             <xpath expr="//header/field[@name='state']" position="attributes">
                 <attribute name="string">Evidence review status</attribute>
             </xpath>
@@ -225,12 +204,6 @@
             </xpath>
             <xpath expr="//list/field[@name='valid_until']" position="attributes">
                 <attribute name="string">Valid until</attribute>
-            </xpath>
-            <xpath expr="//list/field[@name='validity']" position="attributes">
-                <attribute name="string">Date-based validity</attribute>
-            </xpath>
-            <xpath expr="//list/field[@name='state']" position="attributes">
-                <attribute name="string">Evidence review status</attribute>
             </xpath>
         </field>
     </record>

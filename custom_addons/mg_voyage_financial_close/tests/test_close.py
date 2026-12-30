@@ -1,3 +1,5 @@
+from lxml import etree
+
 from odoo import Command
 from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import tagged
@@ -95,8 +97,20 @@ class TestFinancialClose(TestVoyageSettlement):
         voyage, _transaction = self._seed_close()
         self._admin_close(voyage)
         review = self._review(voyage, require_insurance=True)
-        with self.assertRaisesRegex(UserError, 'Missing required accounting classes'), self.cr.savepoint():
-            self._as(review, self.approver).action_approve_close()
+        self.env['res.lang']._activate_lang('ar_001')
+        for module in (MODULE, 'mg_voyage_settlement_evidence'):
+            self.env.ref('base.module_' + module)._update_translations(filter_lang='ar_001')
+        self.approver.lang = 'ar_001'
+        action = self._as(review, self.approver)
+        for context, expected in (
+            ({'lang': None}, 'فئات محاسبية مطلوبة لم تُستوفَ: تكلفة التأمين.'),
+            ({'lang': 'en_US'}, 'Missing required accounting classes: Insurance cost.'),
+            ({'lang': 'ar_001'}, 'فئات محاسبية مطلوبة لم تُستوفَ: تكلفة التأمين.'),
+        ):
+            with self.subTest(context=context):
+                with self.assertRaises(UserError) as error, self.cr.savepoint():
+                    action.with_context(**context).action_approve_close()
+                self.assertEqual(str(error.exception), expected)
         self.assertEqual(review.record_state, 'draft')
         with self.assertRaises(AccessError), self.cr.savepoint():
             self._review(voyage, record_state='approved')
@@ -113,8 +127,15 @@ class TestFinancialClose(TestVoyageSettlement):
         view = self.env.ref(MODULE + '.financial_close_form')
         self.assertIn('مراجعة الإقفال المالي للرحلة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
         self.assertIn('Voyage financial close review', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
-        self.assertIn('استثناءات المستندات المرتبطة', model.with_context(lang='ar_001').get_view(view.id, 'form')['arch'])
-        self.assertIn('Linked document exceptions', model.with_context(lang='en_US').get_view(view.id, 'form')['arch'])
+        for lang, label in (
+            ('ar_001', 'المستندات التي تمنع الاعتماد'),
+            ('en_US', 'Documents blocking approval'),
+        ):
+            arch = etree.fromstring(model.with_context(lang=lang).get_view(view.id, 'form')['arch'])
+            groups = arch.xpath('//group[field[@name="document_exceptions"]]')
+            self.assertEqual(len(groups), 1)
+            self.assertEqual(groups[0].get('string'), label)
+            self.assertEqual(groups[0].get('invisible'), 'not document_exceptions')
 
     def test_document_exceptions_are_specific_and_finance_only(self):
         self.env['res.lang']._activate_lang('ar_001')

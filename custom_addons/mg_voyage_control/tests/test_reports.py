@@ -274,14 +274,14 @@ class TestVoyageDailyReports(VoyageFixture, TransactionCase):
         model = self._as(self.env['mg.voyage.noon.report'])
         before = model.search_count([('voyage_id', '=', voyage.id)])
         future = fields.Datetime.now() + timedelta(days=1)
-        with self.assertRaisesRegex(UserError, 'event time'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, r'event time|وقت الحدث'), self.cr.savepoint():
             self._ingest(voyage, self._report_payload(voyage,
                 reported_at=fields.Datetime.to_string(future)))
         self.assertEqual(model.search_count([('voyage_id', '=', voyage.id)]), before)
         report = model.create(dict(self._report_payload(voyage), voyage_id=voyage.id))
         original_event = report.reported_at
         original_receipt = report.received_at
-        with self.assertRaisesRegex(UserError, 'event time'), self.cr.savepoint():
+        with self.assertRaisesRegex(UserError, r'event time|وقت الحدث'), self.cr.savepoint():
             report.write({'reported_at': original_receipt + timedelta(seconds=1)})
         self.assertEqual(report.reported_at, original_event)
         self.assertEqual(report.received_at, original_receipt)

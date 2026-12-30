@@ -430,10 +430,21 @@ class TestAgency(VoyageFixture, TransactionCase):
         self.env.ref('base.module_mg_port_agency')._update_translations(filter_lang='ar_001')
         view_id = self.env.ref('mg_port_agency.port_event_search').id
         events = self._as(self.env['mg.voyage.event'])
-        for lang, title, label in (
-            ('en_US', 'Search Recorded Port Facts', 'Actual Occurrence Date'),
-            ('ar_001', 'البحث في وقائع الميناء المسجّلة', 'تاريخ الواقعة الفعلي'),
-        ):
+        extension = self.env.ref(
+            'mg_majestic_release.view_port_fact_search_context_ux', raise_if_not_found=False,
+        )
+        if extension and extension.active:
+            self.env.ref('base.module_mg_majestic_release')._update_translations(filter_lang='ar_001')
+            labels = (
+                ('en_US', 'Search port facts and services', 'Date of actual occurrence'),
+                ('ar_001', 'البحث في وقائع الميناء وخدماته', 'تاريخ وقوع الحدث فعليًا'),
+            )
+        else:
+            labels = (
+                ('en_US', 'Search Recorded Port Facts', 'Actual Occurrence Date'),
+                ('ar_001', 'البحث في وقائع الميناء المسجّلة', 'تاريخ الواقعة الفعلي'),
+            )
+        for lang, title, label in labels:
             view = events.with_context(lang=lang).get_view(view_id=view_id, view_type='search')
             root = etree.fromstring(view['arch'])
             self.assertEqual(root.get('string'), title)
