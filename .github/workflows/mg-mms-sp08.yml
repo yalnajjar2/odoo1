@@ -126,6 +126,22 @@ jobs:
           if test -f .runtime/sp08-claim-ui-fixture.json; then
             .venv/bin/python scripts/sp08_claim_ui_seed.py --cleanup --database mg_mms_sp08_test_ci_maritime
           fi
+      - name: Native delivery quota and receipt attribution reviewer screens in English and Arabic
+        if: matrix.profile == 'maritime'
+        env:
+          NODE_PATH: ${{ github.workspace }}/.runtime/browser/node_modules
+        run: |
+          export PATH="$PWD/.runtime/browser/node_modules/.bin:$PATH"
+          mkdir -p .runtime/delivery-browser .runtime/delivery-chrome-bin
+          chrome="$(node -p 'require("playwright").chromium.executablePath()')"
+          ln -s "$chrome" .runtime/delivery-chrome-bin/chromium
+          export PATH="$PWD/.runtime/delivery-chrome-bin:$PATH"
+          bash scripts/runtime_odoo.sh -d mg_mms_sp08_test_delivery_browser --without-demo=all \
+            -i mg_maritime_delivery_evidence --test-enable --test-tags mg_contractual_browser \
+            --screenshots="$PWD/.runtime/delivery-browser" --stop-after-init \
+            --logfile=.runtime/delivery-browser/native-odoo.log
+          grep -F '0 failed, 0 error(s) of 2 tests' .runtime/delivery-browser/native-odoo.log
+          test "$(find .runtime/delivery-browser -name '*.png' | wc -l)" -ge 4
       - name: Preserve exact released SP08 calculations and authority
         if: matrix.profile == 'maritime'
         run: .venv/bin/python scripts/sp08_claim_preservation.py --database mg_mms_sp08_test_preservation_ci
@@ -149,6 +165,8 @@ jobs:
             .runtime/sp08-claim-preservation.json
             .runtime/sp08-claim-preservation-baseline-install.log
             .runtime/sp08-claim-preservation-current-upgrade.log
+            .runtime/delivery-browser/native-odoo.log
+            .runtime/delivery-browser/**/*.png
             .runtime/sp08-claim-ui/results.json
             .runtime/sp08-claim-ui/*.png
             .runtime/sp08-claim-ui-server.log
