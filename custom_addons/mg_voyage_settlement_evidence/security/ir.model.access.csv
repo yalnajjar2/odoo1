@@ -1,2 +1,3 @@
 id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
 access_mg_voyage_settlement,mg.voyage.settlement.document,model_mg_voyage_settlement_document,group_voyage_settlement,1,0,1,0
+access_mg_voyage_contractual_bill_evidence_internal,mg.voyage.contractual.bill.evidence internal only,model_mg_voyage_contractual_bill_evidence,base.group_user,0,0,0,0
