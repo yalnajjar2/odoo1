@@ -1,4 +1,82 @@
 <odoo>
+    <record id="quota_staff_list" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.quota.staff.list</field><field name="model">mg.maritime.delivery.quota</field>
+        <field name="arch" type="xml"><list delete="0" duplicate="0">
+            <field name="voyage_id"/>
+            <field name="shipment_id" string="Source shipment"/>
+            <field name="line_id" string="Shipment cargo line"/>
+            <field name="contract_reference" string="Contract reference"/>
+            <field name="quantity" string="Contractual quantity"/>
+            <field name="uom_id" string="Shipment line unit"/>
+            <field name="state" widget="badge" decoration-success="state == 'approved'"/>
+        </list></field>
+    </record>
+    <record id="quota_staff_form" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.quota.staff.form</field><field name="model">mg.maritime.delivery.quota</field>
+        <field name="arch" type="xml"><form delete="0" duplicate="0" string="Contractual delivery quotas">
+            <header>
+                <button name="action_approve" type="object" string="Approve after independent review" class="oe_highlight" groups="mg_maritime_delivery_evidence.group_delivery_reviewer" invisible="not id or state != 'draft'"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet>
+                <p class="text-muted">Record the quantity assigned to this voyage under the contract. Saved records cannot be edited.</p>
+                <group>
+                    <field name="shipment_id" string="Source shipment" readonly="id" options="{'no_create': True}"/>
+                    <field name="cargo_id" string="Voyage cargo allocation" readonly="id" domain="[('shipment_id','=',shipment_id)]" options="{'no_create': True}"/>
+                    <field name="line_id" string="Shipment cargo line" readonly="id" domain="[('shipment_id','=',shipment_id)]" options="{'no_create': True}"/>
+                    <field name="uom_id" string="Shipment line unit" readonly="id" options="{'no_create': True}"/>
+                    <field name="quantity" string="Contractual quantity" readonly="id"/>
+                    <field name="contract_reference" string="Contract reference" readonly="id"/>
+                    <field name="responsibility_clause" string="Final delivery responsibility clause" readonly="id"/>
+                </group>
+                <group string="Independent review" invisible="state == 'draft'">
+                    <field name="reviewer_id" string="Reviewed by"/><field name="approved_at" string="Approval time"/>
+
+                </group>
+            </sheet>
+        </form></field>
+    </record>
+    <record id="quota_staff_action" model="ir.actions.act_window">
+        <field name="name">Contractual delivery quotas</field><field name="res_model">mg.maritime.delivery.quota</field>
+        <field name="view_mode">list,form</field><field name="domain">[('shipment_id','=',active_id)]</field><field name="context">{'default_shipment_id': active_id}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('quota_staff_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('quota_staff_form')})]"/>
+    </record>
+    <record id="attribution_staff_list" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.attribution.staff.list</field><field name="model">mg.maritime.delivery.attribution</field>
+        <field name="arch" type="xml"><list delete="0" duplicate="0">
+            <field name="voyage_id"/>
+            <field name="quota_id" string="Approved contractual quota"/>
+            <field name="receipt_id" string="Confirmed final customer receipt"/>
+            <field name="quantity" string="Attributed quantity in quota unit"/>
+            <field name="state" widget="badge" decoration-success="state == 'approved'"/>
+        </list></field>
+    </record>
+    <record id="attribution_staff_form" model="ir.ui.view">
+        <field name="name">mg.maritime.delivery.attribution.staff.form</field><field name="model">mg.maritime.delivery.attribution</field>
+        <field name="arch" type="xml"><form delete="0" duplicate="0" string="Final receipt attributions">
+            <header>
+                <button name="action_approve" type="object" string="Approve after independent review" class="oe_highlight" groups="mg_maritime_delivery_evidence.group_delivery_reviewer" invisible="not id or state != 'draft'"/>
+                <field name="state" widget="statusbar"/>
+            </header>
+            <sheet>
+                <p class="text-muted">Use the confirmed final customer receipt, not a carrier custody handoff. Saved records cannot be edited.</p>
+                <group>
+                    <field name="quota_id" string="Approved contractual quota" readonly="id" domain="[('state','=','approved'),('shipment_id','=',context.get('active_id'))]" options="{'no_create': True}"/>
+                    <field name="receipt_id" string="Confirmed final customer receipt" readonly="id" domain="[('state','=','confirmed'),('shipment_id','=',context.get('active_id'))]" options="{'no_create': True}"/>
+                    <field name="quantity" string="Attributed quantity in quota unit" readonly="id"/>
+                </group>
+                <group string="Independent review" invisible="state == 'draft'">
+                    <field name="reviewer_id" string="Reviewed by"/><field name="approved_at" string="Approval time"/>
+                    <field name="void_reason" string="Reason for voiding" invisible="state != 'void'"/>
+                </group>
+            </sheet>
+        </form></field>
+    </record>
+    <record id="attribution_staff_action" model="ir.actions.act_window">
+        <field name="name">Final receipt attributions</field><field name="res_model">mg.maritime.delivery.attribution</field>
+        <field name="view_mode">list,form</field><field name="domain">[('quota_id.shipment_id','=',active_id)]</field><field name="context">{}</field>
+        <field name="view_ids" eval="[(5, 0, 0), (0, 0, {'view_mode': 'list', 'view_id': ref('attribution_staff_list')}), (0, 0, {'view_mode': 'form', 'view_id': ref('attribution_staff_form')})]"/>
+    </record>
     <record id="receipt_list" model="ir.ui.view">
         <field name="name">mg.maritime.delivery.receipt.list</field>
         <field name="model">mg.maritime.delivery.receipt</field>
@@ -59,6 +137,8 @@
                         <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>
                         <button name="action_mg_customer_receipts" string="Customer delivery receipts" type="object"
                                 class="btn btn-outline-primary" invisible="not mg_customer_receipt_required"/>
+                        <button name="%(quota_staff_action)d" type="action" string="Contractual delivery quotas" groups="mg_logistics_core.group_logistics_user" class="btn btn-outline-primary"/>
+                        <button name="%(attribution_staff_action)d" type="action" string="Final receipt attributions" groups="mg_logistics_core.group_logistics_user" class="btn btn-outline-primary"/>
                     </group>
                 </page>
             </xpath>
@@ -79,6 +159,8 @@
                         <field name="mg_customer_receipt_required" invisible="1" groups="!mg_maritime_delivery_evidence.group_delivery_reviewer"/>
                         <button name="action_mg_customer_receipts" string="Customer delivery receipts" type="object"
                                 class="btn btn-outline-primary" invisible="not mg_customer_receipt_required"/>
+                        <button name="%(quota_staff_action)d" type="action" string="Contractual delivery quotas" groups="mg_logistics_core.group_logistics_user" class="btn btn-outline-primary"/>
+                        <button name="%(attribution_staff_action)d" type="action" string="Final receipt attributions" groups="mg_logistics_core.group_logistics_user" class="btn btn-outline-primary"/>
                     </group>
                 </page>
             </xpath>
