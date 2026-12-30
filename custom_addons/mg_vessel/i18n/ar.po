@@ -177,7 +177,7 @@ msgstr "العلم"
 #. module: mg_vessel
 #: model:ir.model.fields,field_description:mg_vessel.field_mg_vessel__gross_tonnage
 msgid "Gross Tonnage"
-msgstr "الحمولة الإجمالية"
+msgstr "الحمولة الإجمالية (GT)"
 
 #. module: mg_vessel
 #: model:ir.model.fields,field_description:mg_vessel.field_mg_vessel__history_ids
@@ -264,7 +264,7 @@ msgstr "الاسم"
 #. module: mg_vessel
 #: model:ir.model.fields,field_description:mg_vessel.field_mg_vessel__net_tonnage
 msgid "Net Tonnage"
-msgstr "الحمولة الصافية"
+msgstr "الحمولة الصافية (NT)"
 
 #. module: mg_vessel
 #: model:ir.model.fields.selection,name:mg_vessel.selection__mg_vessel__operational_state__operating

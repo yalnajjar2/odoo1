@@ -419,7 +419,7 @@ msgstr "الوكيل المعيّن"
 #: model:ir.model.fields,field_description:mg_port_agency.field_mg_port_fda__appointment_id
 #: model:ir.model.fields,field_description:mg_port_agency.field_mg_port_pda__appointment_id
 msgid "Appointment"
-msgstr "الموعد"
+msgstr "تعيين الوكيل"
 
 #. module: mg_port_agency
 #. odoo-python
@@ -988,7 +988,7 @@ msgstr "الحسابات النهائية لمصروفات الميناء"
 #: model:ir.actions.act_window,name:mg_port_agency.action_fda
 #: model_terms:ir.ui.view,arch_db:mg_port_agency.fda_form model_terms:ir.ui.view,arch_db:mg_port_agency.fda_list
 msgid "Final Disbursement Claim"
-msgstr "مطالبة المصروفات النهائية"
+msgstr "المطالبة النهائية بمصروفات الميناء"
 
 #. module: mg_port_agency
 #: model:ir.model,name:mg_port_agency.model_mg_port_fda
@@ -1495,13 +1495,13 @@ msgstr "الحسابات التقديرية"
 #: model:ir.actions.act_window,name:mg_port_agency.action_pda
 #: model_terms:ir.ui.view,arch_db:mg_port_agency.pda_form model_terms:ir.ui.view,arch_db:mg_port_agency.pda_list
 msgid "Proforma Disbursement Account"
-msgstr "حساب المصروفات التقديري"
+msgstr "حساب مصروفات الميناء التقديري"
 
 #. module: mg_port_agency
 #. odoo-python
 #: code:addons/mg_port_agency/models/agency.py:274
 msgid "Proforma Disbursement Accounts"
-msgstr "حسابات المصروفات التقديرية"
+msgstr "حسابات مصروفات الميناء التقديرية"
 
 #. module: mg_port_agency
 #: model:ir.model,name:mg_port_agency.model_mg_port_pda
@@ -1765,7 +1765,7 @@ msgstr "الحالة"
 #. module: mg_port_agency
 #: model:ir.model.fields.selection,name:mg_port_agency.selection__mg_voyage_event__agency_event_kind__sof
 msgid "Statement of Facts Entry"
-msgstr "بند بيان الوقائع"
+msgstr "بند في بيان الوقائع"
 
 #. module: mg_port_agency
 #: model:ir.model.fields,help:mg_port_agency.field_mg_port_account_mixin__activity_state
