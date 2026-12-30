@@ -30,10 +30,10 @@ class TestCharterFixture(CharterFixture, AccountTestInvoicingCommon):
     def test_optional_native_credit_gate_blocks_both_confirmation_entry_points(self):
         fixture = self._fixture()
         quote = fixture.sale_order_id
-        company = quote.company_id
+        company = quote.company_id.sudo()  # Configure the synthetic company as its administrator.
         company.write({'account_use_credit_limit': True,
                        'mg_block_charter_native_credit_warning': True})
-        partner = quote.partner_id.commercial_partner_id.with_company(company)
+        partner = quote.partner_id.commercial_partner_id.sudo().with_company(company)
         partner.credit_limit = 100
         fixture.action_submit()
         self._as(fixture, self.approver).action_approve()
