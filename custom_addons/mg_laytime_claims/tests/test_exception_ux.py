@@ -48,3 +48,20 @@ class TestMaritimeExceptionUX(TransactionCase):
         locale = etree.fromstring(raw_form.encode())
         self.assertEqual(locale.xpath("//page[.//field[@name='current_residual']]/@groups"),
                          ['mg_laytime_claims.group_claim_finance'])
+
+    def test_eyebrow_headings_translate_with_native_markup(self):
+        checks = (
+            ('mg_laytime_claims.claim_form', 'Commercial claims · Majestic Global',
+             'المطالبات التجارية · ماجيستك جلوبل'),
+            ('mg_laytime_claims.case_form', 'Contractual laytime · Majestic Global',
+             'مدة السماح التعاقدية · ماجيستك جلوبل'),
+            ('mg_general_cargo.cargo_survey_form', 'Cargo survey and securing · Majestic Global',
+             'معاينة الحمولة وتثبيتها · ماجيستك جلوبل'),
+        )
+        if self.env['ir.module.module']._get('mg_general_cargo').state != 'installed':
+            checks = checks[:2]
+        for xmlid, en, ar in checks:
+            for lang, heading in (('en_US', en), ('ar_001', ar)):
+                with self.subTest(view=xmlid, language=lang):
+                    view = self._arch(xmlid, 'form', lang)
+                    self.assertEqual(view.xpath('//span[@class="o_mg_cargo_eyebrow"]/text()'), [heading])

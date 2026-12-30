@@ -14,20 +14,20 @@ class TestMaritimeVisual(HttpCase):
         self.env['ir.module.module'].search([
             ('state', '=', 'installed'), ('name', '=like', 'mg_%'),
         ])._update_translations(filter_lang='ar_001')
-        company = self.env.company
-        company.name = 'الأسطول التجريبي / Demo Fleet'
-        vessel_type = self.env['mg.vessel.type'].create({
+        company = self.env['res.company'].create({'name': 'الأسطول التجريبي / Demo Fleet'})
+        fixture = self.env['mg.vessel'].with_company(company).env
+        vessel_type = fixture['mg.vessel.type'].create({
             'name': 'General Cargo / بضائع عامة', 'company_id': company.id,
             'block_critical_maintenance': False,
         })
-        vessels = self.env['mg.vessel'].create([
+        vessels = fixture['mg.vessel'].create([
             {'name': 'السفينة النموذجية 01 / Horizon', 'code': 'MG-UX-01', 'company_id': company.id,
              'vessel_type_id': vessel_type.id, 'operational_state': 'available'},
             {'name': 'السفينة النموذجية 02 / Meridian', 'code': 'MG-UX-02', 'company_id': company.id,
              'vessel_type_id': vessel_type.id, 'operational_state': 'maintenance'},
         ])
         country = self.env.ref('base.my')
-        locations = self.env['mg.location'].create([
+        locations = fixture['mg.location'].create([
             {'name': 'ميناء تجريبي أ / Port A', 'code': 'UI-PA', 'kind': 'port', 'company_id': company.id,
              'country_id': country.id},
             {'name': 'ميناء تجريبي ب / Port B', 'code': 'UI-PB', 'kind': 'port', 'company_id': company.id,
@@ -35,23 +35,28 @@ class TestMaritimeVisual(HttpCase):
         ])
         for number, day in enumerate((-2, 2), start=1):
             start = fields.Datetime.now() + timedelta(days=day)
-            voyage = self.env['mg.voyage'].with_company(company).create({
+            voyage = fixture['mg.voyage'].create({
                 'name': f'MG-DEMO-{number:02d}', 'company_id': company.id, 'vessel_id': vessels[0].id,
                 'origin_id': locations[0].id, 'destination_id': locations[1].id,
                 'planned_start': start, 'planned_end': start + timedelta(hours=8),
             })
             voyage.action_plan()
         empty_company = self.env['res.company'].create({'name': 'شركة اختبار إضافية / Empty Fleet'})
-        certificate_type = self.env['mg.marine.certificate.type'].create({
+        certificate_type = fixture['mg.marine.certificate.type'].create({
             'name': 'Test certificate', 'code': 'DEMO-CERT', 'company_id': company.id,
         })
         today = fields.Date.today()
         for days, ref in ((-1, 'DEMO-EXPIRED'), (3, 'DEMO-DUE')):
-            self.env['mg.vessel.certificate'].create({
+            fixture['mg.vessel.certificate'].create({
                 'vessel_id': vessels[0].id, 'certificate_type_id': certificate_type.id,
                 'reference': ref, 'company_id': company.id,
                 'valid_from': today - timedelta(days=10), 'valid_until': today + timedelta(days=days),
             })
+        company_domain = [('company_id', '=', company.id)]
+        self.assertEqual(fixture['mg.vessel'].search_count(company_domain), 2)
+        self.assertEqual(fixture['mg.vessel'].search_count(
+            company_domain + [('operational_state', '=', 'available')],
+        ), 1)
         action = self.env.ref('mg_maritime_dashboard.action_maritime_control_center')
         for variant, lang, direction, size, cols in (
             ('mobile-ar', 'ar_001', 'rtl', '390,844', 2),
