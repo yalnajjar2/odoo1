@@ -2071,8 +2071,8 @@ msgstr "مراجعة المطالبة"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
-msgid "Commercial claims · Majestic Global"
-msgstr "المطالبات التجارية · ماجيستك جلوبل"
+msgid "<span class=\"o_mg_cargo_eyebrow\">Commercial claims · Majestic Global</span>"
+msgstr "<span class=\"o_mg_cargo_eyebrow\">المطالبات التجارية · ماجيستك جلوبل</span>"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.claim_form
@@ -2185,8 +2185,8 @@ msgstr "حسب مرحلة المطالبة"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form
-msgid "Contractual laytime · Majestic Global"
-msgstr "مدة السماح التعاقدية · ماجيستك جلوبل"
+msgid "<span class=\"o_mg_cargo_eyebrow\">Contractual laytime · Majestic Global</span>"
+msgstr "<span class=\"o_mg_cargo_eyebrow\">مدة السماح التعاقدية · ماجيستك جلوبل</span>"
 
 #. module: mg_laytime_claims
 #: model_terms:ir.ui.view,arch_db:mg_laytime_claims.case_form

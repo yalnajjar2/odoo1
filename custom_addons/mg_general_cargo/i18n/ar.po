@@ -2046,8 +2046,8 @@ msgstr "بيانات التحميل أو التفريغ المسجّلة"
 
 #. module: mg_general_cargo
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
-msgid "Cargo survey and securing · Majestic Global"
-msgstr "معاينة الحمولة وتثبيتها · ماجيستك جلوبل"
+msgid "<span class=\"o_mg_cargo_eyebrow\">Cargo survey and securing · Majestic Global</span>"
+msgstr "<span class=\"o_mg_cargo_eyebrow\">معاينة الحمولة وتثبيتها · ماجيستك جلوبل</span>"
 
 #. module: mg_general_cargo
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_survey_form
