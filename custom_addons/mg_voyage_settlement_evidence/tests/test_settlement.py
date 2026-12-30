@@ -417,3 +417,24 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         reversal.action_post()
         with self.assertRaises(UserError):
             maker.inspect_contractual_bill_evidence(line.id, plan)
+
+    def test_contractual_bill_source_drift_and_audited_withdrawal(self):
+        voyage, _, bill, line = self._shared_bill_fixture()
+        bill.action_post()
+        plan = self.analytic.root_plan_id.id
+        maker = self._as(voyage, self.manager)
+        maker.request_contractual_bill_evidence(line.id, plan, 'Contract-3', 'Acceptance-3')
+        proof = maker.inspect_contractual_bill_evidence(line.id, plan)
+        self.assertEqual(proof['kind'], 'manual_contract_service_attestation')
+        self.assertEqual(proof['account_id'], line.account_id.id)
+        self.assertEqual(proof['quantity'], str(line.quantity))
+        line.analytic_distribution = {str(self.analytic.id): 100}
+        with self.assertRaises(UserError):
+            maker.inspect_contractual_bill_evidence(line.id, plan)
+        self.maker.group_ids |= self.manager.group_ids
+        reviewer = self._as(voyage, self.maker)
+        self.assertTrue(reviewer.withdraw_contractual_bill_attestation(line.id, 'Source changed'))
+        audit = self.env['mg.voyage.contractual.bill.evidence'].sudo().search([('line_id', '=', line.id)])
+        self.assertEqual(audit.void_reason, 'Source changed')
+        self.assertEqual(audit.voided_by_id, self.maker)
+        self.assertEqual(audit.source_snapshot['distribution'], proof['distribution'])
