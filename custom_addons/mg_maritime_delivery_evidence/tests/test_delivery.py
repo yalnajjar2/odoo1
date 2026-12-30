@@ -186,3 +186,61 @@ class TestMaritimeCustomerReceipt(CargoFixture, TransactionCase):
         self.assertTrue(shipment.action_deliver())
         self.assertEqual(shipment.state, 'delivered')
         self.assertEqual(voyage.state, 'completed')
+
+    def test_06_contractual_delivery_quotas_are_independent_and_bounded(self):
+        shipment, _leg = self._transit()
+        line = shipment.line_ids
+        first = self._voyage(with_cargo=False)
+        second = self._voyage(with_cargo=False, vessel_id=self.vessel_b.id)
+        a = self._allocation(first, shipment=shipment, weight_tonnes=60, volume_m3=72,
+                             planned_package_count=12)
+        b = self._allocation(second, shipment=shipment, weight_tonnes=40, volume_m3=48,
+                             planned_package_count=8)
+        first.action_plan()
+        second.action_plan()
+        quotas = self._as(self.env['mg.maritime.delivery.quota'])
+
+        def draft(cargo, quantity, **extra):
+            return quotas.create({
+                'cargo_id': cargo.id, 'shipment_id': shipment.id, 'line_id': line.id,
+                'uom_id': line.uom_id.id, 'quantity': quantity,
+                'contract_reference': 'SYNTH-CONTRACT-001',
+                'responsibility_clause': 'Section 4: final customer delivery duty',
+                **extra,
+            })
+
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            draft(a, 12, state='approved')
+        first_quota = draft(a, 12)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            first_quota.action_approve()
+        self.assertTrue(self._as(first_quota, self.approver).action_approve())
+        self.assertTrue(self._as(first_quota, self.approver).action_approve())
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            self._as(first_quota, self.approver).write({'quantity': 13})
+        wrong_quota = draft(b, 9)
+        with self.assertRaisesRegex(ValidationError, 'cannot exceed'), self.cr.savepoint():
+            self._as(wrong_quota, self.approver).action_approve()
+        self.assertEqual(wrong_quota.state, 'draft')
+        second_quota = draft(b, 8)
+        self.assertTrue(self._as(second_quota, self.approver).action_approve())
+        self.assertEqual(first_quota.approved_line_quantity, 20)
+        self.assertEqual(second_quota.approved_rounding, line.uom_id.rounding)
+        self.assertEqual(shipment.state, 'in_transit')
+        self.assertFalse(self.env['mg.maritime.delivery.receipt'].search_count([
+            ('shipment_id', '=', shipment.id)]))
+        self.approver.write({
+            'group_ids': [Command.link(self.env.ref('mg_maritime_security.group_vessel_restricted').id)],
+            'mg_allowed_vessel_ids': [Command.set(self.vessel.ids)],
+            'company_ids': [Command.link(self.foreign_company.id)],
+        })
+        review_model = self._as(self.env[quotas._name], self.approver)
+        self.assertFalse(review_model.env.user.has_group('mg_maritime_security.group_fleet_wide'))
+        ids = (first_quota | second_quota).ids
+        self.assertEqual(review_model.search([('id', 'in', ids)]).ids, first_quota.ids)
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            review_model.browse(second_quota.id).action_approve()
+        foreign = review_model.with_context(allowed_company_ids=self.foreign_company.ids)
+        self.assertFalse(foreign.search([('id', 'in', ids)]))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            foreign.browse(first_quota.id).action_approve()
