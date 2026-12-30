@@ -69,6 +69,8 @@ msgstr "الكمية المستلمة"
 
 #. module: mg_maritime_delivery_evidence
 #: model:ir.model.fields,field_description:mg_maritime_delivery_evidence.field_mg_maritime_delivery_receipt__reviewer_id
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
 msgid "Reviewed by"
 msgstr "المراجع"
 
@@ -79,6 +81,8 @@ msgstr "تاريخ المراجعة"
 
 #. module: mg_maritime_delivery_evidence
 #: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_receipt__state__draft
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_quota__state__draft
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_attribution__state__draft
 msgid "Draft"
 msgstr "مسودة"
 
@@ -320,3 +324,139 @@ msgstr "يمكن تسجيل الاستلام الجزئي. لإثبات اكتم
 #: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
 msgid "Link the signed receipt to the cargo line it covers, not to the port tally."
 msgstr "اربط محضر الاستلام الموقّع ببند البضاعة الذي يغطيه، لا بمحضر العدّ في الميناء."
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Source shipment"
+msgstr "الشحنة الأصلية"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Shipment cargo line"
+msgstr "بند حمولة الشحنة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Contract reference"
+msgstr "مرجع العقد"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Contractual quantity"
+msgstr "الكمية المسندة تعاقديًا"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Shipment line unit"
+msgstr "وحدة قياس بند الشحنة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+#: model:ir.actions.act_window,name:mg_maritime_delivery_evidence.quota_staff_action
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+msgid "Contractual delivery quotas"
+msgstr "حصص التسليم التعاقدية"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Approve after independent review"
+msgstr "اعتماد بعد المراجعة المستقلة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Record the quantity assigned to this voyage under the contract. Saved records cannot be edited."
+msgstr "سجّل الكمية المسندة إلى هذه الرحلة بموجب العقد. لا يمكن تعديل السجل بعد حفظه."
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Voyage cargo allocation"
+msgstr "تخصيص الحمولة للرحلة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+msgid "Final delivery responsibility clause"
+msgstr "بند مسؤولية التسليم النهائي"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Independent review"
+msgstr "المراجعة المستقلة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.quota_staff_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Approval time"
+msgstr "وقت الاعتماد"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Approved contractual quota"
+msgstr "حصة التسليم التعاقدية المعتمدة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Confirmed final customer receipt"
+msgstr "محضر استلام العميل النهائي المعتمد"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_list
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Attributed quantity in quota unit"
+msgstr "الكمية المسندة بوحدة قياس الحصة"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+#: model:ir.actions.act_window,name:mg_maritime_delivery_evidence.attribution_staff_action
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.shipment_receipts_form
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.cargo_shipment_receipts_form
+msgid "Final receipt attributions"
+msgstr "إسناد محاضر الاستلام النهائية"
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Use the confirmed final customer receipt, not a carrier custody handoff. Saved records cannot be edited."
+msgstr "استخدم محضر استلام العميل النهائي المعتمد، لا محضر انتقال العهدة بين الناقلين. لا يمكن تعديل السجل بعد حفظه."
+
+
+#. module: mg_maritime_delivery_evidence
+#: model_terms:ir.ui.view,arch_db:mg_maritime_delivery_evidence.attribution_staff_form
+msgid "Reason for voiding"
+msgstr "سبب الإبطال"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_quota__state__approved
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_attribution__state__approved
+msgid "Approved"
+msgstr "معتمد"
+
+#. module: mg_maritime_delivery_evidence
+#: model:ir.model.fields.selection,name:mg_maritime_delivery_evidence.selection__mg_maritime_delivery_attribution__state__void
+msgid "Void"
+msgstr "مُبطل"
