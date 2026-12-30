@@ -93,6 +93,20 @@ class TestMaritimeVisual(HttpCase):
                             throw Error('Follow-up headline is not localized: ' + alerts.textContent);
                         const lateRow = alerts.querySelector('[data-attention="late_departures"] .o_mg_maritime_voyage');
                         if (!lateRow || !lateRow.textContent.includes('MG-DEMO-01')) throw Error('Expected real overdue voyage');
+                        const alertsStyle = getComputedStyle(alerts);
+                        if (parseFloat(alertsStyle.borderInlineStartWidth) <=
+                            parseFloat(alertsStyle.borderInlineEndWidth))
+                            throw Error('Follow-up section has lost its leading-edge indicator');
+                        const followupButton = alerts.querySelector('.o_mg_maritime_text_button');
+                        const followupBounds = followupButton.getBoundingClientRect();
+                        if (followupBounds.width < 44 || followupBounds.height < 44)
+                            throw Error('Follow-up touch target too small');
+                        if (window.innerWidth <= 420) {{
+                            const date = lateRow.querySelector('time');
+                            const detail = lateRow.querySelector('.o_mg_maritime_voyage_main');
+                            if (!date || date.getBoundingClientRect().top < detail.getBoundingClientRect().bottom)
+                                throw Error('Follow-up date does not stack on narrow screens');
+                        }}
                         const certificate = alerts.querySelector('[data-attention="due"] .o_mg_maritime_voyage');
                         if (!certificate || !certificate.textContent.includes('DEMO-DUE') ||
                             !certificate.querySelector('time').textContent.trim())

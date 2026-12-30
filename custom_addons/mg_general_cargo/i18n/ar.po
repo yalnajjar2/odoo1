@@ -469,7 +469,7 @@ msgstr "يجب أن ينتمي اتفاق التأجير وشحنة البضائ
 #. odoo-python
 #: code:addons/mg_general_cargo/models/cargo.py:431
 msgid "Cargo hatch must match the selected hold and vessel."
-msgstr "يجب أن تتطابق فتحة البضائع مع العنبر والسفينة المحددين."
+msgstr "يجب أن تتطابق فتحة العنبر مع العنبر والسفينة المحدَّدين."
 
 #. module: mg_general_cargo
 #. odoo-python
@@ -1020,7 +1020,7 @@ msgstr "المناولة والحالة"
 #. module: mg_general_cargo
 #: model:ir.model.fields,field_description:mg_general_cargo.field_mg_voyage_cargo__has_filed_tally
 msgid "Has Filed Tally"
-msgstr "له محضر عد مسجل"
+msgstr "له محضر تعداد مُودَع"
 
 #. module: mg_general_cargo
 #: model:ir.model.fields,field_description:mg_general_cargo.field_mg_voyage_cargo__hatch_id
@@ -1041,7 +1041,7 @@ msgstr "العنبر"
 #. module: mg_general_cargo
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_allocation_search
 msgid "Hold Not Assigned"
-msgstr "دون عنبر مخصص"
+msgstr "لم يُخصَّص عنبر"
 
 #. module: mg_general_cargo
 #: model:ir.model.fields,field_description:mg_general_cargo.field_ir_attachment__id
@@ -1364,7 +1364,7 @@ msgstr "إعداد تصحيح معاينة"
 #. module: mg_general_cargo
 #: model_terms:ir.ui.view,arch_db:mg_general_cargo.cargo_tally_correction_form
 msgid "Prepare Tally Correction"
-msgstr "إعداد تصحيح تعداد"
+msgstr "إعداد تصحيح محضر التعداد"
 
 #. module: mg_general_cargo
 #: model:ir.model.fields,field_description:mg_general_cargo.field_mg_cargo_survey__previous_id

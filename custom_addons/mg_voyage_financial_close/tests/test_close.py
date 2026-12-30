@@ -173,3 +173,29 @@ class TestFinancialClose(TestVoyageSettlement):
         self.maker.group_ids -= self.env.ref('mg_voyage_settlement_evidence.group_voyage_settlement')
         with self.assertRaises(AccessError):
             self._as(review, self.maker).read(['document_exceptions'])
+
+
+    def test_close_reviews_intersect_vessel_and_active_company_scope(self):
+        own = self._review(self._voyage(with_legs=False, with_cargo=False))
+        other_vessel = self._review(self._voyage(
+            with_legs=False, with_cargo=False, vessel_id=self.vessel_b.id))
+        self.approver.write({
+            "group_ids": [Command.link(self.env.ref(
+                "mg_maritime_security.group_vessel_restricted").id)],
+            "mg_allowed_vessel_ids": [Command.set(self.vessel.ids)],
+            "company_ids": [Command.link(self.foreign_company.id)],
+        })
+        model = self._as(self.env[own._name], self.approver)
+        self.assertFalse(model.env.user.has_group("mg_maritime_security.group_fleet_wide"))
+        scope = [("id", "in", (own | other_vessel).ids)]
+        self.assertEqual(model.search(scope).ids, own.ids)
+        self.assertEqual(
+            model.browse(own.id).read(["policy_reference"])[0]["policy_reference"],
+            "SYNTH-FIN-01",
+        )
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            model.browse(other_vessel.id).read(["policy_reference"])
+        switched = model.with_context(allowed_company_ids=self.foreign_company.ids)
+        self.assertFalse(switched.search(scope))
+        with self.assertRaises(AccessError), self.cr.savepoint():
+            switched.browse(own.id).read(["policy_reference"])

@@ -333,7 +333,7 @@ msgstr "السفينة المحفوظة في النطاق"
 #. module: mg_maritime_documents
 #: model:ir.model.fields.selection,name:mg_maritime_documents.selection__mg_maritime_document_type__kind__manifest
 msgid "Cargo Manifest"
-msgstr "بيان الحمولة"
+msgstr "بيان حمولة السفينة"
 
 #. module: mg_maritime_documents
 #: model:ir.model.fields.selection,name:mg_maritime_documents.selection__mg_maritime_document_type__kind__survey
@@ -990,7 +990,7 @@ msgstr "أدخل عنوان المستند ومحتواه الكامل للمر�
 #. module: mg_maritime_documents
 #: model:ir.model.fields.selection,name:mg_maritime_documents.selection__mg_maritime_document_type__kind__tally
 msgid "Tally Sheet"
-msgstr "كشف حصر البضائع"
+msgstr "كشف تعداد البضائع"
 
 #. module: mg_maritime_documents
 #. odoo-python
