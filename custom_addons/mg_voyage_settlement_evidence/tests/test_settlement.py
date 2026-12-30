@@ -308,6 +308,7 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
             'plan_id': self.analytic.plan_id.id, 'company_id': self.company.id,
         })
         other = self._voyage(vessel_id=self.vessel_b.id, analytic_account_id=other_analytic.id)
+        self.manager.group_ids += self.env.ref('analytic.group_analytic_accounting')
         bill = self._bill(posted=False)
         line = bill.invoice_line_ids
         line.analytic_distribution = {str(self.analytic.id): 60, str(other_analytic.id): 40}
@@ -341,8 +342,10 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         voyage, _, bill, line = self._shared_bill_fixture()
         bill.action_post()
         plan_id = self.analytic.root_plan_id.id
-        self.scoped.group_ids += self.env.ref(MODULE + '.group_voyage_settlement')
-        with self.assertRaises((AccessError, UserError)):
+        self.scoped.group_ids += (self.env.ref(MODULE + '.group_voyage_settlement')
+                                  | self.env.ref('analytic.group_analytic_accounting')
+                                  | self.env.ref('account.group_account_readonly'))
+        with self.assertRaises(UserError):
             self._as(voyage, self.scoped).observe_shared_bill_line(line.id, plan_id)
         self._voyage(analytic_account_id=self.analytic.id)
         with self.assertRaises(UserError):
