@@ -35,6 +35,9 @@ class ContractualBillEvidence(models.Model):
     reviewed_by_id = fields.Many2one('res.users', ondelete='restrict')
     reviewed_at = fields.Datetime()
     source_snapshot = fields.Json(required=True)
+    voided_by_id = fields.Many2one('res.users', ondelete='restrict')
+    voided_at = fields.Datetime()
+    void_reason = fields.Char()
 
     _unique_line = models.Constraint('UNIQUE(line_id)', 'Only one contractual review is allowed per original bill line.')
 
@@ -58,7 +61,18 @@ class Voyage(models.Model):
             raise UserError(_('An existing settlement link requires manual review.'))
         try:
             return {
+                'kind': 'manual_contract_service_attestation',
+                'evidence_version': 1,
                 'invoice_id': invoice.id,
+                'bill_date': fields.Date.to_string(invoice.invoice_date),
+                'accounting_date': fields.Date.to_string(invoice.date),
+                'product_id': line.product_id.id,
+                'account_id': line.account_id.id,
+                'uom_id': line.product_uom_id.id,
+                'quantity': str(line.quantity),
+                'price_unit': str(line.price_unit),
+                'discount': str(line.discount),
+                'tax_ids': sorted(line.tax_ids.ids),
                 'distribution': dict(line.analytic_distribution),
                 'company_currency_id': data['company_currency_id'],
                 'invoice_currency_id': data['line_currency_id'],
@@ -105,6 +119,8 @@ class Voyage(models.Model):
             'SELECT id FROM mg_voyage_contractual_bill_evidence WHERE id = %s FOR UPDATE', [record.id]
         )
         record.invalidate_recordset()
+        if record.voided_by_id:
+            raise UserError(_('This attestation has been withdrawn and requires manual review.'))
         current = self._contractual_evidence_snapshot(line_id, record.plan_id.id)
         if current != record.source_snapshot:
             raise UserError(_('The source evidence changed and requires manual review.'))
@@ -121,9 +137,38 @@ class Voyage(models.Model):
             ('line_id', '=', line_id), ('voyage_id', '=', self.id),
             ('company_id', '=', self.company_id.id), ('plan_id', '=', plan_id),
         ], limit=1)
-        if not record or current != record.source_snapshot:
+        if not record or record.voided_by_id or current != record.source_snapshot:
             raise UserError(_('The source evidence changed and requires manual review.'))
         return {**current, 'contract_reference': record.contract_reference,
                 'acceptance_reference': record.acceptance_reference,
                 'requested_by_id': record.requested_by_id.id,
                 'reviewed_by_id': record.reviewed_by_id.id}
+
+    def withdraw_contractual_bill_attestation(self, line_id, reason):
+        """Withdraw the review without touching source accounting or discarding the audit snapshot."""
+        self.ensure_one()
+        self.check_access('read')
+        self.vessel_id.check_access('read')
+        if (not self.env.user.has_group(REVIEW) or self.company_id != self.env.company
+                or type(line_id) is not int or not 0 < line_id < 2**31
+                or not isinstance(reason, str) or not 1 <= len(reason.strip()) <= 160):
+            raise AccessError(_('A scoped reviewer and withdrawal reason are required.'))
+        source = self.env['account.move.line'].search([
+            ('id', '=', line_id), ('company_id', '=', self.company_id.id),
+        ], limit=1)
+        if not source:
+            raise AccessError(_('A scoped reviewer and withdrawal reason are required.'))
+        source.move_id.check_access('read')
+        record = self.env['mg.voyage.contractual.bill.evidence'].sudo().search([
+            ('line_id', '=', line_id), ('voyage_id', '=', self.id), ('company_id', '=', self.company_id.id),
+        ], limit=1)
+        if not record or record.requested_by_id.id == self.env.uid:
+            raise AccessError(_('A scoped independent reviewer is required.'))
+        self.env.cr.execute(
+            'SELECT id FROM mg_voyage_contractual_bill_evidence WHERE id = %s FOR UPDATE', [record.id]
+        )
+        record.invalidate_recordset()
+        if not record.voided_by_id:
+            record.write({'voided_by_id': self.env.uid, 'voided_at': fields.Datetime.now(),
+                          'void_reason': reason.strip()})
+        return True
