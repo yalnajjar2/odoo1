@@ -300,3 +300,50 @@ class TestVoyageSettlement(CargoFixture, TransactionCase):
         with self.assertRaises(UserError):
             fuel.action_open_original_cost_bill()
         self.assertEqual(crew.action_open_original_cost_bill()['res_id'], crew.invoice_id.id)
+
+    def _shared_bill_fixture(self):
+        voyage = self._voyage(analytic_account_id=self.analytic.id)
+        other_analytic = self.env['account.analytic.account'].create({
+            'name': 'Synthetic second voyage',
+            'plan_id': self.analytic.plan_id.id, 'company_id': self.company.id,
+        })
+        other = self._voyage(vessel_id=self.vessel_b.id, analytic_account_id=other_analytic.id)
+        bill = self._bill(posted=False)
+        line = bill.invoice_line_ids
+        line.analytic_distribution = {str(self.analytic.id): 60, str(other_analytic.id): 40}
+        return voyage, other, bill, line
+
+    def test_shared_bill_observation_reads_native_line_without_financial_change(self):
+        voyage, other, bill, line = self._shared_bill_fixture()
+        plan_id = self.analytic.root_plan_id.id
+        with self.assertRaises(UserError):
+            self._as(voyage, self.manager).observe_shared_bill_line(line.id, plan_id)
+        bill.action_post()
+        before = (bill.write_date, line.write_date, bill.amount_residual,
+                  self.env['mg.voyage.settlement.document'].search_count([]))
+        first = self._as(voyage, self.manager).observe_shared_bill_line(line.id, plan_id)
+        second = self._as(other, self.manager).observe_shared_bill_line(line.id, plan_id)
+        self.assertEqual((float(first['observed_percentage']), float(second['observed_percentage'])),
+                         (60, 40))
+        self.assertEqual(first['signed_original_company_balance'], line.balance)
+        self.assertEqual(first['signed_original_line_currency_amount'], line.amount_currency)
+        self.assertEqual(before, (bill.write_date, line.write_date, bill.amount_residual,
+                         self.env['mg.voyage.settlement.document'].search_count([])))
+        with self.assertRaises(ValidationError):
+            with self.cr.savepoint():
+                self._link(voyage, bill, 'other')
+        reversal = bill._reverse_moves([{'invoice_date': fields.Date.today()}])
+        reversal.action_post()
+        with self.assertRaises(UserError):
+            self._as(voyage, self.manager).observe_shared_bill_line(line.id, plan_id)
+
+    def test_shared_bill_observation_rejects_hidden_or_duplicate_voyage(self):
+        voyage, _, bill, line = self._shared_bill_fixture()
+        bill.action_post()
+        plan_id = self.analytic.root_plan_id.id
+        self.scoped.group_ids += self.env.ref(MODULE + '.group_voyage_settlement')
+        with self.assertRaises((AccessError, UserError)):
+            self._as(voyage, self.scoped).observe_shared_bill_line(line.id, plan_id)
+        self._voyage(analytic_account_id=self.analytic.id)
+        with self.assertRaises(UserError):
+            self._as(voyage, self.manager).observe_shared_bill_line(line.id, plan_id)
