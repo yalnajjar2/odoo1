@@ -90,7 +90,7 @@ async function open(page,action,id,language,claim=true){
   if(language==='ar_001'){
    assert.match(await heading.innerText(),/[\u0600-\u06ff]/);
    const labels=await form.locator('.o_form_label').allTextContents();
-   for(const expected of ['الشركة','الطرف المقابل','العملة','المبلغ']){
+   for(const expected of ['الشركة','الطرف المقابل','العملة','مبلغ المطالبة التقديري']){
     assert.ok(labels.some(label=>label.trim()===expected),'Missing Arabic field label: '+expected);
    }
   }
@@ -152,9 +152,14 @@ try{
     ['snapshot_hash','actor_id','snapshot']);
    assert.equal(review.actor_id[0],fixture.accounts.find(u=>u.role==='finance'&&u.language===item.language).id);
    assert.equal(review.snapshot.invoice_id,item.invoice);
-   const accounting=pages.finance.locator('.o_notebook_headers .nav-link').filter({
-    hasText:item.language==='ar_001'?'المحاسبة في أودو':'Native Accounting'});
-   await accounting.click();await screenshot(pages.finance,item.key+'-recognized');
+   // The page has no stable XML name. Assert the exact localized tab and
+   // use the native field name to verify that its contents opened.
+   const accountingTitle=item.language==='ar_001'?'الأدلة المحاسبية والمطابقة':'Accounting Evidence and Reconciliation';
+   const accounting=pages.finance.locator('.o_notebook_headers')
+    .getByRole('tab',{name:accountingTitle,exact:true});
+   await accounting.click();
+   await pages.finance.locator('.o_field_widget[name="current_residual"]').waitFor({state:'visible'});
+   await screenshot(pages.finance,item.key+'-recognized');
    // Standard native ledger methods prepare the clearing condition; all claim
    // workflow transitions are clicked in the actual native web client.
    await rpc(contexts.finance,'account.move','action_post',[[item.nonbank_offset]]);
