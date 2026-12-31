@@ -126,6 +126,12 @@ jobs:
           if test -f .runtime/sp08-claim-ui-fixture.json; then
             .venv/bin/python scripts/sp08_claim_ui_seed.py --cleanup --database mg_mms_sp08_test_ci_maritime
           fi
+      - name: Preserve exact released SP08 calculations and authority
+        if: matrix.profile == 'maritime'
+        run: .venv/bin/python scripts/sp08_claim_preservation.py --database mg_mms_sp08_test_preservation_ci
+      - name: Preserve real SP07 approvals and canonical issued PDF
+        if: matrix.profile == 'maritime'
+        run: .venv/bin/python scripts/sp08_preservation.py --database mg_mms_sp08_preservation_test_ci
       - name: Native delivery quota and receipt attribution reviewer screens in English and Arabic
         if: matrix.profile == 'maritime'
         env:
@@ -141,13 +147,11 @@ jobs:
             --screenshots="$PWD/.runtime/delivery-browser" --stop-after-init \
             --logfile=.runtime/delivery-browser/native-odoo.log
           grep -F '0 failed, 0 error(s) of 2 tests' .runtime/delivery-browser/native-odoo.log
-          test "$(find .runtime/delivery-browser -name '*.png' | wc -l)" -ge 4
-      - name: Preserve exact released SP08 calculations and authority
-        if: matrix.profile == 'maritime'
-        run: .venv/bin/python scripts/sp08_claim_preservation.py --database mg_mms_sp08_test_preservation_ci
-      - name: Preserve real SP07 approvals and canonical issued PDF
-        if: matrix.profile == 'maritime'
-        run: .venv/bin/python scripts/sp08_preservation.py --database mg_mms_sp08_preservation_test_ci
+          for lang in ar en; do
+            for action in quota_staff_action attribution_staff_action; do
+              test -s ".runtime/delivery-browser/$lang-$action.png"
+            done
+          done
       - name: Record acceptance boundary
         run: |
           echo 'Actual Odoo19 Community common-code installation/upgrade with native laytime, claim lifecycle and retained operational tests.' >> "$GITHUB_STEP_SUMMARY"
