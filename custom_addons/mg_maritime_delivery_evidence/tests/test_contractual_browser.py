@@ -29,7 +29,11 @@ class TestContractualDeliveryBrowser(CargoFixture, HttpCase):
             filter_lang=['ar_001'], overwrite=True)
 
     def _browser_review(self, action, record, witness, rtl):
-        route = '/odoo/action-%s/%s' % (self.env.ref(MODULE + '.' + action).id, record.id)
+        # On the native nested route Odoo uses the preceding shipment id as
+        # active_id, just like entering the scoped action from the shipment.
+        route = '/odoo/mg.shipment/%s/action-%s/%s' % (
+            record.shipment_id.id, self.env.ref(MODULE + '.' + action).id, record.id,
+        )
         direction = 'rtl' if rtl else 'ltr'
         code = """
             const form = document.querySelector('.o_form_view');
