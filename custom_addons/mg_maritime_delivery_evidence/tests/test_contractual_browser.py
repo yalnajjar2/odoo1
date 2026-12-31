@@ -1,6 +1,11 @@
 """Opt-in native Community browser evidence for independent delivery review."""
-from odoo import Command
+from base64 import b64decode
+from pathlib import Path
+from unittest.mock import patch
+
+from odoo import Command, tools
 from odoo.tests import HttpCase, tagged
+from odoo.tests.common import ChromeBrowser
 
 from odoo.addons.mg_general_cargo.tests.common import CargoFixture
 
@@ -40,9 +45,25 @@ class TestContractualDeliveryBrowser(CargoFixture, HttpCase):
             }
             console.log('test successful');
         """ % (direction, 'true' if rtl else 'false')
-        self.browser_js(route, code, ready="""!!document.querySelector(
-            '.o_form_view button[name="action_approve"]')""",
-            login=witness.login, timeout=120)
+        # Capture the asserted page while HttpCase still has Chromium open.
+        capture_dir = Path(tools.config['screenshots'])
+        filename = '%s-%s.png' % ('ar' if rtl else 'en', action)
+        wait_code_ok = ChromeBrowser._wait_code_ok
+
+        def check_and_capture(browser, *args, **kwargs):
+            result = wait_code_ok(browser, *args, **kwargs)
+            screenshot = browser.take_screenshot(prefix='verified_')
+            self.assertIsNotNone(screenshot, 'Chromium did not return a screenshot request')
+            image = b64decode(screenshot.result(timeout=15)['data'], validate=True)
+            self.assertTrue(image.startswith(bytes.fromhex('89504e470d0a1a0a')))
+            capture_dir.mkdir(parents=True, exist_ok=True)
+            (capture_dir / filename).write_bytes(image)
+            return result
+
+        with patch.object(ChromeBrowser, '_wait_code_ok', check_and_capture):
+            self.browser_js(route, code, ready="""!!document.querySelector(
+                '.o_form_view button[name="action_approve"]')""",
+                login=witness.login, timeout=120)
 
     def _scenario(self, language):
         self.approver.lang = language
