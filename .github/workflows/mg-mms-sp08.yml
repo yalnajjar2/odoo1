@@ -142,10 +142,18 @@ jobs:
           chrome="$(node -p 'require("playwright").chromium.executablePath()')"
           ln -s "$chrome" .runtime/delivery-chrome-bin/chromium
           export PATH="$PWD/.runtime/delivery-chrome-bin:$PATH"
+          test -x "$chrome"
+          chromium --version
+          .venv/bin/python -m pip install --disable-pip-version-check websocket-client==1.8.0
+          .venv/bin/python -c 'import websocket; assert callable(websocket.create_connection)'
           bash scripts/runtime_odoo.sh -d mg_mms_sp08_test_delivery_browser --without-demo=all \
             -i mg_maritime_delivery_evidence --test-enable --test-tags mg_contractual_browser \
             --screenshots="$PWD/.runtime/delivery-browser" --stop-after-init \
             --logfile=.runtime/delivery-browser/native-odoo.log
+          if grep -Ei 'SkipTest|skipped.*(chrom|websocket)|websocket-client module is not installed' .runtime/delivery-browser/native-odoo.log; then
+            echo 'Native delivery browser tests did not execute' >&2
+            exit 1
+          fi
           grep -F '0 failed, 0 error(s) of 2 tests' .runtime/delivery-browser/native-odoo.log
           for lang in ar en; do
             for action in quota_staff_action attribution_staff_action; do
