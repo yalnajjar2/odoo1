@@ -28,11 +28,11 @@ class TestContractualDeliveryBrowser(CargoFixture, HttpCase):
         cls.env['ir.module.module'].search([('state', '=', 'installed')])._update_translations(
             filter_lang=['ar_001'], overwrite=True)
 
-    def _browser_review(self, action, record, witness, rtl):
+    def _browser_review(self, action, shipment, record, witness, rtl):
         # On the native nested route Odoo uses the preceding shipment id as
         # active_id, just like entering the scoped action from the shipment.
         route = '/odoo/mg.shipment/%s/action-%s/%s' % (
-            record.shipment_id.id, self.env.ref(MODULE + '.' + action).id, record.id,
+            shipment.id, self.env.ref(MODULE + '.' + action).id, record.id,
         )
         direction = 'rtl' if rtl else 'ltr'
         code = """
@@ -83,7 +83,7 @@ class TestContractualDeliveryBrowser(CargoFixture, HttpCase):
             'contract_reference': 'DEMO-CONTRACT-102',
             'responsibility_clause': 'Synthetic final-delivery responsibility only',
         })
-        self._browser_review('quota_staff_action', quota, self.approver,
+        self._browser_review('quota_staff_action', shipment, quota, self.approver,
                              language == 'ar_001')
         self._as(quota, self.approver).action_approve()
         receipt = self._receipt(shipment, leg, self._doc(shipment, 'DEMO-POD-102'), 12)
@@ -91,7 +91,7 @@ class TestContractualDeliveryBrowser(CargoFixture, HttpCase):
         attribution = self._as(self.env['mg.maritime.delivery.attribution']).create({
             'quota_id': quota.id, 'receipt_id': receipt.id, 'quantity': 12,
         })
-        self._browser_review('attribution_staff_action', attribution, self.manager,
+        self._browser_review('attribution_staff_action', shipment, attribution, self.manager,
                              language == 'ar_001')
 
     def test_reviewer_en(self):
